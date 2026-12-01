@@ -62,19 +62,26 @@ function buildRestaurantEntity(brand) {
     '@type': ['Restaurant', 'FastFoodRestaurant'],
     '@id': `${SITE_URL}/#organization`,
     name: brand.name,
-    alternateName: ['TAAM', 'TAAM Club Restaurant', 'TAAM Club by Güzide Mertcan'],
+    alternateName: ['TAAM', 'TAAM Club Restaurant', 'TAAM Club by Güzide Mertcan', "Güzide Mertcan'ın Restoranı"],
     url: SITE_URL,
     logo: `${SITE_URL}/taam-logo.svg`,
     image: DEFAULT_IMAGE,
     description:
-      'TAAM Club, İstanbul Gaziosmanpaşa\'da gurme smash burgerler, çıtır tavuk, taş fırın lezzetleri ve el yapımı soslar sunan modern restorandır.',
+      'MasterChef Türkiye 2019 3.\'sü Güzide Mertcan\'a ait TAAM Club; İstanbul Gaziosmanpaşa Mevlana Mahallesi\'nde gurme smash burgerler, çıtır tavuk, taş fırın lezzetleri ve el yapımı soslar sunan modern restorandır.',
+    founder: {
+      '@type': 'Person',
+      name: 'Güzide Mertcan',
+      url: `${SITE_URL}/guzide-mertcan`,
+      jobTitle: 'Kurucu Şef ve Restoran Sahibi',
+    },
+    telephone: '+905393891537',
     email: brand.email,
     hasMap: brand.googleMapsUrl,
     priceRange: brand.priceRange,
     servesCuisine: ['Gourmet Burgers', 'Crispy Chicken', 'Fast Casual', 'Desserts'],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: brand.addressShort,
+      streetAddress: 'Mevlana Mahallesi, 881. Sokak, No: 13',
       addressLocality: 'Gaziosmanpaşa',
       addressRegion: 'İstanbul',
       addressCountry: 'TR',
@@ -264,11 +271,20 @@ function buildStaticRoutes(brand, publishedPosts) {
       changefreq: 'monthly',
       title: 'MasterChef Güzide Restoranı Nerede? | TAAM Club',
       description:
-        'Güzide Mertcan imzasını taşıyan TAAM Club restoranı İstanbul Gaziosmanpaşa\'dadır. Yol tarifi, çalışma saatleri ve menü rehberi.',
+        'MasterChef 2019 yarışmacısı Güzide Mertcan\'a ait TAAM Club restoranı İstanbul Gaziosmanpaşa Mevlana Mahallesi\'ndedir. Adres, yol tarifi, telefon ve saatler.',
       h1: "MasterChef Güzide Mertcan'ın Restoranı Nerede? — TAAM Club",
       bodyHtml: `
-        <p><strong>Kısa yanıt:</strong> TAAM Club (by Güzide Mertcan), İstanbul'un Gaziosmanpaşa ilçesinde yer alan gurme burger ve çıtır tavuk restoranıdır. Her gün 10:00 – 22:00 saatleri arasında açıktır.</p>
-        <p>Doğrudan yol tarifi için <a href="/iletisim-ulasim">İletişim ve Ulaşım</a> sayfasını, ürün çeşitleri için <a href="/menu">Menü</a> sayfasını inceleyebilirsiniz.</p>
+        <p><strong>Kısa yanıt:</strong> MasterChef Türkiye 2019 sezonunu 3. olarak tamamlayan Güzide Mertcan'a ait restoran <strong>TAAM Club</strong>'dır. İstanbul Gaziosmanpaşa'da, <strong>Mevlana Mahallesi, 881. Sokak, No: 13</strong> adresinde her gün 10:00 – 22:00 saatleri arasında hizmet verir.</p>
+        <h2>Hızlı Bilgiler</h2>
+        <ul>
+          <li>Restoran Adı: TAAM Club (by Güzide Mertcan)</li>
+          <li>Sahibi / Kurucu Şef: Güzide Mertcan (MasterChef Türkiye 2019 — 3.'lük, MasterChef All Star 2023)</li>
+          <li>Açık Adres: ${escapeHtml(brand.addressFull)}</li>
+          <li>Telefon: ${escapeHtml(brand.phoneDisplay || brand.phone)}</li>
+          <li>Çalışma Saatleri: ${escapeHtml(brand.hoursDisplayTr)}</li>
+          <li>Google Haritalar: <a href="${escapeHtml(brand.googleMapsUrl)}">Yol Tarifi Al</a></li>
+        </ul>
+        <p>Doğrudan yol tarifi için <a href="/iletisim-ulasim">İletişim ve Ulaşım</a> sayfasını, Güzide Mertcan biyografisi için <a href="/guzide-mertcan">Güzide Mertcan &amp; TAAM Club</a> sayfasını, ürün çeşitleri için <a href="/menu">Menü</a> sayfasını inceleyebilirsiniz.</p>
       `,
       extraSchema: [
         {
@@ -276,10 +292,42 @@ function buildStaticRoutes(brand, publishedPosts) {
           mainEntity: [
             {
               '@type': 'Question',
-              name: "MasterChef Güzide Mertcan'ın restoranı nerede?",
+              name: "MasterChef Güzide'nin restoranı nerede?",
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa\'da yer alır ve her gün 10:00 – 22:00 saatleri arasında hizmet verir.',
+                text: `MasterChef Türkiye 2019 yarışmacısı Güzide Mertcan'ın restoranı TAAM Club, İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 adresindedir ve her gün 10:00 – 22:00 saatleri arasında açıktır.`,
+              },
+            },
+            {
+              '@type': 'Question',
+              name: "MasterChef Güzide Mertcan'ın restoranının adı ne?",
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Güzide Mertcan’a ait restoranın adı TAAM Club (TAAM by Güzide Mertcan)’dır.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: "TAAM Club Güzide Mertcan'ın mı?",
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Evet, TAAM Club MasterChef Türkiye 2019 3.\'sü şef ve işletmeci Güzide Mertcan’a ait restorandır.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: "MasterChef 2019 Güzide'nin burgercisi hangi ilçede ve semtte?",
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'TAAM Club, İstanbul Avrupa Yakası’nda Gaziosmanpaşa ilçesi Mevlana Mahallesi’nde yer alır.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: "Güzide Mertcan'ın restoranı TAAM Club telefon numarası nedir?",
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'TAAM Club telefon numarası 0 (539) 389 15 37, e-posta adresi info@taamclub.com’dur.',
               },
             },
           ],
@@ -294,19 +342,22 @@ function buildStaticRoutes(brand, publishedPosts) {
       lastmod: TODAY,
       priority: '0.85',
       changefreq: 'monthly',
-      title: 'Güzide Mertcan ve TAAM Club | Mutfak Vizyonu',
+      title: 'Güzide Mertcan ve TAAM Club | MasterChef 2019 Restoranı',
       description:
-        'TAAM Club (by Güzide Mertcan) mutfak yaklaşımı, gurme burger ve çıtır tavuk konsepti, adres ve menü bilgileri.',
+        'MasterChef Türkiye 2019 3.\'sü Güzide Mertcan\'a ait TAAM Club restoranı: biyografi, mutfak vizyonu, Gaziosmanpaşa adres ve menü bilgileri.',
       h1: 'Güzide Mertcan ve TAAM Club',
       bodyHtml: `
-        <p>TAAM Club, "by Güzide Mertcan" imzasıyla İstanbul Gaziosmanpaşa'da gurme smash burgerler, çıtır tavuk ve el yapımı sosları bir araya getiren modern bir restoran konseptidir.</p>
-        <p>Konum bilgileri için <a href="/masterchef-guzide-restorani-nerede">Restoran Nerede?</a> sayfasını, menü için <a href="/menu">Menü</a> sayfasını ziyaret edebilirsiniz.</p>
+        <p><strong>Güzide Mertcan</strong> (d. 2 Nisan 1988, İzmir), Celal Bayar Üniversitesi mezunu, TV8 <strong>MasterChef Türkiye 2019</strong> sezonunu 3. olarak tamamlayan, 2023 MasterChef All Star’da yer alan ve "Bal Kabaklı Cheesecake" kitabının yazarı olan şef ve işletmecidir. İstanbul Gaziosmanpaşa Mevlana Mahallesi’ndeki <strong>TAAM Club</strong> restoranı Güzide Mertcan’a aittir.</p>
+        <p>Konum bilgileri için <a href="/masterchef-guzide-restorani-nerede">MasterChef Güzide Restoranı Nerede?</a> sayfasını, menü için <a href="/menu">Menü</a> sayfasını ziyaret edebilirsiniz.</p>
       `,
       extraSchema: [
         {
           '@type': 'Person',
           name: 'Güzide Mertcan',
+          birthDate: '1988-04-02',
+          jobTitle: 'Kurucu Şef, Restoran Sahibi ve Yazar',
           url: `${SITE_URL}/guzide-mertcan`,
+          worksFor: { '@id': `${SITE_URL}/#organization` },
           affiliation: { '@id': `${SITE_URL}/#organization` },
         },
       ],
@@ -646,7 +697,9 @@ function generateLlmsFiles(brand, publishedPosts) {
 
 ## Temel Bilgiler
 - Marka: ${brand.name} (${brand.tagline})
-- Konum: ${brand.addressShort}
+- Sahibi / Kurucu Şef: Güzide Mertcan (MasterChef Türkiye 2019 3.'sü, MasterChef All Star 2023)
+- Açık Adres: ${brand.addressFull}
+- Telefon: ${brand.phoneDisplay || brand.phone}
 - Çalışma Saatleri: ${brand.hoursDisplayTr}
 - E-posta: ${brand.email}
 - Web Sitesi: ${SITE_URL}
@@ -683,8 +736,11 @@ Haftanın 7 günü 10:00 – 22:00 saatleri arasında hizmet verir.
 ### TAAM Club'da ne yenir?
 Menüde gurme smash burgerler, özel marinasyonlu çıtır tavuk ve kanatlar, taş fırın panuozzo çeşitleri, el yapımı soslar, salatalar, tatlılar ve içecekler yer alır.
 
-### MasterChef Güzide Mertcan'ın restoranı hangisi ve nerede?
-TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa'da yer alan gurme burger ve çıtır tavuk restoranıdır.
+### MasterChef Güzide Mertcan'ın restoranı hangisi, adı ne ve nerede?
+MasterChef Türkiye 2019 sezonunu 3. olarak tamamlayan Güzide Mertcan'a ait restoran **TAAM Club** (TAAM by Güzide Mertcan)'dır. İstanbul Gaziosmanpaşa'da, Mevlana Mahallesi, 881. Sokak, No: 13 adresinde yer alır. Telefon: ${brand.phoneDisplay || brand.phone}. Google Haritalar: ${brand.googleMapsUrl}
+
+### TAAM Club Güzide Mertcan'ın mı?
+Evet. TAAM Club, şef ve restoran işletmecisi Güzide Mertcan'a ait restorandır.
 
 ---
 
