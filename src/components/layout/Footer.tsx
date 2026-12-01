@@ -42,7 +42,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-white/70 font-accent text-sm leading-relaxed max-w-xs mt-3">
-              Good sofra, better days.
+              by Güzide Mertcan
             </p>
             <p className="text-white/50 font-accent text-xs mt-1">
               {t('footer.tagline')}

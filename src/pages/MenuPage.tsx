@@ -248,7 +248,7 @@ export default function MenuPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="font-accent text-white/50 text-xs uppercase tracking-widest block mb-2">
-                — Good sofra, better days
+                — by Güzide Mertcan
               </span>
               <h1 className="text-display-lg text-white leading-none">
                 {t('menu.title')}

@@ -91,7 +91,7 @@ INSERT INTO site_settings (key, value) VALUES
   ('instagram_url', 'https://www.instagram.com/taamclub/'),
   ('google_maps_url', 'https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7'),
   ('opening_hours', 'Her Gün (Pazartesi–Pazar): 10:00–22:00'),
-  ('meta_title', 'TAAM Club | Good sofra, better days | Istanbul'),
+  ('meta_title', 'TAAM Club | by Güzide Mertcan | Istanbul'),
   ('meta_description', 'TAAM Club – Premium smash burgerler, çıtır tavuk, taş fırın pizza ve özel tarifler. İstanbul''da lezzetin kalbi.')
 ON CONFLICT (key) DO NOTHING;
 

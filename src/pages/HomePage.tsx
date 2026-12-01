@@ -325,7 +325,7 @@ export default function HomePage() {
               className="font-display text-white/90 mt-4 md:mt-6 tracking-wide"
               style={{ fontSize: 'clamp(20px, 3.2vw, 36px)' }}
             >
-              Good sofra, better days.
+              by Güzide Mertcan
             </motion.p>
             <motion.div
               initial={{ opacity: 0 }}
