@@ -85,15 +85,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       'openingHoursSpecification': [
         {
           '@type': 'OpeningHoursSpecification',
-          'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          'opens': '11:00',
-          'closes': '22:00',
-        },
-        {
-          '@type': 'OpeningHoursSpecification',
-          'dayOfWeek': ['Saturday', 'Sunday'],
+          'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
           'opens': '10:00',
-          'closes': '23:00',
+          'closes': '22:00',
         },
       ],
       'sameAs': [

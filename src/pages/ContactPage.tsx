@@ -216,18 +216,10 @@ export default function ContactPage() {
                   </tr>
                   <tr>
                     <th scope="row" className="py-3 font-semibold text-taam-charcoal">
-                      {lang === 'tr' ? 'Hafta İçi Çalışma Saatleri' : 'Weekday Hours (Mon–Fri)'}
+                      {lang === 'tr' ? 'Çalışma Saatleri (Her Gün)' : 'Opening Hours (Every Day)'}
                     </th>
                     <td className="py-3 text-taam-gray">
-                      11:00 – 22:00
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" className="py-3 font-semibold text-taam-charcoal">
-                      {lang === 'tr' ? 'Hafta Sonu Çalışma Saatleri' : 'Weekend Hours (Sat–Sun)'}
-                    </th>
-                    <td className="py-3 text-taam-gray">
-                      10:00 – 23:00
+                      {lang === 'tr' ? 'Pazartesi – Pazar: 10:00 – 22:00' : 'Monday – Sunday: 10:00 – 22:00'}
                     </td>
                   </tr>
                   <tr>
