@@ -1,0 +1,44 @@
+{
+  "googleMapsUrl": "https://maps.app.goo.gl/Dwh1QSCFFZ69qjvt6",
+  "writeReviewUrl": "https://search.google.com/local/writereview?placeid=ChIJmfeXHiqxyhQRUdiWkixWtZ4",
+  "rating": 4.8,
+  "totalCount": 120,
+  "reviews": [
+    {
+      "author": "engin uzun",
+      "authorUrl": "",
+      "photo": "/images/reviews/avatar-engin.jpg",
+      "reviewPhoto": "/images/reviews/review-engin.jpg",
+      "rating": 5,
+      "date": "6 gün önce",
+      "text": "Gitmen lazım gerçekten hayatımda yediğim en iyi hamburgerdi. Doymam sandım ama ele oturuşu ve düzgün yenmesi süperdi"
+    },
+    {
+      "author": "RaMaZaN",
+      "authorUrl": "",
+      "photo": "/images/reviews/avatar-ramazan.jpg",
+      "reviewPhoto": "/images/reviews/review-ramazan.jpg",
+      "rating": 5,
+      "date": "bir hafta önce",
+      "text": "Geçen gün öğle arası bir yarım piliç tavuk yedim lezzet ötesi tam istediğim gibi üstü çıtır kızarmış içi sulu uzun zamandan beri çok sevdiğim bir piliç tavuk yedim yanında sotelenmiş mantar ve turşu harika lezzetli herkese şiddetle tavsiye ediyorum denemelisiniz artık vazgeçilmezim oldu TAAM"
+    },
+    {
+      "author": "tuğba Tokmak",
+      "authorUrl": "",
+      "photo": "",
+      "reviewPhoto": "/images/reviews/review-tugba.jpg",
+      "rating": 5,
+      "date": "3 hafta önce",
+      "text": "Zevkle dekore edilmiş alışılmışın dışında çok keyifli bir yer olmuş. herkes mutlaka yiyeceği bir şey bulacaktır menüleri çok zengin. Tatlıdan, tavuk çevirmeye, pizzandan, hamburgere kadar. farklı zamanlarda hepsini deneyimleme fırsatı buldum ve çok beğendim. Yöresel ürünler kullanmaları da çok güzel olmuş."
+    },
+    {
+      "author": "Mustafa Ocak",
+      "authorUrl": "",
+      "photo": "",
+      "reviewPhoto": "/images/reviews/review-mustafa.jpg",
+      "rating": 5,
+      "date": "4 gün önce",
+      "text": "Hamburger ve 2 çeşitte pizza söyledik sonra tatlılarını denedik hepsini tattık hepsinin tadı güzeldi. Mekan huzurlu sakindi. Bizden tam not aldı 💯"
+    }
+  ]
+}

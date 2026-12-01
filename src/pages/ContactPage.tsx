@@ -174,16 +174,28 @@ export default function ContactPage() {
                 {lang === 'tr' ? 'Yolun Buradan\nGeçiyor.' : 'Your Route\nStarts Here.'}
               </h2>
             </div>
-            <a
-              href="https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-taam btn-taam-red text-sm px-8 py-4 group inline-flex flex-shrink-0"
-              aria-label="Google Maps'te yol tarifi al"
-            >
-              {t('contact.directions')}
-              <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-            </a>
+            <div className="flex flex-wrap gap-3 flex-shrink-0">
+              <a
+                href="https://search.google.com/local/writereview?placeid=ChIJmfeXHiqxyhQRUdiWkixWtZ4"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-taam bg-white text-taam-charcoal hover:bg-taam-off-white text-sm px-6 py-4 group inline-flex items-center gap-2"
+                aria-label="Google Haritalar'da bize yorum bırakın"
+              >
+                {lang === 'tr' ? 'Bize Yorum Bırakın' : 'Leave a Review'}
+                <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              </a>
+              <a
+                href="https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-taam btn-taam-red text-sm px-8 py-4 group inline-flex"
+                aria-label="Google Maps'te yol tarifi al"
+              >
+                {t('contact.directions')}
+                <ArrowUpRight size={16} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              </a>
+            </div>
           </motion.div>
 
           {/* Machine-Readable Contact & Hours Specification Table */}

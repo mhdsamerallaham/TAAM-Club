@@ -7,6 +7,7 @@ import SEOHead from '@/components/seo/SEOHead';
 import { ArrowRight, MapPin, Clock, Mail, HelpCircle } from 'lucide-react';
 import { InstagramIcon } from '@/components/ui/Icons';
 import { TaamLogo, TaamMotifs } from '@/components/ui/Logo';
+import GoogleReviewsSection from '@/components/reviews/GoogleReviewsSection';
 import { useLangStore } from '@/hooks/useLang';
 import { getFeaturedProducts, getInstagramPosts } from '@/lib/supabase/queries';
 import { demoProducts, demoInstagramPosts } from '@/data/demo';
@@ -623,6 +624,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ═══ SECTION 7.5: GOOGLE REVIEWS ═══════════════════════════════════════ */}
+      <GoogleReviewsSection />
 
       {/* ═══ SECTION 8: MARQUEE RED ═══════════════════════════════════════ */}
       <section className="bg-taam-red py-5 overflow-hidden" aria-hidden="true">

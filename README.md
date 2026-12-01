@@ -218,5 +218,9 @@ Detailed audit, compliance, and operational governance documents are maintained 
 ## 10. Maintenance Instructions
 
 - **Updating Menu Items**: Log in at `/admin` when Supabase is connected, or update `src/data/demo.ts` if running in static mode. Keep `public/llms.txt` synchronized when signature prices change.
+- **Updating Google Maps Reviews (`data/reviews.json`)**:
+  1. Open TAAM Club on [Google Maps](https://maps.app.goo.gl/Dwh1QSCFFZ69qjvt6) and copy the review text, author name, star rating, and date.
+  2. Open `data/reviews.json`, update `rating` and `totalCount` if needed, and add a new object inside the `reviews` array (`authorUrl` and `photo` are optional; if omitted, an initials avatar is shown automatically).
+  3. Commit and push to `main` (Vercel deploys automatically). If `reviews` is empty (`[]`), the section hides automatically.
 - **Dependency Updates**: Run `npm outdated` and `npm audit` monthly; verify builds with `npm run lint && npm run build`.
 - **Database Backups**: Enable daily automated backups in Supabase Dashboard (Pro plan) or schedule weekly `pg_dump` exports of `categories`, `products`, `instagram_posts`, and `site_settings`.
