@@ -12,6 +12,26 @@ const CareerPage = lazy(() => import('@/pages/CareerPage'));
 const AdminPage = lazy(() => import('@/pages/AdminPage'));
 const ReservationLandingPage = lazy(() => import('@/features/reservation/ReservationLandingPage'));
 const ReservationStatusPage = lazy(() => import('@/features/reservation/ReservationStatusPage'));
+const BlogListPage = lazy(() => import('@/features/blog/BlogListPage'));
+const BlogPostPage = lazy(() => import('@/features/blog/BlogPostPage'));
+const LocationGuidePage = lazy(() =>
+  import('@/features/seo-pages/SeoLandingPages').then((m) => ({ default: m.LocationGuidePage })),
+);
+const GaziosmanpasaPage = lazy(() =>
+  import('@/features/seo-pages/SeoLandingPages').then((m) => ({ default: m.GaziosmanpasaPage })),
+);
+const MasterchefGuzideWherePage = lazy(() =>
+  import('@/features/seo-pages/SeoLandingPages').then((m) => ({ default: m.MasterchefGuzideWherePage })),
+);
+const GuzideMertcanPage = lazy(() =>
+  import('@/features/seo-pages/SeoLandingPages').then((m) => ({ default: m.GuzideMertcanPage })),
+);
+const BrandFactsPage = lazy(() =>
+  import('@/features/seo-pages/SeoLandingPages').then((m) => ({ default: m.BrandFactsPage })),
+);
+const EnglishRestaurantPage = lazy(() =>
+  import('@/features/seo-pages/SeoLandingPages').then((m) => ({ default: m.EnglishRestaurantPage })),
+);
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 // Initialize i18n
@@ -39,6 +59,17 @@ export default function App() {
               <Route path="/careers" element={<CareerPage />} />
               <Route path="/kariyer" element={<CareerPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/iletisim-ulasim" element={<LocationGuidePage />} />
+              <Route path="/nerede" element={<LocationGuidePage />} />
+              <Route path="/gaziosmanpasa-burger-restaurant" element={<GaziosmanpasaPage />} />
+              <Route path="/masterchef-guzide-restorani-nerede" element={<MasterchefGuzideWherePage />} />
+              <Route path="/guzide-mertcan" element={<GuzideMertcanPage />} />
+              <Route path="/hakkimizda" element={<BrandFactsPage />} />
+              <Route path="/taam-club-nedir" element={<BrandFactsPage />} />
+              <Route path="/en" element={<EnglishRestaurantPage />} />
+              <Route path="/restaurant" element={<EnglishRestaurantPage />} />
+              <Route path="/blog" element={<BlogListPage />} />
+              <Route path="/blog/:slug" element={<BlogPostPage />} />
               <Route path="/rezervasyon" element={<ReservationLandingPage />} />
               <Route path="/reservation" element={<ReservationLandingPage />} />
               <Route path="/rezervasyon-sorgula" element={<ReservationStatusPage />} />

@@ -1,0 +1,667 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, CalendarCheck, Clock, MapPin, Mail, UtensilsCrossed } from 'lucide-react';
+import SEOHead from '@/components/seo/SEOHead';
+import { BRAND_ENTITY, SITE_CANONICAL_ORIGIN } from '@/features/blog/posts';
+import { RESERVATIONS_PUBLIC_ENABLED } from '@/features/reservation/config';
+import { useReservationModalStore } from '@/features/reservation/store';
+
+function ReservationCtaButton({ label = 'Rezervasyon Yap' }: { label?: string }) {
+  const openModal = useReservationModalStore((s) => s.openModal);
+  if (RESERVATIONS_PUBLIC_ENABLED) {
+    return (
+      <button
+        type="button"
+        onClick={openModal}
+        className="btn-taam btn-taam-red text-sm px-6 py-3.5 inline-flex items-center gap-2"
+      >
+        <CalendarCheck size={16} />
+        {label}
+      </button>
+    );
+  }
+  return (
+    <Link
+      to="/menu"
+      className="btn-taam btn-taam-red text-sm px-6 py-3.5 inline-flex items-center gap-2"
+    >
+      <UtensilsCrossed size={16} />
+      Menüyü İncele
+    </Link>
+  );
+}
+
+function FaqBlock({ items }: { items: { q: string; a: string }[] }) {
+  return (
+    <section className="mt-10 bg-white rounded-2xl border border-taam-tile p-6 sm:p-8">
+      <h2 className="font-display text-2xl sm:text-3xl text-taam-charcoal mb-5">
+        Sık Sorulan Sorular
+      </h2>
+      <div className="space-y-4">
+        {items.map((item) => (
+          <div key={item.q} className="pb-4 border-b border-taam-tile last:border-b-0 last:pb-0">
+            <h3 className="font-accent font-bold text-sm sm:text-base text-taam-blue mb-1.5">
+              {item.q}
+            </h3>
+            <p className="font-accent text-sm text-taam-gray leading-relaxed">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function RelatedInternalLinks() {
+  return (
+    <nav
+      aria-label="İlgili sayfalar"
+      className="mt-10 p-6 rounded-2xl bg-white border border-taam-tile"
+    >
+      <div className="font-accent text-xs font-bold uppercase tracking-widest text-taam-gray mb-3">
+        İlgili Sayfalar
+      </div>
+      <div className="flex flex-wrap gap-2.5 font-accent text-xs font-semibold">
+        <Link to="/" className="px-3.5 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white transition-colors">
+          TAAM Club Ana Sayfa
+        </Link>
+        <Link to="/menu" className="px-3.5 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white transition-colors">
+          TAAM Club Menü
+        </Link>
+        <Link to="/hakkimizda" className="px-3.5 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white transition-colors">
+          TAAM Club Hakkında
+        </Link>
+        <Link to="/iletisim-ulasim" className="px-3.5 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white transition-colors">
+          TAAM Club Nerede? (Ulaşım)
+        </Link>
+        <Link to="/gaziosmanpasa-burger-restaurant" className="px-3.5 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white transition-colors">
+          Gaziosmanpaşa Burger Restoranı
+        </Link>
+        <Link to="/blog" className="px-3.5 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white transition-colors">
+          Blog & Rehberler
+        </Link>
+      </div>
+    </nav>
+  );
+}
+
+function buildFaqSchema(path: string, items: { q: string; a: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${SITE_CANONICAL_ORIGIN}${path}#faq`,
+    mainEntity: items.map((i) => ({
+      '@type': 'Question',
+      name: i.q,
+      acceptedAnswer: { '@type': 'Answer', text: i.a },
+    })),
+  };
+}
+
+// ─── 1. /iletisim-ulasim (Hedef: "taam club nerede") ────────────────────────
+export function LocationGuidePage() {
+  const faq = [
+    {
+      q: 'TAAM Club nerede bulunuyor?',
+      a: `TAAM Club, İstanbul Gaziosmanpaşa ilçesinde yer alır. Açık adres: ${BRAND_ENTITY.addressFull}`,
+    },
+    {
+      q: 'TAAM Club çalışma saatleri nedir?',
+      a: 'TAAM Club haftanın her günü (Pazartesi–Pazar) 10:00 ile 22:00 saatleri arasında açıktır.',
+    },
+    {
+      q: 'Otopark ve toplu taşıma imkânı var mı?',
+      a: '[BURAYA_BİLGİ: En yakın metro/tramvay/otobüs durağı ve otopark/vale bilgisi eklenecek.]',
+    },
+  ];
+
+  return (
+    <>
+      <SEOHead
+        title="TAAM Club Nerede? Adres, Harita ve Ulaşım | TAAM Club"
+        description="TAAM Club nerede? İstanbul Gaziosmanpaşa adres, Google Haritalar yol tarifi, çalışma saatleri (10:00–22:00) ve ulaşım bilgileri."
+        canonicalPath="/iletisim-ulasim"
+        breadcrumbs={[
+          { name: 'Ana Sayfa', item: '/' },
+          { name: 'İletişim & Ulaşım', item: '/iletisim-ulasim' },
+        ]}
+        schema={buildFaqSchema('/iletisim-ulasim', faq)}
+      />
+
+      <div className="bg-taam-blue pt-24 pb-14 md:pt-32 md:pb-16 text-white">
+        <div className="container-taam max-w-4xl">
+          <span className="font-accent text-white/60 text-xs uppercase tracking-widest block mb-2">
+            — Adres, Harita ve Yol Tarifi
+          </span>
+          <h1 className="text-display-md text-white leading-none">
+            TAAM Club Nerede? İletişim ve Ulaşım
+          </h1>
+          <p className="font-accent text-white/85 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
+            TAAM Club, İstanbul’un Gaziosmanpaşa ilçesinde yer alan gurme smash burger, çıtır tavuk, taş fırın pizza ve kahvaltı restoranıdır. Haftanın her günü 10:00 – 22:00 saatleri arasında hizmet vermektedir.
+          </p>
+        </div>
+      </div>
+
+      <article className="bg-taam-off-white section-padding">
+        <div className="container-taam max-w-4xl">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div className="bg-white rounded-2xl border border-taam-tile p-5">
+              <MapPin size={20} className="text-taam-red mb-2" />
+              <h2 className="font-accent font-bold text-xs uppercase tracking-widest text-taam-gray mb-1">
+                Adres
+              </h2>
+              <p className="font-accent text-sm text-taam-charcoal">{BRAND_ENTITY.addressShort}</p>
+              <p className="font-accent text-xs text-taam-gray mt-1">{BRAND_ENTITY.addressFull}</p>
+            </div>
+            <div className="bg-white rounded-2xl border border-taam-tile p-5">
+              <Clock size={20} className="text-taam-red mb-2" />
+              <h2 className="font-accent font-bold text-xs uppercase tracking-widest text-taam-gray mb-1">
+                Çalışma Saatleri
+              </h2>
+              <p className="font-accent text-sm text-taam-charcoal font-semibold">
+                {BRAND_ENTITY.hoursDisplayTr}
+              </p>
+            </div>
+            <div className="bg-white rounded-2xl border border-taam-tile p-5">
+              <Mail size={20} className="text-taam-red mb-2" />
+              <h2 className="font-accent font-bold text-xs uppercase tracking-widest text-taam-gray mb-1">
+                İletişim
+              </h2>
+              <p className="font-accent text-sm text-taam-charcoal">{BRAND_ENTITY.email}</p>
+              <p className="font-accent text-xs text-taam-gray mt-1">{BRAND_ENTITY.phone}</p>
+            </div>
+          </div>
+
+          <div className="rounded-2xl overflow-hidden border border-taam-tile shadow-xs mb-8">
+            <iframe
+              src={BRAND_ENTITY.googleMapsEmbedUrl}
+              width="100%"
+              height="400"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              title="TAAM Club Gaziosmanpaşa Google Haritası"
+              className="w-full h-[320px] sm:h-[420px]"
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-3 mb-8">
+            <a
+              href={BRAND_ENTITY.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-taam btn-taam-primary text-sm px-6 py-3.5 inline-flex items-center gap-2"
+            >
+              Google Haritalar&apos;da Yol Tarifi Al
+              <ArrowUpRight size={15} />
+            </a>
+            <ReservationCtaButton />
+          </div>
+
+          <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-3 font-accent text-sm text-taam-gray leading-relaxed">
+            <h2 className="font-display text-2xl text-taam-charcoal">Ulaşım ve Otopark Bilgisi</h2>
+            <p>
+              Toplu taşıma ve araçla ulaşım detayları: [BURAYA_BİLGİ: En yakın tramvay/metro durağı, otobüs hatları ve otopark durumu].
+            </p>
+            <p className="text-xs text-taam-light-gray pt-2">
+              Son güncelleme: {BRAND_ENTITY.lastUpdated}
+            </p>
+          </section>
+
+          <FaqBlock items={faq} />
+          <RelatedInternalLinks />
+        </div>
+      </article>
+    </>
+  );
+}
+
+// ─── 2. /gaziosmanpasa-burger-restaurant (Hedef: "taam gaziosmanpaşa") ───────
+export function GaziosmanpasaPage() {
+  const faq = [
+    {
+      q: "TAAM Club Gaziosmanpaşa'da hangi yemekler var?",
+      a: 'Menüde S/M/L gramaj seçenekli gurme smash burgerler, 24 saat marine çıtır tavuk ve kanatlar, rotisserie tavuk, 180 g hamurlu taş fırın pizzalar, panuozzo, kahvaltı tabakları ve tatlılar bulunur.',
+    },
+    {
+      q: 'Aile ve çocuklar için uygun seçenekler mevcut mu?',
+      a: 'Evet. 4 kişilik Rotisserie Bütün Tavuk / Aile Kutusu ve yanında patates kızartması ile ayran içeren Çocuk Menüsü (Tavuk veya Et Burger) sunulmaktadır.',
+    },
+  ];
+
+  return (
+    <>
+      <SEOHead
+        title="TAAM Gaziosmanpaşa | Gurme Burger ve Çıtır Tavuk Restoranı"
+        description="Gaziosmanpaşa'da gurme smash burger, çıtır tavuk, taş fırın pizza ve kahvaltı deneyimi: TAAM Club menü, konum ve çalışma saatleri."
+        canonicalPath="/gaziosmanpasa-burger-restaurant"
+        breadcrumbs={[
+          { name: 'Ana Sayfa', item: '/' },
+          { name: 'TAAM Gaziosmanpaşa', item: '/gaziosmanpasa-burger-restaurant' },
+        ]}
+        schema={buildFaqSchema('/gaziosmanpasa-burger-restaurant', faq)}
+      />
+
+      <div className="bg-taam-blue pt-24 pb-14 md:pt-32 md:pb-16 text-white">
+        <div className="container-taam max-w-4xl">
+          <span className="font-accent text-white/60 text-xs uppercase tracking-widest block mb-2">
+            — Gaziosmanpaşa, İstanbul
+          </span>
+          <h1 className="text-display-md text-white leading-none">
+            TAAM Gaziosmanpaşa: Gurme Burger ve Çıtır Tavuk Restoranı
+          </h1>
+          <p className="font-accent text-white/85 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
+            TAAM Club, Gaziosmanpaşa’da taze çekilmiş etle hazırlanan smash burgerleri, 24 saat marine edilen çıtır tavuk çeşitleri, taş fırın pizzaları ve gün boyu süren kahvaltı-kahve menüsüyle hizmet verir.
+          </p>
+        </div>
+      </div>
+
+      <article className="bg-taam-off-white section-padding">
+        <div className="container-taam max-w-4xl space-y-6">
+          <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-4 font-accent text-sm text-taam-gray leading-relaxed">
+            <h2 className="font-display text-2xl sm:text-3xl text-taam-charcoal">
+              Gaziosmanpaşa&apos;da Neden TAAM Club?
+            </h2>
+            <p>
+              Gaziosmanpaşa ve çevre ilçelerden (Eyüpsultan, Bayrampaşa, Sultangazi) kolayca ulaşılabilen TAAM Club, yerel şarküteri malzemelerini modern fast-casual mutfak teknikleriyle buluşturur. Kastamonu çemensiz pastırması, Kars kaşarı, Kars gravyeri ve Kastamonu siyez bulguru gibi yöresel malzemeler menünün karakterini belirler.
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-taam-charcoal">
+              <li><strong>Smash Burgerler:</strong> Kastamonu Ateşi, Trüflü Mantarlı, Beef Special, TAAM Burger (S 80 g / M 160 g / L 240 g)</li>
+              <li><strong>Tavuk &amp; Rotisserie:</strong> 24 saat marinasyonlu Crispy Wings &amp; Pieces, Yarım/Bütün Rotisserie Tavuk</li>
+              <li><strong>Taş Fırın:</strong> 180 g uzun fermentasyonlu Pizza ve Panuozzo çeşitleri</li>
+              <li><strong>Tatlı &amp; Kahve:</strong> Tahin Cinnamon Roll, Sıcak Crumble, Bal Petekli Dondurma ve nitelikli kahveler</li>
+            </ul>
+
+            <h2 className="font-display text-2xl text-taam-charcoal pt-2">
+              Bölgeden Nasıl Gelinir?
+            </h2>
+            <p>
+              [BURAYA_BİLGİ: Gaziosmanpaşa Meydanı, Avrupa Konutları veya en yakın ana arter/referans noktasından yürüme ve araçla geliş tarifi.]
+            </p>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <ReservationCtaButton />
+              <Link to="/menu" className="btn-taam btn-taam-outline text-sm px-6 py-3.5 inline-flex items-center gap-2">
+                Tüm Menüyü Gör <ArrowRight size={15} />
+              </Link>
+              <Link to="/iletisim-ulasim" className="btn-taam btn-taam-outline text-sm px-6 py-3.5">
+                Harita &amp; Yol Tarifi
+              </Link>
+            </div>
+            <p className="text-xs text-taam-light-gray pt-2">Son güncelleme: {BRAND_ENTITY.lastUpdated}</p>
+          </section>
+
+          <FaqBlock items={faq} />
+          <RelatedInternalLinks />
+        </div>
+      </article>
+    </>
+  );
+}
+
+// ─── 3. /masterchef-guzide-restorani-nerede ─────────────────────────────────
+export function MasterchefGuzideWherePage() {
+  const faq = [
+    {
+      q: "Güzide Mertcan'ın restoranı TAAM Club nerede?",
+      a: `TAAM Club by Güzide Mertcan, İstanbul'un Gaziosmanpaşa ilçesinde yer almaktadır. Güncel konum ve yol tarifi Google Haritalar bağlantısından açılabilir. Detaylı adres: ${BRAND_ENTITY.addressFull}`,
+    },
+    {
+      q: 'Restoran haftanın hangi günleri ve saatleri açık?',
+      a: 'TAAM Club haftanın her günü 10:00 – 22:00 saatleri arasında açıktır.',
+    },
+  ];
+
+  return (
+    <>
+      <SEOHead
+        title="MasterChef Güzide'nin Restoranı Nerede? TAAM Club Adres"
+        description="TAAM Club by Güzide Mertcan nerede? İstanbul Gaziosmanpaşa konum, Google Haritalar yol tarifi, çalışma saatleri (10:00–22:00) ve menü."
+        canonicalPath="/masterchef-guzide-restorani-nerede"
+        breadcrumbs={[
+          { name: 'Ana Sayfa', item: '/' },
+          { name: "Güzide Mertcan'ın Restoranı Nerede?", item: '/masterchef-guzide-restorani-nerede' },
+        ]}
+        schema={buildFaqSchema('/masterchef-guzide-restorani-nerede', faq)}
+      />
+
+      <div className="bg-taam-blue pt-24 pb-14 md:pt-32 md:pb-16 text-white">
+        <div className="container-taam max-w-4xl">
+          <span className="font-accent text-white/60 text-xs uppercase tracking-widest block mb-2">
+            — Konum &amp; Ziyaret Rehberi
+          </span>
+          <h1 className="text-display-md text-white leading-none">
+            TAAM Club by Güzide Mertcan Nerede?
+          </h1>
+          <p className="font-accent text-white/85 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
+            TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa’da hizmet vermektedir. Haftanın her günü 10:00 – 22:00 saatleri arasında gurme burger, çıtır tavuk, taş fırın pizza, panuozzo ve kahvaltı menüsüyle misafirlerini ağırlar.
+          </p>
+        </div>
+      </div>
+
+      <article className="bg-taam-off-white section-padding">
+        <div className="container-taam max-w-4xl space-y-6">
+          <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-4 font-accent text-sm text-taam-gray">
+            <h2 className="font-display text-2xl text-taam-charcoal">Hızlı Ziyaret Bilgileri</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <tbody className="divide-y divide-taam-tile">
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal w-1/3">Restoran Adı</th>
+                    <td className="py-3">TAAM Club (by Güzide Mertcan)</td>
+                  </tr>
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal">İlçe / Şehir</th>
+                    <td className="py-3">Gaziosmanpaşa, İstanbul</td>
+                  </tr>
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal">Açık Adres</th>
+                    <td className="py-3">{BRAND_ENTITY.addressFull}</td>
+                  </tr>
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal">Çalışma Saatleri</th>
+                    <td className="py-3 font-semibold text-taam-charcoal">{BRAND_ENTITY.hoursDisplayTr}</td>
+                  </tr>
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal">İletişim</th>
+                    <td className="py-3">{BRAND_ENTITY.email} • {BRAND_ENTITY.phone}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
+              {BRAND_ENTITY.founderNote}
+            </p>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={BRAND_ENTITY.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-taam btn-taam-primary text-sm px-6 py-3.5 inline-flex items-center gap-2"
+              >
+                Google Haritalar&apos;da Aç <ArrowUpRight size={15} />
+              </a>
+              <ReservationCtaButton />
+              <Link to="/guzide-mertcan" className="btn-taam btn-taam-outline text-sm px-6 py-3.5">
+                Güzide Mertcan &amp; TAAM
+              </Link>
+            </div>
+            <p className="text-xs text-taam-light-gray">Son güncelleme: {BRAND_ENTITY.lastUpdated}</p>
+          </section>
+
+          <div className="rounded-2xl overflow-hidden border border-taam-tile">
+            <iframe
+              src={BRAND_ENTITY.googleMapsEmbedUrl}
+              width="100%"
+              height="380"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              title="TAAM Club Konum Haritası"
+              className="w-full h-[320px] sm:h-[380px]"
+            />
+          </div>
+
+          <FaqBlock items={faq} />
+          <RelatedInternalLinks />
+        </div>
+      </article>
+    </>
+  );
+}
+
+// ─── 4. /guzide-mertcan (Hedef: "güzide mertcan restaurant") ───────────────
+export function GuzideMertcanPage() {
+  const personSchema = {
+    '@type': 'Person',
+    '@id': `${SITE_CANONICAL_ORIGIN}/guzide-mertcan#person`,
+    name: 'Güzide Mertcan',
+    affiliation: { '@id': `${SITE_CANONICAL_ORIGIN}/#organization` },
+  };
+
+  return (
+    <>
+      <SEOHead
+        title="Güzide Mertcan & TAAM Club | Mutfak Vizyonu ve Restoran"
+        description="TAAM Club by Güzide Mertcan hakkında doğrulanmış marka bilgileri, mutfak yaklaşımı, menü öne çıkanları ve İstanbul Gaziosmanpaşa konumu."
+        canonicalPath="/guzide-mertcan"
+        breadcrumbs={[
+          { name: 'Ana Sayfa', item: '/' },
+          { name: 'Güzide Mertcan', item: '/guzide-mertcan' },
+        ]}
+        schema={personSchema}
+      />
+
+      <div className="bg-taam-blue pt-24 pb-14 md:pt-32 md:pb-16 text-white">
+        <div className="container-taam max-w-4xl">
+          <span className="font-accent text-white/60 text-xs uppercase tracking-widest block mb-2">
+            — TAAM Club by Güzide Mertcan
+          </span>
+          <h1 className="text-display-md text-white leading-none">
+            Güzide Mertcan ve TAAM Club
+          </h1>
+          <p className="font-accent text-white/85 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
+            TAAM Club, “by Güzide Mertcan” imzasıyla İstanbul Gaziosmanpaşa’da yerel Türk malzemelerini çağdaş fast-casual mutfak anlayışıyla bir araya getiren bir restorandır.
+          </p>
+        </div>
+      </div>
+
+      <article className="bg-taam-off-white section-padding">
+        <div className="container-taam max-w-4xl space-y-6">
+          <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-4 font-accent text-sm text-taam-gray leading-relaxed">
+            <h2 className="font-display text-2xl sm:text-3xl text-taam-charcoal">
+              Marka ve Mutfak İlişkisi
+            </h2>
+            <p>{BRAND_ENTITY.founderNote}</p>
+            <p>
+              [BİLGİ_ONAYI_GEREKLİ: Güzide Mertcan hakkında doğrulanmış kısa biyografi, mutfak yaklaşımı ve resmi sosyal medya/kaynak bağlantıları onayınız sonrası eklenecektir.]
+            </p>
+
+            <h2 className="font-display text-2xl text-taam-charcoal pt-2">
+              TAAM Club Menüsündeki Yöresel Dokunuşlar
+            </h2>
+            <p>
+              Menüde Kastamonu çemensiz pastırması, Kastamonu sucuğu, Kastamonu ata tohumu siyez bulguru, Kars kaşarı, Kars gravyeri ve İzmir tulum peyniri gibi seçilmiş yöresel ürünler modern reçetelerle sunulur.
+            </p>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link to="/menu" className="btn-taam btn-taam-primary text-sm px-6 py-3.5">
+                Menüyü İncele
+              </Link>
+              <Link to="/masterchef-guzide-restorani-nerede" className="btn-taam btn-taam-outline text-sm px-6 py-3.5">
+                Restoran Nerede?
+              </Link>
+              <ReservationCtaButton />
+            </div>
+            <p className="text-xs text-taam-light-gray">Son güncelleme: {BRAND_ENTITY.lastUpdated}</p>
+          </section>
+
+          <RelatedInternalLinks />
+        </div>
+      </article>
+    </>
+  );
+}
+
+// ─── 5. /hakkimizda (GEO Entity / Marka Gerçekleri Sayfası) ─────────────────
+export function BrandFactsPage() {
+  const faq = [
+    {
+      q: 'TAAM Club nedir?',
+      a: 'TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa’da hizmet veren; gurme smash burger, 24 saat marine çıtır tavuk, rotisserie tavuk, 180 g hamurlu taş fırın pizza, panuozzo, kahvaltı ve tatlı sunan bir fast-casual restorandır.',
+    },
+    {
+      q: 'TAAM Club nerede bulunur?',
+      a: `İstanbul, Gaziosmanpaşa'da yer alır. Açık adres: ${BRAND_ENTITY.addressFull}`,
+    },
+    {
+      q: 'TAAM Club çalışma saatleri nedir?',
+      a: 'Haftanın her günü (Pazartesi–Pazar) 10:00 – 22:00 saatleri arasında açıktır.',
+    },
+    {
+      q: "TAAM Club'ta rezervasyon gerekli mi?",
+      a: 'Hafta içi gündüz saatlerinde doğrudan ziyaret edebilirsiniz; yoğun akşam saatleri ve hafta sonları için önceden rezervasyon önerilir.',
+    },
+    {
+      q: 'TAAM Club menüsünde neler var?',
+      a: '16 kategori ve 99 ürün bulunur: Signature & Classic Smash Burgerler (S/M/L), Tavuk Burgerler, Çıtır Kanat & Parçalar, Rotisserie Tavuk, 9 çeşit Taş Fırın Pizza (Dubai Pizza dahil), 4 çeşit Panuozzo, Çocuk Menüsü, Salata Bar & Garnitürler, 3 çeşit Kahvaltı Tabağı, Dondurma, Tatlı & Pancake, Sıcak/Soğuk Kahveler, Çaylar ve Meşrubatlar.',
+    },
+  ];
+
+  return (
+    <>
+      <SEOHead
+        title="TAAM Club Nedir? Hakkımızda ve Marka Gerçekleri | TAAM Club"
+        description="TAAM Club (by Güzide Mertcan) hakkında tüm temel bilgiler: konsept, Gaziosmanpaşa adres, çalışma saatleri (10:00–22:00), menü ve sık sorulan sorular."
+        canonicalPath="/hakkimizda"
+        breadcrumbs={[
+          { name: 'Ana Sayfa', item: '/' },
+          { name: 'Hakkımızda', item: '/hakkimizda' },
+        ]}
+        schema={buildFaqSchema('/hakkimizda', faq)}
+      />
+
+      <div className="bg-taam-blue pt-24 pb-14 md:pt-32 md:pb-16 text-white">
+        <div className="container-taam max-w-4xl">
+          <span className="font-accent text-white/60 text-xs uppercase tracking-widest block mb-2">
+            — Marka Gerçekleri &amp; Kurumsal Bilgi
+          </span>
+          <h1 className="text-display-md text-white leading-none">
+            TAAM Club Hakkında
+          </h1>
+          <p className="font-accent text-white/85 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
+            TAAM Club (by Güzide Mertcan), İstanbul’un Gaziosmanpaşa ilçesinde yer alan; taze smash burger, 24 saat marine çıtır tavuk, rotisserie piliç, taş fırın pizza, panuozzo ve gün boyu kahvaltı sunan modern bir restorandır.
+          </p>
+        </div>
+      </div>
+
+      <article className="bg-taam-off-white section-padding">
+        <div className="container-taam max-w-4xl space-y-6">
+          <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8">
+            <h2 className="font-display text-2xl sm:text-3xl text-taam-charcoal mb-4">
+              Temel Marka Bilgileri
+            </h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left font-accent text-sm">
+                <tbody className="divide-y divide-taam-tile">
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal w-1/3">Resmî Marka Adı</th>
+                    <td className="py-3 text-taam-gray">TAAM Club (by Güzide Mertcan)</td>
+                  </tr>
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal">Mutfak Türü</th>
+                    <td className="py-3 text-taam-gray">{BRAND_ENTITY.cuisine.join(', ')}</td>
+                  </tr>
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal">Konum &amp; Adres</th>
+                    <td className="py-3 text-taam-gray">
+                      {BRAND_ENTITY.addressShort} — {BRAND_ENTITY.addressFull}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal">Çalışma Saatleri</th>
+                    <td className="py-3 text-taam-charcoal font-semibold">{BRAND_ENTITY.hoursDisplayTr}</td>
+                  </tr>
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal">Fiyat Aralığı</th>
+                    <td className="py-3 text-taam-gray">{BRAND_ENTITY.priceRange} (Orta-Üst Fast-Casual)</td>
+                  </tr>
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal">Açılış Yılı</th>
+                    <td className="py-3 text-taam-gray">{BRAND_ENTITY.openingYear}</td>
+                  </tr>
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal">Kurucu / Sahiplik</th>
+                    <td className="py-3 text-taam-gray">{BRAND_ENTITY.founderNote}</td>
+                  </tr>
+                  <tr>
+                    <th className="py-3 font-semibold text-taam-charcoal">İletişim</th>
+                    <td className="py-3 text-taam-gray">
+                      {BRAND_ENTITY.email} • {BRAND_ENTITY.phone} •{' '}
+                      <a href={BRAND_ENTITY.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-taam-blue underline">
+                        @taamclub
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="font-accent text-xs text-taam-light-gray mt-4">
+              Son güncelleme: {BRAND_ENTITY.lastUpdated}
+            </p>
+          </section>
+
+          <FaqBlock items={faq} />
+          <RelatedInternalLinks />
+        </div>
+      </article>
+    </>
+  );
+}
+
+// ─── 6. /en & /restaurant (Hedef: "taam restaurant" — English + hreflang) ───
+export function EnglishRestaurantPage() {
+  return (
+    <>
+      <SEOHead
+        title="TAAM Restaurant Istanbul | Gourmet Smash Burgers & Crispy Chicken"
+        description="TAAM Club (TAAM Restaurant) in Gaziosmanpaşa, Istanbul: gourmet smash burgers, 24-hour marinated crispy chicken, stone-oven pizza, panuozzo, and breakfast. Open daily 10:00–22:00."
+        canonicalPath="/en"
+        breadcrumbs={[
+          { name: 'Home', item: '/' },
+          { name: 'TAAM Restaurant (EN)', item: '/en' },
+        ]}
+      />
+
+      <div className="bg-taam-blue pt-24 pb-14 md:pt-32 md:pb-16 text-white">
+        <div className="container-taam max-w-4xl">
+          <span className="font-accent text-white/60 text-xs uppercase tracking-widest block mb-2">
+            — Istanbul, Turkey • Open Daily 10:00 – 22:00
+          </span>
+          <h1 className="text-display-md text-white leading-none">
+            TAAM Restaurant — Gourmet Burgers &amp; Crispy Chicken in Istanbul
+          </h1>
+          <p className="font-accent text-white/85 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
+            TAAM Club (TAAM Restaurant, by Güzide Mertcan) is a fast-casual gourmet restaurant in Gaziosmanpaşa, Istanbul, serving fresh S/M/L smash burgers, 24-hour marinated crispy chicken, rotisserie chicken, stone-oven pizzas, panuozzo sandwiches, breakfast plates, and artisanal desserts.
+          </p>
+        </div>
+      </div>
+
+      <article className="bg-taam-off-white section-padding">
+        <div className="container-taam max-w-4xl space-y-6">
+          <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-4 font-accent text-sm text-taam-gray leading-relaxed">
+            <h2 className="font-display text-2xl sm:text-3xl text-taam-charcoal">
+              Menu Highlights &amp; Practical Information
+            </h2>
+            <ul className="list-disc pl-5 space-y-1.5 text-taam-charcoal">
+              <li><strong>Signature Smash Burgers:</strong> Kastamonu Fire, Truffle Mushroom, Beef Special, TAAM Burger (80 g / 160 g / 240 g)</li>
+              <li><strong>Chicken &amp; Rotisserie:</strong> Crispy Wings, 24-hour Crispy Chicken Pieces, Half &amp; Whole Rotisserie Chicken</li>
+              <li><strong>Stone-Oven Pizza &amp; Panuozzo:</strong> 180 g long-fermented dough pizzas (including Dubai Pizza) &amp; 4 Panuozzo varieties</li>
+              <li><strong>Opening Hours:</strong> {BRAND_ENTITY.hoursDisplayEn}</li>
+              <li><strong>Location:</strong> Gaziosmanpaşa, Istanbul — {BRAND_ENTITY.addressFull}</li>
+            </ul>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link to="/menu" className="btn-taam btn-taam-red text-sm px-6 py-3.5">
+                Explore Full Menu
+              </Link>
+              <a
+                href={BRAND_ENTITY.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-taam btn-taam-outline text-sm px-6 py-3.5 inline-flex items-center gap-2"
+              >
+                Google Maps Directions <ArrowUpRight size={15} />
+              </a>
+              <Link to="/" className="btn-taam btn-taam-outline text-sm px-6 py-3.5">
+                Türkçe Sürüm
+              </Link>
+            </div>
+            <p className="text-xs text-taam-light-gray">Last updated: {BRAND_ENTITY.lastUpdated}</p>
+          </section>
+        </div>
+      </article>
+    </>
+  );
+}

@@ -14,8 +14,18 @@ export default function Footer() {
     { label: t('nav.home'), href: '/' },
     { label: t('nav.menu'), href: '/menu' },
     { label: t('nav.about'), href: '/about' },
+    { label: t('nav.blog', 'Blog'), href: '/blog' },
     { label: t('nav.careers', 'Kariyer'), href: '/careers' },
     { label: t('nav.contact'), href: '/contact' },
+  ];
+
+  const guideLinks = [
+    { label: 'TAAM Club Nerede?', href: '/iletisim-ulasim' },
+    { label: 'Gaziosmanpaşa Burger', href: '/gaziosmanpasa-burger-restaurant' },
+    { label: 'MasterChef Güzide Restoranı', href: '/masterchef-guzide-restorani-nerede' },
+    { label: 'Güzide Mertcan & TAAM', href: '/guzide-mertcan' },
+    { label: 'TAAM Club Nedir?', href: '/hakkimizda' },
+    { label: 'English Guide', href: '/en' },
   ];
 
   return (
@@ -30,7 +40,7 @@ export default function Footer() {
 
       <div className="container-taam relative z-10">
         {/* Top section */}
-        <div className="py-16 md:py-20 grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 border-b border-white/10">
+        <div className="py-16 md:py-20 grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-8 border-b border-white/10">
           {/* Brand */}
           <div className="md:col-span-2">
             <div className="mb-4">
@@ -67,6 +77,25 @@ export default function Footer() {
             </h3>
             <ul className="flex flex-col gap-3" role="list">
               {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    to={link.href}
+                    className="text-white/70 hover:text-white font-accent text-sm transition-colors duration-200"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Guides & Local SEO */}
+          <div>
+            <h3 className="font-accent text-white/40 text-xs uppercase tracking-widest mb-5">
+              Rehberler
+            </h3>
+            <ul className="flex flex-col gap-3" role="list">
+              {guideLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     to={link.href}

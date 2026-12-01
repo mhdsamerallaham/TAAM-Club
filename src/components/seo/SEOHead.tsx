@@ -18,7 +18,7 @@ export interface SEOHeadProps {
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const SITE_URL = 'https://taamclub.com';
+const SITE_URL = 'https://www.taamclub.com';
 const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&h=630&fit=crop&q=85';
 const BRAND_NAME = 'TAAM Club';
 
@@ -38,8 +38,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   // Normalize canonical URL (no trailing slash except root)
   const cleanPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
   const canonicalUrl = cleanPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${cleanPath.replace(/\/+$/, '')}`;
-  const trAlternate = canonicalUrl;
-  const enAlternate = `${canonicalUrl}${canonicalUrl.includes('?') ? '&' : '?'}lang=en`;
+  const trAlternate = cleanPath === '/en' ? `${SITE_URL}/` : canonicalUrl;
+  const enAlternate = `${SITE_URL}/en`;
 
   // Truncate to recommended character budgets
   const metaTitle = title.length > 60 ? `${title.slice(0, 57)}...` : title;
@@ -72,15 +72,15 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       'servesCuisine': ['American', 'Burgers', 'Crispy Chicken', 'Fast Casual', 'Desserts'],
       'address': {
         '@type': 'PostalAddress',
-        'streetAddress': 'Güzide Mertcan',
-        'addressLocality': 'Istanbul',
-        'addressRegion': 'Istanbul',
+        'streetAddress': 'Gaziosmanpaşa, İstanbul',
+        'addressLocality': 'Gaziosmanpaşa',
+        'addressRegion': 'İstanbul',
         'addressCountry': 'TR',
       },
       'geo': {
         '@type': 'GeoCoordinates',
-        'latitude': 41.0082,
-        'longitude': 28.9784,
+        'latitude': 41.0663,
+        'longitude': 28.9126,
       },
       'openingHoursSpecification': [
         {
@@ -90,8 +90,24 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
           'closes': '22:00',
         },
       ],
+      'potentialAction': {
+        '@type': 'ReserveAction',
+        'target': {
+          '@type': 'EntryPoint',
+          'urlTemplate': `${SITE_URL}/iletisim-ulasim`,
+          'actionPlatform': [
+            'http://schema.org/DesktopWebPlatform',
+            'http://schema.org/MobileWebPlatform',
+          ],
+        },
+        'result': {
+          '@type': 'FoodEstablishmentReservation',
+          'name': 'TAAM Club Masa Rezervasyonu',
+        },
+      },
       'sameAs': [
         'https://www.instagram.com/taamclub/',
+        'https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7',
       ],
     },
   ];

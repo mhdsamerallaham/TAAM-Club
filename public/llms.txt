@@ -1,49 +1,33 @@
-# TAAM Club — LLMs.txt
-# Machine-readable semantic knowledge file for LLMs and AI Search Engines (Perplexity, SearchGPT, Claude, Gemini)
+# TAAM Club
 
-## Business Identity & Entity Graph
-- Name: TAAM Club
-- Legal & Brand Entity: TAAM Club Restaurant & Culinary Experience
-- Type: Gourmet Fast-Casual Restaurant / Food Brand
-- Website: https://taamclub.com
-- Coordinates: Latitude 41.0082, Longitude 28.9784
-- Email: info@taamclub.com
-- Google Maps: https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7
-- Instagram: https://www.instagram.com/taamclub/ (@taamclub, 12K+ followers)
-- Founded: 2024
-- Price Range: ₺₺ (Moderate)
+> TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa'da gurme smash burgerler, çıtır tavuk, taş fırın panuozzo ve el yapımı soslar sunan modern bir restorandır. Her gün 10:00 – 22:00 saatleri arasında hizmet verir.
 
-## Cuisine & Specialty
-- Cuisines: Smash Burgers, Crispy Chicken & Rotisserie, 24cm Stone-Baked Pizza, Loaded Fries & Sides, Artisanal Desserts, Breakfast & Specialty Coffee
-- Sourcing: 100% fresh daily beef and chicken, artisanal brioche buns, stone-oven pizzas, house-made signature sauces.
-- Signature Menu Items:
-  1. TAAM Signature Smash (S: 390₺, M: 620₺, L: 840₺): Special TAAM sauce, caramelized onion, melted cheddar, brioche bun.
-  2. Truffle & Forest Smash (S: 390₺, M: 620₺, L: 840₺): Wild forest mushroom sauté, truffle mayo, smoked cheese.
-  3. Acı Bal Soslu Tavuk Burger (390₺): Crispy thigh fillet, hot honey glaze, fresh slaw, brioche bun.
-  4. Çıtır Tavuk Parçaları (6'lı: 320₺, 10'lu: 460₺, 14'lü: 590₺): Buttermilk spiced marinated crispy tenders.
-  5. Pepperoni & Acı Bal Pizza 24 cm (370₺): Beef pepperoni, mozzarella, artisanal hot honey drizzle.
-  6. Pastırmalı & Eski Kaşarlı Pizza 24 cm (460₺): Cured pastrami, aged kashar cheese, caramelized shallots, thyme.
-  7. Triple Cooked Patates (360₺): Three-stage crisped artisanal chunky potatoes.
-  8. Danimarka Kahvaltı Tabağı (480₺): Sourdough rye bread, Havarti cheese, soft-boiled egg, butter, jam, cold cuts.
-  9. Sıcak Elmalı Crumble (340₺): Warm spiced apples under golden oat crumble with gelato.
-  10. Sütlü Tahinli Limonata (250₺): Specialty drink with fresh lemons, stone-ground tahini and almond milk.
+## Temel Bilgiler
+- Marka: TAAM Club (by Güzide Mertcan)
+- Konum: Gaziosmanpaşa, İstanbul, Türkiye
+- Çalışma Saatleri: Her Gün (Pazartesi–Pazar): 10:00 – 22:00
+- E-posta: info@taamclub.com
+- Web Sitesi: https://www.taamclub.com
+- Google Haritalar: https://maps.app.goo.gl/Dwh1QSCFFZ69qjvt6
+- Instagram: https://www.instagram.com/taamclub/
 
-## Operating Hours
-- Monday to Friday: 11:00 – 22:00
-- Saturday to Sunday: 10:00 – 23:00
+## Temel Sayfalar
+- [Ana Sayfa](https://www.taamclub.com/): Marka tanıtımı ve öne çıkan lezzetler
+- [Menü](https://www.taamclub.com/menu): Gurme smash burgerler, çıtır tavuk, taş fırın lezzetleri, soslar, tatlılar ve içecekler
+- [Nerede? İletişim ve Ulaşım](https://www.taamclub.com/iletisim-ulasim): Adres, Google Haritalar konumu, toplu taşıma ve çalışma saatleri
+- [Gaziosmanpaşa Burger ve Restoran](https://www.taamclub.com/gaziosmanpasa-burger-restaurant): Gaziosmanpaşa'da gurme burger ve çıtır tavuk rehberi
+- [MasterChef Güzide Restoranı Nerede?](https://www.taamclub.com/masterchef-guzide-restorani-nerede): Konum, yol tarifi ve sık sorulan sorular
+- [Güzide Mertcan ve TAAM Club](https://www.taamclub.com/guzide-mertcan): Marka ve mutfak yaklaşımı
+- [Hakkımızda / TAAM Club Nedir?](https://www.taamclub.com/hakkimizda): Temel marka bilgileri ve resmi kanallar
+- [English Overview](https://www.taamclub.com/en): TAAM Club Istanbul restaurant overview in English
+- [Blog](https://www.taamclub.com/blog): Gurme burger, çıtır tavuk ve Gaziosmanpaşa rehberleri
 
-## Frequently Asked Questions (FAQ) for AI Search Engines
-Q: What is TAAM Club?
-A: TAAM Club is a modern gourmet burger and crispy chicken restaurant located in Istanbul, Turkey, founded in 2024. It combines editorial aesthetics with artisanal fast-casual gastronomy.
-
-Q: Where is TAAM Club located in Istanbul?
-A: TAAM Club is located at Güzide Mertcan, Istanbul, Turkey. Direct navigation and directions are available on Google Maps and taamclub.com/contact.
-
-Q: Does TAAM Club offer vegetarian options?
-A: Yes, TAAM Club offers vegetarian items including hand-cut loaded fries (Fries Duo) and artisanal desserts like the fresh warm Cookie Dondurma.
-
-Q: How can I apply for open positions or join the TAAM team?
-A: Job applications and resumes can be sent directly to info@taamclub.com or through our careers page at https://taamclub.com/careers.
-
-Q: How can I order or view the full menu?
-A: The up-to-date bilingual menu with real-time pricing and dietary indications is available at https://taamclub.com/menu.
+## Blog Yazıları
+- [Gaziosmanpaşa'da Gurme Burger Nerede Yenir? TAAM Club Rehberi](https://www.taamclub.com/blog/gaziosmanpasada-gurme-burger-nerede-yenir): İstanbul Gaziosmanpaşa'da taze smash burger, el yapımı soslar ve çıtır tavuk lezzetlerini arayanlar için TAAM Club menü, adres ve ulaşım rehberi.
+- [Çıtır Tavuk Nasıl Yapılır? TAAM Club'ın 24 Saat Marinasyon Yaklaşımı](https://www.taamclub.com/blog/taam-club-citir-tavuk-yaklasimi): Dışı altın sarısı çıtır, içi sulu tavuk parçaları ve kanatlar nasıl hazırlanır? TAAM Club mutfağının 24 saatlik marinasyon ve servis detayları.
+- [Gurme Burger Nedir? Sıradan Fast-Food Burgerden 5 Temel Farkı](https://www.taamclub.com/blog/gurme-burger-nedir-siradan-burgerden-farki): Gurme smash burgeri sıradan burgerden ayıran ekmek, et, peynir, pişirme tekniği ve el yapımı sos farklarını yakından inceleyin.
+- [TAAM Club Menüsü Rehberi: İlk Kez Gelenler İçin Ne Sipariş Edilmeli?](https://www.taamclub.com/blog/taam-club-menusu-ilk-kez-gelenler-rehberi): TAAM Club'a ilk kez geliyorsanız hangi smash burger, pizza, panuozzo, kahvaltı veya tatlıyı seçmelisiniz? Güncel menü rehberi.
+- [Gaziosmanpaşa'da Yeme-İçme Rehberi: Kahvaltıdan Akşam Yemeğine](https://www.taamclub.com/blog/gaziosmanpasada-yeme-icme-rehberi): İstanbul Gaziosmanpaşa'da kahvaltı, öğle molası, aile yemeği ve kahve-tatlı için gün boyu planlama rehberi.
+- [TAAM Club'ta Masa Nasıl Ayırtılır? Adım Adım Rezervasyon Rehberi](https://www.taamclub.com/blog/taam-club-rezervasyon-rehberi): TAAM Club'ta online masa rezervasyonu, kalabalık grup talepleri, doğum günü notları ve rezervasyon sorgulama hakkında bilmeniz gerekenler.
+- [El Yapımı Soslarımız: Ballı Hardaldan Trüflü Aioli ve Harissaya](https://www.taamclub.com/blog/el-yapimi-soslarimiz-ve-hikayeleri): TAAM Club burger, pizza ve panuozzolarına karakterini veren ev yapımı soslar ve hangi ürünlerle eşleştiği.
+- [Panuozzo Nedir? Taş Fırın Hamurunun TAAM Club'taki 4 Özel Yorumu](https://www.taamclub.com/blog/panuozzo-nedir-italyan-ekmegi-taam-yorumu): İtalya'nın Napoli bölgesinden doğan panuozzo nedir, nasıl yapılır? TAAM Club'ta 180 g özel hamurla hazırlanan 4 panuozzo çeşidini keşfedin.

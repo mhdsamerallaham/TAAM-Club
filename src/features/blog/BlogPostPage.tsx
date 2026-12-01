@@ -1,0 +1,173 @@
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, Calendar, Clock, User } from 'lucide-react';
+import SEOHead from '@/components/seo/SEOHead';
+import NotFoundPage from '@/pages/NotFoundPage';
+import { getBlogPostBySlug, getPublishedBlogPosts, SITE_CANONICAL_ORIGIN } from './posts';
+
+export default function BlogPostPage() {
+  const { slug } = useParams<{ slug: string }>();
+  const post = slug ? getBlogPostBySlug(slug) : undefined;
+
+  if (!post) {
+    return <NotFoundPage />;
+  }
+
+  const allPosts = getPublishedBlogPosts();
+  const related = allPosts.filter((p) => post.relatedSlugs.includes(p.slug)).slice(0, 3);
+
+  const articleSchema: Record<string, unknown> = {
+    '@type': 'BlogPosting',
+    '@id': `${SITE_CANONICAL_ORIGIN}/blog/${post.slug}#article`,
+    headline: post.title,
+    description: post.metaDescription,
+    image: post.image,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    author: {
+      '@type': 'Organization',
+      name: post.author,
+      url: SITE_CANONICAL_ORIGIN,
+    },
+    publisher: {
+      '@id': `${SITE_CANONICAL_ORIGIN}/#organization`,
+    },
+    mainEntityOfPage: `${SITE_CANONICAL_ORIGIN}/blog/${post.slug}`,
+  };
+
+  return (
+    <>
+      <SEOHead
+        title={post.metaTitle}
+        description={post.metaDescription}
+        canonicalPath={`/blog/${post.slug}`}
+        ogImage={post.image}
+        ogType="article"
+        breadcrumbs={[
+          { name: 'Ana Sayfa', item: '/' },
+          { name: 'Blog', item: '/blog' },
+          { name: post.title, item: `/blog/${post.slug}` },
+        ]}
+        schema={articleSchema}
+      />
+
+      <div className="bg-taam-blue pt-24 pb-12 md:pt-32 md:pb-16 text-white">
+        <div className="container-taam max-w-3xl">
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-1.5 font-accent text-xs text-white/70 hover:text-white mb-5"
+          >
+            <ArrowLeft size={14} /> Tüm Blog Yazıları
+          </Link>
+          <div className="flex flex-wrap items-center gap-3 text-xs font-accent text-white/70 mb-3">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-white font-semibold">
+              {post.category}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <User size={12} /> {post.author}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Calendar size={12} /> Yayın: {post.publishedAt} (Güncelleme: {post.updatedAt})
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Clock size={12} /> {post.readTimeMinutes} dk okuma
+            </span>
+          </div>
+          <h1 className="text-display-sm text-white leading-tight">{post.title}</h1>
+        </div>
+      </div>
+
+      <article className="bg-taam-off-white section-padding">
+        <div className="container-taam max-w-3xl">
+          <div className="rounded-2xl overflow-hidden border border-taam-tile mb-8 bg-white">
+            <img
+              src={post.image}
+              alt={post.imageAlt}
+              width={900}
+              height={500}
+              className="w-full h-64 sm:h-80 object-cover"
+            />
+          </div>
+
+          {/* Cevap-Önce (GEO / AI Snippet) Özeti */}
+          <div className="bg-white rounded-2xl border-l-4 border-taam-blue p-6 mb-8 shadow-xs">
+            <div className="font-accent text-xs font-bold uppercase tracking-widest text-taam-blue mb-1.5">
+              Kısa Özet
+            </div>
+            <p className="font-accent text-sm sm:text-base text-taam-charcoal leading-relaxed">
+              {post.directAnswer}
+            </p>
+          </div>
+
+          {/* Makale Bölümleri */}
+          <div className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-8">
+            {post.sections.map((sec) => (
+              <section key={sec.heading} className="space-y-3">
+                <h2 className="font-display text-2xl sm:text-3xl text-taam-charcoal leading-tight">
+                  {sec.heading}
+                </h2>
+                {sec.paragraphs.map((p, idx) => (
+                  <p key={idx} className="font-accent text-sm sm:text-base text-taam-gray leading-relaxed">
+                    {p}
+                  </p>
+                ))}
+                {sec.bullets && sec.bullets.length > 0 && (
+                  <ul className="list-disc pl-5 space-y-2 font-accent text-sm text-taam-charcoal">
+                    {sec.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+
+            {/* SSS */}
+            {post.faq && post.faq.length > 0 && (
+              <section className="pt-6 border-t border-taam-tile space-y-4">
+                <h2 className="font-display text-2xl text-taam-charcoal">Sık Sorulan Sorular</h2>
+                {post.faq.map((f) => (
+                  <div key={f.q}>
+                    <h3 className="font-accent font-bold text-sm text-taam-blue mb-1">{f.q}</h3>
+                    <p className="font-accent text-sm text-taam-gray">{f.a}</p>
+                  </div>
+                ))}
+              </section>
+            )}
+
+            {/* İç Link CTA */}
+            <div className="pt-6 border-t border-taam-tile flex flex-wrap gap-3">
+              <Link to="/menu" className="btn-taam btn-taam-red text-sm px-6 py-3">
+                TAAM Club Menüsünü Gör
+              </Link>
+              <Link to="/iletisim-ulasim" className="btn-taam btn-taam-outline text-sm px-6 py-3">
+                Adres &amp; Yol Tarifi
+              </Link>
+            </div>
+          </div>
+
+          {/* İlgili Yazılar */}
+          {related.length > 0 && (
+            <section className="mt-10">
+              <h2 className="font-display text-2xl text-taam-charcoal mb-4">İlgili Yazılar</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {related.map((r) => (
+                  <Link
+                    key={r.slug}
+                    to={`/blog/${r.slug}`}
+                    className="bg-white rounded-2xl border border-taam-tile p-5 hover:border-taam-blue transition-colors"
+                  >
+                    <div className="font-accent text-[11px] font-bold text-taam-blue mb-1">
+                      {r.category}
+                    </div>
+                    <div className="font-display text-xl text-taam-charcoal leading-tight">
+                      {r.title}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      </article>
+    </>
+  );
+}
