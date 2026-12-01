@@ -629,7 +629,10 @@ function renderHtml(template, route, brand) {
   html = html.replace(/<link\s+rel="canonical"[^>]*>/gi, '');
   html = html.replace(/<\/head>/i, `${headInjection}\n  </head>`);
 
-  const semanticRoot = `<div id="root"><main style="max-width:860px;margin:0 auto;padding:96px 20px 64px;font-family:system-ui,-apple-system,sans-serif;color:#111827;line-height:1.65"><h1>${escapeHtml(route.h1)}</h1>${route.bodyHtml}</main></div>`;
+  const isHome = route.path === '/';
+  const semanticRoot = isHome
+    ? `<div id="root"><div style="min-height:100vh;background:#002664;color:#fff;font-family:Manrope,Inter,system-ui,-apple-system,sans-serif;display:flex;flex-direction:column"><header style="height:72px;display:flex;align-items:center;justify-content:space-between;max-width:1200px;width:100%;margin:0 auto;padding:0 24px;box-sizing:border-box"><strong style="letter-spacing:0.12em;font-size:20px">TAAM CLUB</strong><span style="font-size:12px;opacity:0.75">by Güzide Mertcan</span></header><main style="flex:1;display:flex;flex-direction:column;justify-content:center;max-width:860px;margin:0 auto;padding:32px 24px 64px;line-height:1.65"><h1 style="font-size:clamp(32px,5vw,56px);line-height:1.08;margin:0 0 18px;letter-spacing:-0.01em">${escapeHtml(route.h1)}</h1><div style="color:rgba(255,255,255,0.85);font-size:16px">${route.bodyHtml.replace(/<a /g, '<a style="color:#fff;text-decoration:underline;text-underline-offset:4px" ')}</div></main></div></div>`
+    : `<div id="root"><div style="min-height:100vh;background:#F8F7F4;color:#1A1A1A;font-family:Manrope,Inter,system-ui,-apple-system,sans-serif"><header style="background:#002664;color:#fff;padding:88px 24px 48px"><div style="max-width:860px;margin:0 auto"><div style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.65;margin-bottom:10px">TAAM CLUB · by Güzide Mertcan</div><h1 style="font-size:clamp(28px,4.5vw,44px);line-height:1.12;margin:0">${escapeHtml(route.h1)}</h1></div></header><main style="max-width:860px;margin:0 auto;padding:32px 24px 64px;line-height:1.7"><div style="background:#fff;border-radius:16px;padding:28px;border:1px solid #EAE6DF">${route.bodyHtml.replace(/<a /g, '<a style="color:#002664;font-weight:600" ')}</div></main></div></div>`;
   html = html.replace(/<div id="root"><\/div>/i, semanticRoot);
 
   return html;
