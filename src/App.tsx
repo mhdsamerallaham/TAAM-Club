@@ -10,6 +10,7 @@ const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
 const CareerPage = lazy(() => import('@/pages/CareerPage'));
 const AdminPage = lazy(() => import('@/pages/AdminPage'));
+const ReservationLandingPage = lazy(() => import('@/features/reservation/ReservationLandingPage'));
 const ReservationStatusPage = lazy(() => import('@/features/reservation/ReservationStatusPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
@@ -38,6 +39,8 @@ export default function App() {
               <Route path="/careers" element={<CareerPage />} />
               <Route path="/kariyer" element={<CareerPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/rezervasyon" element={<ReservationLandingPage />} />
+              <Route path="/reservation" element={<ReservationLandingPage />} />
               <Route path="/rezervasyon-sorgula" element={<ReservationStatusPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
