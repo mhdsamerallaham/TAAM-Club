@@ -12,13 +12,17 @@ import { InstagramIcon } from '@/components/ui/Icons';
 import type { Category, Product, InstagramPost } from '@/types';
 import {
   LayoutDashboard, UtensilsCrossed, Tag, Settings, LogOut,
-  Plus, Pencil, Trash2, Save, X, Check, AlertTriangle, Upload, ImagePlus
+  Plus, Pencil, Trash2, Save, X, Check, AlertTriangle, Upload, ImagePlus, CalendarCheck
 } from 'lucide-react';
+import AdminReservationsTab from '@/features/reservation/AdminReservationsTab';
 
 // ─── Types & Auth Constants ────────────────────────────────────
-type AdminTab = 'products' | 'categories' | 'instagram' | 'settings';
+type AdminTab = 'reservations' | 'products' | 'categories' | 'instagram' | 'settings';
 
-const ADMIN_CREDENTIAL_HASH = 'ead41fd9c34b76a66339e908e8331b459188e2afde918851bea1b291471222c0';
+const ALLOWED_ADMIN_HASHES = [
+  'ead41fd9c34b76a66339e908e8331b459188e2afde918851bea1b291471222c0',
+  '3d5f58dcfb04b898838425eca50d4ebd063afb803ee8e7e4fdb6486e7427ba35',
+];
 const ADMIN_SESSION_KEY = 'taam_admin_session_v1';
 
 async function sha256Hex(input: string): Promise<string> {
@@ -45,16 +49,16 @@ function LoginForm({ onLogin }: { onLogin: () => void }) {
       const normalizedEmail = email.trim().toLowerCase();
       const candidateHash = await sha256Hex(`${normalizedEmail}:${password}`);
 
-      if (candidateHash === ADMIN_CREDENTIAL_HASH) {
+      if (ALLOWED_ADMIN_HASHES.includes(candidateHash)) {
         sessionStorage.setItem(ADMIN_SESSION_KEY, candidateHash);
-        if (isSupabaseConfigured) {
+        if (isSupabaseConfigured && normalizedEmail.includes('@')) {
           await supabase.auth.signInWithPassword({ email: normalizedEmail, password }).catch(() => null);
         }
         onLogin();
         return;
       }
 
-      if (isSupabaseConfigured) {
+      if (isSupabaseConfigured && normalizedEmail.includes('@')) {
         const { error: authError } = await supabase.auth.signInWithPassword({
           email: normalizedEmail,
           password,
@@ -88,16 +92,16 @@ function LoginForm({ onLogin }: { onLogin: () => void }) {
         <div className="admin-card">
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="admin-label" htmlFor="admin-email">{t('admin.email')}</label>
+              <label className="admin-label" htmlFor="admin-email">Kullanıcı Adı / E-posta</label>
               <input
                 id="admin-email"
-                type="email"
+                type="text"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="admin-input"
-                placeholder="info@taamclub.com"
+                placeholder="Kullanıcı adı veya e-posta"
                 required
-                autoComplete="email"
+                autoComplete="username"
               />
             </div>
             <div>
@@ -834,9 +838,10 @@ export default function AdminPage() {
   const { t } = useTranslation();
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
     localStorage.removeItem('taam_demo_auth');
-    return sessionStorage.getItem(ADMIN_SESSION_KEY) === ADMIN_CREDENTIAL_HASH;
+    return ALLOWED_ADMIN_HASHES.includes(sessionStorage.getItem(ADMIN_SESSION_KEY) ?? '');
   });
-  const [activeTab, setActiveTab] = useState<AdminTab>('products');
+  const [activeTab, setActiveTab] = useState<AdminTab>('reservations');
+  const [unreadReservations, setUnreadReservations] = useState(0);
   const [loading, setLoading] = useState(() => isSupabaseConfigured && !isAuthenticated);
 
   useEffect(() => {
@@ -874,7 +879,8 @@ export default function AdminPage() {
     return <LoginForm onLogin={() => setIsAuthenticated(true)} />;
   }
 
-  const tabs: { id: AdminTab; label: string; icon: React.ReactNode }[] = [
+  const tabs: { id: AdminTab; label: string; icon: React.ReactNode; badge?: number }[] = [
+    { id: 'reservations', label: 'Rezervasyonlar', icon: <CalendarCheck size={16} />, badge: unreadReservations },
     { id: 'products', label: t('admin.products'), icon: <UtensilsCrossed size={16} /> },
     { id: 'categories', label: t('admin.categories'), icon: <Tag size={16} /> },
     { id: 'instagram', label: t('admin.instagram'), icon: <InstagramIcon size={16} /> },
@@ -923,6 +929,11 @@ export default function AdminPage() {
               >
                 {tab.icon}
                 {tab.label}
+                {tab.badge && tab.badge > 0 ? (
+                  <span className="ml-1 px-1.5 py-0.5 rounded-full bg-[#E8291C] text-white text-[10px] font-bold leading-none">
+                    {tab.badge}
+                  </span>
+                ) : null}
               </button>
             ))}
           </nav>
@@ -963,6 +974,11 @@ export default function AdminPage() {
               >
                 {tab.icon}
                 {tab.label}
+                {tab.badge && tab.badge > 0 ? (
+                  <span className="ml-1 px-1.5 py-0.5 rounded-full bg-[#E8291C] text-white text-[10px] font-bold leading-none">
+                    {tab.badge}
+                  </span>
+                ) : null}
               </button>
             ))}
           </nav>
@@ -993,6 +1009,9 @@ export default function AdminPage() {
           </div>
 
           {/* Tab content */}
+          {activeTab === 'reservations' && (
+            <AdminReservationsTab onUnreadCountChange={setUnreadReservations} />
+          )}
           {activeTab === 'products' && <ProductsManager />}
           {activeTab === 'categories' && <CategoriesManager />}
           {activeTab === 'instagram' && <InstagramManager />}

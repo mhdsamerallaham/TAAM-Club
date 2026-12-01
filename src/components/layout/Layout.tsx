@@ -1,6 +1,8 @@
 import { Outlet } from 'react-router-dom';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/layout/Footer';
+import ReservationModal from '@/features/reservation/ReservationModal';
+import ReservationTriggerFab from '@/features/reservation/ReservationTriggerFab';
 
 export default function Layout() {
   return (
@@ -10,6 +12,8 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <ReservationTriggerFab />
+      <ReservationModal />
     </div>
   );
 }

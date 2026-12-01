@@ -8,6 +8,7 @@ import { ArrowRight, MapPin, Clock, Mail, HelpCircle } from 'lucide-react';
 import { InstagramIcon } from '@/components/ui/Icons';
 import { TaamLogo, TaamMotifs } from '@/components/ui/Logo';
 import GoogleReviewsSection from '@/components/reviews/GoogleReviewsSection';
+import { useReservationModalStore } from '@/features/reservation/store';
 import { useLangStore } from '@/hooks/useLang';
 import { getFeaturedProducts, getInstagramPosts } from '@/lib/supabase/queries';
 import { demoProducts, demoInstagramPosts } from '@/data/demo';
@@ -343,12 +344,19 @@ export default function HomePage() {
               transition={{ delay: 0.9, duration: 0.7 }}
               className="flex flex-wrap gap-4 mt-8"
             >
-              <Link
-                to="/menu"
+              <button
+                type="button"
+                onClick={() => useReservationModalStore.getState().openModal()}
                 className="btn-taam btn-taam-red text-sm px-6 py-3.5 group"
               >
-                {t('hero.cta')}
+                Rezervasyon Yap
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </button>
+              <Link
+                to="/menu"
+                className="btn-taam btn-taam-outline-white text-sm px-6 py-3.5"
+              >
+                {t('hero.cta')}
               </Link>
               <Link
                 to="/about"
