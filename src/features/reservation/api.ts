@@ -345,9 +345,15 @@ async function createReservationLocalFallback(
     };
   }
 
-  const seq = readLocal<number>(LOCAL_KEYS.seq, 0) + 1;
-  writeLocal(LOCAL_KEYS.seq, seq);
-  const code = `TAAM-${nowIst.year}-${String(seq).padStart(4, '0')}`;
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const randBytes = new Uint8Array(6);
+  if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+    crypto.getRandomValues(randBytes);
+  } else {
+    for (let i = 0; i < 6; i++) randBytes[i] = Math.floor(Math.random() * 256);
+  }
+  const token = Array.from(randBytes, (b) => alphabet[b % alphabet.length]).join('');
+  const code = `TAAM-${nowIst.year}-${token}`;
   const nowIso = new Date().toISOString();
 
   const created: Reservation = {

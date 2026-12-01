@@ -88,6 +88,7 @@ export default function ReservationModal() {
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
   const [tags, setTags] = useState<string[]>([]);
+  const [kvkkAccepted, setKvkkAccepted] = useState(false);
   const [honeypot, setHoneypot] = useState('');
 
   // İşlem durumları
@@ -199,16 +200,24 @@ export default function ReservationModal() {
   }
 
   function validateDetails(): boolean {
-    if (fullName.trim().length < 2) {
-      setFormError('Lütfen adınızı ve soyadınızı girin (en az 2 karakter).');
+    if (fullName.trim().length < 2 || fullName.trim().length > 100) {
+      setFormError('Lütfen adınızı ve soyadınızı girin (2–100 karakter).');
       return false;
     }
     if (!isValidTurkishPhone(phone)) {
       setFormError('Lütfen geçerli bir cep telefonu numarası girin (0 5XX XXX XX XX).');
       return false;
     }
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (email.trim() && (email.trim().length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))) {
       setFormError('Lütfen geçerli bir e-posta adresi girin veya alanı boş bırakın.');
+      return false;
+    }
+    if (note.length > 500) {
+      setFormError('Özel not en fazla 500 karakter olabilir.');
+      return false;
+    }
+    if (!kvkkAccepted) {
+      setFormError('Devam etmek için KVKK Aydınlatma Metni ve rezervasyon bilgilendirmesini onaylamanız gerekir.');
       return false;
     }
     setFormError('');
@@ -881,17 +890,35 @@ export default function ReservationModal() {
 
                 <div>
                   <label htmlFor="rz-note" className="block font-accent text-xs font-bold text-[#111] mb-1.5">
-                    Özel Not <span className="font-normal text-gray-400">(İsteğe bağlı)</span>
+                    Özel Not <span className="font-normal text-gray-400">(İsteğe bağlı, maks. 500 karakter)</span>
                   </label>
                   <textarea
                     id="rz-note"
                     rows={2}
+                    maxLength={500}
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Doğum günü, alerji, bebek sandalyesi vb."
                     className="rz-input font-accent resize-none"
                   />
                 </div>
+
+                {/* KVKK & WhatsApp Aktarım Bilgilendirme Onayı */}
+                <label className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F7F6F2] border border-[#E6E3DA] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={kvkkAccepted}
+                    onChange={(e) => {
+                      setKvkkAccepted(e.target.checked);
+                      if (e.target.checked) setFormError('');
+                    }}
+                    className="mt-0.5 w-4 h-4 accent-[#002664] flex-shrink-0"
+                    required
+                  />
+                  <span className="font-accent text-[11px] text-gray-700 leading-relaxed">
+                    <strong>KVKK Aydınlatma Metni:</strong> Ad, telefon ve rezervasyon bilgilerimin yalnızca masa rezervasyonu ve onay iletişimi amacıyla işlenmesini; onay aşamasında kendi tercihimle WhatsApp üzerinden iletilmesini okudum ve onaylıyorum. *
+                  </span>
+                </label>
               </motion.div>
             )}
 

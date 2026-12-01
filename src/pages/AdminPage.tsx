@@ -21,9 +21,20 @@ type AdminTab = 'reservations' | 'products' | 'categories' | 'instagram' | 'sett
 
 const ALLOWED_ADMIN_HASHES = [
   'ead41fd9c34b76a66339e908e8331b459188e2afde918851bea1b291471222c0',
+  // TEMP_TEST_ACCOUNT: Kullanıcı isteğiyle test sürecinde geçici olarak aktif; canlıya geçmeden kaldırılmalıdır.
   '3d5f58dcfb04b898838425eca50d4ebd063afb803ee8e7e4fdb6486e7427ba35',
 ];
 const ADMIN_SESSION_KEY = 'taam_admin_session_v1';
+const LOGIN_ATTEMPTS_KEY = 'taam_admin_login_attempts_v1';
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOCKOUT_MS = 120_000; // 2 dakika geçici kilit
+
+const ALLOWED_IMAGE_MIME_TYPES: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+};
+const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
 async function sha256Hex(input: string): Promise<string> {
   const data = new TextEncoder().encode(input);
@@ -43,13 +54,30 @@ function LoginForm({ onLogin }: { onLogin: () => void }) {
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true);
     setError('');
+
+    // Brute-force koruması (5 hatalı denemede 2 dakika geçici kilit)
+    try {
+      const raw = sessionStorage.getItem(LOGIN_ATTEMPTS_KEY);
+      if (raw) {
+        const state = JSON.parse(raw) as { count: number; lockedUntil?: number };
+        if (state.lockedUntil && Date.now() < state.lockedUntil) {
+          const secs = Math.ceil((state.lockedUntil - Date.now()) / 1000);
+          setError(`Çok fazla hatalı giriş denemesi. Lütfen ${secs} saniye sonra tekrar deneyin.`);
+          return;
+        }
+      }
+    } catch {
+      // Ignore storage parse error
+    }
+
+    setLoading(true);
     try {
       const normalizedEmail = email.trim().toLowerCase();
       const candidateHash = await sha256Hex(`${normalizedEmail}:${password}`);
 
       if (ALLOWED_ADMIN_HASHES.includes(candidateHash)) {
+        sessionStorage.removeItem(LOGIN_ATTEMPTS_KEY);
         sessionStorage.setItem(ADMIN_SESSION_KEY, candidateHash);
         if (isSupabaseConfigured && normalizedEmail.includes('@')) {
           await supabase.auth.signInWithPassword({ email: normalizedEmail, password }).catch(() => null);
@@ -64,9 +92,21 @@ function LoginForm({ onLogin }: { onLogin: () => void }) {
           password,
         });
         if (!authError) {
+          sessionStorage.removeItem(LOGIN_ATTEMPTS_KEY);
           onLogin();
           return;
         }
+      }
+
+      // Hatalı denemeyi kaydet
+      try {
+        const raw = sessionStorage.getItem(LOGIN_ATTEMPTS_KEY);
+        const prev = raw ? (JSON.parse(raw) as { count: number }) : { count: 0 };
+        const nextCount = prev.count + 1;
+        const lockedUntil = nextCount >= MAX_LOGIN_ATTEMPTS ? Date.now() + LOCKOUT_MS : undefined;
+        sessionStorage.setItem(LOGIN_ATTEMPTS_KEY, JSON.stringify({ count: nextCount, lockedUntil }));
+      } catch {
+        // Ignore
       }
 
       throw new Error('Hatalı kullanıcı adı veya şifre.');
@@ -223,16 +263,25 @@ function ImageUploadField({
   async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      onError?.('Lütfen geçerli bir görsel dosyası (PNG, JPG, WEBP) seçin.');
+    const safeExt = ALLOWED_IMAGE_MIME_TYPES[file.type];
+    if (!safeExt) {
+      onError?.('Yalnızca JPG, PNG veya WEBP görseller yüklenebilir (SVG desteklenmez).');
+      e.target.value = '';
+      return;
+    }
+    if (file.size > MAX_IMAGE_SIZE_BYTES) {
+      onError?.('Görsel boyutu en fazla 5 MB olabilir.');
+      e.target.value = '';
       return;
     }
     setUploading(true);
     try {
       if (isSupabaseConfigured) {
-        const ext = file.name.split('.').pop() || 'jpg';
-        const filePath = `uploads/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-        const { error: uploadErr } = await supabase.storage.from('images').upload(filePath, file, { upsert: true });
+        const filePath = `uploads/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${safeExt}`;
+        const { error: uploadErr } = await supabase.storage.from('images').upload(filePath, file, {
+          upsert: true,
+          contentType: file.type,
+        });
         if (!uploadErr) {
           const { data } = supabase.storage.from('images').getPublicUrl(filePath);
           if (data?.publicUrl) {
