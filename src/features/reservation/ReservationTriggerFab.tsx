@@ -1,4 +1,5 @@
 import { CalendarCheck } from 'lucide-react';
+import { RESERVATIONS_PUBLIC_ENABLED } from './config';
 import { useReservationModalStore } from './store';
 import './reservation.css';
 
@@ -6,7 +7,7 @@ export default function ReservationTriggerFab() {
   const isOpen = useReservationModalStore((s) => s.isOpen);
   const openModal = useReservationModalStore((s) => s.openModal);
 
-  if (isOpen) return null;
+  if (!RESERVATIONS_PUBLIC_ENABLED || isOpen) return null;
 
   return (
     <button

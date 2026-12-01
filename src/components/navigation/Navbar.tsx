@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useLangStore } from '@/hooks/useLang';
 import { TaamLogo } from '@/components/ui/Logo';
+import { RESERVATIONS_PUBLIC_ENABLED } from '@/features/reservation/config';
 import { useReservationModalStore } from '@/features/reservation/store';
 
 export default function Navbar() {
@@ -83,13 +84,15 @@ export default function Navbar() {
                 <span className={lang === 'en' ? 'text-white' : 'text-white/50'}>EN</span>
               </button>
 
-              <button
-                type="button"
-                onClick={openReservationModal}
-                className="btn-taam btn-taam-outline-white text-sm px-4 py-2.5"
-              >
-                Rezervasyon Yap
-              </button>
+              {RESERVATIONS_PUBLIC_ENABLED && (
+                <button
+                  type="button"
+                  onClick={openReservationModal}
+                  className="btn-taam btn-taam-outline-white text-sm px-4 py-2.5"
+                >
+                  Rezervasyon Yap
+                </button>
+              )}
 
               <Link
                 to="/menu"
@@ -187,16 +190,18 @@ export default function Navbar() {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="mt-auto pt-12"
             >
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  openReservationModal();
-                }}
-                className="btn-taam btn-taam-outline-white w-full text-center text-base py-3.5 mb-3"
-              >
-                Rezervasyon Yap
-              </button>
+              {RESERVATIONS_PUBLIC_ENABLED && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    openReservationModal();
+                  }}
+                  className="btn-taam btn-taam-outline-white w-full text-center text-base py-3.5 mb-3"
+                >
+                  Rezervasyon Yap
+                </button>
+              )}
               <Link
                 to="/menu"
                 onClick={() => setMenuOpen(false)}
