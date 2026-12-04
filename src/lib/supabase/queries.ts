@@ -4,10 +4,31 @@ import type { Category, Product, InstagramPost } from '@/types';
 
 const STORAGE_KEYS = {
   categories: 'taam_local_categories_v4',
-  products: 'taam_local_products_v4',
+  products: 'taam_local_products_v5',
   instagram: 'taam_local_instagram_v4',
   settings: 'taam_local_settings_v4',
 };
+
+const DRINK_IMAGE_OVERRIDES: Record<string, string> = {
+  'Su': '/images/drinks/su.jpg',
+  'Ayran': '/images/drinks/ayran.jpg',
+  'Soda': '/images/drinks/soda.jpg',
+  'Niğde Gazozu': '/images/drinks/nigde-gazozu.jpg',
+  'Cola Turka': '/images/drinks/cola-turka.jpg',
+  'Cola Turka Şekersiz': '/images/drinks/cola-turka-sekersiz.jpg',
+  'Meysu Portakallı Gazoz': '/images/drinks/meysu-portakalli-gazoz.jpg',
+  'Juss Tea Limon': '/images/drinks/juss-tea-limon.jpg',
+  'Juss Tea Şeftali': '/images/drinks/juss-tea-seftali.jpg',
+  'Juss Tea Ananas Mango': '/images/drinks/juss-tea-ananas-mango.jpg',
+};
+
+function normalizeProductImage(product: Product): Product {
+  const override = DRINK_IMAGE_OVERRIDES[product.name_tr];
+  if (override && (!product.image_url || product.image_url.includes('images.unsplash.com'))) {
+    return { ...product, image_url: override };
+  }
+  return product;
+}
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -283,7 +304,7 @@ export async function getProducts(categorySlug?: string): Promise<Product[]> {
     }
   }
 
-  let results: Product[] = data ?? [];
+  let results: Product[] = (data ?? []).map(normalizeProductImage);
   if (categorySlug && categorySlug !== 'all') {
     results = results.filter((p) => p.category?.slug === categorySlug);
   }
@@ -329,13 +350,13 @@ export async function getAllProducts(): Promise<Product[]> {
         .select('*, category:categories(*)')
         .order('sort_order', { ascending: true });
       if (refreshed && refreshed.length > 6) {
-        return refreshed;
+        return refreshed.map(normalizeProductImage);
       }
     }
     return [...localProducts];
   }
 
-  return data;
+  return data.map(normalizeProductImage);
 }
 
 export async function upsertProduct(product: Partial<Product>): Promise<Product> {
