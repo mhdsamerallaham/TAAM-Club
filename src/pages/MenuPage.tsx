@@ -26,7 +26,7 @@ function MenuProductCard({ product, lang }: { product: Product; lang: string }) 
     >
       <div className="flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl hover:bg-taam-off-white transition-colors duration-200">
         {/* Image */}
-        <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-lg overflow-hidden flex-shrink-0 img-zoom">
+        <div className={`w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-lg overflow-hidden flex-shrink-0 img-zoom ${product.image_url?.startsWith('/images/drinks/') ? 'bg-white border border-taam-tile/60 p-1' : ''}`}>
           {product.image_url ? (
             <img
               src={product.image_url}
@@ -34,7 +34,7 @@ function MenuProductCard({ product, lang }: { product: Product; lang: string }) 
               loading="lazy"
               width={120}
               height={120}
-              className="zoom-target w-full h-full object-cover"
+              className={`zoom-target w-full h-full ${product.image_url.startsWith('/images/drinks/') ? 'object-contain' : 'object-cover'}`}
             />
           ) : (
             <div className="w-full h-full bg-taam-tile flex items-center justify-center">
