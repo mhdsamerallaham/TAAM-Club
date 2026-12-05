@@ -4,7 +4,7 @@ import type { Category, Product, InstagramPost } from '@/types';
 
 const STORAGE_KEYS = {
   categories: 'taam_local_categories_v4',
-  products: 'taam_local_products_v5',
+  products: 'taam_local_products_v6',
   instagram: 'taam_local_instagram_v4',
   settings: 'taam_local_settings_v4',
 };
@@ -22,12 +22,82 @@ const DRINK_IMAGE_OVERRIDES: Record<string, string> = {
   'Juss Tea Ananas Mango': '/images/drinks/juss-tea-ananas-mango.jpg',
 };
 
-function normalizeProductImage(product: Product): Product {
-  const override = DRINK_IMAGE_OVERRIDES[product.name_tr];
-  if (override && (!product.image_url || product.image_url.includes('images.unsplash.com'))) {
-    return { ...product, image_url: override };
+// Maps legacy product names in Supabase to the canonical updated A3 menu names in demoProducts
+const LEGACY_NAME_TO_CURRENT: Record<string, string> = {
+  'Beef Special': 'Füme Kaburgalı',
+  'TAAM Burger': 'Taam İmza Burger',
+  'Mexican Burger': 'Meksika Acılı',
+  'Yarım Tavuk Tabağı': '3 Mezeli Yarım Tavuk Tabağı',
+  'Trüflü Fungi Pizza': 'Trüflü Mantarlı Pizza',
+  'Quattro Formaggi': 'Dört Peynirli Pizza',
+  'BBQ Tavuklu Pizza': 'Barbekü Çıtır Tavuklu Pizza',
+  'Vejetaryen Pizza': 'Sebzeli Pizza',
+  'Kendi Salatanı Kendin Yap': 'Kendi Kaseni Kendin Yap',
+  'Taam Siyez Bulgur Pilavı': 'Domatesli Bulgur Pilavı',
+  'Patates Püresi Kaşarlı': 'Patates Püresi',
+  'Köz Kapya, Biberler, Domates, Mantar': 'Meze & Garnitür Çeşitleri',
+  'Sıcak Elmalı Crumble': 'Çikolata Burger',
+  'Deniz Tuzlu & Karamel': 'Deniz Tuzlu & Karamelli Cookie',
+};
+
+const DEMO_PRODUCT_BY_NAME = new Map<string, Product>(demoProducts.map((p) => [p.name_tr, p]));
+
+function normalizeProduct(product: Product): Product {
+  const canonicalName = LEGACY_NAME_TO_CURRENT[product.name_tr] ?? product.name_tr;
+  const canonical = DEMO_PRODUCT_BY_NAME.get(canonicalName);
+
+  let merged: Product = product;
+  if (canonical) {
+    merged = {
+      ...product,
+      name_tr: canonical.name_tr,
+      name_en: canonical.name_en,
+      price: canonical.price,
+      variants: canonical.variants ?? product.variants,
+      description_tr: canonical.description_tr,
+      description_en: canonical.description_en,
+      portion: canonical.portion ?? product.portion,
+      is_new: canonical.is_new ?? product.is_new,
+    };
+    if (product.name_tr === 'Sıcak Elmalı Crumble' && canonical.image_url) {
+      merged.image_url = canonical.image_url;
+    }
   }
-  return product;
+
+  const drinkOverride = DRINK_IMAGE_OVERRIDES[merged.name_tr];
+  if (drinkOverride && (!merged.image_url || merged.image_url.includes('images.unsplash.com'))) {
+    merged = { ...merged, image_url: drinkOverride };
+  }
+
+  return merged;
+}
+
+function mergeWithLatestMenuProducts(products: Product[]): Product[] {
+  const normalized = products.map(normalizeProduct);
+  const existingNames = new Set(normalized.map((p) => p.name_tr));
+
+  // Map category slug -> live Category object from remote DB so newly added A3 items link cleanly
+  const catBySlug = new Map<string, Category>();
+  for (const p of normalized) {
+    if (p.category?.slug) {
+      catBySlug.set(p.category.slug, p.category);
+    }
+  }
+
+  // Append any brand-new A3 items (e.g., Şavarma Burger, new Breakfast items, Muz & Karamelli Pancake)
+  // that have not yet been inserted into the remote Supabase table
+  for (const demoProd of demoProducts) {
+    if (!existingNames.has(demoProd.name_tr)) {
+      const matchedCat = demoProd.category?.slug ? catBySlug.get(demoProd.category.slug) : undefined;
+      normalized.push({
+        ...demoProd,
+        category_id: matchedCat?.id ?? demoProd.category_id,
+        category: matchedCat ?? demoProd.category,
+      });
+    }
+  }
+
+  return normalized;
 }
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -304,7 +374,7 @@ export async function getProducts(categorySlug?: string): Promise<Product[]> {
     }
   }
 
-  let results: Product[] = (data ?? []).map(normalizeProductImage);
+  let results: Product[] = mergeWithLatestMenuProducts(data ?? []);
   if (categorySlug && categorySlug !== 'all') {
     results = results.filter((p) => p.category?.slug === categorySlug);
   }
@@ -326,7 +396,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
   if (error || !data || data.some((p: Product) => p.name_tr === 'Ranch Tavuk Burger' && p.price === 280)) {
     return localProducts.filter((p) => p.is_active && p.is_featured).slice(0, 6);
   }
-  return data;
+  return data.map(normalizeProduct);
 }
 
 export async function getAllProducts(): Promise<Product[]> {
@@ -350,13 +420,13 @@ export async function getAllProducts(): Promise<Product[]> {
         .select('*, category:categories(*)')
         .order('sort_order', { ascending: true });
       if (refreshed && refreshed.length > 6) {
-        return refreshed.map(normalizeProductImage);
+        return mergeWithLatestMenuProducts(refreshed);
       }
     }
     return [...localProducts];
   }
 
-  return data.map(normalizeProductImage);
+  return mergeWithLatestMenuProducts(data);
 }
 
 export async function upsertProduct(product: Partial<Product>): Promise<Product> {
