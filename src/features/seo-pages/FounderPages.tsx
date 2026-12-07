@@ -323,7 +323,7 @@ export function FounderAboutPage() {
               <strong>Üniversite eğitimi:</strong> 2 Nisan 1988&apos;de İzmir&apos;de dünyaya gelen Güzide Mertcan, yükseköğrenimini <strong>Manisa Celal Bayar Üniversitesi Peyzaj Bölümü</strong>&apos;nde tamamladı.
             </p>
             <p>
-              <strong>Tekstil ve güzellik sektörü:</strong> İstanbul&apos;a taşındıktan sonra ablasıyla ortak bir tekstil firması kurarak abiye ve günlük giyim üretimi gerçekleştirdi. Ayrıca uzman estetisyenlik eğitimi alarak bu alanda da profesyonel olarak çalıştı.
+              <strong>Uzmanlık ve mutfak tutkusu:</strong> İstanbul&apos;da uzman estetisyenlik eğitimi alarak profesyonel iş hayatında yer aldıktan sonra uzun yıllardır beslediği mutfak tutkusunu gastronomi alanına taşıdı.
             </p>
           </section>
 
@@ -655,7 +655,7 @@ export function FounderBiographyPage() {
             <h2 className="font-display text-2xl text-taam-charcoal">Kariyer Yolculuğu</h2>
             <ul className="space-y-3 list-disc pl-5">
               <li>
-                <strong className="text-taam-charcoal">Üniversite &amp; İş Hayatı:</strong> Manisa Celal Bayar Üniversitesi Peyzaj Bölümü mezuniyeti sonrası İstanbul&apos;da ablasıyla tekstil girişimi kurdu ve uzman estetisyenlik eğitimi aldı.
+                <strong className="text-taam-charcoal">Üniversite &amp; Kariyer Başlangıcı:</strong> Manisa Celal Bayar Üniversitesi Peyzaj Bölümü mezuniyeti sonrası İstanbul&apos;da uzman estetisyenlik eğitimi aldı ve mutfak tutkusunu profesyonel alana taşıdı.
               </li>
               <li>
                 <strong className="text-taam-charcoal">MasterChef Türkiye 2019:</strong> Yarışmayı 3. sırada tamamlayarak geniş kitlelerce tanındı; 2023&apos;te MasterChef All Star&apos;da yeniden yarıştı.

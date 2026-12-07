@@ -362,7 +362,7 @@ function buildStaticRoutes(brand, publishedPosts) {
       bodyHtml: `
         <p><strong>Güzide Mertcan</strong>, 2 Nisan 1988'de İzmir'de doğmuş; <strong>MasterChef Türkiye 2019</strong> ile tanındıktan sonra kariyerini restoran işletmeciliği (<strong>TAAM Club</strong>), içerik üreticiliği ve yazarlıkla genişletmiş bir isimdir.</p>
         <h2>Eğitimi ve MasterChef Serüveni</h2>
-        <p>Manisa Celal Bayar Üniversitesi Peyzaj Bölümü mezunudur. Tekstil ve uzman estetisyenlik alanlarında çalıştıktan sonra TV8 MasterChef Türkiye 2019 sezonunu 3. sırada tamamlamış, 2023 MasterChef All Star kadrosunda yeniden yarışmıştır.</p>
+        <p>Manisa Celal Bayar Üniversitesi Peyzaj Bölümü mezunudur. Uzman estetisyenlik eğitiminin ardından mutfak tutkusunu profesyonel alana taşıyarak TV8 MasterChef Türkiye 2019 sezonunu 3. sırada tamamlamış, 2023 MasterChef All Star kadrosunda yeniden yarışmıştır.</p>
         <h2>TAAM Club ve İlk Romanı "Bal Kabaklı Cheesecake"</h2>
         <p>İstanbul Gaziosmanpaşa'da (TEM Cadde AVM / Mevlana Mahallesi) gastro-market, restoran ve cafe &amp; bakery konseptlerini bir araya getiren TAAM Club'ı kurmuştur. Ayrıca Ephesus Yayınları etiketiyle "Bal Kabaklı Cheesecake" adlı ilk romanını yayımlamıştır. DOF Robotik kurucusu Mustafa Mertcan ile evlidir ve üç çocuk annesidir.</p>
         <h2>Resmi Hesaplar ve Basında Güzide Mertcan</h2>
