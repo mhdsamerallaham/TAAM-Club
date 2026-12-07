@@ -70,9 +70,18 @@ function buildRestaurantEntity(brand) {
       'MasterChef Türkiye 2019 3.\'sü Güzide Mertcan\'a ait TAAM Club; İstanbul Gaziosmanpaşa Mevlana Mahallesi\'nde gurme smash burgerler, çıtır tavuk, taş fırın lezzetleri ve el yapımı soslar sunan modern restorandır.',
     founder: {
       '@type': 'Person',
+      '@id': `${SITE_URL}/kurucu-hakkinda#person`,
       name: 'Güzide Mertcan',
-      url: `${SITE_URL}/guzide-mertcan`,
-      jobTitle: 'Kurucu Şef ve Restoran Sahibi',
+      url: `${SITE_URL}/kurucu-hakkinda`,
+      image: `${SITE_URL}/images/founder/guzide-mertcan-2.jpg`,
+      jobTitle: 'Kurucu Şef, Restoran İşletmecisi ve Yazar',
+      sameAs: [
+        'https://www.instagram.com/guzidemertcan/?hl=tr',
+        'https://www.youtube.com/@Guzide_Mertcan',
+        'https://eksisozluk.com/guzide-mertcan--6165025',
+        'https://www.cnnturk.com/magazin/masterchef-guzide-kimdir-guzide-mertcan-kac-yasinda-guzide-mertcan-restorani-nerede-1747391',
+        'https://www.milligazete.com.tr/guzide-mertcan-kimdir-kac-yasinda-nereli-guzide-mertcanin-yeni-meslegi-ne-masterchefte-kacinci-olmustu',
+      ],
     },
     telephone: '+905393891537',
     email: brand.email,
@@ -149,6 +158,8 @@ function buildStaticRoutes(brand, publishedPosts) {
             <li><a href="/menu">TAAM Club Menü</a></li>
             <li><a href="/iletisim-ulasim">TAAM Club Nerede? Adres, Harita ve Ulaşım</a></li>
             <li><a href="/gaziosmanpasa-burger-restaurant">Gaziosmanpaşa Gurme Burger ve Restoran Rehberi</a></li>
+            <li><a href="/kurucu-hakkinda">Kurucu Hakkında: Güzide Mertcan</a></li>
+            <li><a href="/guzide-mertcan-kimdir">Güzide Mertcan Kimdir?</a></li>
             <li><a href="/masterchef-guzide-restorani-nerede">MasterChef Güzide Mertcan'ın Restoranı Nerede?</a></li>
             <li><a href="/guzide-mertcan">Güzide Mertcan ve TAAM Club</a></li>
             <li><a href="/hakkimizda">TAAM Club Nedir? Hakkımızda</a></li>
@@ -328,6 +339,99 @@ function buildStaticRoutes(brand, publishedPosts) {
               acceptedAnswer: {
                 '@type': 'Answer',
                 text: 'TAAM Club telefon numarası 0 (539) 389 15 37, e-posta adresi info@taamclub.com’dur.',
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      path: '/kurucu-hakkinda',
+      canonical: '/kurucu-hakkinda',
+      lang: 'tr',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.9',
+      changefreq: 'monthly',
+      ogType: 'profile',
+      ogImage: `${SITE_URL}/images/founder/guzide-mertcan-2.jpg`,
+      title: 'Kurucu Hakkında: Güzide Mertcan | TAAM Club',
+      description:
+        'TAAM Club kurucusu Güzide Mertcan: MasterChef 2019 3.\'lüğü, TEM Cadde AVM Gaziosmanpaşa restoran konsepti, Bal Kabaklı Cheesecake romanı ve resmi hesapları.',
+      h1: 'Kurucu Hakkında: Güzide Mertcan — TAAM Club',
+      bodyHtml: `
+        <p><strong>Güzide Mertcan</strong>, 2 Nisan 1988'de İzmir'de doğmuş; <strong>MasterChef Türkiye 2019</strong> ile tanındıktan sonra kariyerini restoran işletmeciliği (<strong>TAAM Club</strong>), içerik üreticiliği ve yazarlıkla genişletmiş bir isimdir.</p>
+        <h2>Eğitimi ve MasterChef Serüveni</h2>
+        <p>Manisa Celal Bayar Üniversitesi Peyzaj Bölümü mezunudur. Tekstil ve uzman estetisyenlik alanlarında çalıştıktan sonra TV8 MasterChef Türkiye 2019 sezonunu 3. sırada tamamlamış, 2023 MasterChef All Star kadrosunda yeniden yarışmıştır.</p>
+        <h2>TAAM Club ve İlk Romanı "Bal Kabaklı Cheesecake"</h2>
+        <p>İstanbul Gaziosmanpaşa'da (TEM Cadde AVM / Mevlana Mahallesi) gastro-market, restoran ve cafe &amp; bakery konseptlerini bir araya getiren TAAM Club'ı kurmuştur. Ayrıca Ephesus Yayınları etiketiyle "Bal Kabaklı Cheesecake" adlı ilk romanını yayımlamıştır. DOF Robotik kurucusu Mustafa Mertcan ile evlidir ve üç çocuk annesidir.</p>
+        <h2>Resmi Hesaplar ve Basında Güzide Mertcan</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/guzidemertcan/?hl=tr">Instagram (@guzidemertcan)</a></li>
+          <li><a href="https://www.youtube.com/@Guzide_Mertcan">YouTube (@Guzide_Mertcan)</a></li>
+          <li><a href="https://eksisozluk.com/guzide-mertcan--6165025">Ekşi Sözlük — Güzide Mertcan</a></li>
+          <li><a href="https://www.cnnturk.com/magazin/masterchef-guzide-kimdir-guzide-mertcan-kac-yasinda-guzide-mertcan-restorani-nerede-1747391">CNN Türk — MasterChef Güzide &amp; Restoranı</a></li>
+          <li><a href="https://www.milligazete.com.tr/guzide-mertcan-kimdir-kac-yasinda-nereli-guzide-mertcanin-yeni-meslegi-ne-masterchefte-kacinci-olmustu">Milli Gazete — Biyografi</a></li>
+        </ul>
+        <p><a href="/guzide-mertcan-kimdir">Güzide Mertcan Kimdir?</a> · <a href="/masterchef-guzide-restorani-nerede">Restoran Nerede?</a> · <a href="/menu">TAAM Club Menü</a></p>
+      `,
+      extraSchema: [
+        {
+          '@type': 'ProfilePage',
+          url: `${SITE_URL}/kurucu-hakkinda`,
+          name: 'Kurucu Hakkında: Güzide Mertcan | TAAM Club',
+          mainEntity: { '@id': `${SITE_URL}/kurucu-hakkinda#person` },
+        },
+        {
+          '@type': 'Book',
+          name: 'Bal Kabaklı Cheesecake',
+          author: { '@id': `${SITE_URL}/kurucu-hakkinda#person` },
+          publisher: { '@type': 'Organization', name: 'Ephesus Yayınları' },
+          inLanguage: 'tr-TR',
+        },
+      ],
+    },
+    {
+      path: '/guzide-mertcan-kimdir',
+      canonical: '/guzide-mertcan-kimdir',
+      lang: 'tr',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.85',
+      changefreq: 'monthly',
+      ogType: 'article',
+      ogImage: `${SITE_URL}/images/founder/guzide-mertcan-3.jpg`,
+      title: 'Güzide Mertcan Kimdir? Yaşı, MasterChef 2019 & TAAM Club',
+      description:
+        'Güzide Mertcan kimdir, kaç yaşında, nereli, eşi kim ve restoranı nerede? MasterChef 2019 3.\'lüğü, Bal Kabaklı Cheesecake romanı ve TAAM Club rehberi.',
+      h1: 'Güzide Mertcan Kimdir? Biyografi ve Sık Sorulan Sorular',
+      bodyHtml: `
+        <p><strong>Kısa yanıt:</strong> 2 Nisan 1988 İzmir doğumlu Güzide Mertcan; Manisa Celal Bayar Üniversitesi Peyzaj Bölümü mezunu, MasterChef Türkiye 2019 3.'sü, MasterChef All Star (2023) yarışmacısı, İstanbul Gaziosmanpaşa'daki <strong>TAAM Club</strong> restoranının kurucusu ve Ephesus Yayınları'ndan çıkan <em>"Bal Kabaklı Cheesecake"</em> romanının yazarıdır.</p>
+        <ul>
+          <li><a href="/kurucu-hakkinda">Kurucu Hakkında Tam Sayfa</a></li>
+          <li><a href="/masterchef-guzide-restorani-nerede">MasterChef Güzide Restoranı Nerede?</a></li>
+          <li><a href="https://www.instagram.com/guzidemertcan/?hl=tr">Instagram (@guzidemertcan)</a></li>
+          <li><a href="https://www.youtube.com/@Guzide_Mertcan">YouTube (@Guzide_Mertcan)</a></li>
+        </ul>
+      `,
+      extraSchema: [
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Güzide Mertcan kimdir, kaç yaşında ve nereli?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Güzide Mertcan, 2 Nisan 1988 İzmir doğumludur. Manisa Celal Bayar Üniversitesi Peyzaj Bölümü mezunudur, MasterChef 2019 3.\'sü ve İstanbul Gaziosmanpaşa\'daki TAAM Club restoranının kurucusudur.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Güzide Mertcan\'ın kitabı nedir?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Ephesus Yayınları etiketiyle yayımlanan "Bal Kabaklı Cheesecake" adlı ilk romanıdır.',
               },
             },
           ],
@@ -714,6 +818,8 @@ function generateLlmsFiles(brand, publishedPosts) {
 - [Menü](${SITE_URL}/menu): Gurme smash burgerler, çıtır tavuk, taş fırın lezzetleri, soslar, tatlılar ve içecekler
 - [Nerede? İletişim ve Ulaşım](${SITE_URL}/iletisim-ulasim): Adres, Google Haritalar konumu, toplu taşıma ve çalışma saatleri
 - [Gaziosmanpaşa Burger ve Restoran](${SITE_URL}/gaziosmanpasa-burger-restaurant): Gaziosmanpaşa'da gurme burger ve çıtır tavuk rehberi
+- [Kurucu Hakkında: Güzide Mertcan](${SITE_URL}/kurucu-hakkinda): Güzide Mertcan biyografisi, MasterChef 2019 3.'lüğü, TAAM Club konsepti, "Bal Kabaklı Cheesecake" romanı ve resmi hesaplar
+- [Güzide Mertcan Kimdir?](${SITE_URL}/guzide-mertcan-kimdir): Yaşı, eğitimi, eşi, MasterChef serüveni ve TAAM Club hakkında sık sorulan sorular
 - [MasterChef Güzide Restoranı Nerede?](${SITE_URL}/masterchef-guzide-restorani-nerede): Konum, yol tarifi ve sık sorulan sorular
 - [Güzide Mertcan ve TAAM Club](${SITE_URL}/guzide-mertcan): Marka ve mutfak yaklaşımı
 - [Hakkımızda / TAAM Club Nedir?](${SITE_URL}/hakkimizda): Temel marka bilgileri ve resmi kanallar

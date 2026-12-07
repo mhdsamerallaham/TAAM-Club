@@ -32,6 +32,12 @@ const BrandFactsPage = lazy(() =>
 const EnglishRestaurantPage = lazy(() =>
   import('@/features/seo-pages/SeoLandingPages').then((m) => ({ default: m.EnglishRestaurantPage })),
 );
+const FounderAboutPage = lazy(() =>
+  import('@/features/seo-pages/FounderPages').then((m) => ({ default: m.FounderAboutPage })),
+);
+const FounderBiographyPage = lazy(() =>
+  import('@/features/seo-pages/FounderPages').then((m) => ({ default: m.FounderBiographyPage })),
+);
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 // Initialize i18n
@@ -64,6 +70,8 @@ export default function App() {
               <Route path="/gaziosmanpasa-burger-restaurant" element={<GaziosmanpasaPage />} />
               <Route path="/masterchef-guzide-restorani-nerede" element={<MasterchefGuzideWherePage />} />
               <Route path="/guzide-mertcan" element={<GuzideMertcanPage />} />
+              <Route path="/kurucu-hakkinda" element={<FounderAboutPage />} />
+              <Route path="/guzide-mertcan-kimdir" element={<FounderBiographyPage />} />
               <Route path="/hakkimizda" element={<BrandFactsPage />} />
               <Route path="/taam-club-nedir" element={<BrandFactsPage />} />
               <Route path="/en" element={<EnglishRestaurantPage />} />
