@@ -8,6 +8,7 @@ import { ArrowRight, MapPin, Clock, Mail, HelpCircle } from 'lucide-react';
 import { InstagramIcon } from '@/components/ui/Icons';
 import { TaamLogo, TaamMotifs } from '@/components/ui/Logo';
 import GoogleReviewsSection from '@/components/reviews/GoogleReviewsSection';
+import FounderHomeSection from '@/components/founder/FounderHomeSection';
 import { RESERVATIONS_PUBLIC_ENABLED } from '@/features/reservation/config';
 import { useReservationModalStore } from '@/features/reservation/store';
 import { useLangStore } from '@/hooks/useLang';
@@ -610,6 +611,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ═══ SECTION 6.5: FOUNDER (KURUCU HAKKINDA) ═══════════════════════════════════════ */}
+      <FounderHomeSection />
 
       {/* ═══ SECTION 7: INSTAGRAM ═══════════════════════════════════════ */}
       <section className="bg-white section-padding" aria-label="Instagram galerimiz">

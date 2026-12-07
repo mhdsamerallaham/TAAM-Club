@@ -294,12 +294,12 @@ export function FounderAboutPage() {
             </div>
 
             <div className="md:col-span-5">
-              <div className="rounded-2xl overflow-hidden border-2 border-white/15 shadow-2xl bg-taam-charcoal aspect-[4/3]">
+              <div className="rounded-2xl overflow-hidden border-2 border-white/15 shadow-2xl bg-taam-charcoal aspect-[4/4]">
                 <img
-                  src="/images/founder/guzide-mertcan-2.jpg"
+                  src="/images/founder/guzide-mertcan-1.jpg"
                   alt="TAAM Club kurucusu Güzide Mertcan portre fotoğrafı"
                   width={800}
-                  height={600}
+                  height={800}
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -371,6 +371,16 @@ export function FounderAboutPage() {
               <div className="flex items-center gap-3 text-taam-blue">
                 <Utensils size={22} />
                 <h2 className="font-display text-2xl text-taam-charcoal">TAAM Club Konsepti</h2>
+              </div>
+              <div className="rounded-xl overflow-hidden border border-taam-tile aspect-[16/9]">
+                <img
+                  src="/images/founder/guzide-mertcan-2.jpg"
+                  alt="Güzide Mertcan — TAAM Club kurucusu"
+                  loading="lazy"
+                  width={800}
+                  height={450}
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
               <p>
                 İstanbul Gaziosmanpaşa&apos;da (<strong>TEM Cadde AVM / Mevlana Mahallesi, 881. Sokak, No: 13</strong>) <strong>TAAM Club</strong> adıyla gastro-market, restoran ve cafe &amp; bakery konseptlerini bir araya getiren mekanını açtı.
