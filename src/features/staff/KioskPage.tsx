@@ -200,9 +200,22 @@ export default function KioskPage() {
   return (
     <div className="min-h-screen bg-taam-blue text-white flex flex-col items-center justify-center p-6 select-none">
       <Helmet>
-        <title>Kiosk</title>
+        <title>TAAM Personel Giriş-Çıkış Yönetim Sistemi</title>
         <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
       </Helmet>
+
+      {/* Kurumsal Başlık */}
+      <div className="text-center mb-6 sm:mb-8">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 font-accent text-[11px] uppercase tracking-widest text-white/80 mb-2">
+          TAAM Club
+        </div>
+        <h1 className="font-display text-2xl sm:text-4xl tracking-wide text-white leading-tight">
+          TAAM Personel Giriş-Çıkış Yönetim Sistemi
+        </h1>
+        <p className="font-accent text-xs sm:text-sm text-white/70 mt-1">
+          QR Kod ile Güvenli Mesai Takip Ekranı
+        </p>
+      </div>
 
       {loading ? (
         <div className="w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin" />

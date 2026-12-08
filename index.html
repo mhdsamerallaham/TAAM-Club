@@ -7,11 +7,12 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" id="app-manifest" href="/site.webmanifest" />
     <script>
       if (location.pathname.indexOf('/qr-olusturucu') === 0 || location.pathname.indexOf('/qr-olu%C5%9Fturucu') === 0) {
-        var m = document.getElementById('app-manifest');
-        if (m) m.setAttribute('href', '/qr-manifest.webmanifest');
+        var ml = document.createElement('link');
+        ml.rel = 'manifest';
+        ml.href = '/qr-manifest.webmanifest';
+        document.head.appendChild(ml);
       }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
