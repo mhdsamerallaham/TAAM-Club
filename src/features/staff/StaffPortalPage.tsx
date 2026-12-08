@@ -104,8 +104,21 @@ export default function StaffPortalPage() {
   }, []);
 
   useEffect(() => {
-    void loadMe();
-  }, [loadMe]);
+    let active = true;
+    staffFetch<MeResponse>('/api/staff/auth?action=me')
+      .then((data) => {
+        if (active) setMe(data);
+      })
+      .catch(() => {
+        if (active) setMe({ authenticated: false });
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (authScreen === 'register' && consentDocs.length === 0) {
@@ -116,6 +129,7 @@ export default function StaffPortalPage() {
   }, [authScreen, consentDocs.length]);
 
   useEffect(() => {
+    let active = true;
     if (
       me.authenticated &&
       me.employee?.status === 'active' &&
@@ -123,9 +137,18 @@ export default function StaffPortalPage() {
       !me.needsEmailUpdate &&
       (!me.pendingConsents || me.pendingConsents.length === 0)
     ) {
-      void loadSummary(selectedMonth);
+      staffFetch<SummaryResponse>(
+        `/api/staff/portal?action=summary&month=${encodeURIComponent(selectedMonth)}`,
+      )
+        .then((data) => {
+          if (active) setSummaryData(data);
+        })
+        .catch(() => null);
     }
-  }, [me, selectedMonth, loadSummary]);
+    return () => {
+      active = false;
+    };
+  }, [me, selectedMonth]);
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();

@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useCallback } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { LogIn, LogOut, CheckCircle2, RefreshCw, Lock } from 'lucide-react';
 import { staffFetch } from './api';
@@ -37,26 +37,25 @@ export default function KioskPage() {
   const [greeting, setGreeting] = useState<GreetingState | null>(null);
   const resetTimerRef = useRef<number | null>(null);
 
-  const checkSession = useCallback(async () => {
-    try {
-      const res = await staffFetch<{ authenticated: boolean; deviceLabel?: string }>(
-        '/api/staff/kiosk?action=me',
-      );
-      setAuthenticated(Boolean(res.authenticated));
-      if (res.deviceLabel) setDeviceLabel(res.deviceLabel);
-    } catch {
-      setAuthenticated(false);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    void checkSession();
+    let active = true;
+    staffFetch<{ authenticated: boolean; deviceLabel?: string }>('/api/staff/kiosk?action=me')
+      .then((res) => {
+        if (!active) return;
+        setAuthenticated(Boolean(res.authenticated));
+        if (res.deviceLabel) setDeviceLabel(res.deviceLabel);
+      })
+      .catch(() => {
+        if (active) setAuthenticated(false);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
     return () => {
+      active = false;
       if (resetTimerRef.current) window.clearTimeout(resetTimerRef.current);
     };
-  }, [checkSession]);
+  }, []);
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();

@@ -124,8 +124,28 @@ export default function AdminStaffTab() {
   }, []);
 
   useEffect(() => {
-    void loadOverview(month);
-  }, [month, loadOverview]);
+    let active = true;
+    adminStaffFetch<AdminOverviewResponse>(
+      `/api/staff/admin?action=overview&month=${encodeURIComponent(month)}`,
+    )
+      .then((res) => {
+        if (active) {
+          setData(res);
+          setError('');
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err instanceof Error ? err.message : 'Personel verileri yüklenemedi.');
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [month]);
 
   const filteredEmployees = useMemo(() => {
     if (!data) return [];
