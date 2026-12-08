@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Layout from '@/components/layout/Layout';
 import HomePage from '@/pages/HomePage';
+import { STAFF_PORTAL_PATH, KIOSK_PATH } from '@/features/staff/config';
 
 // Lazy-loaded routes for optimal bundle splitting
 const MenuPage = lazy(() => import('@/pages/MenuPage'));
@@ -38,6 +39,8 @@ const FounderAboutPage = lazy(() =>
 const FounderBiographyPage = lazy(() =>
   import('@/features/seo-pages/FounderPages').then((m) => ({ default: m.FounderBiographyPage })),
 );
+const StaffPortalPage = lazy(() => import('@/features/staff/StaffPortalPage'));
+const KioskPage = lazy(() => import('@/features/staff/KioskPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 // Initialize i18n
@@ -86,6 +89,10 @@ export default function App() {
 
             {/* Admin – standalone (own layout) */}
             <Route path="/admin" element={<AdminPage />} />
+
+            {/* Gizli Personel Portalı & İşletme Kiosk – ana Layout dışında izole */}
+            <Route path={STAFF_PORTAL_PATH} element={<StaffPortalPage />} />
+            <Route path={KIOSK_PATH} element={<KioskPage />} />
           </Routes>
         </Suspense>
       </BrowserRouter>

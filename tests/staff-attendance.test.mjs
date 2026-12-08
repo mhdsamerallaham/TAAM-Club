@@ -1,0 +1,176 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import ts from 'typescript';
+
+const nodeRequire = createRequire(import.meta.url);
+const ROOT = process.cwd();
+
+function loadTsModule(relPath) {
+  const fullPath = path.join(ROOT, relPath);
+  const src = fs.readFileSync(fullPath, 'utf8');
+  const transpiled = ts.transpileModule(src, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+    },
+  }).outputText;
+
+  const mod = { exports: {} };
+  const customRequire = (spec) => {
+    if (spec.startsWith('./') || spec.startsWith('../')) {
+      const resolved = path.resolve(path.dirname(fullPath), spec);
+      const tsFile = resolved.endsWith('.ts') ? resolved : `${resolved}.ts`;
+      if (fs.existsSync(tsFile)) {
+        return loadTsModule(path.relative(ROOT, tsFile));
+      }
+    }
+    return nodeRequire(spec);
+  };
+  const fn = new Function('exports', 'module', 'require', transpiled);
+  fn(mod.exports, mod, customRequire);
+  return mod.exports;
+}
+
+const calc = loadTsModule('src/features/staff/attendanceCalc.ts');
+const cryptoLib = loadTsModule('api/staff/_lib/crypto.ts');
+const xlsxLib = loadTsModule('api/staff/_lib/xlsxBuilder.ts');
+
+test('Mesai hesaplama: geç kalma toleransı, normal vardiya ve esnek (saatsiz) vardiya', () => {
+  const morningShift = {
+    id: 's1',
+    name: 'Sabah 10-18',
+    start_time: '10:00',
+    end_time: '18:00',
+    late_tolerance_min: 10,
+    weekly_target_hours: 48,
+    weekly_off_day: 0,
+  };
+  // 10:08 giriş -> 8 dk <= 10 dk tolerans -> 0 dk geç kalma
+  assert.equal(calc.computeLateMinutes(10 * 60 + 8, morningShift), 0);
+  // 10:15 giriş -> 15 dk > 10 dk tolerans -> 15 dk geç kalma
+  assert.equal(calc.computeLateMinutes(10 * 60 + 15, morningShift), 15);
+  // Esnek saatsiz vardiya -> geç kalma her zaman 0
+  const flexShift = { ...morningShift, start_time: null, end_time: null };
+  assert.equal(calc.computeLateMinutes(14 * 60 + 30, flexShift), 0);
+});
+
+test('Mesai hesaplama: gece vardiyası (gün aşan) ve Europe/Istanbul dönüşümü', () => {
+  // 2026-12-07 22:00 Istanbul = 2026-12-07T19:00:00Z
+  // 2026-12-08 06:00 Istanbul = 2026-12-08T03:00:00Z -> 8 saat (480 dk)
+  const logs = [
+    { id: '1', employee_id: 'e1', type: 'in', at_utc: '2026-12-07T19:00:00.000Z', source: 'qr' },
+    { id: '2', employee_id: 'e1', type: 'out', at_utc: '2026-12-08T03:00:00.000Z', source: 'qr' },
+  ];
+  const summary = calc.calculateMonthlyAttendance(logs, {
+    month: '2026-12',
+    defaultWeeklyTargetHours: 48,
+    nowUtc: new Date('2026-12-08T12:00:00Z'),
+  });
+  assert.equal(summary.dailyRows.length, 1);
+  assert.equal(summary.dailyRows[0].dateIstanbul, '2026-12-07');
+  assert.equal(summary.dailyRows[0].firstInTime, '22:00');
+  assert.equal(summary.dailyRows[0].lastOutTime, '06:00');
+  assert.equal(summary.dailyRows[0].workedMinutes, 480);
+  assert.equal(summary.dailyRows[0].isOvernight, true);
+  assert.equal(summary.dailyRows[0].isMissingOut, false);
+});
+
+test('Mesai hesaplama: haftalık 48 saat hedef üstü ekstra mesai ve eksik çıkış tespiti', () => {
+  // Pazartesi-Cumartesi her gün 9 saat (54 saat = 3240 dk) -> 48 saat normal + 6 saat (360 dk) ekstra mesai
+  const logs = [];
+  for (let day = 7; day <= 12; day++) {
+    const d = String(day).padStart(2, '0');
+    logs.push({
+      id: `in-${d}`,
+      employee_id: 'e1',
+      type: 'in',
+      at_utc: `2026-12-${d}T07:00:00.000Z`, // 10:00 Istanbul
+      source: 'qr',
+    });
+    logs.push({
+      id: `out-${d}`,
+      employee_id: 'e1',
+      type: 'out',
+      at_utc: `2026-12-${d}T16:00:00.000Z`, // 19:00 Istanbul
+      source: 'qr',
+    });
+  }
+  // Pazar günü açık giriş (eksik çıkış)
+  logs.push({
+    id: 'in-13',
+    employee_id: 'e1',
+    type: 'in',
+    at_utc: '2026-12-13T07:00:00.000Z',
+    source: 'qr',
+  });
+
+  const summary = calc.calculateMonthlyAttendance(logs, {
+    month: '2026-12',
+    defaultWeeklyTargetHours: 48,
+    nowUtc: new Date('2026-12-13T12:00:00Z'),
+  });
+
+  assert.equal(summary.totalWorkedMinutes, 54 * 60);
+  assert.equal(summary.regularMinutes, 48 * 60);
+  assert.equal(summary.overtimeMinutes, 6 * 60);
+  assert.equal(summary.missingOutCount, 1);
+  assert.equal(summary.weeklySummaries[0].weekStartDate, '2026-12-07'); // Pazartesi
+});
+
+test('Kripto: scrypt şifre hash, TR telefon normalizasyon, HMAC imza ve kiosk soyad kısaltma', () => {
+  process.env.STAFF_SESSION_SECRET = 'a'.repeat(64);
+  const hash = cryptoLib.hashPassword('GucluSifre123!');
+  assert.ok(hash.startsWith('scrypt:'));
+  assert.equal(cryptoLib.verifyPassword('GucluSifre123!', hash), true);
+  assert.equal(cryptoLib.verifyPassword('YanlisSifre', hash), false);
+
+  assert.equal(cryptoLib.normalizeTrPhone('0539 389 15 37'), '+905393891537');
+  assert.equal(cryptoLib.normalizeTrPhone('+90 (539) 389-15-37'), '+905393891537');
+  assert.equal(cryptoLib.normalizeTrPhone('12345'), null);
+
+  const signed = cryptoLib.signHmac('session-token-123');
+  assert.equal(cryptoLib.verifyHmac(signed), 'session-token-123');
+  assert.equal(cryptoLib.verifyHmac(`${signed}x`), null);
+
+  assert.equal(cryptoLib.formatKioskDisplayName('Ahmet Yılmaz', false), 'Ahmet Yılmaz');
+  assert.equal(cryptoLib.formatKioskDisplayName('Ahmet Yılmaz', true), 'Ahmet Y.');
+});
+
+test('OOXML Excel (.xlsx) üreticisi geçerli 3 sayfalı ZIP/XLSX buffer üretir', () => {
+  const buf = xlsxLib.buildXlsxWorkbook([
+    { name: 'Aylık Özet', headers: ['Personel No', 'Ad Soyad', 'Pozisyon', 'Toplam Saat'], rows: [['P-0001', 'Ahmet Yılmaz', 'Mutfak', 48.5]] },
+    { name: 'Günlük Detay', headers: ['Personel No', 'Ad Soyad', 'Pozisyon', 'Tarih'], rows: [['P-0001', 'Ahmet Yılmaz', 'Mutfak', '2026-12-07']] },
+    { name: 'Haftalık Özet', headers: ['Personel No', 'Ad Soyad', 'Pozisyon', 'Hafta'], rows: [['P-0001', 'Ahmet Yılmaz', 'Mutfak', '2026-12-07']] },
+  ]);
+  assert.ok(Buffer.isBuffer(buf));
+  assert.equal(buf[0], 0x50); // 'P'
+  assert.equal(buf[1], 0x4b); // 'K' (ZIP magic header)
+  assert.ok(buf.length > 500);
+});
+
+test('Güvenlik ve Gizlilik: 007 migration RLS/atomik RPC, gizli path izolasyonu ve service_role koruması', () => {
+  const sql = fs.readFileSync(path.join(ROOT, 'supabase/migrations/007_staff_attendance.sql'), 'utf8');
+  assert.match(sql, /ALTER TABLE public\.staff_employees ENABLE ROW LEVEL SECURITY/i);
+  assert.match(sql, /staff_prevent_personel_no_mutation/i);
+  assert.match(sql, /staff_consume_qr_and_record/i);
+  assert.match(sql, /FOR UPDATE/i);
+  assert.match(sql, /staff_delete_employee_account/i);
+  assert.match(sql, /weekly_target_hours', '48'/i);
+
+  // robots.txt ve sitemap.xml gizli path'leri ifşa etmemeli
+  const robots = fs.readFileSync(path.join(ROOT, 'public/robots.txt'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(ROOT, 'public/sitemap.xml'), 'utf8');
+  assert.ok(!robots.includes('p-8k4m9x2q'));
+  assert.ok(!robots.includes('k-7n3v5w9r'));
+  assert.ok(!sitemap.includes('p-8k4m9x2q'));
+  assert.ok(!sitemap.includes('k-7n3v5w9r'));
+
+  // middleware.ts bot 403 ve noindex/camera başlıklarını içerir
+  const mw = fs.readFileSync(path.join(ROOT, 'middleware.ts'), 'utf8');
+  assert.match(mw, /status:\s*403/);
+  assert.match(mw, /noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai/);
+  assert.match(mw, /camera=\(self\)/);
+});
