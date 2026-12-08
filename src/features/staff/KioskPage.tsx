@@ -202,6 +202,8 @@ export default function KioskPage() {
       <Helmet>
         <title>TAAM Personel Giriş-Çıkış Yönetim Sistemi</title>
         <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/qr-app-icon-192.png" />
+        <link rel="apple-touch-icon" href="/qr-app-icon-192.png" />
       </Helmet>
 
       {/* Kurumsal Başlık */}
