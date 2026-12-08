@@ -989,44 +989,49 @@ export default function AdminPage() {
       </Helmet>
 
       <div className="min-h-screen bg-taam-off-white flex flex-col lg:flex-row">
-        {/* Mobile Header & Horizontal Tab Bar */}
-        <header className="lg:hidden bg-taam-charcoal text-white sticky top-0 z-40 border-b border-white/10">
+        {/* Mobile Header (Kompakt, Profesyonel & Net) */}
+        <header className="lg:hidden bg-taam-charcoal/95 backdrop-blur text-white sticky top-0 z-40 border-b border-white/10 shadow-sm">
           <div className="flex items-center justify-between px-4 py-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-taam-blue flex items-center justify-center">
-                <span className="font-display text-white text-[11px] leading-none tracking-wider">TAAM</span>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-taam-blue flex items-center justify-center flex-shrink-0 shadow-xs">
+                <span className="font-display text-white text-xs leading-none tracking-wider">TAAM</span>
               </div>
-              <div>
-                <div className="font-accent font-700 text-white text-sm leading-tight">Admin</div>
-                <div className="font-accent text-white/40 text-[11px] leading-tight">TAAM Club</div>
+              <div className="min-w-0">
+                <div className="font-accent font-bold text-white text-sm leading-tight truncate">
+                  {tabs.find((t) => t.id === activeTab)?.label}
+                </div>
+                <div className="font-accent text-white/50 text-[11px] leading-tight">
+                  TAAM Club Yönetim Paneli
+                </div>
               </div>
             </div>
             <button
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-accent text-xs text-white/70 hover:text-white bg-white/5 hover:bg-white/10 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-accent text-xs font-semibold text-white/80 hover:text-white bg-white/10 hover:bg-white/15 transition-colors flex-shrink-0"
             >
               <LogOut size={14} />
-              {t('admin.logout')}
+              <span>{t('admin.logout')}</span>
             </button>
           </div>
-          <nav className="flex items-center gap-1.5 px-4 pb-3 overflow-x-auto" role="navigation" aria-label="Mobil admin navigasyon">
+          {/* İkincil hızlı sekmeler (Instagram & tüm sekmeler için yatay şerit) */}
+          <nav className="flex items-center gap-1.5 px-3 pb-2.5 overflow-x-auto" role="navigation" aria-label="Mobil admin navigasyon">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 onMouseEnter={() => prefetchAdminTab(tab.id)}
                 onFocus={() => prefetchAdminTab(tab.id)}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-lg font-accent text-xs whitespace-nowrap transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl font-accent text-xs whitespace-nowrap transition-all flex-shrink-0 ${
                   activeTab === tab.id
-                    ? 'bg-taam-blue text-white font-semibold'
-                    : 'text-white/60 hover:text-white bg-white/5'
+                    ? 'bg-taam-blue text-white font-semibold shadow-xs'
+                    : 'text-white/70 hover:text-white bg-white/5'
                 }`}
                 aria-current={activeTab === tab.id ? 'page' : undefined}
               >
                 {tab.icon}
                 {tab.label}
                 {tab.badge && tab.badge > 0 ? (
-                  <span className="ml-1 px-1.5 py-0.5 rounded-full bg-[#E8291C] text-white text-[10px] font-bold leading-none">
+                  <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-[#E8291C] text-white text-[10px] font-bold leading-none">
                     {tab.badge}
                   </span>
                 ) : null}
@@ -1094,14 +1099,14 @@ export default function AdminPage() {
         </aside>
 
         {/* Main content */}
-        <main className="flex-1 min-w-0 overflow-x-hidden p-4 sm:p-6 lg:p-8" role="main">
-          {/* Header */}
-          <div className="mb-6 lg:mb-8">
+        <main className="flex-1 min-w-0 overflow-x-hidden p-3.5 sm:p-6 lg:p-8 pb-24 lg:pb-8" role="main">
+          {/* Header (Masaüstünde görünür; mobilde üst bar zaten aktif sekme başlığını gösterir) */}
+          <div className="hidden lg:block mb-8">
             <div className="flex items-center gap-2 text-taam-gray font-accent text-xs uppercase tracking-widest mb-1">
               <LayoutDashboard size={12} />
               TAAM Club Admin
             </div>
-            <h1 className="font-display text-taam-charcoal text-3xl sm:text-4xl leading-none">
+            <h1 className="font-display text-taam-charcoal text-4xl leading-none">
               {tabs.find((t) => t.id === activeTab)?.label}
             </h1>
           </div>
@@ -1118,6 +1123,49 @@ export default function AdminPage() {
             {activeTab === 'settings' && <SettingsManager />}
           </Suspense>
         </main>
+
+        {/* Mobil Sabit Alt Navigasyon Çubuğu (Tek Elle Kolay Kontrol) */}
+        <nav
+          className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-taam-tile shadow-[0_-4px_20px_rgba(0,0,0,0.06)] px-1 py-1.5"
+          role="navigation"
+          aria-label="Mobil alt navigasyon"
+        >
+          <div className="grid grid-cols-5 gap-0.5">
+            {(
+              [
+                { id: 'reservations', label: 'Rezerv.', icon: <CalendarCheck size={18} />, badge: unreadReservations },
+                { id: 'staff', label: 'Personel', icon: <Users size={18} /> },
+                { id: 'products', label: 'Ürünler', icon: <UtensilsCrossed size={18} /> },
+                { id: 'categories', label: 'Kategori', icon: <Tag size={18} /> },
+                { id: 'settings', label: 'Ayarlar', icon: <Settings size={18} /> },
+              ] as { id: AdminTab; label: string; icon: React.ReactNode; badge?: number }[]
+            ).map((item) => {
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  onFocus={() => prefetchAdminTab(item.id)}
+                  className={`relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl font-accent text-[10px] font-semibold transition-colors ${
+                    isActive
+                      ? 'text-taam-blue bg-taam-blue/10'
+                      : 'text-taam-gray hover:text-taam-charcoal'
+                  }`}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {item.icon}
+                  <span className="leading-none">{item.label}</span>
+                  {item.badge && item.badge > 0 ? (
+                    <span className="absolute top-1 right-2.5 px-1 min-w-[16px] h-4 rounded-full bg-[#E8291C] text-white text-[9px] font-bold flex items-center justify-center">
+                      {item.badge}
+                    </span>
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
       </div>
     </>
   );

@@ -16,8 +16,9 @@ import {
   FileText,
 } from 'lucide-react';
 import { adminStaffFetch, downloadAdminExcel, getCachedAdminStaff } from './api';
-import { formatMinutesAsHours, toIstanbulParts } from './attendanceCalc';
+import { toIstanbulParts } from './attendanceCalc';
 import AdminShiftScheduler from './AdminShiftScheduler';
+import AdminStaffAnalytics from './AdminStaffAnalytics';
 import type {
   ConsentDocument,
   MonthlyAttendanceSummary,
@@ -79,7 +80,6 @@ export default function AdminStaffTab() {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'active' | 'inactive'>('all');
   const [positionFilter, setPositionFilter] = useState('all');
-  const [selectedEmpId, setSelectedEmpId] = useState('all');
 
   // Geçici şifre gösterim kutusu (1 kez gösterilir)
   const [tempPwdInfo, setTempPwdInfo] = useState<{ name: string; password: string } | null>(null);
@@ -330,56 +330,58 @@ export default function AdminStaffTab() {
 
   return (
     <div className="space-y-6">
-      {/* Üst Başlık ve Yeni Sekmede Aç */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Üst Başlık ve Hızlı Araçlar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl text-taam-charcoal">Personel İşlemleri &amp; Mesai Takibi</h2>
+          <h2 className="font-display text-xl sm:text-2xl text-taam-charcoal">
+            Personel İşlemleri &amp; Mesai Takibi
+          </h2>
           <p className="font-accent text-xs text-taam-gray">
-            QR giriş-çıkış, personel sicil no, vardiya, analiz ve Excel dışa aktarma. (Hesaplamalar takip amaçlıdır, bordro yerine geçmez.)
+            QR giriş-çıkış, haftalık şift, performans analizi ve Excel dışa aktarma.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
           <input
             type="month"
             value={month}
             onChange={(e) => setMonth(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-taam-tile bg-white font-accent text-xs"
+            className="px-3 py-2.5 sm:py-2 rounded-xl border border-taam-tile bg-white font-accent text-xs"
             aria-label="Rapor ayı"
           />
           <button
             type="button"
             onClick={() => void handleExportExcel()}
-            className="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-accent text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-emerald-500"
+            className="px-3.5 py-2.5 sm:py-2 rounded-xl bg-emerald-600 text-white font-accent text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-emerald-500"
           >
-            <Download size={14} /> Excel (.xlsx) İndir
+            <Download size={14} /> Excel (.xlsx)
           </button>
           <button
             type="button"
             onClick={() => void loadOverview(month)}
-            className="p-2 rounded-xl border border-taam-tile bg-white text-taam-gray hover:text-taam-charcoal"
+            className="px-3 py-2 rounded-xl border border-taam-tile bg-white text-taam-gray hover:text-taam-charcoal inline-flex items-center justify-center gap-1.5 font-accent text-xs"
             aria-label="Yenile"
           >
-            <RefreshCw size={15} />
+            <RefreshCw size={14} /> <span className="sm:hidden">Yenile</span>
           </button>
           <a
             href="/admin?tab=staff"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-2 rounded-xl border border-taam-tile bg-white font-accent text-xs text-taam-blue inline-flex items-center gap-1.5"
+            className="px-3 py-2 rounded-xl border border-taam-tile bg-white font-accent text-xs text-taam-blue inline-flex items-center justify-center gap-1.5"
           >
-            Yeni Sekmede Aç <ExternalLink size={13} />
+            Yeni Sekme <ExternalLink size={13} />
           </a>
         </div>
       </div>
 
-      {/* Alt Sekmeler */}
-      <div className="flex flex-wrap gap-2 border-b border-taam-tile pb-3 font-accent text-xs">
+      {/* Alt Sekmeler (Mobilde Yatay Kaydırmalı Geniş Dokunmatik Sekmeler) */}
+      <div className="flex gap-2 overflow-x-auto pb-2 border-b border-taam-tile font-accent text-xs -mx-1 px-1">
         {[
           { id: 'employees', label: 'Personel Listesi', icon: Users },
           { id: 'schedule', label: 'Şift Oluşturucu', icon: CalendarDays },
-          { id: 'analytics', label: 'Analiz & Günlük Detay', icon: BarChart3 },
+          { id: 'analytics', label: 'Analiz & Performans', icon: BarChart3 },
           { id: 'shifts', label: 'Vardiyalar & Pozisyonlar', icon: Clock },
-          { id: 'settings', label: 'Ayarlar, KVKK & Kiosk', icon: Sliders },
+          { id: 'settings', label: 'Ayarlar & Kiosk', icon: Sliders },
         ].map((item) => {
           const Icon = item.icon;
           return (
@@ -387,9 +389,9 @@ export default function AdminStaffTab() {
               key={item.id}
               type="button"
               onClick={() => setSubTab(item.id as SubTab)}
-              className={`px-3.5 py-2 rounded-xl font-semibold inline-flex items-center gap-1.5 transition-colors ${
+              className={`px-3.5 py-2.5 rounded-xl font-semibold inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 transition-colors ${
                 subTab === item.id
-                  ? 'bg-taam-blue text-white'
+                  ? 'bg-taam-blue text-white shadow-xs'
                   : 'bg-white border border-taam-tile text-taam-gray hover:text-taam-charcoal'
               }`}
             >
@@ -483,14 +485,124 @@ export default function AdminStaffTab() {
                 </select>
               </div>
 
-              <div className="bg-white rounded-2xl border border-taam-tile overflow-x-auto">
+              {/* Mobil Personel Kartları */}
+              <div className="md:hidden space-y-3 font-accent">
+                {filteredEmployees.map((emp) => (
+                  <div
+                    key={emp.id}
+                    className="bg-white rounded-2xl border border-taam-tile p-4 space-y-3 shadow-xs"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="px-2 py-0.5 rounded-md bg-taam-blue/10 text-taam-blue font-mono text-xs font-bold">
+                            {emp.personel_no || '—'}
+                          </span>
+                          <span className="font-bold text-sm text-taam-charcoal">{emp.full_name}</span>
+                        </div>
+                        <div className="text-xs text-taam-gray mt-1 space-y-0.5">
+                          <div>
+                            <a href={`tel:${emp.phone}`} className="text-taam-charcoal font-medium">
+                              {emp.phone}
+                            </a>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const next = window.prompt(`${emp.full_name} yeni e-posta:`, emp.email || '');
+                              if (next && next.includes('@')) {
+                                void handleUpdateEmployee(emp.id, { email: next.trim() });
+                              }
+                            }}
+                            className="text-taam-blue hover:underline text-xs"
+                          >
+                            {emp.email || 'E-posta ekle/düzelt'}
+                          </button>
+                        </div>
+                      </div>
+                      <span
+                        className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                          emp.status === 'active'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : emp.status === 'pending'
+                              ? 'bg-amber-100 text-amber-800'
+                              : 'bg-gray-200 text-gray-700'
+                        }`}
+                      >
+                        {emp.status === 'active' ? 'Aktif' : emp.status === 'pending' ? 'Beklemede' : 'Pasif'}
+                      </span>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] text-taam-gray font-semibold mb-1">
+                        Pozisyon
+                      </label>
+                      <select
+                        value={emp.position_id || ''}
+                        onChange={(e) =>
+                          void handleUpdateEmployee(emp.id, { positionId: e.target.value || null })
+                        }
+                        className="w-full px-3 py-2 rounded-xl border border-taam-tile bg-white text-xs font-medium"
+                      >
+                        <option value="">Atanmamış</option>
+                        {data.positions
+                          .filter((p) => p.is_active || p.id === emp.position_id)
+                          .map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.name}
+                            </option>
+                          ))}
+                      </select>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      {emp.status === 'pending' && (
+                        <button
+                          type="button"
+                          onClick={() => void handleApprove(emp.id)}
+                          className="py-2.5 px-3 rounded-xl bg-emerald-600 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                        >
+                          <Check size={14} /> Onayla
+                        </button>
+                      )}
+                      {emp.status === 'active' && (
+                        <button
+                          type="button"
+                          onClick={() => void handleUpdateEmployee(emp.id, { status: 'inactive' })}
+                          className="py-2.5 px-3 rounded-xl border border-taam-tile text-taam-gray hover:text-red-600 text-xs font-semibold"
+                        >
+                          Pasife Al
+                        </button>
+                      )}
+                      {emp.status === 'inactive' && (
+                        <button
+                          type="button"
+                          onClick={() => void handleUpdateEmployee(emp.id, { status: 'active' })}
+                          className="py-2.5 px-3 rounded-xl bg-taam-blue text-white text-xs font-semibold"
+                        >
+                          Aktifleştir
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => void handleResetPassword(emp)}
+                        className="py-2.5 px-3 rounded-xl border border-taam-tile text-taam-charcoal text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                      >
+                        <KeyRound size={14} /> Şifre Sıfırla
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Masaüstü Personel Tablosu (Vardiya sütunu kaldırıldı — haftalık şiftten yönetilir) */}
+              <div className="hidden md:block bg-white rounded-2xl border border-taam-tile overflow-x-auto">
                 <table className="w-full text-left font-accent text-xs">
                   <thead className="bg-taam-off-white text-taam-gray border-b border-taam-tile">
                     <tr>
                       <th className="p-3">Personel No</th>
                       <th className="p-3">Ad Soyad</th>
                       <th className="p-3">Pozisyon</th>
-                      <th className="p-3">Vardiya</th>
                       <th className="p-3">İletişim</th>
                       <th className="p-3">Durum</th>
                       <th className="p-3 text-right">İşlemler</th>
@@ -517,22 +629,6 @@ export default function AdminStaffTab() {
                                   {p.name}
                                 </option>
                               ))}
-                          </select>
-                        </td>
-                        <td className="p-3">
-                          <select
-                            value={emp.shift_id || ''}
-                            onChange={(e) =>
-                              void handleUpdateEmployee(emp.id, { shiftId: e.target.value || null })
-                            }
-                            className="px-2 py-1 rounded-lg border border-taam-tile bg-white text-xs"
-                          >
-                            <option value="">Seçilmedi</option>
-                            {data.shifts.map((s) => (
-                              <option key={s.id} value={s.id}>
-                                {s.name}
-                              </option>
-                            ))}
                           </select>
                         </td>
                         <td className="p-3 text-taam-gray">
@@ -608,185 +704,16 @@ export default function AdminStaffTab() {
             </div>
           )}
 
-          {/* ─── 2. ANALİZ & GÜNLÜK DETAY ─── */}
+          {/* ─── 2. ANALİZ & PERFORMANS ─── */}
           {subTab === 'analytics' && (
-            <div className="space-y-5">
-              {/* Pozisyon özeti */}
-              {data.positionSummary.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {data.positionSummary.map((ps) => (
-                    <div key={ps.positionName} className="bg-white rounded-2xl border border-taam-tile p-4">
-                      <div className="font-accent text-xs text-taam-gray">{ps.positionName}</div>
-                      <div className="font-display text-2xl text-taam-charcoal mt-1">
-                        {formatMinutesAsHours(ps.totalWorkedMinutes)}
-                      </div>
-                      <div className="font-accent text-[11px] text-emerald-700 mt-0.5">
-                        {ps.employeeCount} personel · Ekstra: {formatMinutesAsHours(ps.overtimeMinutes)}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Aylık Personel Özet Tablosu */}
-              <div className="bg-white rounded-2xl border border-taam-tile overflow-x-auto">
-                <table className="w-full text-left font-accent text-xs">
-                  <thead className="bg-taam-off-white text-taam-gray border-b border-taam-tile">
-                    <tr>
-                      <th className="p-3">Personel No</th>
-                      <th className="p-3">Ad Soyad</th>
-                      <th className="p-3">Pozisyon</th>
-                      <th className="p-3">Toplam</th>
-                      <th className="p-3">Normal</th>
-                      <th className="p-3">Ekstra Mesai</th>
-                      <th className="p-3">Geç Kalma</th>
-                      <th className="p-3">Eksik Çıkış</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-taam-tile">
-                    {data.employees.map((e) => (
-                      <tr key={e.id}>
-                        <td className="p-3 font-bold text-taam-blue">{e.personel_no || '—'}</td>
-                        <td className="p-3 font-semibold text-taam-charcoal">{e.full_name}</td>
-                        <td className="p-3 text-taam-gray">{e.position_name || '—'}</td>
-                        <td className="p-3 font-bold">{formatMinutesAsHours(e.summary.totalWorkedMinutes)}</td>
-                        <td className="p-3">{formatMinutesAsHours(e.summary.regularMinutes)}</td>
-                        <td className="p-3 text-emerald-700 font-semibold">
-                          {formatMinutesAsHours(e.summary.overtimeMinutes)}
-                        </td>
-                        <td className="p-3 text-amber-700">
-                          {e.summary.lateDays} gün ({e.summary.totalLateMinutes} dk)
-                        </td>
-                        <td className="p-3 text-red-600 font-semibold">{e.summary.missingOutCount}</td>
-                      </tr>
-                    ))}
-                    {data.anonymousSummary && (
-                      <tr className="bg-gray-50 italic">
-                        <td className="p-3">—</td>
-                        <td className="p-3">Silinmiş personel</td>
-                        <td className="p-3">—</td>
-                        <td className="p-3">{formatMinutesAsHours(data.anonymousSummary.totalWorkedMinutes)}</td>
-                        <td className="p-3">{formatMinutesAsHours(data.anonymousSummary.regularMinutes)}</td>
-                        <td className="p-3">{formatMinutesAsHours(data.anonymousSummary.overtimeMinutes)}</td>
-                        <td className="p-3">—</td>
-                        <td className="p-3">{data.anonymousSummary.missingOutCount}</td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Manuel Mesai Düzeltme / Ekleme */}
-              <form
-                onSubmit={handleManualAttendance}
-                className="bg-white rounded-2xl border border-taam-tile p-5 space-y-3"
-              >
-                <h3 className="font-display text-lg text-taam-charcoal">
-                  Manuel Giriş / Çıkış Ekleme (Denetim Kayıtlı)
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 font-accent text-xs">
-                  <select
-                    value={manualForm.employeeId}
-                    onChange={(e) => setManualForm((p) => ({ ...p, employeeId: e.target.value }))}
-                    className="px-3 py-2 rounded-xl border border-taam-tile bg-white"
-                    required
-                  >
-                    <option value="">Personel seçin</option>
-                    {data.employees.map((e) => (
-                      <option key={e.id} value={e.id}>
-                        {e.personel_no ? `${e.personel_no} — ` : ''}
-                        {e.full_name}
-                      </option>
-                    ))}
-                  </select>
-                  <select
-                    value={manualForm.type}
-                    onChange={(e) => setManualForm((p) => ({ ...p, type: e.target.value as 'in' | 'out' }))}
-                    className="px-3 py-2 rounded-xl border border-taam-tile bg-white"
-                  >
-                    <option value="in">Giriş (IN)</option>
-                    <option value="out">Çıkış (OUT)</option>
-                  </select>
-                  <input
-                    type="datetime-local"
-                    value={manualForm.dateTimeLocal}
-                    onChange={(e) => setManualForm((p) => ({ ...p, dateTimeLocal: e.target.value }))}
-                    className="px-3 py-2 rounded-xl border border-taam-tile"
-                    required
-                  />
-                  <input
-                    type="text"
-                    value={manualForm.reason}
-                    onChange={(e) => setManualForm((p) => ({ ...p, reason: e.target.value }))}
-                    placeholder="Düzeltme nedeni (zorunlu)"
-                    className="px-3 py-2 rounded-xl border border-taam-tile"
-                    required
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded-xl bg-taam-blue text-white font-accent text-xs font-semibold"
-                >
-                  Manuel Kayıt Ekle
-                </button>
-              </form>
-
-              {/* Gün Bazında Detay Filtresi */}
-              <div className="bg-white rounded-2xl border border-taam-tile p-5 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-lg text-taam-charcoal">Gün Bazında Detay</h3>
-                  <select
-                    value={selectedEmpId}
-                    onChange={(e) => setSelectedEmpId(e.target.value)}
-                    className="px-3 py-1.5 rounded-xl border border-taam-tile font-accent text-xs bg-white"
-                  >
-                    <option value="all">Tüm Personel</option>
-                    {data.employees.map((e) => (
-                      <option key={e.id} value={e.id}>
-                        {e.personel_no ? `${e.personel_no} — ` : ''}
-                        {e.full_name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left font-accent text-xs">
-                    <thead className="bg-taam-off-white text-taam-gray border-b border-taam-tile">
-                      <tr>
-                        <th className="p-2.5">Personel No</th>
-                        <th className="p-2.5">Ad Soyad</th>
-                        <th className="p-2.5">Pozisyon</th>
-                        <th className="p-2.5">Tarih</th>
-                        <th className="p-2.5">Giriş</th>
-                        <th className="p-2.5">Çıkış</th>
-                        <th className="p-2.5">Süre</th>
-                        <th className="p-2.5">Geç (dk)</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-taam-tile">
-                      {data.employees
-                        .filter((e) => selectedEmpId === 'all' || e.id === selectedEmpId)
-                        .flatMap((e) =>
-                          e.summary.dailyRows.map((d) => (
-                            <tr key={`${e.id}-${d.dateIstanbul}`}>
-                              <td className="p-2.5 font-bold text-taam-blue">{e.personel_no || '—'}</td>
-                              <td className="p-2.5 font-semibold">{e.full_name}</td>
-                              <td className="p-2.5 text-taam-gray">{e.position_name || '—'}</td>
-                              <td className="p-2.5">{d.dateIstanbul}</td>
-                              <td className="p-2.5">{d.firstInTime || '-'}</td>
-                              <td className="p-2.5">
-                                {d.lastOutTime || (d.isMissingOut ? 'Çıkış yok' : '-')}
-                              </td>
-                              <td className="p-2.5 font-semibold">{formatMinutesAsHours(d.workedMinutes)}</td>
-                              <td className="p-2.5 text-amber-700">{d.lateMinutes || 0}</td>
-                            </tr>
-                          )),
-                        )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
+            <AdminStaffAnalytics
+              employees={data.employees}
+              anonymousSummary={data.anonymousSummary}
+              positionSummary={data.positionSummary}
+              manualForm={manualForm}
+              setManualForm={setManualForm}
+              onSubmitManual={handleManualAttendance}
+            />
           )}
 
           {/* ─── 3. VARDİYALAR & POZİSYONLAR ─── */}
