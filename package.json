@@ -16,7 +16,6 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.117.1",
     "@tailwindcss/vite": "^4.3.3",
-    "exceljs": "^4.4.0",
     "framer-motion": "^13.4.3",
     "i18next": "^26.4.2",
     "jsqr": "^1.4.0",
