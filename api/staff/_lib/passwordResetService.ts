@@ -1,7 +1,7 @@
-import { getStaffSupabase } from './supabase';
-import { generateOtp6, hashOtp, hashPassword, isStrongPassword } from './crypto';
-import { defaultResetCodeSender, type ResetCodeSender } from './mailer';
-import { writeAuditLog } from './audit';
+import { getStaffSupabase } from './supabase.js';
+import { generateOtp6, hashOtp, hashPassword, isStrongPassword } from './crypto.js';
+import { defaultResetCodeSender, type ResetCodeSender } from './mailer.js';
+import { writeAuditLog } from './audit.js';
 
 export const OTP_TTL_MINUTES = 10;
 export const OTP_MAX_ATTEMPTS = 5;

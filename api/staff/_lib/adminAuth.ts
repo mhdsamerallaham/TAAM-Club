@@ -1,5 +1,5 @@
-import type { ApiReq } from './http';
-import { getStaffSupabase } from './supabase';
+import type { ApiReq } from './http.js';
+import { getStaffSupabase } from './supabase.js';
 
 export interface VerifiedAdmin {
   id: string;

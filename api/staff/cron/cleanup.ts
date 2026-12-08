@@ -1,5 +1,5 @@
-import { type ApiReq, type ApiRes, sendJson } from '../_lib/http';
-import { getStaffSupabase } from '../_lib/supabase';
+import { type ApiReq, type ApiRes, sendJson } from '../_lib/http.js';
+import { getStaffSupabase } from '../_lib/supabase.js';
 
 /**
  * Günlük temizlik cron ucu (vercel.json -> 0 3 * * *).

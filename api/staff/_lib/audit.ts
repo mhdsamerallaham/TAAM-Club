@@ -1,4 +1,4 @@
-import { getStaffSupabase } from './supabase';
+import { getStaffSupabase } from './supabase.js';
 
 export type AuditActorType = 'admin' | 'employee' | 'kiosk' | 'system';
 

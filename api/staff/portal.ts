@@ -6,18 +6,18 @@ import {
   getUserAgent,
   readJsonBody,
   sendJson,
-} from './_lib/http';
-import { verifyCsrf } from './_lib/cookies';
-import { getAuthenticatedEmployee, getLatestConsentDocuments, getStaffSettingsMap } from './_lib/authHelpers';
-import { getStaffSupabase } from './_lib/supabase';
-import { formatKioskDisplayName, sha256Hex } from './_lib/crypto';
-import { checkRateLimit } from './_lib/rateLimit';
+} from './_lib/http.js';
+import { verifyCsrf } from './_lib/cookies.js';
+import { getAuthenticatedEmployee, getLatestConsentDocuments, getStaffSettingsMap } from './_lib/authHelpers.js';
+import { getStaffSupabase } from './_lib/supabase.js';
+import { formatKioskDisplayName, sha256Hex } from './_lib/crypto.js';
+import { checkRateLimit } from './_lib/rateLimit.js';
 import {
   calculateMonthlyAttendance,
   formatIstanbulTime,
   toIstanbulParts,
-} from '../../src/features/staff/attendanceCalc';
-import type { AttendanceLogRecord } from '../../src/features/staff/types';
+} from '../../src/features/staff/attendanceCalc.js';
+import type { AttendanceLogRecord } from '../../src/features/staff/types.js';
 
 function haversineMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371000;

@@ -6,20 +6,20 @@ import {
   getQueryParam,
   readJsonBody,
   sendJson,
-} from './_lib/http';
+} from './_lib/http.js';
 import {
   clearCookie,
   ensureCsrfCookie,
   KIOSK_SESSION_COOKIE,
   setSignedHttpOnlyCookie,
   verifyCsrf,
-} from './_lib/cookies';
-import { generateSecureToken, sha256Hex, verifyPassword } from './_lib/crypto';
-import { getAuthenticatedKiosk, getStaffSettingsMap } from './_lib/authHelpers';
-import { getStaffSupabase } from './_lib/supabase';
-import { checkRateLimit } from './_lib/rateLimit';
-import { writeAuditLog } from './_lib/audit';
-import { formatIstanbulTime } from '../../src/features/staff/attendanceCalc';
+} from './_lib/cookies.js';
+import { generateSecureToken, sha256Hex, verifyPassword } from './_lib/crypto.js';
+import { getAuthenticatedKiosk, getStaffSettingsMap } from './_lib/authHelpers.js';
+import { getStaffSupabase } from './_lib/supabase.js';
+import { checkRateLimit } from './_lib/rateLimit.js';
+import { writeAuditLog } from './_lib/audit.js';
+import { formatIstanbulTime } from '../../src/features/staff/attendanceCalc.js';
 
 const KIOSK_SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 180; // 180 gün (admin panelden anında iptal edilebilir)
 

@@ -21,7 +21,8 @@ function loadTsModule(relPath) {
   const mod = { exports: {} };
   const customRequire = (spec) => {
     if (spec.startsWith('./') || spec.startsWith('../')) {
-      const resolved = path.resolve(path.dirname(fullPath), spec);
+      const normalized = spec.replace(/\.js$/, '');
+      const resolved = path.resolve(path.dirname(fullPath), normalized);
       const tsFile = resolved.endsWith('.ts') ? resolved : `${resolved}.ts`;
       if (fs.existsSync(tsFile)) {
         return loadTsModule(path.relative(ROOT, tsFile));

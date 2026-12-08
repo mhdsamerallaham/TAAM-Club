@@ -7,8 +7,8 @@ import {
   getUserAgent,
   readJsonBody,
   sendJson,
-} from './_lib/http';
-import { getStaffSupabase } from './_lib/supabase';
+} from './_lib/http.js';
+import { getStaffSupabase } from './_lib/supabase.js';
 import {
   generateSecureToken,
   hashPassword,
@@ -16,18 +16,18 @@ import {
   normalizeTrPhone,
   sha256Hex,
   verifyPassword,
-} from './_lib/crypto';
+} from './_lib/crypto.js';
 import {
   clearCookie,
   ensureCsrfCookie,
   setSignedHttpOnlyCookie,
   STAFF_SESSION_COOKIE,
   verifyCsrf,
-} from './_lib/cookies';
-import { checkRateLimit } from './_lib/rateLimit';
-import { getAuthenticatedEmployee, getLatestConsentDocuments } from './_lib/authHelpers';
-import { requestPasswordResetOtp, verifyOtpAndResetPassword } from './_lib/passwordResetService';
-import { writeAuditLog } from './_lib/audit';
+} from './_lib/cookies.js';
+import { checkRateLimit } from './_lib/rateLimit.js';
+import { getAuthenticatedEmployee, getLatestConsentDocuments } from './_lib/authHelpers.js';
+import { requestPasswordResetOtp, verifyOtpAndResetPassword } from './_lib/passwordResetService.js';
+import { writeAuditLog } from './_lib/audit.js';
 
 const SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 14; // 14 gün
 const MAX_LOGIN_ATTEMPTS = 5;

@@ -4,18 +4,18 @@ import {
   getQueryParam,
   sendBinary,
   sendJson,
-} from '../_lib/http';
-import { verifyAdminRequest } from '../_lib/adminAuth';
-import { getStaffSupabase } from '../_lib/supabase';
-import { getStaffSettingsMap } from '../_lib/authHelpers';
-import { writeAuditLog } from '../_lib/audit';
-import { buildXlsxWorkbook, type CellValue } from '../_lib/xlsxBuilder';
+} from '../_lib/http.js';
+import { verifyAdminRequest } from '../_lib/adminAuth.js';
+import { getStaffSupabase } from '../_lib/supabase.js';
+import { getStaffSettingsMap } from '../_lib/authHelpers.js';
+import { writeAuditLog } from '../_lib/audit.js';
+import { buildXlsxWorkbook, type CellValue } from '../_lib/xlsxBuilder.js';
 import {
   calculateMonthlyAttendance,
   minutesToDecimalHours,
   toIstanbulParts,
-} from '../../../src/features/staff/attendanceCalc';
-import type { AttendanceLogRecord, StaffShift } from '../../../src/features/staff/types';
+} from '../../../src/features/staff/attendanceCalc.js';
+import type { AttendanceLogRecord, StaffShift } from '../../../src/features/staff/types.js';
 
 export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
   if ((req.method || 'GET').toUpperCase() !== 'GET') {

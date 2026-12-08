@@ -5,14 +5,14 @@ import {
   getQueryParam,
   readJsonBody,
   sendJson,
-} from './_lib/http';
-import { verifyAdminRequest } from './_lib/adminAuth';
-import { getStaffSupabase } from './_lib/supabase';
-import { generateTemporaryPassword, hashPassword } from './_lib/crypto';
-import { writeAuditLog } from './_lib/audit';
-import { getLatestConsentDocuments, getStaffSettingsMap } from './_lib/authHelpers';
-import { calculateMonthlyAttendance, toIstanbulParts } from '../../src/features/staff/attendanceCalc';
-import type { AttendanceLogRecord, StaffShift } from '../../src/features/staff/types';
+} from './_lib/http.js';
+import { verifyAdminRequest } from './_lib/adminAuth.js';
+import { getStaffSupabase } from './_lib/supabase.js';
+import { generateTemporaryPassword, hashPassword } from './_lib/crypto.js';
+import { writeAuditLog } from './_lib/audit.js';
+import { getLatestConsentDocuments, getStaffSettingsMap } from './_lib/authHelpers.js';
+import { calculateMonthlyAttendance, toIstanbulParts } from '../../src/features/staff/attendanceCalc.js';
+import type { AttendanceLogRecord, StaffShift } from '../../src/features/staff/types.js';
 
 export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
   const admin = await verifyAdminRequest(req);

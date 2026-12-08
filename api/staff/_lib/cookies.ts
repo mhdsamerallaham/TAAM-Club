@@ -1,5 +1,5 @@
-import type { ApiReq, ApiRes } from './http';
-import { signHmac, verifyHmac, generateSecureToken } from './crypto';
+import type { ApiReq, ApiRes } from './http.js';
+import { signHmac, verifyHmac, generateSecureToken } from './crypto.js';
 
 export const STAFF_SESSION_COOKIE = 'taam_staff_sid';
 export const KIOSK_SESSION_COOKIE = 'taam_kiosk_sid';

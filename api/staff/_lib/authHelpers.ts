@@ -1,8 +1,8 @@
-import type { ApiReq } from './http';
-import { readSignedCookie, STAFF_SESSION_COOKIE, KIOSK_SESSION_COOKIE } from './cookies';
-import { sha256Hex } from './crypto';
-import { getStaffSupabase } from './supabase';
-import type { ConsentDocument, StaffEmployeePublic } from '../../../src/features/staff/types';
+import type { ApiReq } from './http.js';
+import { readSignedCookie, STAFF_SESSION_COOKIE, KIOSK_SESSION_COOKIE } from './cookies.js';
+import { sha256Hex } from './crypto.js';
+import { getStaffSupabase } from './supabase.js';
+import type { ConsentDocument, StaffEmployeePublic } from '../../../src/features/staff/types.js';
 
 export interface AuthenticatedEmployee {
   sessionId: string;

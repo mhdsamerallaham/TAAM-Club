@@ -4,7 +4,7 @@ import type {
   MonthlyAttendanceSummary,
   StaffShift,
   WeeklyAttendanceSummary,
-} from './types';
+} from './types.js';
 
 export const ISTANBUL_TZ = 'Europe/Istanbul';
 
