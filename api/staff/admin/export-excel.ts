@@ -9,6 +9,7 @@ import { verifyAdminRequest } from '../_lib/adminAuth.js';
 import { getStaffSupabase } from '../_lib/supabase.js';
 import { getStaffSettingsMap } from '../_lib/authHelpers.js';
 import { writeAuditLog } from '../_lib/audit.js';
+import { autoCloseStaleClockIns } from '../_lib/autoCheckout.js';
 import { buildXlsxWorkbook, type CellValue } from '../_lib/xlsxBuilder.js';
 import {
   addDays,
@@ -155,6 +156,8 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       );
       return;
     }
+
+    await autoCloseStaleClockIns().catch(() => null);
 
     const nowParts = toIstanbulParts(new Date());
     const defaultMonth = nowParts.dateStr.slice(0, 7);

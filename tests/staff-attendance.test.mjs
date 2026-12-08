@@ -237,3 +237,43 @@ test('Haftalık Şift (dailyShiftByDate): gün bazlı Sabah/Akşam vardiyasına 
   assert.equal(byDate['2026-12-08'].lateMinutes, 0);
   assert.equal(byDate['2026-12-09'].lateMinutes, 25);
 });
+
+test('Otomatik Çıkış (8s mesai + 5s bekleme = 13s): resmi çıkış saatinden mesaisiz kapatır', () => {
+  const inMorning = '2026-12-08T07:05:00.000Z'; // 10:05 Istanbul
+  const inMs = new Date(inMorning).getTime();
+
+  // 12 saat 59 dakika sonra henüz otomatik çıkış tetiklenmemeli (8s + 5s = 13s)
+  assert.equal(calc.shouldAutoCheckout(inMorning, inMs + (12 * 60 + 59) * 60 * 1000), false);
+  // 13 saat 0 dakika sonra otomatik çıkış tetiklenmeli
+  assert.equal(calc.shouldAutoCheckout(inMorning, inMs + 13 * 60 * 60 * 1000), true);
+
+  // Sabah vardiyası (10:00–18:00) -> resmi çıkış 18:00 Istanbul (15:00 UTC)
+  const outMorning = calc.computeOfficialShiftEndUtc(inMorning, {
+    start_time: '10:00:00',
+    end_time: '18:00:00',
+  });
+  assert.equal(outMorning, '2026-12-08T15:00:00.000Z');
+
+  // Akşam vardiyası (14:00–22:00) -> resmi çıkış 22:00 Istanbul (19:00 UTC)
+  const inEvening = '2026-12-08T11:00:00.000Z'; // 14:00 Istanbul
+  const outEvening = calc.computeOfficialShiftEndUtc(inEvening, {
+    start_time: '14:00:00',
+    end_time: '22:00:00',
+  });
+  assert.equal(outEvening, '2026-12-08T19:00:00.000Z');
+
+  // Gece vardiyası (18:00–02:00) -> ertesi gün 02:00 Istanbul (23:00 UTC)
+  const inNight = '2026-12-08T15:00:00.000Z'; // 18:00 Istanbul
+  const outNight = calc.computeOfficialShiftEndUtc(inNight, {
+    start_time: '18:00:00',
+    end_time: '02:00:00',
+  });
+  assert.equal(outNight, '2026-12-08T23:00:00.000Z');
+
+  // Esnek/saatsiz vardiya -> giriş + 8 saat (mesaisiz normal süre)
+  const outFlex = calc.computeOfficialShiftEndUtc(inMorning, {
+    start_time: null,
+    end_time: null,
+  });
+  assert.equal(outFlex, '2026-12-08T15:05:00.000Z');
+});

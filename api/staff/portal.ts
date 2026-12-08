@@ -12,12 +12,18 @@ import { getAuthenticatedEmployee, getLatestConsentDocuments, getStaffSettingsMa
 import { getStaffSupabase } from './_lib/supabase.js';
 import { formatKioskDisplayName, sha256Hex } from './_lib/crypto.js';
 import { checkRateLimit } from './_lib/rateLimit.js';
+import { autoCloseStaleClockIns } from './_lib/autoCheckout.js';
 import {
+  addDays,
+  AUTO_CHECKOUT_GRACE_HOURS,
+  AUTO_CHECKOUT_SHIFT_HOURS,
   calculateMonthlyAttendance,
+  computeOfficialShiftEndUtc,
   formatIstanbulTime,
+  getMondayOfWeek,
   toIstanbulParts,
 } from '../../src/features/staff/attendanceCalc.js';
-import type { AttendanceLogRecord } from '../../src/features/staff/types.js';
+import type { AttendanceLogRecord, StaffShift } from '../../src/features/staff/types.js';
 
 function haversineMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371000;
@@ -77,8 +83,17 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
 
     // ── GET ?action=summary&month=YYYY-MM ────────────────────────────────────
     if (method === 'GET' && action === 'summary') {
-      const nowParts = toIstanbulParts(new Date());
-      const defaultMonth = nowParts.dateStr.slice(0, 7);
+      // 8s mesai + 5s bekleme sonrası açık kalan giriş varsa resmi çıkış saatinden kapat
+      await autoCloseStaleClockIns(auth.employee.id).catch(() => null);
+
+      const now = new Date();
+      const nowParts = toIstanbulParts(now);
+      const todayIstanbul = nowParts.dateStr;
+      const thisWeekMonday = getMondayOfWeek(todayIstanbul);
+      const nextWeekMonday = addDays(thisWeekMonday, 7);
+      const nextWeekSunday = addDays(thisWeekMonday, 13);
+
+      const defaultMonth = todayIstanbul.slice(0, 7);
       const rawMonth = getQueryParam(req, 'month') || defaultMonth;
       const month = /^\d{4}-\d{2}$/.test(rawMonth) ? rawMonth : defaultMonth;
 
@@ -86,6 +101,8 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       const [y, m] = month.split('-').map(Number);
       const rangeStart = new Date(Date.UTC(y, m - 1, 1 - 8)).toISOString();
       const rangeEnd = new Date(Date.UTC(y, m, 3)).toISOString();
+      const schedStart = rangeStart.slice(0, 10) < thisWeekMonday ? rangeStart.slice(0, 10) : thisWeekMonday;
+      const schedEnd = rangeEnd.slice(0, 10) > nextWeekSunday ? rangeEnd.slice(0, 10) : nextWeekSunday;
 
       const [{ data: logs }, { data: schedules }, { data: allShifts }, { data: latestLog }] =
         await Promise.all([
@@ -100,8 +117,8 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
             .from('staff_weekly_schedules')
             .select('work_date, shift_id, is_off_day')
             .eq('employee_id', auth.employee.id)
-            .gte('work_date', rangeStart.slice(0, 10))
-            .lte('work_date', rangeEnd.slice(0, 10)),
+            .gte('work_date', schedStart)
+            .lte('work_date', schedEnd),
           db.from('staff_shifts').select('*'),
           db
             .from('staff_attendance_logs')
@@ -112,19 +129,21 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
             .maybeSingle(),
         ]);
 
-      const shiftMap = new Map(
-        ((allShifts ?? []) as { id: string }[]).map((s) => [s.id, s]),
+      const shiftMap = new Map<string, StaffShift>(
+        ((allShifts ?? []) as StaffShift[]).map((s) => [s.id, s]),
       );
-      const dailyShiftByDate: Record<string, typeof auth.employee.shift> = {};
+      const scheduleByDate = new Map<string, { shift_id: string | null; is_off_day: boolean }>();
+      const dailyShiftByDate: Record<string, StaffShift | null> = {};
       for (const sc of (schedules ?? []) as {
         work_date: string;
         shift_id: string | null;
         is_off_day: boolean;
       }[]) {
+        scheduleByDate.set(sc.work_date, { shift_id: sc.shift_id, is_off_day: sc.is_off_day });
         dailyShiftByDate[sc.work_date] = sc.is_off_day
           ? null
           : sc.shift_id
-            ? ((shiftMap.get(sc.shift_id) as typeof auth.employee.shift) ?? null)
+            ? shiftMap.get(sc.shift_id) ?? null
             : null;
       }
 
@@ -138,13 +157,110 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         defaultWeeklyTargetHours,
       });
 
+      const DAY_SHORT = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+      const buildWeekSchedule = (weekMon: string) => {
+        let hasSavedSchedule = false;
+        const days = Array.from({ length: 7 }, (_, i) => {
+          const date = addDays(weekMon, i);
+          const sc = scheduleByDate.get(date);
+          if (sc) hasSavedSchedule = true;
+          let isOffDay = false;
+          let shiftObj: StaffShift | null = null;
+          if (sc) {
+            isOffDay = sc.is_off_day;
+            shiftObj = sc.is_off_day ? null : sc.shift_id ? shiftMap.get(sc.shift_id) ?? null : null;
+          } else {
+            const dow = new Date(`${date}T12:00:00Z`).getUTCDay();
+            const defOff = auth.employee.shift?.weekly_off_day ?? -1;
+            isOffDay = defOff === dow;
+            shiftObj = isOffDay ? null : auth.employee.shift ?? null;
+          }
+          return {
+            date,
+            dayLabel: DAY_SHORT[i],
+            isToday: date === todayIstanbul,
+            isOffDay,
+            shiftName: isOffDay ? 'İZİNLİ' : shiftObj?.name ?? 'Esnek',
+            startTime: isOffDay ? null : shiftObj?.start_time?.slice(0, 5) ?? null,
+            endTime: isOffDay ? null : shiftObj?.end_time?.slice(0, 5) ?? null,
+          };
+        });
+        return {
+          weekStart: weekMon,
+          weekEnd: addDays(weekMon, 6),
+          hasSavedSchedule,
+          days,
+        };
+      };
+
+      const isClockedIn = latestLog?.type === 'in';
+      const activeClockInIso = isClockedIn ? latestLog.at_utc : null;
+      const todaySched = scheduleByDate.get(todayIstanbul);
+      const todayIsOffDay = todaySched
+        ? todaySched.is_off_day
+        : (auth.employee.shift?.weekly_off_day ?? -1) === new Date(`${todayIstanbul}T12:00:00Z`).getUTCDay();
+      const todayShift: StaffShift | null = todaySched
+        ? todaySched.is_off_day
+          ? null
+          : todaySched.shift_id
+            ? shiftMap.get(todaySched.shift_id) ?? null
+            : null
+        : todayIsOffDay
+          ? null
+          : auth.employee.shift ?? null;
+
+      // Aktif giriş varsa resmi çıkış saatini hesapla (geri sayım ve otomatik çıkış önizlemesi için)
+      const activeShift = activeClockInIso
+        ? (() => {
+            const inDate = toIstanbulParts(activeClockInIso).dateStr;
+            const inSc = scheduleByDate.get(inDate);
+            if (inSc) {
+              return inSc.is_off_day ? null : inSc.shift_id ? shiftMap.get(inSc.shift_id) ?? null : null;
+            }
+            return auth.employee.shift ?? null;
+          })()
+        : todayShift;
+
+      const officialEndUtc = activeClockInIso
+        ? computeOfficialShiftEndUtc(activeClockInIso, activeShift)
+        : todayShift?.end_time
+          ? new Date(
+              `${
+                todayShift.start_time && todayShift.end_time < todayShift.start_time
+                  ? addDays(todayIstanbul, 1)
+                  : todayIstanbul
+              }T${todayShift.end_time.slice(0, 5)}:00+03:00`,
+            ).toISOString()
+          : null;
+
+      const todayRow = summary.dailyRows.find((r) => r.dateIstanbul === todayIstanbul) ?? null;
+
       sendJson(res, 200, {
         month,
         summary,
-        isClockedIn: latestLog?.type === 'in',
+        isClockedIn,
+        activeClockInIso,
         lastActionAt: latestLog?.at_utc ?? null,
         lastActionTime: latestLog?.at_utc ? formatIstanbulTime(latestLog.at_utc) : null,
         geofenceEnabled: settings.geofence_enabled === 'true',
+        today: {
+          dateIstanbul: todayIstanbul,
+          isOffDay: todayIsOffDay,
+          shiftName: todayIsOffDay ? 'İZİNLİ' : todayShift?.name ?? 'Esnek',
+          startTime: todayShift?.start_time?.slice(0, 5) ?? null,
+          endTime: todayShift?.end_time?.slice(0, 5) ?? null,
+          workedMinutes: todayRow?.workedMinutes ?? 0,
+          firstInTime: todayRow?.firstInTime ?? (isClockedIn && activeClockInIso ? formatIstanbulTime(activeClockInIso) : null),
+          lastOutTime: todayRow?.lastOutTime ?? null,
+          lateMinutes: todayRow?.lateMinutes ?? 0,
+          officialEndUtc,
+        },
+        weeklySchedule: buildWeekSchedule(thisWeekMonday),
+        nextWeekSchedule: buildWeekSchedule(nextWeekMonday),
+        autoCheckoutPolicy: {
+          shiftHours: AUTO_CHECKOUT_SHIFT_HOURS,
+          graceHours: AUTO_CHECKOUT_GRACE_HOURS,
+        },
       });
       return;
     }
@@ -221,6 +337,9 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         sendJson(res, 400, { error: ERROR_MESSAGES.TOKEN_INVALID });
         return;
       }
+
+      // Önceki günden unutulmuş 13+ saatlik açık giriş varsa QR okutmadan önce otomatik kapat
+      await autoCloseStaleClockIns(auth.employee.id).catch(() => null);
 
       const expectedAction = body.expectedAction === 'in' || body.expectedAction === 'out' ? body.expectedAction : undefined;
       if (expectedAction && qrParsed.actionType && expectedAction !== qrParsed.actionType) {

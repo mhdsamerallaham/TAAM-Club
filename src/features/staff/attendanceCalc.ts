@@ -366,3 +366,54 @@ export function calculateMonthlyAttendance(
     currentWeek,
   };
 }
+
+/** 8 saat normal mesai + 5 saat bekleme süresi = 13 saat */
+export const AUTO_CHECKOUT_SHIFT_HOURS = 8;
+export const AUTO_CHECKOUT_GRACE_HOURS = 5;
+export const AUTO_CHECKOUT_TOTAL_MS =
+  (AUTO_CHECKOUT_SHIFT_HOURS + AUTO_CHECKOUT_GRACE_HOURS) * 60 * 60 * 1000;
+
+/**
+ * Giriş yapan personelin 8 saat mesai + 5 saat bekleme (toplam 13 saat) geçmesine rağmen
+ * çıkış yapmaması durumunda otomatik çıkış yapılıp yapılmayacağını döndürür.
+ */
+export function shouldAutoCheckout(inUtcIso: string, nowMs = Date.now()): boolean {
+  const inMs = new Date(inUtcIso).getTime();
+  if (!Number.isFinite(inMs)) return false;
+  return nowMs - inMs >= AUTO_CHECKOUT_TOTAL_MS;
+}
+
+/**
+ * Resmi vardiya bitiş saatini (mesaisiz) ISO UTC string olarak hesaplar.
+ * - Planlı/varsayılan vardiyada `end_time` varsa o günkü resmi çıkış saatini döndürür
+ *   (gece vardiyasında `end_time < start_time` ise ertesi güne sarar).
+ * - Esnek/saatsiz vardiyada veya giriş saati zaten resmi çıkış saatini geçmişse
+ *   `giriş + 8 saat` (normal mesai, fazla mesaisiz) döndürür.
+ */
+export function computeOfficialShiftEndUtc(
+  inUtcIso: string,
+  shift: Pick<StaffShift, 'start_time' | 'end_time'> | null | undefined,
+): string {
+  const inMs = new Date(inUtcIso).getTime();
+  const fallbackIso = new Date(inMs + AUTO_CHECKOUT_SHIFT_HOURS * 60 * 60 * 1000).toISOString();
+
+  if (!shift?.end_time) return fallbackIso;
+
+  const endMin = parseShiftTimeToMinutes(shift.end_time);
+  if (endMin === null) return fallbackIso;
+
+  const startMin = parseShiftTimeToMinutes(shift.start_time);
+  const isOvernightShift = startMin !== null && endMin < startMin;
+
+  const inParts = toIstanbulParts(inUtcIso);
+  const outDate = isOvernightShift ? addDays(inParts.dateStr, 1) : inParts.dateStr;
+  const endHHMM = shift.end_time.slice(0, 5);
+  const officialDate = new Date(`${outDate}T${endHHMM}:00+03:00`);
+  const officialMs = officialDate.getTime();
+
+  if (!Number.isFinite(officialMs) || officialMs <= inMs) {
+    return fallbackIso;
+  }
+
+  return officialDate.toISOString();
+}

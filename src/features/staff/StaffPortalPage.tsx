@@ -3,14 +3,17 @@ import { Helmet } from 'react-helmet-async';
 import {
   AlertTriangle,
   Calendar,
+  CalendarDays,
   CheckCircle2,
   Clock,
+  Info,
   KeyRound,
   LogIn,
   LogOut,
   Mail,
   QrCode,
   ShieldAlert,
+  Timer,
   Trash2,
   UserCheck,
 } from 'lucide-react';
@@ -32,12 +35,61 @@ interface MeResponse {
   pendingConsents?: ConsentDocument[];
 }
 
+interface PortalScheduleDay {
+  date: string;
+  dayLabel: string;
+  isToday: boolean;
+  isOffDay: boolean;
+  shiftName: string;
+  startTime: string | null;
+  endTime: string | null;
+}
+
+interface PortalWeekSchedule {
+  weekStart: string;
+  weekEnd: string;
+  hasSavedSchedule: boolean;
+  days: PortalScheduleDay[];
+}
+
 interface SummaryResponse {
   month: string;
   summary: MonthlyAttendanceSummary;
   isClockedIn: boolean;
+  activeClockInIso?: string | null;
   lastActionTime: string | null;
   geofenceEnabled: boolean;
+  today?: {
+    dateIstanbul: string;
+    isOffDay: boolean;
+    shiftName: string;
+    startTime: string | null;
+    endTime: string | null;
+    workedMinutes: number;
+    firstInTime: string | null;
+    lastOutTime: string | null;
+    lateMinutes: number;
+    officialEndUtc: string | null;
+  };
+  weeklySchedule?: PortalWeekSchedule;
+  nextWeekSchedule?: PortalWeekSchedule;
+  autoCheckoutPolicy?: {
+    shiftHours: number;
+    graceHours: number;
+  };
+}
+
+function formatCountdownMs(ms: number): string {
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function formatShortTrDate(dateStr: string): string {
+  const [, m, d] = dateStr.split('-');
+  return `${d}.${m}`;
 }
 
 export default function StaffPortalPage() {
@@ -69,6 +121,8 @@ export default function StaffPortalPage() {
   const defaultMonth = toIstanbulParts(new Date()).dateStr.slice(0, 7);
   const [selectedMonth, setSelectedMonth] = useState(defaultMonth);
   const [summaryData, setSummaryData] = useState<SummaryResponse | null>(null);
+  const [scheduleTab, setScheduleTab] = useState<'current' | 'next'>('current');
+  const [nowMs, setNowMs] = useState(() => Date.now());
   const [scannerAction, setScannerAction] = useState<'in' | 'out' | null>(null);
   const [scanResult, setScanResult] = useState<{
     ok: boolean;
@@ -149,6 +203,15 @@ export default function StaffPortalPage() {
       active = false;
     };
   }, [me, selectedMonth]);
+
+  // İçerideyken geri sayım ve canlı mesai süresini saniyelik güncelle
+  useEffect(() => {
+    if (!summaryData?.isClockedIn) return;
+    const id = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [summaryData?.isClockedIn]);
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -870,6 +933,32 @@ export default function StaffPortalPage() {
   const weekPct = currentWeek
     ? Math.min(100, Math.round((currentWeek.workedMinutes / Math.max(1, currentWeek.targetMinutes)) * 100))
     : 0;
+  const weekRemainingMin = currentWeek
+    ? Math.max(0, currentWeek.targetMinutes - currentWeek.workedMinutes)
+    : 0;
+
+  const todayInfo = summaryData?.today;
+  const activeInMs = summaryData?.isClockedIn && summaryData.activeClockInIso
+    ? new Date(summaryData.activeClockInIso).getTime()
+    : null;
+  const officialEndMs = todayInfo?.officialEndUtc
+    ? new Date(todayInfo.officialEndUtc).getTime()
+    : null;
+  const elapsedMs = activeInMs !== null ? Math.max(0, nowMs - activeInMs) : 0;
+  const remainingMs =
+    activeInMs !== null && officialEndMs !== null ? officialEndMs - nowMs : null;
+  const shiftTotalMs =
+    activeInMs !== null && officialEndMs !== null
+      ? Math.max(1, officialEndMs - activeInMs)
+      : 8 * 60 * 60 * 1000;
+  const todayProgressPct =
+    activeInMs !== null ? Math.min(100, Math.round((elapsedMs / shiftTotalMs) * 100)) : 0;
+  const autoCheckoutShiftH = summaryData?.autoCheckoutPolicy?.shiftHours ?? 8;
+  const autoCheckoutGraceH = summaryData?.autoCheckoutPolicy?.graceHours ?? 5;
+  const activeSchedule =
+    scheduleTab === 'next' && summaryData?.nextWeekSchedule
+      ? summaryData.nextWeekSchedule
+      : summaryData?.weeklySchedule;
 
   return (
     <div className="min-h-screen bg-taam-off-white pb-12">
@@ -962,35 +1051,243 @@ export default function StaffPortalPage() {
           </div>
         </section>
 
-        {/* Haftalık İlerleme & Özet */}
+        {/* Bugünün Mesai Bilgisi & Canlı Geri Sayım */}
+        {todayInfo && (
+          <section className="bg-white rounded-2xl border border-taam-tile p-5 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-taam-blue">
+                <Timer size={18} />
+                <h2 className="font-display text-lg text-taam-charcoal">Bugünün Mesaisi</h2>
+              </div>
+              <span
+                className={`px-2.5 py-1 rounded-full font-accent text-[11px] font-bold ${
+                  todayInfo.isOffDay
+                    ? 'bg-rose-100 text-rose-700'
+                    : 'bg-taam-blue/10 text-taam-blue'
+                }`}
+              >
+                {todayInfo.isOffDay
+                  ? 'İZİNLİ'
+                  : todayInfo.startTime && todayInfo.endTime
+                    ? `${todayInfo.shiftName} (${todayInfo.startTime}–${todayInfo.endTime})`
+                    : todayInfo.shiftName}
+              </span>
+            </div>
+
+            {summaryData?.isClockedIn && activeInMs !== null ? (
+              <div className="space-y-3">
+                <div className="rounded-xl bg-taam-off-white border border-taam-tile p-3.5 text-center space-y-1">
+                  {remainingMs !== null && remainingMs > 0 ? (
+                    <>
+                      <div className="font-accent text-[11px] uppercase tracking-wider text-taam-gray font-semibold">
+                        Mesai Bitimine Kalan Süre
+                      </div>
+                      <div className="font-mono font-bold text-3xl text-taam-blue tracking-wider">
+                        {formatCountdownMs(remainingMs)}
+                      </div>
+                      <div className="font-accent text-[11px] text-taam-gray">
+                        Giriş: <strong>{todayInfo.firstInTime ?? summaryData.lastActionTime}</strong>
+                        {todayInfo.endTime ? (
+                          <>
+                            {' '}· Resmi Çıkış: <strong>{todayInfo.endTime}</strong>
+                          </>
+                        ) : null}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="font-accent text-[11px] uppercase tracking-wider text-emerald-700 font-semibold">
+                        Resmi Mesai Süresi Tamamlandı
+                      </div>
+                      <div className="font-mono font-bold text-2xl text-emerald-700 tracking-wider">
+                        +{formatCountdownMs(Math.abs(remainingMs ?? 0))}
+                      </div>
+                      <div className="font-accent text-[11px] text-taam-gray">
+                        Çıkış yapmayı unutmayın · Şu an içeridesiniz
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <div className="w-full h-2.5 bg-taam-off-white rounded-full overflow-hidden border border-taam-tile">
+                  <div
+                    className={`h-full transition-all duration-500 ${
+                      remainingMs !== null && remainingMs <= 0 ? 'bg-emerald-600' : 'bg-taam-blue'
+                    }`}
+                    style={{ width: `${todayProgressPct}%` }}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-center font-accent text-xs">
+                  <div className="p-2.5 rounded-xl bg-taam-off-white">
+                    <div className="text-[11px] text-taam-gray">Şu An Çalışılan</div>
+                    <div className="font-mono font-bold text-taam-charcoal mt-0.5">
+                      {formatCountdownMs(elapsedMs)}
+                    </div>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-taam-off-white">
+                    <div className="text-[11px] text-taam-gray">Bugün Geç Kalma</div>
+                    <div
+                      className={`font-bold mt-0.5 ${
+                        todayInfo.lateMinutes > 0 ? 'text-amber-700' : 'text-emerald-700'
+                      }`}
+                    >
+                      {todayInfo.lateMinutes > 0 ? `${todayInfo.lateMinutes} dk` : 'Zamanında'}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] font-accent text-amber-900 leading-relaxed">
+                  <Info size={14} className="flex-shrink-0 mt-0.5 text-amber-700" />
+                  <span>
+                    Çıkış okutmazsanız sistem {autoCheckoutShiftH} saat mesai + {autoCheckoutGraceH} saat bekleme sonrası resmi çıkış saatinden (mesaisiz) otomatik çıkış yapar.
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-3 gap-2 text-center font-accent">
+                <div className="p-2.5 rounded-xl bg-taam-off-white">
+                  <div className="text-[11px] text-taam-gray">Giriş</div>
+                  <div className="font-bold text-xs text-taam-charcoal mt-0.5">
+                    {todayInfo.firstInTime ?? '—'}
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-taam-off-white">
+                  <div className="text-[11px] text-taam-gray">Çıkış</div>
+                  <div className="font-bold text-xs text-taam-charcoal mt-0.5">
+                    {todayInfo.lastOutTime ?? '—'}
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-taam-off-white">
+                  <div className="text-[11px] text-taam-gray">Bugün Çalışma</div>
+                  <div className="font-bold text-xs text-taam-blue mt-0.5">
+                    {todayInfo.workedMinutes > 0 ? formatMinutesAsHours(todayInfo.workedMinutes) : '0 sa'}
+                  </div>
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* Haftalık Şift Programım */}
+        {activeSchedule && (
+          <section className="bg-white rounded-2xl border border-taam-tile p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-taam-blue">
+                <CalendarDays size={18} />
+                <h2 className="font-display text-lg text-taam-charcoal">Haftalık Şiftim</h2>
+              </div>
+              <div className="inline-flex rounded-xl border border-taam-tile bg-taam-off-white p-0.5 font-accent text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setScheduleTab('current')}
+                  className={`px-2.5 py-1 rounded-lg font-semibold transition-colors ${
+                    scheduleTab === 'current'
+                      ? 'bg-taam-blue text-white'
+                      : 'text-taam-gray hover:text-taam-charcoal'
+                  }`}
+                >
+                  Bu Hafta
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setScheduleTab('next')}
+                  className={`px-2.5 py-1 rounded-lg font-semibold transition-colors ${
+                    scheduleTab === 'next'
+                      ? 'bg-taam-blue text-white'
+                      : 'text-taam-gray hover:text-taam-charcoal'
+                  }`}
+                >
+                  Gelecek Hafta
+                </button>
+              </div>
+            </div>
+
+            <div className="text-[11px] font-accent text-taam-gray flex items-center justify-between">
+              <span>
+                {formatShortTrDate(activeSchedule.weekStart)} – {formatShortTrDate(activeSchedule.weekEnd)}
+              </span>
+              {!activeSchedule.hasSavedSchedule && (
+                <span className="text-amber-700">Varsayılan vardiya planı</span>
+              )}
+            </div>
+
+            <div className="grid grid-cols-7 gap-1.5 text-center font-accent">
+              {activeSchedule.days.map((d) => {
+                const isMorning = !d.isOffDay && d.startTime && Number(d.startTime.slice(0, 2)) < 12;
+                const isEvening = !d.isOffDay && d.startTime && Number(d.startTime.slice(0, 2)) >= 12;
+                const tone = d.isOffDay
+                  ? 'bg-rose-50 border-rose-200 text-rose-700'
+                  : isMorning
+                    ? 'bg-amber-50 border-amber-200 text-amber-900'
+                    : isEvening
+                      ? 'bg-indigo-50 border-indigo-200 text-indigo-900'
+                      : 'bg-emerald-50 border-emerald-200 text-emerald-900';
+                return (
+                  <div
+                    key={d.date}
+                    className={`rounded-xl border p-1.5 flex flex-col items-center justify-between min-h-[76px] ${tone} ${
+                      d.isToday ? 'ring-2 ring-taam-blue ring-offset-1' : ''
+                    }`}
+                  >
+                    <div className="text-[10px] font-bold">{d.dayLabel}</div>
+                    <div className="text-[9px] opacity-75">{formatShortTrDate(d.date)}</div>
+                    <div className="text-[10px] font-bold leading-tight mt-1 truncate max-w-full">
+                      {d.isOffDay ? 'İZİN' : d.shiftName.split(' ')[0]}
+                    </div>
+                    <div className="text-[9px] opacity-80 leading-none">
+                      {d.startTime && d.endTime ? `${d.startTime.slice(0, 2)}-${d.endTime.slice(0, 2)}` : '—'}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Haftalık İlerleme & Fazla Mesai Özeti */}
         {currentWeek && (
           <section className="bg-white rounded-2xl border border-taam-tile p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-taam-blue">
                 <Clock size={18} />
-                <h2 className="font-display text-lg text-taam-charcoal">Bu Haftaki Mesai</h2>
+                <h2 className="font-display text-lg text-taam-charcoal">Bu Haftaki Mesai &amp; Fazla Mesai</h2>
               </div>
               <span className="font-accent text-xs text-taam-gray">
-                {currentWeek.weekStartDate} – {currentWeek.weekEndDate}
+                {formatShortTrDate(currentWeek.weekStartDate)} – {formatShortTrDate(currentWeek.weekEndDate)}
               </span>
             </div>
 
-            <div className="w-full h-3 bg-taam-off-white rounded-full overflow-hidden border border-taam-tile">
-              <div
-                className="h-full bg-taam-blue transition-all duration-500"
-                style={{ width: `${weekPct}%` }}
-              />
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-[11px] font-accent text-taam-gray">
+                <span>
+                  Haftalık Hedef: <strong>{formatMinutesAsHours(currentWeek.targetMinutes)}</strong>
+                </span>
+                <span>
+                  {weekRemainingMin > 0
+                    ? `Hedefe kalan: ${formatMinutesAsHours(weekRemainingMin)}`
+                    : 'Haftalık hedef tamamlandı!'}
+                </span>
+              </div>
+              <div className="w-full h-3 bg-taam-off-white rounded-full overflow-hidden border border-taam-tile">
+                <div
+                  className={`h-full transition-all duration-500 ${
+                    currentWeek.overtimeMinutes > 0 ? 'bg-emerald-600' : 'bg-taam-blue'
+                  }`}
+                  style={{ width: `${weekPct}%` }}
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center font-accent">
               <div className="p-2.5 rounded-xl bg-taam-off-white">
-                <div className="text-[11px] text-taam-gray">Toplam</div>
+                <div className="text-[11px] text-taam-gray">Toplam Çalışma</div>
                 <div className="font-bold text-xs text-taam-charcoal mt-0.5">
                   {formatMinutesAsHours(currentWeek.workedMinutes)}
                 </div>
               </div>
-              <div className="p-2.5 rounded-xl bg-taam-off-white">
-                <div className="text-[11px] text-taam-gray">Ekstra Mesai</div>
+              <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div className="text-[11px] text-emerald-800 font-semibold">Haftalık Fazla Mesai</div>
                 <div className="font-bold text-xs text-emerald-700 mt-0.5">
                   {formatMinutesAsHours(currentWeek.overtimeMinutes)}
                 </div>

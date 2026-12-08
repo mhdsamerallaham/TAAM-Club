@@ -10,6 +10,7 @@ import { verifyAdminRequest } from './_lib/adminAuth.js';
 import { getStaffSupabase } from './_lib/supabase.js';
 import { generateTemporaryPassword, hashPassword } from './_lib/crypto.js';
 import { writeAuditLog } from './_lib/audit.js';
+import { autoCloseStaleClockIns } from './_lib/autoCheckout.js';
 import { getLatestConsentDocuments, getStaffSettingsMap } from './_lib/authHelpers.js';
 import {
   addDays,
@@ -35,6 +36,9 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
   try {
     // ── GET ?action=overview&month=YYYY-MM ───────────────────────────────────
     if (method === 'GET' && action === 'overview') {
+      // 8 saat mesai + 5 saat bekleme sonrası açık kalan girişleri otomatik kapat
+      await autoCloseStaleClockIns().catch(() => null);
+
       const nowParts = toIstanbulParts(new Date());
       const defaultMonth = nowParts.dateStr.slice(0, 7);
       const rawMonth = getQueryParam(req, 'month') || defaultMonth;
