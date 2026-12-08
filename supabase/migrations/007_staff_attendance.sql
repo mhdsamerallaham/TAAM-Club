@@ -23,13 +23,15 @@ CREATE TABLE IF NOT EXISTS public.staff_positions (
 );
 
 -- ─── 2. VARDİYA TANIMLARI (staff_shifts) ─────────────────────────────────────
+-- NOT: start_time ve end_time opsiyoneldir (NULL bırakılabilir - esnek vardiya).
+--      Varsayılan haftalık hedef 48 saattir; yönetici panelinden değiştirilebilir.
 CREATE TABLE IF NOT EXISTS public.staff_shifts (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL UNIQUE,
-  start_time TIME NOT NULL DEFAULT '10:00',
-  end_time TIME NOT NULL DEFAULT '19:00',
+  start_time TIME,
+  end_time TIME,
   late_tolerance_min INTEGER NOT NULL DEFAULT 10 CHECK (late_tolerance_min >= 0 AND late_tolerance_min <= 120),
-  weekly_target_hours NUMERIC(5,2) NOT NULL DEFAULT 45.00 CHECK (weekly_target_hours > 0 AND weekly_target_hours <= 80),
+  weekly_target_hours NUMERIC(5,2) NOT NULL DEFAULT 48.00 CHECK (weekly_target_hours > 0 AND weekly_target_hours <= 80),
   weekly_off_day SMALLINT NOT NULL DEFAULT 0 CHECK (weekly_off_day >= 0 AND weekly_off_day <= 6), -- 0=Pazar, 1=Pzt..6=Cmt
   is_default BOOLEAN NOT NULL DEFAULT false,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -524,8 +526,9 @@ $$;
 -- ─── 17. BAŞLANGIÇ VARSAYILAN VERİLERİ (İdempotent) ──────────────────────────
 INSERT INTO public.staff_shifts (name, start_time, end_time, late_tolerance_min, weekly_target_hours, weekly_off_day, is_default)
 VALUES
-  ('Sabah Vardiyası (10:00-19:00)', '10:00', '19:00', 10, 45.00, 0, true),
-  ('Akşam Vardiyası (13:00-22:00)', '13:00', '22:00', 10, 45.00, 0, false)
+  ('Sabah Vardiyası (10:00-18:00)', '10:00', '18:00', 10, 48.00, 0, true),
+  ('Akşam Vardiyası (14:00-22:00)', '14:00', '22:00', 10, 48.00, 0, false),
+  ('Esnek Vardiya (Saatsiz)', NULL, NULL, 10, 48.00, 0, false)
 ON CONFLICT (name) DO NOTHING;
 
 INSERT INTO public.staff_positions (name, is_active)
@@ -539,7 +542,7 @@ ON CONFLICT (name) DO NOTHING;
 
 INSERT INTO public.staff_settings (key, value)
 VALUES
-  ('weekly_target_hours', '45'),
+  ('weekly_target_hours', '48'),
   ('kiosk_mask_surname', 'false'),
   ('geofence_enabled', 'false'),
   ('geofence_lat', '41.0663'),
