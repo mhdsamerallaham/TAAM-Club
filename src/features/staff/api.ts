@@ -62,30 +62,68 @@ async function getSupabaseAdminBearer(): Promise<string> {
   return token;
 }
 
+const ADMIN_CACHE_TTL_MS = 120_000;
+const adminResponseCache = new Map<string, { data: unknown; expiresAt: number }>();
+const adminInFlight = new Map<string, Promise<unknown>>();
+
+export function getCachedAdminStaff<T>(url: string): T | null {
+  const hit = adminResponseCache.get(url);
+  if (!hit || hit.expiresAt <= Date.now()) return null;
+  return hit.data as T;
+}
+
+export function invalidateAdminStaffCache(): void {
+  adminResponseCache.clear();
+}
+
 export async function adminStaffFetch<T = Record<string, unknown>>(
   url: string,
-  options: { method?: 'GET' | 'POST'; body?: unknown } = {},
+  options: { method?: 'GET' | 'POST'; body?: unknown; bypassCache?: boolean } = {},
 ): Promise<T> {
-  const token = await getSupabaseAdminBearer();
   const method = options.method || 'GET';
-  const headers: Record<string, string> = {
-    Authorization: `Bearer ${token}`,
-  };
-  if (method !== 'GET') {
-    headers['Content-Type'] = 'application/json';
+
+  if (method === 'GET' && !options.bypassCache) {
+    const pending = adminInFlight.get(url);
+    if (pending) return pending as Promise<T>;
   }
 
-  const res = await fetch(url, {
-    method,
-    headers,
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-  });
+  const run = (async (): Promise<T> => {
+    const token = await getSupabaseAdminBearer();
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${token}`,
+    };
+    if (method !== 'GET') {
+      headers['Content-Type'] = 'application/json';
+    }
 
-  const data = (await res.json().catch(() => ({}))) as T & { error?: string };
-  if (!res.ok) {
-    throw new Error(data.error || `Yönetici isteği başarısız (${res.status})`);
+    const res = await fetch(url, {
+      method,
+      headers,
+      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    });
+
+    const data = (await res.json().catch(() => ({}))) as T & { error?: string };
+    if (!res.ok) {
+      throw new Error(data.error || `Yönetici isteği başarısız (${res.status})`);
+    }
+
+    if (method === 'GET') {
+      adminResponseCache.set(url, { data, expiresAt: Date.now() + ADMIN_CACHE_TTL_MS });
+    } else {
+      adminResponseCache.clear();
+    }
+
+    return data;
+  })();
+
+  if (method === 'GET') {
+    adminInFlight.set(url, run);
+    run.finally(() => {
+      adminInFlight.delete(url);
+    });
   }
-  return data;
+
+  return run;
 }
 
 export async function downloadAdminExcel(month: string): Promise<void> {

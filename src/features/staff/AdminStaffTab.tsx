@@ -15,7 +15,7 @@ import {
   Clock,
   FileText,
 } from 'lucide-react';
-import { adminStaffFetch, downloadAdminExcel } from './api';
+import { adminStaffFetch, downloadAdminExcel, getCachedAdminStaff } from './api';
 import { formatMinutesAsHours, toIstanbulParts } from './attendanceCalc';
 import AdminShiftScheduler from './AdminShiftScheduler';
 import type {
@@ -66,10 +66,12 @@ type SubTab = 'employees' | 'schedule' | 'analytics' | 'shifts' | 'settings';
 
 export default function AdminStaffTab() {
   const defaultMonth = toIstanbulParts(new Date()).dateStr.slice(0, 7);
+  const initialOverviewUrl = `/api/staff/admin?action=overview&month=${encodeURIComponent(defaultMonth)}`;
+  const cachedInitial = getCachedAdminStaff<AdminOverviewResponse>(initialOverviewUrl);
   const [subTab, setSubTab] = useState<SubTab>('employees');
   const [month, setMonth] = useState(defaultMonth);
-  const [data, setData] = useState<AdminOverviewResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<AdminOverviewResponse | null>(cachedInitial);
+  const [loading, setLoading] = useState(!cachedInitial);
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
 
@@ -428,7 +430,19 @@ export default function AdminStaffTab() {
       )}
 
       {loading && !data ? (
-        <div className="py-12 text-center font-accent text-sm text-taam-gray">Yükleniyor...</div>
+        <div className="space-y-4 animate-pulse" aria-label="Personel verileri yükleniyor">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="bg-white rounded-2xl border border-taam-tile p-4 h-20" />
+            ))}
+          </div>
+          <div className="bg-white rounded-2xl border border-taam-tile p-4 space-y-3">
+            <div className="h-4 bg-taam-tile/60 rounded w-1/3" />
+            <div className="h-10 bg-taam-tile/40 rounded" />
+            <div className="h-10 bg-taam-tile/40 rounded" />
+            <div className="h-10 bg-taam-tile/40 rounded" />
+          </div>
+        </div>
       ) : !data ? null : (
         <>
           {/* ─── 1. PERSONEL LİSTESİ ─── */}

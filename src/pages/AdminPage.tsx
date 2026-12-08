@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase/client';
@@ -14,8 +14,45 @@ import {
   LayoutDashboard, UtensilsCrossed, Tag, Settings, LogOut,
   Plus, Pencil, Trash2, Save, X, Check, AlertTriangle, Upload, ImagePlus, CalendarCheck, Users
 } from 'lucide-react';
-import AdminReservationsTab from '@/features/reservation/AdminReservationsTab';
-import AdminStaffTab from '@/features/staff/AdminStaffTab';
+
+const loadReservationsTab = () => import('@/features/reservation/AdminReservationsTab');
+const loadStaffTab = () => import('@/features/staff/AdminStaffTab');
+
+const AdminReservationsTab = lazy(loadReservationsTab);
+const AdminStaffTab = lazy(loadStaffTab);
+
+function prefetchAdminTab(tabId: AdminTab) {
+  if (tabId === 'reservations') void loadReservationsTab();
+  else if (tabId === 'staff') void loadStaffTab();
+  else if (tabId === 'products') {
+    void getAllProducts();
+    void getAllCategories();
+  } else if (tabId === 'categories') {
+    void getAllCategories();
+  } else if (tabId === 'instagram') {
+    void getAllInstagramPosts();
+  } else if (tabId === 'settings') {
+    void getSiteSettings();
+  }
+}
+
+function AdminTabSkeleton() {
+  return (
+    <div className="space-y-4 animate-pulse" aria-label="Sekme yükleniyor">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="bg-white rounded-2xl border border-taam-tile p-4 h-20" />
+        ))}
+      </div>
+      <div className="bg-white rounded-2xl border border-taam-tile p-5 space-y-3">
+        <div className="h-4 bg-taam-tile/60 rounded w-1/3" />
+        <div className="h-10 bg-taam-tile/40 rounded" />
+        <div className="h-10 bg-taam-tile/40 rounded" />
+        <div className="h-10 bg-taam-tile/40 rounded" />
+      </div>
+    </div>
+  );
+}
 
 // ─── Types & Auth Constants ────────────────────────────────────
 type AdminTab = 'reservations' | 'staff' | 'products' | 'categories' | 'instagram' | 'settings';
@@ -977,6 +1014,8 @@ export default function AdminPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
+                onMouseEnter={() => prefetchAdminTab(tab.id)}
+                onFocus={() => prefetchAdminTab(tab.id)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-lg font-accent text-xs whitespace-nowrap transition-all ${
                   activeTab === tab.id
                     ? 'bg-taam-blue text-white font-semibold'
@@ -1022,6 +1061,8 @@ export default function AdminPage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
+                onMouseEnter={() => prefetchAdminTab(tab.id)}
+                onFocus={() => prefetchAdminTab(tab.id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg mb-1 font-accent text-sm transition-all text-left ${
                   activeTab === tab.id
                     ? 'bg-taam-blue text-white'
@@ -1066,14 +1107,16 @@ export default function AdminPage() {
           </div>
 
           {/* Tab content */}
-          {activeTab === 'reservations' && (
-            <AdminReservationsTab onUnreadCountChange={setUnreadReservations} />
-          )}
-          {activeTab === 'staff' && <AdminStaffTab />}
-          {activeTab === 'products' && <ProductsManager />}
-          {activeTab === 'categories' && <CategoriesManager />}
-          {activeTab === 'instagram' && <InstagramManager />}
-          {activeTab === 'settings' && <SettingsManager />}
+          <Suspense fallback={<AdminTabSkeleton />}>
+            {activeTab === 'reservations' && (
+              <AdminReservationsTab onUnreadCountChange={setUnreadReservations} />
+            )}
+            {activeTab === 'staff' && <AdminStaffTab />}
+            {activeTab === 'products' && <ProductsManager />}
+            {activeTab === 'categories' && <CategoriesManager />}
+            {activeTab === 'instagram' && <InstagramManager />}
+            {activeTab === 'settings' && <SettingsManager />}
+          </Suspense>
         </main>
       </div>
     </>

@@ -8,7 +8,7 @@ import {
   History,
   Save,
 } from 'lucide-react';
-import { adminStaffFetch, downloadWeeklyScheduleExcel } from './api';
+import { adminStaffFetch, downloadWeeklyScheduleExcel, getCachedAdminStaff } from './api';
 import { addDays, getMondayOfWeek, toIstanbulParts } from './attendanceCalc';
 import type { StaffEmployeePublic, StaffShift } from './types';
 
@@ -148,9 +148,20 @@ export default function AdminShiftScheduler({
 
   useEffect(() => {
     let active = true;
-    adminStaffFetch<WeeklyScheduleResponse>(
-      `/api/staff/admin?action=weekly-schedule&weekStart=${encodeURIComponent(weekStart)}`,
-    )
+    const url = `/api/staff/admin?action=weekly-schedule&weekStart=${encodeURIComponent(weekStart)}`;
+    const cached = getCachedAdminStaff<WeeklyScheduleResponse>(url);
+    if (cached) {
+      Promise.resolve().then(() => {
+        if (!active) return;
+        setError('');
+        setSavedWeeks(cached.savedWeeks);
+        setIsWeekSavedInDb(cached.entries.length > 0);
+        setGrid(buildInitialGrid(activeEmployees, cached.days, cached.entries, defaultShiftId));
+        setDirty(false);
+        setLoadedWeek(weekStart);
+      });
+    }
+    adminStaffFetch<WeeklyScheduleResponse>(url)
       .then((res) => {
         if (!active) return;
         setError('');
@@ -446,8 +457,11 @@ export default function AdminShiftScheduler({
       {/* 7 Günlük Şift Matrisi */}
       <div className="bg-white rounded-2xl border border-taam-tile overflow-x-auto">
         {loading ? (
-          <div className="p-8 text-center font-accent text-xs text-taam-gray">
-            Haftalık şift planı yükleniyor...
+          <div className="p-5 space-y-3 animate-pulse" aria-label="Haftalık şift planı yükleniyor">
+            <div className="h-8 bg-taam-tile/50 rounded-lg w-full" />
+            <div className="h-12 bg-taam-tile/40 rounded-lg w-full" />
+            <div className="h-12 bg-taam-tile/40 rounded-lg w-full" />
+            <div className="h-12 bg-taam-tile/40 rounded-lg w-full" />
           </div>
         ) : activeEmployees.length === 0 ? (
           <div className="p-8 text-center font-accent text-xs text-taam-gray">

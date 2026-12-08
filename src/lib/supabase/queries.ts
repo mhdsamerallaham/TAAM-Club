@@ -9,6 +9,44 @@ const STORAGE_KEYS = {
   settings: 'taam_local_settings_v4',
 };
 
+// ─── Lightweight In-Memory Cache + In-Flight Deduplication ──────
+const QUERY_CACHE_TTL_MS = 60_000;
+const queryCache = new Map<string, { data: unknown; expiresAt: number }>();
+const inFlightQueries = new Map<string, Promise<unknown>>();
+
+function cachedQuery<T>(key: string, fetcher: () => Promise<T>, ttlMs = QUERY_CACHE_TTL_MS): Promise<T> {
+  const hit = queryCache.get(key);
+  if (hit && hit.expiresAt > Date.now()) {
+    return Promise.resolve(hit.data as T);
+  }
+  const pending = inFlightQueries.get(key);
+  if (pending) {
+    return pending as Promise<T>;
+  }
+  const promise = fetcher()
+    .then((result) => {
+      queryCache.set(key, { data: result, expiresAt: Date.now() + ttlMs });
+      return result;
+    })
+    .finally(() => {
+      inFlightQueries.delete(key);
+    });
+  inFlightQueries.set(key, promise);
+  return promise;
+}
+
+function invalidateQueryCache(prefix?: string): void {
+  if (!prefix) {
+    queryCache.clear();
+    return;
+  }
+  for (const key of queryCache.keys()) {
+    if (key.startsWith(prefix)) {
+      queryCache.delete(key);
+    }
+  }
+}
+
 const DRINK_IMAGE_OVERRIDES: Record<string, string> = {
   'Su': '/images/drinks/su.jpg',
   'Ayran': '/images/drinks/ayran.jpg',
@@ -236,62 +274,66 @@ export async function getCategories(): Promise<Category[]> {
   if (!isSupabaseConfigured) {
     return localCategories.filter((c) => c.is_active);
   }
-  const { data, error } = await supabase
-    .from('categories')
-    .select('*')
-    .eq('is_active', true)
-    .order('sort_order', { ascending: true });
+  return cachedQuery('categories:active', async () => {
+    const { data, error } = await supabase
+      .from('categories')
+      .select('*')
+      .eq('is_active', true)
+      .order('sort_order', { ascending: true });
 
-  if (error || !data) {
-    return localCategories.filter((c) => c.is_active);
-  }
-
-  if (isLegacyPlaceholderCategories(data)) {
-    const synced = await syncOfficialMenuToSupabase();
-    if (synced) {
-      const { data: refreshed } = await supabase
-        .from('categories')
-        .select('*')
-        .eq('is_active', true)
-        .order('sort_order', { ascending: true });
-      if (refreshed && !isLegacyPlaceholderCategories(refreshed)) {
-        return refreshed;
-      }
+    if (error || !data) {
+      return localCategories.filter((c) => c.is_active);
     }
-    return localCategories.filter((c) => c.is_active);
-  }
 
-  return data;
+    if (isLegacyPlaceholderCategories(data)) {
+      const synced = await syncOfficialMenuToSupabase();
+      if (synced) {
+        const { data: refreshed } = await supabase
+          .from('categories')
+          .select('*')
+          .eq('is_active', true)
+          .order('sort_order', { ascending: true });
+        if (refreshed && !isLegacyPlaceholderCategories(refreshed)) {
+          return refreshed;
+        }
+      }
+      return localCategories.filter((c) => c.is_active);
+    }
+
+    return data;
+  });
 }
 
 export async function getAllCategories(): Promise<Category[]> {
   if (!isSupabaseConfigured) {
     return [...localCategories];
   }
-  const { data, error } = await supabase
-    .from('categories')
-    .select('*')
-    .order('sort_order', { ascending: true });
+  return cachedQuery('categories:all', async () => {
+    const { data, error } = await supabase
+      .from('categories')
+      .select('*')
+      .order('sort_order', { ascending: true });
 
-  if (error || !data) {
-    return [...localCategories];
-  }
-
-  if (isLegacyPlaceholderCategories(data)) {
-    const synced = await syncOfficialMenuToSupabase();
-    if (synced) {
-      const { data: refreshed } = await supabase
-        .from('categories')
-        .select('*')
-        .order('sort_order', { ascending: true });
-      if (refreshed && !isLegacyPlaceholderCategories(refreshed)) {
-        return refreshed;
-      }
+    if (error || !data) {
+      return [...localCategories];
     }
-    return [...localCategories];
-  }
 
-  return data;
+    if (isLegacyPlaceholderCategories(data)) {
+      const synced = await syncOfficialMenuToSupabase();
+      if (synced) {
+        const { data: refreshed } = await supabase
+          .from('categories')
+          .select('*')
+          .order('sort_order', { ascending: true });
+        if (refreshed && !isLegacyPlaceholderCategories(refreshed)) {
+          return refreshed;
+        }
+      }
+      return [...localCategories];
+    }
+
+    return data;
+  });
 }
 
 export async function upsertCategory(category: Partial<Category>): Promise<Category> {
@@ -333,6 +375,8 @@ export async function upsertCategory(category: Partial<Category>): Promise<Categ
     .single();
 
   if (error) throw error;
+  invalidateQueryCache('categories:');
+  invalidateQueryCache('products:');
   return data;
 }
 
@@ -344,6 +388,8 @@ export async function deleteCategory(id: string): Promise<void> {
   }
   const { error } = await supabase.from('categories').delete().eq('id', id);
   if (error) throw error;
+  invalidateQueryCache('categories:');
+  invalidateQueryCache('products:');
 }
 
 // ─── Products ───────────────────────────────────────────
@@ -385,48 +431,52 @@ export async function getFeaturedProducts(): Promise<Product[]> {
   if (!isSupabaseConfigured) {
     return localProducts.filter((p) => p.is_active && p.is_featured).slice(0, 6);
   }
-  const { data, error } = await supabase
-    .from('products')
-    .select('*, category:categories(*)')
-    .eq('is_active', true)
-    .eq('is_featured', true)
-    .order('sort_order', { ascending: true })
-    .limit(6);
+  return cachedQuery('products:featured', async () => {
+    const { data, error } = await supabase
+      .from('products')
+      .select('*, category:categories(*)')
+      .eq('is_active', true)
+      .eq('is_featured', true)
+      .order('sort_order', { ascending: true })
+      .limit(6);
 
-  if (error || !data || data.some((p: Product) => p.name_tr === 'Ranch Tavuk Burger' && p.price === 280)) {
-    return localProducts.filter((p) => p.is_active && p.is_featured).slice(0, 6);
-  }
-  return data.map(normalizeProduct);
+    if (error || !data || data.some((p: Product) => p.name_tr === 'Ranch Tavuk Burger' && p.price === 280)) {
+      return localProducts.filter((p) => p.is_active && p.is_featured).slice(0, 6);
+    }
+    return data.map(normalizeProduct);
+  });
 }
 
 export async function getAllProducts(): Promise<Product[]> {
   if (!isSupabaseConfigured) {
     return [...localProducts];
   }
-  const { data, error } = await supabase
-    .from('products')
-    .select('*, category:categories(*)')
-    .order('sort_order', { ascending: true });
+  return cachedQuery('products:all', async () => {
+    const { data, error } = await supabase
+      .from('products')
+      .select('*, category:categories(*)')
+      .order('sort_order', { ascending: true });
 
-  if (error || !data) {
-    return [...localProducts];
-  }
-
-  if (data.length === 6 && data.some((p: Product) => p.name_tr === 'Üçlü Kule Burger')) {
-    const synced = await syncOfficialMenuToSupabase();
-    if (synced) {
-      const { data: refreshed } = await supabase
-        .from('products')
-        .select('*, category:categories(*)')
-        .order('sort_order', { ascending: true });
-      if (refreshed && refreshed.length > 6) {
-        return mergeWithLatestMenuProducts(refreshed);
-      }
+    if (error || !data) {
+      return [...localProducts];
     }
-    return [...localProducts];
-  }
 
-  return mergeWithLatestMenuProducts(data);
+    if (data.length === 6 && data.some((p: Product) => p.name_tr === 'Üçlü Kule Burger')) {
+      const synced = await syncOfficialMenuToSupabase();
+      if (synced) {
+        const { data: refreshed } = await supabase
+          .from('products')
+          .select('*, category:categories(*)')
+          .order('sort_order', { ascending: true });
+        if (refreshed && refreshed.length > 6) {
+          return mergeWithLatestMenuProducts(refreshed);
+        }
+      }
+      return [...localProducts];
+    }
+
+    return mergeWithLatestMenuProducts(data);
+  });
 }
 
 export async function upsertProduct(product: Partial<Product>): Promise<Product> {
@@ -498,6 +548,7 @@ export async function upsertProduct(product: Partial<Product>): Promise<Product>
     .single();
 
   if (error) throw error;
+  invalidateQueryCache('products:');
   return data;
 }
 
@@ -509,6 +560,7 @@ export async function deleteProduct(id: string): Promise<void> {
   }
   const { error } = await supabase.from('products').delete().eq('id', id);
   if (error) throw error;
+  invalidateQueryCache('products:');
 }
 
 // ─── Instagram Posts ───────────────────────────────────────────
@@ -516,27 +568,31 @@ export async function getInstagramPosts(): Promise<InstagramPost[]> {
   if (!isSupabaseConfigured) {
     return localInstagramPosts.filter((p) => p.is_active);
   }
-  const { data, error } = await supabase
-    .from('instagram_posts')
-    .select('*')
-    .eq('is_active', true)
-    .order('sort_order', { ascending: true });
+  return cachedQuery('instagram:active', async () => {
+    const { data, error } = await supabase
+      .from('instagram_posts')
+      .select('*')
+      .eq('is_active', true)
+      .order('sort_order', { ascending: true });
 
-  if (error || !data) return localInstagramPosts.filter((p) => p.is_active);
-  return data;
+    if (error || !data) return localInstagramPosts.filter((p) => p.is_active);
+    return data;
+  });
 }
 
 export async function getAllInstagramPosts(): Promise<InstagramPost[]> {
   if (!isSupabaseConfigured) {
     return [...localInstagramPosts];
   }
-  const { data, error } = await supabase
-    .from('instagram_posts')
-    .select('*')
-    .order('sort_order', { ascending: true });
+  return cachedQuery('instagram:all', async () => {
+    const { data, error } = await supabase
+      .from('instagram_posts')
+      .select('*')
+      .order('sort_order', { ascending: true });
 
-  if (error || !data) return [...localInstagramPosts];
-  return data;
+    if (error || !data) return [...localInstagramPosts];
+    return data;
+  });
 }
 
 export async function upsertInstagramPost(post: Partial<InstagramPost>): Promise<InstagramPost> {
@@ -574,6 +630,7 @@ export async function upsertInstagramPost(post: Partial<InstagramPost>): Promise
     .single();
 
   if (error) throw error;
+  invalidateQueryCache('instagram:');
   return data;
 }
 
@@ -585,6 +642,7 @@ export async function deleteInstagramPost(id: string): Promise<void> {
   }
   const { error } = await supabase.from('instagram_posts').delete().eq('id', id);
   if (error) throw error;
+  invalidateQueryCache('instagram:');
 }
 
 // ─── Site Settings ───────────────────────────────────────────
@@ -592,14 +650,16 @@ export async function getSiteSettings(): Promise<Record<string, string>> {
   if (!isSupabaseConfigured) {
     return { ...localSettings };
   }
-  const { data, error } = await supabase.from('site_settings').select('*');
-  if (error || !data) return { ...localSettings };
+  return cachedQuery('settings:all', async () => {
+    const { data, error } = await supabase.from('site_settings').select('*');
+    if (error || !data) return { ...localSettings };
 
-  const settings: Record<string, string> = {};
-  data.forEach((row: { key: string; value: string }) => {
-    settings[row.key] = row.value;
+    const settings: Record<string, string> = {};
+    data.forEach((row: { key: string; value: string }) => {
+      settings[row.key] = row.value;
+    });
+    return settings;
   });
-  return settings;
 }
 
 export async function updateSiteSetting(key: string, value: string): Promise<void> {
@@ -612,4 +672,5 @@ export async function updateSiteSetting(key: string, value: string): Promise<voi
     .from('site_settings')
     .upsert({ key, value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
   if (error) throw error;
+  invalidateQueryCache('settings:');
 }
