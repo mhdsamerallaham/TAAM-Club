@@ -11,10 +11,10 @@ function normalizePath(raw: string | undefined, fallback: string): string {
 
 export const STAFF_PORTAL_PATH = normalizePath(
   import.meta.env.VITE_STAFF_PORTAL_PATH as string | undefined,
-  '/p-8k4m9x2q',
+  '/personel-portali',
 );
 
 export const KIOSK_PATH = normalizePath(
   import.meta.env.VITE_KIOSK_PATH as string | undefined,
-  '/k-7n3v5w9r',
+  '/qr-olusturucu',
 );

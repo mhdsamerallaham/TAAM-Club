@@ -20,13 +20,26 @@ function normalizePath(raw: string | undefined, fallback: string): string {
 
 export default function middleware(request: Request): Response | undefined {
   const url = new URL(request.url);
-  const pathname = url.pathname.replace(/\/+$/, '') || '/';
+  let pathname = url.pathname.replace(/\/+$/, '') || '/';
+  try {
+    pathname = decodeURIComponent(pathname);
+  } catch {
+    // keep raw pathname
+  }
 
-  const staffPortalPath = normalizePath(process.env.STAFF_PORTAL_PATH, '/p-8k4m9x2q');
-  const kioskPath = normalizePath(process.env.KIOSK_PATH, '/k-7n3v5w9r');
+  const staffPortalPath = normalizePath(process.env.STAFF_PORTAL_PATH, '/personel-portali');
+  const kioskPath = normalizePath(process.env.KIOSK_PATH, '/qr-olusturucu');
 
-  const isStaffPortal = pathname === staffPortalPath || pathname.startsWith(`${staffPortalPath}/`);
-  const isKiosk = pathname === kioskPath || pathname.startsWith(`${kioskPath}/`);
+  const isStaffPortal =
+    pathname === staffPortalPath ||
+    pathname.startsWith(`${staffPortalPath}/`) ||
+    pathname === '/personel-portali' ||
+    pathname === '/personel-portalı';
+  const isKiosk =
+    pathname === kioskPath ||
+    pathname.startsWith(`${kioskPath}/`) ||
+    pathname === '/qr-olusturucu' ||
+    pathname === '/qr-oluşturucu';
   const isStaffApi = pathname === '/api/staff' || pathname.startsWith('/api/staff/');
 
   if (!isStaffPortal && !isKiosk && !isStaffApi) {
@@ -56,8 +69,11 @@ export default function middleware(request: Request): Response | undefined {
   headers.set('X-Content-Type-Options', 'nosniff');
 
   if (isStaffPortal) {
-    // Kamera izni YALNIZCA personel QR sayfasında açık (geofence opsiyonel geolocation=(self))
+    // Kamera izni YALNIZCA personel QR sayfasında açık
     headers.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=(self), payment=()');
+  } else if (isKiosk) {
+    // Kiosk QR oluşturucuda 100m işletme konum kilidi için geolocation=(self) açık
+    headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self), payment=()');
   } else {
     headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
   }

@@ -90,9 +90,13 @@ export default function App() {
             {/* Admin – standalone (own layout) */}
             <Route path="/admin" element={<AdminPage />} />
 
-            {/* Gizli Personel Portalı & İşletme Kiosk – ana Layout dışında izole */}
+            {/* Gizli Personel Portalı & İşletme QR Oluşturucu – ana Layout dışında izole */}
             <Route path={STAFF_PORTAL_PATH} element={<StaffPortalPage />} />
+            <Route path="/personel-portali" element={<StaffPortalPage />} />
+            <Route path="/personel-portalı" element={<StaffPortalPage />} />
             <Route path={KIOSK_PATH} element={<KioskPage />} />
+            <Route path="/qr-olusturucu" element={<KioskPage />} />
+            <Route path="/qr-oluşturucu" element={<KioskPage />} />
           </Routes>
         </Suspense>
       </BrowserRouter>

@@ -23,6 +23,23 @@ import { formatIstanbulTime } from '../../src/features/staff/attendanceCalc.js';
 
 const KIOSK_SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 180; // 180 gün (admin panelden anında iptal edilebilir)
 
+// TAAM by Güzide Mertcan — Doğrulanmış Google Haritalar İşletme Konumu
+// https://maps.app.goo.gl/8Gx14NSJN14ifuhcA
+const DEFAULT_BUSINESS_LAT = 41.0935506;
+const DEFAULT_BUSINESS_LNG = 28.9193498;
+const DEFAULT_KIOSK_RADIUS_M = 100;
+
+function haversineMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371000;
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
 export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
   const action = getQueryParam(req, 'action');
   const method = (req.method || 'GET').toUpperCase();
@@ -202,6 +219,34 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       }
 
       const settings = await getStaffSettingsMap();
+
+      // ── ZORUNLU İŞLETME KONUM KİLİDİ (100 m dairesel alan) ────────────────
+      // QR oluşturucu linki işletme dışından açılıp fazla mesai yazdırılmasını engeller.
+      const lat = Number(body.lat);
+      const lng = Number(body.lng);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+        sendJson(res, 403, {
+          error:
+            'İşletmede değilsiniz veya konum izni verilmedi. QR kodu yalnızca işletme konumundan (100 m içinde) oluşturulabilir.',
+          code: 'LOCATION_REQUIRED',
+        });
+        return;
+      }
+
+      const businessLat = Number(settings.kiosk_lat || DEFAULT_BUSINESS_LAT);
+      const businessLng = Number(settings.kiosk_lng || DEFAULT_BUSINESS_LNG);
+      const radiusMeters = Math.max(20, Number(settings.kiosk_radius_m || DEFAULT_KIOSK_RADIUS_M));
+      const distanceMeters = Math.round(haversineMeters(lat, lng, businessLat, businessLng));
+
+      if (distanceMeters > radiusMeters) {
+        sendJson(res, 403, {
+          error: `İşletmede değilsiniz (yaklaşık ${distanceMeters} m uzaktasınız). QR kodu yalnızca işletmenin ${radiusMeters} m çevresinden oluşturulabilir.`,
+          code: 'OUT_OF_GEOFENCE',
+          distanceMeters,
+        });
+        return;
+      }
+
       const ttlSeconds = Math.max(15, Math.min(120, Number(settings.qr_ttl_seconds || 30)));
       const now = Date.now();
       const expiresAt = new Date(now + ttlSeconds * 1000).toISOString();

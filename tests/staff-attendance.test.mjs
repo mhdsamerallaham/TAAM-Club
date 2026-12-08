@@ -164,14 +164,21 @@ test('Güvenlik ve Gizlilik: 007 migration RLS/atomik RPC, gizli path izolasyonu
   // robots.txt ve sitemap.xml gizli path'leri ifşa etmemeli
   const robots = fs.readFileSync(path.join(ROOT, 'public/robots.txt'), 'utf8');
   const sitemap = fs.readFileSync(path.join(ROOT, 'public/sitemap.xml'), 'utf8');
-  assert.ok(!robots.includes('p-8k4m9x2q'));
-  assert.ok(!robots.includes('k-7n3v5w9r'));
-  assert.ok(!sitemap.includes('p-8k4m9x2q'));
-  assert.ok(!sitemap.includes('k-7n3v5w9r'));
+  assert.ok(!robots.includes('personel-portali'));
+  assert.ok(!robots.includes('qr-olusturucu'));
+  assert.ok(!sitemap.includes('personel-portali'));
+  assert.ok(!sitemap.includes('qr-olusturucu'));
 
-  // middleware.ts bot 403 ve noindex/camera başlıklarını içerir
+  // middleware.ts bot 403 ve noindex/camera/geolocation başlıklarını içerir
   const mw = fs.readFileSync(path.join(ROOT, 'middleware.ts'), 'utf8');
   assert.match(mw, /status:\s*403/);
   assert.match(mw, /noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai/);
   assert.match(mw, /camera=\(self\)/);
+  assert.match(mw, /geolocation=\(self\)/);
+
+  // kiosk.ts 100m işletme konum kilidini (41.0935506, 28.9193498) içerir
+  const kioskSrc = fs.readFileSync(path.join(ROOT, 'api/staff/kiosk.ts'), 'utf8');
+  assert.match(kioskSrc, /41\.0935506/);
+  assert.match(kioskSrc, /28\.9193498/);
+  assert.match(kioskSrc, /OUT_OF_GEOFENCE/);
 });

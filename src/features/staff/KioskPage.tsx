@@ -80,6 +80,34 @@ export default function KioskPage() {
     setGreeting(null);
     setSubmitting(true);
     try {
+      if (!navigator.geolocation) {
+        throw new Error(
+          'Tarayıcınız konum doğrulamasını desteklemiyor. QR kodu yalnızca işletme konumundan oluşturulabilir.',
+        );
+      }
+
+      const coords = await new Promise<{ lat: number; lng: number }>((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+          (geoErr) => {
+            if (geoErr.code === geoErr.PERMISSION_DENIED) {
+              reject(
+                new Error(
+                  'Konum izni reddedildi. QR kodu oluşturabilmek için tarayıcıdan konum izni vermeli ve işletmede bulunmalısınız.',
+                ),
+              );
+            } else {
+              reject(
+                new Error(
+                  'Konumunuz alınamadı. Lütfen cihaz konum servislerini açıp tekrar deneyin.',
+                ),
+              );
+            }
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 },
+        );
+      });
+
       const res = await staffFetch<{
         tokenId: string;
         actionType: 'in' | 'out';
@@ -89,7 +117,7 @@ export default function KioskPage() {
         serverNow: string;
       }>('/api/staff/kiosk?action=token', {
         method: 'POST',
-        body: { actionType },
+        body: { actionType, lat: coords.lat, lng: coords.lng },
       });
       // Sunucu saat farkını dikkate alarak yerel geri sayım hedefi belirle
       const ttlMs = Math.max(1000, new Date(res.expiresAt).getTime() - new Date(res.serverNow).getTime());
