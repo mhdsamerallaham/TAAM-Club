@@ -12,12 +12,13 @@ import { InstagramIcon } from '@/components/ui/Icons';
 import type { Category, Product, InstagramPost } from '@/types';
 import {
   LayoutDashboard, UtensilsCrossed, Tag, Settings, LogOut,
-  Plus, Pencil, Trash2, Save, X, Check, AlertTriangle, Upload, ImagePlus, CalendarCheck
+  Plus, Pencil, Trash2, Save, X, Check, AlertTriangle, Upload, ImagePlus, CalendarCheck, Users
 } from 'lucide-react';
 import AdminReservationsTab from '@/features/reservation/AdminReservationsTab';
+import AdminStaffTab from '@/features/staff/AdminStaffTab';
 
 // ─── Types & Auth Constants ────────────────────────────────────
-type AdminTab = 'reservations' | 'products' | 'categories' | 'instagram' | 'settings';
+type AdminTab = 'reservations' | 'staff' | 'products' | 'categories' | 'instagram' | 'settings';
 
 const ALLOWED_ADMIN_HASHES = [
   'ead41fd9c34b76a66339e908e8331b459188e2afde918851bea1b291471222c0',
@@ -889,7 +890,13 @@ export default function AdminPage() {
     localStorage.removeItem('taam_demo_auth');
     return ALLOWED_ADMIN_HASHES.includes(sessionStorage.getItem(ADMIN_SESSION_KEY) ?? '');
   });
-  const [activeTab, setActiveTab] = useState<AdminTab>('reservations');
+  const [activeTab, setActiveTab] = useState<AdminTab>(() => {
+    if (typeof window !== 'undefined') {
+      const param = new URLSearchParams(window.location.search).get('tab');
+      if (param === 'staff') return 'staff';
+    }
+    return 'reservations';
+  });
   const [unreadReservations, setUnreadReservations] = useState(0);
   const [loading, setLoading] = useState(() => isSupabaseConfigured && !isAuthenticated);
 
@@ -930,6 +937,7 @@ export default function AdminPage() {
 
   const tabs: { id: AdminTab; label: string; icon: React.ReactNode; badge?: number }[] = [
     { id: 'reservations', label: 'Rezervasyonlar', icon: <CalendarCheck size={16} />, badge: unreadReservations },
+    { id: 'staff', label: 'Personel İşlemleri', icon: <Users size={16} /> },
     { id: 'products', label: t('admin.products'), icon: <UtensilsCrossed size={16} /> },
     { id: 'categories', label: t('admin.categories'), icon: <Tag size={16} /> },
     { id: 'instagram', label: t('admin.instagram'), icon: <InstagramIcon size={16} /> },
@@ -1061,6 +1069,7 @@ export default function AdminPage() {
           {activeTab === 'reservations' && (
             <AdminReservationsTab onUnreadCountChange={setUnreadReservations} />
           )}
+          {activeTab === 'staff' && <AdminStaffTab />}
           {activeTab === 'products' && <ProductsManager />}
           {activeTab === 'categories' && <CategoriesManager />}
           {activeTab === 'instagram' && <InstagramManager />}
