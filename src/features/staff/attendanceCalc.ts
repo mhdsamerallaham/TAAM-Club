@@ -124,6 +124,8 @@ export function computeLateMinutes(
 export interface CalcOptions {
   month: string; // YYYY-MM (Istanbul calendar month)
   shift?: StaffShift | null;
+  /** Gün bazında haftalık şift planı (YYYY-MM-DD -> o günkü vardiya). Varsa varsayılan vardiyayı ezer. */
+  dailyShiftByDate?: Record<string, StaffShift | null>;
   defaultWeeklyTargetHours?: number; // Varsayılan 48
   nowUtc?: Date;
 }
@@ -228,9 +230,13 @@ export function calculateMonthlyAttendance(
   const dailyMap = new Map<string, DailyAttendanceRow>();
   for (const s of monthSessions) {
     const key = s.inParts.dateStr;
+    const dayShift =
+      options.dailyShiftByDate && key in options.dailyShiftByDate
+        ? options.dailyShiftByDate[key]
+        : options.shift;
     const existing = dailyMap.get(key);
     if (!existing) {
-      const lateMinutes = computeLateMinutes(s.inParts.minutesOfDay, options.shift);
+      const lateMinutes = computeLateMinutes(s.inParts.minutesOfDay, dayShift);
       dailyMap.set(key, {
         dateIstanbul: key,
         firstInIso: s.inLog.at_utc,
@@ -303,8 +309,12 @@ export function calculateMonthlyAttendance(
 
       let lateDays = 0;
       let totalLateMinutes = 0;
-      for (const firstMin of firstInByDay.values()) {
-        const late = computeLateMinutes(firstMin, options.shift);
+      for (const [dayKey, firstMin] of firstInByDay.entries()) {
+        const dayShift =
+          options.dailyShiftByDate && dayKey in options.dailyShiftByDate
+            ? options.dailyShiftByDate[dayKey]
+            : options.shift;
+        const late = computeLateMinutes(firstMin, dayShift);
         if (late > 0) {
           lateDays += 1;
           totalLateMinutes += late;

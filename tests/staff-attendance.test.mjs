@@ -181,4 +181,59 @@ test('Güvenlik ve Gizlilik: 007 migration RLS/atomik RPC, gizli path izolasyonu
   assert.match(kioskSrc, /41\.0935506/);
   assert.match(kioskSrc, /28\.9193498/);
   assert.match(kioskSrc, /OUT_OF_GEOFENCE/);
+
+  // 008 haftalık şift migration RLS ve tekil kısıt içerir
+  const sql008 = fs.readFileSync(path.join(ROOT, 'supabase/migrations/008_staff_weekly_schedules.sql'), 'utf8');
+  assert.match(sql008, /ALTER TABLE public\.staff_weekly_schedules ENABLE ROW LEVEL SECURITY/i);
+  assert.match(sql008, /UNIQUE\s*\(\s*employee_id\s*,\s*work_date\s*\)/i);
+});
+
+test('Haftalık Şift (dailyShiftByDate): gün bazlı Sabah/Akşam vardiyasına göre geç kalma hesaplanır', () => {
+  const morningShift = {
+    id: 's-morning',
+    name: 'Sabah',
+    start_time: '10:00:00',
+    end_time: '18:00:00',
+    late_tolerance_min: 10,
+    weekly_target_hours: 48,
+    weekly_off_day: 0,
+  };
+  const eveningShift = {
+    id: 's-evening',
+    name: 'Akşam',
+    start_time: '14:00:00',
+    end_time: '22:00:00',
+    late_tolerance_min: 10,
+    weekly_target_hours: 48,
+    weekly_off_day: 0,
+  };
+
+  const logs = [
+    // Pzt (Sabah 10:00) -> 10:20 giriş (20 dk geç > 10 dk tolerans -> 20 dk geç)
+    { id: '1', employee_id: 'e1', type: 'in', at_utc: '2026-12-07T07:20:00Z', source: 'qr' },
+    { id: '2', employee_id: 'e1', type: 'out', at_utc: '2026-12-07T15:00:00Z', source: 'qr' },
+    // Sal (Akşam 14:00) -> 13:55 giriş (zamanında -> 0 dk geç)
+    { id: '3', employee_id: 'e1', type: 'in', at_utc: '2026-12-08T10:55:00Z', source: 'qr' },
+    { id: '4', employee_id: 'e1', type: 'out', at_utc: '2026-12-08T19:00:00Z', source: 'qr' },
+    // Çar (Akşam 14:00) -> 14:25 giriş (25 dk geç)
+    { id: '5', employee_id: 'e1', type: 'in', at_utc: '2026-12-09T11:25:00Z', source: 'qr' },
+    { id: '6', employee_id: 'e1', type: 'out', at_utc: '2026-12-09T19:00:00Z', source: 'qr' },
+  ];
+
+  const summary = calc.calculateMonthlyAttendance(logs, {
+    month: '2026-12',
+    shift: morningShift, // varsayılan sabah olsa bile Salı ve Çarşamba akşam vardiyasına göre hesaplanmalı
+    dailyShiftByDate: {
+      '2026-12-07': morningShift,
+      '2026-12-08': eveningShift,
+      '2026-12-09': eveningShift,
+    },
+  });
+
+  assert.equal(summary.lateDays, 2);
+  assert.equal(summary.totalLateMinutes, 45);
+  const byDate = Object.fromEntries(summary.dailyRows.map((r) => [r.dateIstanbul, r]));
+  assert.equal(byDate['2026-12-07'].lateMinutes, 20);
+  assert.equal(byDate['2026-12-08'].lateMinutes, 0);
+  assert.equal(byDate['2026-12-09'].lateMinutes, 25);
 });

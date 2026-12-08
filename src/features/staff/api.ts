@@ -108,3 +108,27 @@ export async function downloadAdminExcel(month: string): Promise<void> {
   a.remove();
   URL.revokeObjectURL(url);
 }
+
+export async function downloadWeeklyScheduleExcel(weekStart: string): Promise<void> {
+  const token = await getSupabaseAdminBearer();
+  const res = await fetch(
+    `/api/staff/admin/export-excel?mode=schedule&weekStart=${encodeURIComponent(weekStart)}`,
+    {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+  if (!res.ok) {
+    const err = (await res.json().catch(() => ({}))) as { error?: string };
+    throw new Error(err.error || 'Haftalık şift Excel dosyası indirilemedi.');
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `taam-sift-${weekStart}.xlsx`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}

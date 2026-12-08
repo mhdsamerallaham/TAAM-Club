@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  CalendarDays,
   Check,
   Download,
   ExternalLink,
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 import { adminStaffFetch, downloadAdminExcel } from './api';
 import { formatMinutesAsHours, toIstanbulParts } from './attendanceCalc';
+import AdminShiftScheduler from './AdminShiftScheduler';
 import type {
   ConsentDocument,
   MonthlyAttendanceSummary,
@@ -60,7 +62,7 @@ interface AdminOverviewResponse {
   consentDocuments: ConsentDocument[];
 }
 
-type SubTab = 'employees' | 'analytics' | 'shifts' | 'settings';
+type SubTab = 'employees' | 'schedule' | 'analytics' | 'shifts' | 'settings';
 
 export default function AdminStaffTab() {
   const defaultMonth = toIstanbulParts(new Date()).dateStr.slice(0, 7);
@@ -372,6 +374,7 @@ export default function AdminStaffTab() {
       <div className="flex flex-wrap gap-2 border-b border-taam-tile pb-3 font-accent text-xs">
         {[
           { id: 'employees', label: 'Personel Listesi', icon: Users },
+          { id: 'schedule', label: 'Şift Oluşturucu', icon: CalendarDays },
           { id: 'analytics', label: 'Analiz & Günlük Detay', icon: BarChart3 },
           { id: 'shifts', label: 'Vardiyalar & Pozisyonlar', icon: Clock },
           { id: 'settings', label: 'Ayarlar, KVKK & Kiosk', icon: Sliders },
@@ -1035,6 +1038,16 @@ export default function AdminStaffTab() {
                 </div>
               </div>
             </div>
+          )}
+
+          {/* ═══ ALT SEKME: ŞİFT OLUŞTURUCU ═══ */}
+          {subTab === 'schedule' && (
+            <AdminShiftScheduler
+              employees={data.employees}
+              shifts={data.shifts}
+              onSaved={() => void loadOverview(month)}
+              showToast={showToast}
+            />
           )}
         </>
       )}

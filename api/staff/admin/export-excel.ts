@@ -11,7 +11,9 @@ import { getStaffSettingsMap } from '../_lib/authHelpers.js';
 import { writeAuditLog } from '../_lib/audit.js';
 import { buildXlsxWorkbook, type CellValue } from '../_lib/xlsxBuilder.js';
 import {
+  addDays,
   calculateMonthlyAttendance,
+  getMondayOfWeek,
   minutesToDecimalHours,
   toIstanbulParts,
 } from '../../../src/features/staff/attendanceCalc.js';
@@ -30,6 +32,130 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
   }
 
   try {
+    const mode = getQueryParam(req, 'mode');
+    const db = getStaffSupabase();
+
+    // ── HAFTALIK ŞİFT EXCEL ÇIKTISI (?mode=schedule&weekStart=YYYY-MM-DD) ──
+    if (mode === 'schedule') {
+      const todayIstanbul = toIstanbulParts(new Date()).dateStr;
+      const defaultNextMon = addDays(getMondayOfWeek(todayIstanbul), 7);
+      const rawWeek = getQueryParam(req, 'weekStart') || defaultNextMon;
+      const weekStart = /^\d{4}-\d{2}-\d{2}$/.test(rawWeek)
+        ? getMondayOfWeek(rawWeek)
+        : defaultNextMon;
+      const days = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
+      const dayNamesTr = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+
+      const [{ data: employees }, { data: shifts }, { data: positions }, { data: entries }] =
+        await Promise.all([
+          db
+            .from('staff_employees')
+            .select('id, personel_no, full_name, status, shift_id, position_id')
+            .eq('status', 'active')
+            .order('personel_no', { ascending: true }),
+          db.from('staff_shifts').select('*').order('name'),
+          db.from('staff_positions').select('id, name'),
+          db
+            .from('staff_weekly_schedules')
+            .select('employee_id, work_date, shift_id, is_off_day')
+            .eq('week_start_date', weekStart),
+        ]);
+
+      const shiftMap = new Map<string, StaffShift>(
+        ((shifts ?? []) as StaffShift[]).map((s) => [s.id, s]),
+      );
+      const posMap = new Map<string, string>(
+        ((positions ?? []) as { id: string; name: string }[]).map((p) => [p.id, p.name]),
+      );
+      const entryMap = new Map<string, { shift_id: string | null; is_off_day: boolean }>();
+      for (const e of (entries ?? []) as {
+        employee_id: string;
+        work_date: string;
+        shift_id: string | null;
+        is_off_day: boolean;
+      }[]) {
+        entryMap.set(`${e.employee_id}:${e.work_date}`, {
+          shift_id: e.shift_id,
+          is_off_day: e.is_off_day,
+        });
+      }
+
+      const fmtShortDate = (iso: string) => {
+        const [, mm, dd] = iso.split('-');
+        return `${dd}.${mm}`;
+      };
+
+      const scheduleRows: CellValue[][] = (employees ?? []).map((emp) => {
+        let workDays = 0;
+        const dayCells: CellValue[] = days.map((d) => {
+          const cell = entryMap.get(`${emp.id}:${d}`);
+          if (cell?.is_off_day) return 'İZİNLİ';
+          const effectiveShiftId = cell ? cell.shift_id : emp.shift_id;
+          const sh = effectiveShiftId ? shiftMap.get(effectiveShiftId) : null;
+          if (!sh) return 'Atanmadı';
+          workDays += 1;
+          if (sh.start_time && sh.end_time) {
+            return `${sh.name.split('(')[0].trim()} (${sh.start_time.slice(0, 5)}-${sh.end_time.slice(0, 5)})`;
+          }
+          return sh.name;
+        });
+
+        return [
+          emp.personel_no ?? '-',
+          emp.full_name,
+          emp.position_id ? posMap.get(emp.position_id) ?? '-' : '-',
+          ...dayCells,
+          workDays,
+        ];
+      });
+
+      const shiftInfoRows: CellValue[][] = ((shifts ?? []) as StaffShift[]).map((s) => [
+        s.name,
+        s.start_time ? s.start_time.slice(0, 5) : 'Esnek',
+        s.end_time ? s.end_time.slice(0, 5) : 'Esnek',
+        `${s.late_tolerance_min} dk`,
+        `${s.weekly_target_hours} saat`,
+      ]);
+
+      const xlsxBuf = buildXlsxWorkbook([
+        {
+          name: 'Haftalık Şift',
+          headers: [
+            'Personel No',
+            'Ad Soyad',
+            'Pozisyon',
+            ...days.map((d, i) => `${dayNamesTr[i]} (${fmtShortDate(d)})`),
+            'Çalışma Günü',
+          ],
+          rows: scheduleRows,
+          colWidths: [13, 24, 18, 22, 22, 22, 22, 22, 22, 22, 14],
+        },
+        {
+          name: 'Vardiya Saatleri',
+          headers: ['Vardiya Adı', 'Başlangıç', 'Bitiş', 'Geç Kalma Toleransı', 'Haftalık Hedef'],
+          rows: shiftInfoRows,
+          colWidths: [30, 14, 14, 20, 16],
+        },
+      ]);
+
+      await writeAuditLog({
+        actorType: 'admin',
+        actorId: admin.email,
+        action: 'weekly_schedule_excel_exported',
+        targetId: weekStart,
+        details: { week_start: weekStart, employee_count: (employees ?? []).length },
+      });
+
+      sendBinary(
+        res,
+        200,
+        xlsxBuf,
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        `taam-sift-${weekStart}.xlsx`,
+      );
+      return;
+    }
+
     const nowParts = toIstanbulParts(new Date());
     const defaultMonth = nowParts.dateStr.slice(0, 7);
     const rawMonth = getQueryParam(req, 'month') || defaultMonth;
@@ -39,12 +165,12 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
     const rangeStart = new Date(Date.UTC(y, m - 1, 1 - 8)).toISOString();
     const rangeEnd = new Date(Date.UTC(y, m, 3)).toISOString();
 
-    const db = getStaffSupabase();
     const [
       { data: employees },
       { data: shifts },
       { data: positions },
       { data: logs },
+      { data: weeklySchedules },
       settings,
     ] = await Promise.all([
       db
@@ -59,6 +185,11 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         .gte('at_utc', rangeStart)
         .lte('at_utc', rangeEnd)
         .order('at_utc', { ascending: true }),
+      db
+        .from('staff_weekly_schedules')
+        .select('employee_id, work_date, shift_id, is_off_day')
+        .gte('work_date', rangeStart.slice(0, 10))
+        .lte('work_date', rangeEnd.slice(0, 10)),
       getStaffSettingsMap(),
     ]);
 
@@ -69,6 +200,22 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       ((positions ?? []) as { id: string; name: string }[]).map((p) => [p.id, p.name]),
     );
     const defaultWeeklyTargetHours = Number(settings.weekly_target_hours || 48);
+
+    const schedulesByEmp = new Map<string, Record<string, StaffShift | null>>();
+    for (const sc of (weeklySchedules ?? []) as {
+      employee_id: string;
+      work_date: string;
+      shift_id: string | null;
+      is_off_day: boolean;
+    }[]) {
+      const rec = schedulesByEmp.get(sc.employee_id) ?? {};
+      rec[sc.work_date] = sc.is_off_day
+        ? null
+        : sc.shift_id
+          ? shiftMap.get(sc.shift_id) ?? null
+          : null;
+      schedulesByEmp.set(sc.employee_id, rec);
+    }
 
     const logsByEmp = new Map<string, AttendanceLogRecord[]>();
     const anonLogs: AttendanceLogRecord[] = [];
@@ -93,6 +240,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       const summary = calculateMonthlyAttendance(logsByEmp.get(emp.id) ?? [], {
         month,
         shift,
+        dailyShiftByDate: schedulesByEmp.get(emp.id),
         defaultWeeklyTargetHours,
       });
 

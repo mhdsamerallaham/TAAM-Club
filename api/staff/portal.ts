@@ -87,22 +87,46 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       const rangeStart = new Date(Date.UTC(y, m - 1, 1 - 8)).toISOString();
       const rangeEnd = new Date(Date.UTC(y, m, 3)).toISOString();
 
-      // IDOR koruması: kesinlikle yalnızca oturumdaki auth.employee.id filtrelenir
-      const { data: logs } = await db
-        .from('staff_attendance_logs')
-        .select('id, employee_id, type, at_utc, source, edited_by, edit_reason')
-        .eq('employee_id', auth.employee.id)
-        .gte('at_utc', rangeStart)
-        .lte('at_utc', rangeEnd)
-        .order('at_utc', { ascending: true });
+      const [{ data: logs }, { data: schedules }, { data: allShifts }, { data: latestLog }] =
+        await Promise.all([
+          db
+            .from('staff_attendance_logs')
+            .select('id, employee_id, type, at_utc, source, edited_by, edit_reason')
+            .eq('employee_id', auth.employee.id)
+            .gte('at_utc', rangeStart)
+            .lte('at_utc', rangeEnd)
+            .order('at_utc', { ascending: true }),
+          db
+            .from('staff_weekly_schedules')
+            .select('work_date, shift_id, is_off_day')
+            .eq('employee_id', auth.employee.id)
+            .gte('work_date', rangeStart.slice(0, 10))
+            .lte('work_date', rangeEnd.slice(0, 10)),
+          db.from('staff_shifts').select('*'),
+          db
+            .from('staff_attendance_logs')
+            .select('type, at_utc')
+            .eq('employee_id', auth.employee.id)
+            .order('at_utc', { ascending: false })
+            .limit(1)
+            .maybeSingle(),
+        ]);
 
-      const { data: latestLog } = await db
-        .from('staff_attendance_logs')
-        .select('type, at_utc')
-        .eq('employee_id', auth.employee.id)
-        .order('at_utc', { ascending: false })
-        .limit(1)
-        .maybeSingle();
+      const shiftMap = new Map(
+        ((allShifts ?? []) as { id: string }[]).map((s) => [s.id, s]),
+      );
+      const dailyShiftByDate: Record<string, typeof auth.employee.shift> = {};
+      for (const sc of (schedules ?? []) as {
+        work_date: string;
+        shift_id: string | null;
+        is_off_day: boolean;
+      }[]) {
+        dailyShiftByDate[sc.work_date] = sc.is_off_day
+          ? null
+          : sc.shift_id
+            ? ((shiftMap.get(sc.shift_id) as typeof auth.employee.shift) ?? null)
+            : null;
+      }
 
       const settings = await getStaffSettingsMap();
       const defaultWeeklyTargetHours = Number(settings.weekly_target_hours || 48);
@@ -110,6 +134,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       const summary = calculateMonthlyAttendance((logs ?? []) as AttendanceLogRecord[], {
         month,
         shift: auth.employee.shift ?? null,
+        dailyShiftByDate,
         defaultWeeklyTargetHours,
       });
 

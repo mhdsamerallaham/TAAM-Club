@@ -11,7 +11,12 @@ import { getStaffSupabase } from './_lib/supabase.js';
 import { generateTemporaryPassword, hashPassword } from './_lib/crypto.js';
 import { writeAuditLog } from './_lib/audit.js';
 import { getLatestConsentDocuments, getStaffSettingsMap } from './_lib/authHelpers.js';
-import { calculateMonthlyAttendance, toIstanbulParts } from '../../src/features/staff/attendanceCalc.js';
+import {
+  addDays,
+  calculateMonthlyAttendance,
+  getMondayOfWeek,
+  toIstanbulParts,
+} from '../../src/features/staff/attendanceCalc.js';
 import type { AttendanceLogRecord, StaffShift } from '../../src/features/staff/types.js';
 
 export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
@@ -44,6 +49,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         { data: shifts },
         { data: positions },
         { data: logs },
+        { data: weeklySchedules },
         { data: kioskSessions },
         { data: auditLogs },
         settings,
@@ -63,6 +69,11 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
           .gte('at_utc', rangeStart)
           .lte('at_utc', rangeEnd)
           .order('at_utc', { ascending: true }),
+        db
+          .from('staff_weekly_schedules')
+          .select('employee_id, work_date, shift_id, is_off_day')
+          .gte('work_date', rangeStart.slice(0, 10))
+          .lte('work_date', rangeEnd.slice(0, 10)),
         db
           .from('staff_kiosk_sessions')
           .select('id, device_label, created_at, last_seen_at, revoked_at')
@@ -85,6 +96,22 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       );
       const defaultWeeklyTargetHours = Number(settings.weekly_target_hours || 48);
 
+      const schedulesByEmp = new Map<string, Record<string, StaffShift | null>>();
+      for (const sc of (weeklySchedules ?? []) as {
+        employee_id: string;
+        work_date: string;
+        shift_id: string | null;
+        is_off_day: boolean;
+      }[]) {
+        const rec = schedulesByEmp.get(sc.employee_id) ?? {};
+        rec[sc.work_date] = sc.is_off_day
+          ? null
+          : sc.shift_id
+            ? shiftMap.get(sc.shift_id) ?? null
+            : null;
+        schedulesByEmp.set(sc.employee_id, rec);
+      }
+
       const logsByEmployee = new Map<string, AttendanceLogRecord[]>();
       const anonymousLogs: AttendanceLogRecord[] = [];
       for (const log of (logs ?? []) as AttendanceLogRecord[]) {
@@ -103,6 +130,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         const summary = calculateMonthlyAttendance(empLogs, {
           month,
           shift,
+          dailyShiftByDate: schedulesByEmp.get(emp.id),
           defaultWeeklyTargetHours,
         });
         return {
@@ -149,6 +177,50 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         auditLogs: auditLogs ?? [],
         settings,
         consentDocuments: consentDocs,
+      });
+      return;
+    }
+
+    // ── GET ?action=weekly-schedule&weekStart=YYYY-MM-DD ────────────────────
+    if (method === 'GET' && action === 'weekly-schedule') {
+      const todayIstanbul = toIstanbulParts(new Date()).dateStr;
+      const nextWeekMonday = addDays(getMondayOfWeek(todayIstanbul), 7);
+      const rawWeek = getQueryParam(req, 'weekStart') || nextWeekMonday;
+      const weekStart = /^\d{4}-\d{2}-\d{2}$/.test(rawWeek)
+        ? getMondayOfWeek(rawWeek)
+        : nextWeekMonday;
+      const weekEnd = addDays(weekStart, 6);
+
+      const [{ data: entries, error: scErr }, { data: allWeeks }] = await Promise.all([
+        db
+          .from('staff_weekly_schedules')
+          .select('id, week_start_date, employee_id, work_date, shift_id, is_off_day, note')
+          .eq('week_start_date', weekStart)
+          .order('work_date', { ascending: true }),
+        db
+          .from('staff_weekly_schedules')
+          .select('week_start_date')
+          .order('week_start_date', { ascending: false })
+          .limit(200),
+      ]);
+
+      if (scErr) {
+        sendJson(res, 500, {
+          error: 'Haftalık şift tablosu bulunamadı. Lütfen 008_staff_weekly_schedules.sql migration dosyasını çalıştırın.',
+        });
+        return;
+      }
+
+      const savedWeeks = Array.from(
+        new Set(((allWeeks ?? []) as { week_start_date: string }[]).map((w) => w.week_start_date)),
+      ).sort((a, b) => b.localeCompare(a));
+
+      sendJson(res, 200, {
+        weekStart,
+        weekEnd,
+        days: Array.from({ length: 7 }, (_, i) => addDays(weekStart, i)),
+        entries: entries ?? [],
+        savedWeeks,
       });
       return;
     }
@@ -551,6 +623,62 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         details: { document_type: parsed.data.document_type, version: parsed.data.version },
       });
       sendJson(res, 200, { ok: true });
+      return;
+    }
+
+    // ── POST ?action=save-weekly-schedule (Haftalık 7 günlük şifti kaydet) ──
+    if (action === 'save-weekly-schedule') {
+      const schema = z.object({
+        weekStart: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        entries: z.array(
+          z.object({
+            employeeId: z.string().uuid(),
+            workDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+            shiftId: z.string().uuid().nullable(),
+            isOffDay: z.boolean(),
+            note: z.string().max(120).optional(),
+          }),
+        ),
+      });
+
+      const parsed = schema.safeParse(body);
+      if (!parsed.success) {
+        sendJson(res, 400, { error: 'Geçersiz haftalık şift verisi.' });
+        return;
+      }
+
+      const weekStart = getMondayOfWeek(parsed.data.weekStart);
+      const nowIso = new Date().toISOString();
+      const rows = parsed.data.entries.map((e) => ({
+        week_start_date: weekStart,
+        employee_id: e.employeeId,
+        work_date: e.workDate,
+        shift_id: e.isOffDay ? null : e.shiftId,
+        is_off_day: e.isOffDay,
+        note: e.note?.trim() || null,
+        created_by: admin.email,
+        updated_at: nowIso,
+      }));
+
+      if (rows.length > 0) {
+        const { error: upErr } = await db
+          .from('staff_weekly_schedules')
+          .upsert(rows, { onConflict: 'employee_id,work_date' });
+        if (upErr) {
+          sendJson(res, 500, { error: 'Haftalık şift kaydedilemedi. 008 migration çalıştırıldı mı?' });
+          return;
+        }
+      }
+
+      await writeAuditLog({
+        actorType: 'admin',
+        actorId: admin.email,
+        action: 'weekly_schedule_saved',
+        targetId: weekStart,
+        details: { week_start: weekStart, cell_count: rows.length },
+      });
+
+      sendJson(res, 200, { ok: true, weekStart, savedCount: rows.length });
       return;
     }
 
