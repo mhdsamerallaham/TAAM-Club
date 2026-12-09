@@ -11,7 +11,19 @@ export interface AuthenticatedEmployee {
   pendingConsents: ConsentDocument[];
 }
 
+const META_CACHE_TTL_MS = 60_000;
+let cachedConsents: { data: ConsentDocument[]; expiresAt: number } | null = null;
+let cachedSettings: { data: Record<string, string>; expiresAt: number } | null = null;
+
+export function invalidateStaffMetaCache(): void {
+  cachedConsents = null;
+  cachedSettings = null;
+}
+
 export async function getLatestConsentDocuments(): Promise<ConsentDocument[]> {
+  if (cachedConsents && cachedConsents.expiresAt > Date.now()) {
+    return cachedConsents.data;
+  }
   const db = getStaffSupabase();
   const { data } = await db
     .from('staff_consent_documents')
@@ -24,7 +36,9 @@ export async function getLatestConsentDocuments(): Promise<ConsentDocument[]> {
       latestByType.set(doc.document_type, doc);
     }
   }
-  return Array.from(latestByType.values());
+  const result = Array.from(latestByType.values());
+  cachedConsents = { data: result, expiresAt: Date.now() + META_CACHE_TTL_MS };
+  return result;
 }
 
 export async function getAuthenticatedEmployee(req: ApiReq): Promise<AuthenticatedEmployee | null> {
@@ -45,21 +59,22 @@ export async function getAuthenticatedEmployee(req: ApiReq): Promise<Authenticat
 
   if (!session) return null;
 
-  const { data: emp } = await db
-    .from('staff_employees')
-    .select(
-      'id, personel_no, full_name, phone, email, status, shift_id, position_id, must_change_password, approved_at, created_at, shift:staff_shifts(*), position:staff_positions(id, name)',
-    )
-    .eq('id', session.employee_id)
-    .maybeSingle();
+  const [{ data: emp }, latestDocs, { data: accepted }] = await Promise.all([
+    db
+      .from('staff_employees')
+      .select(
+        'id, personel_no, full_name, phone, email, status, shift_id, position_id, must_change_password, approved_at, created_at, shift:staff_shifts(*), position:staff_positions(id, name)',
+      )
+      .eq('id', session.employee_id)
+      .maybeSingle(),
+    getLatestConsentDocuments(),
+    db
+      .from('staff_consents')
+      .select('document_type, version')
+      .eq('employee_id', session.employee_id),
+  ]);
 
   if (!emp || emp.status === 'inactive') return null;
-
-  const latestDocs = await getLatestConsentDocuments();
-  const { data: accepted } = await db
-    .from('staff_consents')
-    .select('document_type, version')
-    .eq('employee_id', emp.id);
 
   const acceptedSet = new Set(
     (accepted ?? []).map((a: { document_type: string; version: string }) => `${a.document_type}:${a.version}`),
@@ -124,11 +139,15 @@ export async function getAuthenticatedKiosk(req: ApiReq): Promise<AuthenticatedK
 }
 
 export async function getStaffSettingsMap(): Promise<Record<string, string>> {
+  if (cachedSettings && cachedSettings.expiresAt > Date.now()) {
+    return cachedSettings.data;
+  }
   const db = getStaffSupabase();
   const { data } = await db.from('staff_settings').select('key, value');
   const map: Record<string, string> = {};
   for (const row of data ?? []) {
     map[row.key] = row.value;
   }
+  cachedSettings = { data: map, expiresAt: Date.now() + META_CACHE_TTL_MS };
   return map;
 }

@@ -22,6 +22,7 @@ import {
   computeOfficialShiftEndUtc,
   formatIstanbulTime,
   getMondayOfWeek,
+  shouldAutoCheckout,
   toIstanbulParts,
 } from '../../src/features/staff/attendanceCalc.js';
 import type { AttendanceLogRecord, StaffShift } from '../../src/features/staff/types.js';
@@ -103,9 +104,6 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
 
     // ── GET ?action=summary&month=YYYY-MM ────────────────────────────────────
     if (method === 'GET' && action === 'summary') {
-      // 8s mesai + 5s bekleme sonrası açık kalan giriş varsa resmi çıkış saatinden kapat
-      await autoCloseStaleClockIns(auth.employee.id).catch(() => null);
-
       const now = new Date();
       const nowParts = toIstanbulParts(now);
       const todayIstanbul = nowParts.dateStr;
@@ -124,30 +122,58 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       const schedStart = rangeStart.slice(0, 10) < thisWeekMonday ? rangeStart.slice(0, 10) : thisWeekMonday;
       const schedEnd = rangeEnd.slice(0, 10) > nextWeekSunday ? rangeEnd.slice(0, 10) : nextWeekSunday;
 
-      const [{ data: logs }, { data: schedules }, { data: allShifts }, { data: latestLog }] =
-        await Promise.all([
-          db
-            .from('staff_attendance_logs')
-            .select('id, employee_id, type, at_utc, source, edited_by, edit_reason')
-            .eq('employee_id', auth.employee.id)
-            .gte('at_utc', rangeStart)
-            .lte('at_utc', rangeEnd)
-            .order('at_utc', { ascending: true }),
-          db
-            .from('staff_weekly_schedules')
-            .select('work_date, shift_id, is_off_day')
-            .eq('employee_id', auth.employee.id)
-            .gte('work_date', schedStart)
-            .lte('work_date', schedEnd),
-          db.from('staff_shifts').select('*'),
-          db
-            .from('staff_attendance_logs')
-            .select('type, at_utc')
-            .eq('employee_id', auth.employee.id)
-            .order('at_utc', { ascending: false })
-            .limit(1)
-            .maybeSingle(),
-        ]);
+      let [logsRes, schedulesRes, allShiftsRes, latestLogRes, settings] = await Promise.all([
+        db
+          .from('staff_attendance_logs')
+          .select('id, employee_id, type, at_utc, source, edited_by, edit_reason')
+          .eq('employee_id', auth.employee.id)
+          .gte('at_utc', rangeStart)
+          .lte('at_utc', rangeEnd)
+          .order('at_utc', { ascending: true }),
+        db
+          .from('staff_weekly_schedules')
+          .select('work_date, shift_id, is_off_day')
+          .eq('employee_id', auth.employee.id)
+          .gte('work_date', schedStart)
+          .lte('work_date', schedEnd),
+        db.from('staff_shifts').select('*'),
+        db
+          .from('staff_attendance_logs')
+          .select('type, at_utc')
+          .eq('employee_id', auth.employee.id)
+          .order('at_utc', { ascending: false })
+          .limit(1)
+          .maybeSingle(),
+        getStaffSettingsMap(),
+      ]);
+
+      // Yalnızca gerçekten 13+ saat açık giriş varsa otomatik çıkış çalıştır (normal açılışta 0 ek sorgu!)
+      if (latestLogRes.data?.type === 'in' && shouldAutoCheckout(latestLogRes.data.at_utc)) {
+        const closed = await autoCloseStaleClockIns(auth.employee.id).catch(() => null);
+        if (closed && closed.closedCount > 0) {
+          [logsRes, latestLogRes] = await Promise.all([
+            db
+              .from('staff_attendance_logs')
+              .select('id, employee_id, type, at_utc, source, edited_by, edit_reason')
+              .eq('employee_id', auth.employee.id)
+              .gte('at_utc', rangeStart)
+              .lte('at_utc', rangeEnd)
+              .order('at_utc', { ascending: true }),
+            db
+              .from('staff_attendance_logs')
+              .select('type, at_utc')
+              .eq('employee_id', auth.employee.id)
+              .order('at_utc', { ascending: false })
+              .limit(1)
+              .maybeSingle(),
+          ]);
+        }
+      }
+
+      const logs = logsRes.data;
+      const schedules = schedulesRes.data;
+      const allShifts = allShiftsRes.data;
+      const latestLog = latestLogRes.data;
 
       const shiftMap = new Map<string, StaffShift>(
         ((allShifts ?? []) as StaffShift[]).map((s) => [s.id, s]),
@@ -167,7 +193,6 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
             : null;
       }
 
-      const settings = await getStaffSettingsMap();
       const defaultWeeklyTargetHours = Number(settings.weekly_target_hours || 48);
 
       const summary = calculateMonthlyAttendance((logs ?? []) as AttendanceLogRecord[], {

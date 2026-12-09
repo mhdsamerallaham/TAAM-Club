@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import {
   AlertTriangle,
@@ -18,8 +18,9 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { staffFetch } from './api';
-import QrScanner from './QrScanner';
 import { formatMinutesAsHours, toIstanbulParts } from './attendanceCalc';
+
+const QrScanner = lazy(() => import('./QrScanner'));
 import type {
   ConsentDocument,
   MonthlyAttendanceSummary,
@@ -1554,13 +1555,21 @@ export default function StaffPortalPage() {
         </div>
       </main>
 
-      {/* QR Tarayıcı */}
+      {/* QR Tarayıcı (Lazy-loaded — yalnızca açıldığında yüklenir) */}
       {scannerAction && (
-        <QrScanner
-          actionLabel={scannerAction === 'in' ? 'GİRİŞ YAP' : 'ÇIKIŞ YAP'}
-          onDetected={(data) => void handleQrDetected(data)}
-          onClose={() => setScannerAction(null)}
-        />
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center">
+              <div className="w-9 h-9 border-4 border-white/30 border-t-white rounded-full animate-spin" />
+            </div>
+          }
+        >
+          <QrScanner
+            actionLabel={scannerAction === 'in' ? 'GİRİŞ YAP' : 'ÇIKIŞ YAP'}
+            onDetected={(data) => void handleQrDetected(data)}
+            onClose={() => setScannerAction(null)}
+          />
+        </Suspense>
       )}
 
       {/* Hesabı Sil Onay Modalı */}

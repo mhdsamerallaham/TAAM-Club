@@ -18,6 +18,20 @@ function normalizePath(raw: string | undefined, fallback: string): string {
   return withSlash.replace(/\/+$/, '') || fallback;
 }
 
+export const config = {
+  matcher: [
+    '/personel-portali',
+    '/personel-portali/:path*',
+    '/personel-portal%C4%B1',
+    '/personel-portal%C4%B1/:path*',
+    '/qr-olusturucu',
+    '/qr-olusturucu/:path*',
+    '/qr-olu%C5%9Fturucu',
+    '/qr-olu%C5%9Fturucu/:path*',
+    '/api/staff/:path*',
+  ],
+};
+
 export default function middleware(request: Request): Response | undefined {
   const url = new URL(request.url);
   let pathname = url.pathname.replace(/\/+$/, '') || '/';
