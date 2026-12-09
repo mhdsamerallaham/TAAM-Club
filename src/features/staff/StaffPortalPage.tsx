@@ -134,6 +134,20 @@ export default function StaffPortalPage() {
   const [scheduleTab, setScheduleTab] = useState<'current' | 'next'>('current');
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [scannerAction, setScannerAction] = useState<'in' | 'out' | null>(null);
+  const [pendingCameraQr, setPendingCameraQr] = useState<{
+    token: string;
+    action?: 'in' | 'out';
+  } | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const params = new URLSearchParams(window.location.search);
+    const qt = params.get('qt')?.trim() || '';
+    const qa = params.get('qa')?.trim() || '';
+    if (qt.length >= 16) {
+      return { token: qt, action: qa === 'in' || qa === 'out' ? qa : undefined };
+    }
+    return null;
+  });
+  const [autoScanning, setAutoScanning] = useState(false);
   const [scanResult, setScanResult] = useState<{
     ok: boolean;
     message: string;
@@ -222,6 +236,74 @@ export default function StaffPortalPage() {
     }, 1000);
     return () => window.clearInterval(id);
   }, [summaryData?.isClockedIn]);
+
+  // Normal kameradan gelen ?qt=...&qa=... parametrelerini URL'den hemen temizle
+  useEffect(() => {
+    if (!pendingCameraQr || typeof window === 'undefined') return;
+    if (window.location.search.includes('qt=')) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, [pendingCameraQr]);
+
+  // Normal kameradan QR okutulup gelindiyse ve personel aktif oturumdaysa otomatik giriş/çıkış yap
+  useEffect(() => {
+    if (!pendingCameraQr) return;
+    const isReady =
+      me.authenticated &&
+      me.employee?.status === 'active' &&
+      !me.employee.must_change_password &&
+      !me.needsEmailUpdate &&
+      (!me.pendingConsents || me.pendingConsents.length === 0);
+    if (!isReady) return;
+
+    let active = true;
+    const qrPayload = JSON.stringify({
+      t: pendingCameraQr.token,
+      a: pendingCameraQr.action,
+    });
+    const expectedAction = pendingCameraQr.action ?? null;
+
+    Promise.resolve()
+      .then(() => {
+        if (!active) return;
+        setPendingCameraQr(null);
+        setAutoScanning(true);
+        setScanResult(null);
+      })
+      .then(() =>
+        staffFetch<{
+          ok: boolean;
+          greeting: string;
+          recordedTimeIstanbul: string;
+        }>('/api/staff/portal?action=scan', {
+          method: 'POST',
+          body: { qrData: qrPayload, expectedAction },
+        }),
+      )
+      .then((res) => {
+        if (!active) return;
+        setScanResult({
+          ok: true,
+          message: res.greeting,
+          time: res.recordedTimeIstanbul,
+        });
+        return loadSummary(selectedMonth);
+      })
+      .catch((err) => {
+        if (!active) return;
+        setScanResult({
+          ok: false,
+          message: err instanceof Error ? err.message : 'QR okutma başarısız.',
+        });
+      })
+      .finally(() => {
+        if (active) setAutoScanning(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [pendingCameraQr, me, selectedMonth, loadSummary]);
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -480,6 +562,14 @@ export default function StaffPortalPage() {
                   : 'Kayıtlı e-postanıza gelecek 6 haneli kodla şifrenizi yenileyin.'}
             </p>
           </div>
+
+          {pendingCameraQr && (
+            <div className="bg-taam-blue/10 border border-taam-blue/25 text-taam-blue rounded-xl p-3 text-xs font-accent text-center font-semibold">
+              {pendingCameraQr.action === 'out'
+                ? 'Çıkış QR kodunuz algılandı. İşlemi tamamlamak için oturum açın.'
+                : 'Giriş QR kodunuz algılandı. İşlemi tamamlamak için oturum açın.'}
+            </div>
+          )}
 
           {/* Sekme değiştirici */}
           <div className="grid grid-cols-2 gap-1.5 bg-taam-off-white p-1 rounded-xl font-accent text-xs">
@@ -1004,6 +1094,16 @@ export default function StaffPortalPage() {
       </header>
 
       <main className="max-w-lg mx-auto px-4 -mt-4 space-y-4">
+        {/* Kameradan Otomatik QR İşleniyor */}
+        {autoScanning && (
+          <div className="rounded-2xl p-4 border border-taam-blue/25 bg-white shadow-sm flex items-center gap-3">
+            <div className="w-5 h-5 border-2 border-taam-blue border-t-transparent rounded-full animate-spin flex-shrink-0" />
+            <div className="font-accent text-sm font-semibold text-taam-charcoal">
+              QR kodunuz işleniyor, lütfen bekleyin...
+            </div>
+          </div>
+        )}
+
         {/* Sonuç Bildirimi */}
         {scanResult && (
           <div

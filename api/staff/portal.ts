@@ -39,6 +39,25 @@ function haversineMeters(lat1: number, lon1: number, lat2: number, lon2: number)
 function parseQrToken(rawQr: string): { token: string; actionType?: 'in' | 'out' } | null {
   const trimmed = rawQr.trim();
   if (!trimmed) return null;
+
+  // 1. Doğrudan kamera ile okutulan tam URL (?qt=<token>&qa=<in|out>)
+  if (/^https?:\/\//i.test(trimmed)) {
+    try {
+      const parsedUrl = new URL(trimmed);
+      const qt = parsedUrl.searchParams.get('qt')?.trim() || '';
+      const qa = parsedUrl.searchParams.get('qa')?.trim() || '';
+      if (qt.length >= 16) {
+        return {
+          token: qt,
+          actionType: qa === 'in' || qa === 'out' ? qa : undefined,
+        };
+      }
+    } catch {
+      // fall through
+    }
+  }
+
+  // 2. JSON payload ({"t":"...","a":"in"})
   try {
     const parsed = JSON.parse(trimmed) as { t?: string; a?: string };
     if (typeof parsed.t === 'string' && parsed.t.length >= 16) {
@@ -48,7 +67,7 @@ function parseQrToken(rawQr: string): { token: string; actionType?: 'in' | 'out'
       };
     }
   } catch {
-    // Plain token fallback
+    // 3. Düz token fallback
     if (/^[A-Za-z0-9_-]{16,128}$/.test(trimmed)) {
       return { token: trimmed };
     }

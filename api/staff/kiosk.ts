@@ -247,7 +247,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         return;
       }
 
-      const ttlSeconds = Math.max(15, Math.min(120, Number(settings.qr_ttl_seconds || 30)));
+      const ttlSeconds = Math.max(45, Math.min(120, Number(settings.qr_ttl_seconds || 45)));
       const now = Date.now();
       const expiresAt = new Date(now + ttlSeconds * 1000).toISOString();
 
@@ -271,7 +271,13 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         return;
       }
 
-      const qrPayload = JSON.stringify({ t: rawToken, a: actionType });
+      // Normal telefon kamerasından okutulduğunda doğrudan Personel Portalı'nı açıp
+      // otomatik giriş/çıkış yapabilmesi için tam URL formatında QR üretilir.
+      const reqOrigin =
+        typeof req.headers.origin === 'string' && /^https?:\/\//.test(req.headers.origin)
+          ? req.headers.origin.replace(/\/+$/, '')
+          : 'https://www.taamclub.com';
+      const qrPayload = `${reqOrigin}/personel-portali?qt=${encodeURIComponent(rawToken)}&qa=${actionType}`;
       const qrDataUrl = await QRCode.toDataURL(qrPayload, {
         errorCorrectionLevel: 'M',
         margin: 2,
