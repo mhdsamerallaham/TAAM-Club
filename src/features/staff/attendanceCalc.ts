@@ -206,6 +206,79 @@ export function pairAttendanceSessions(logs: AttendanceLogRecord[]): PairedSessi
 }
 
 /**
+ * Tek bir giriş-çıkış oturumunun geçerli çalışma süresini (dakika) hesaplar.
+ * - Erken girişler mesai sayılmaz: planlı/varsayılan vardiya başlangıç saatinden önce
+ *   yapılan girişler vardiya başlangıç saatinden itibaren sayılır.
+ * - Sadece geç çıkışlar mesai/fazla mesai süresine eklenir.
+ * - Esnek (saatsiz) vardiyada giriş saatinden çıkış saatine kadar normal hesaplanır.
+ */
+export function computeSessionWorkedMinutes(
+  session: PairedSession,
+  shift: Pick<StaffShift, 'start_time'> | null | undefined,
+): number {
+  if (!session.outLog) return 0;
+  const inMs = new Date(session.inLog.at_utc).getTime();
+  const outMs = new Date(session.outLog.at_utc).getTime();
+  if (!Number.isFinite(inMs) || !Number.isFinite(outMs) || outMs <= inMs) return 0;
+
+  let effectiveInMs = inMs;
+  if (shift?.start_time) {
+    const startMin = parseShiftTimeToMinutes(shift.start_time);
+    if (startMin !== null) {
+      const startHHMM = shift.start_time.slice(0, 5);
+      const shiftStartMs = new Date(`${session.inParts.dateStr}T${startHHMM}:00+03:00`).getTime();
+      if (Number.isFinite(shiftStartMs) && inMs < shiftStartMs && shiftStartMs - inMs <= 12 * 60 * 60 * 1000) {
+        effectiveInMs = shiftStartMs;
+      }
+    }
+  }
+
+  return Math.max(0, Math.round((outMs - effectiveInMs) / 60000));
+}
+
+export const EARLY_CLOCK_IN_LIMIT_MIN = 60;
+
+/**
+ * Personelin mesai başlangıcından 1 saat (60 dk) öncesinden daha erken giriş yapmasını engeller.
+ */
+export function checkEarlyClockInWindow(
+  nowInput: Date | string,
+  shift: Pick<StaffShift, 'start_time' | 'name'> | null | undefined,
+  maxEarlyMinutes = EARLY_CLOCK_IN_LIMIT_MIN,
+): {
+  allowed: boolean;
+  shiftStartTime?: string;
+  earliestAllowedTime?: string;
+  message?: string;
+} {
+  if (!shift?.start_time) return { allowed: true };
+  const startMin = parseShiftTimeToMinutes(shift.start_time);
+  if (startMin === null) return { allowed: true };
+
+  const nowDate = typeof nowInput === 'string' ? new Date(nowInput) : nowInput;
+  const nowMs = nowDate.getTime();
+  if (!Number.isFinite(nowMs)) return { allowed: true };
+
+  const nowParts = toIstanbulParts(nowDate);
+  const startHHMM = shift.start_time.slice(0, 5);
+  const shiftStartMs = new Date(`${nowParts.dateStr}T${startHHMM}:00+03:00`).getTime();
+  if (!Number.isFinite(shiftStartMs)) return { allowed: true };
+
+  const earliestAllowedMs = shiftStartMs - maxEarlyMinutes * 60 * 1000;
+  if (nowMs < earliestAllowedMs) {
+    const earliestHHMM = formatIstanbulTime(new Date(earliestAllowedMs));
+    return {
+      allowed: false,
+      shiftStartTime: startHHMM,
+      earliestAllowedTime: earliestHHMM,
+      message: `Çok erkencisin! Mesain ${startHHMM} saatinde başlıyor. Giriş işlemi mesai başlangıcından en fazla 1 saat önce (${earliestHHMM}) yapılabilir.`,
+    };
+  }
+
+  return { allowed: true, shiftStartTime: startHHMM };
+}
+
+/**
  * Single source of truth for attendance calculation across:
  *   - Staff mobile portal UI
  *   - Admin analytics dashboard
@@ -220,6 +293,10 @@ export function calculateMonthlyAttendance(
   const targetMinutes = Math.round(targetHours * 60);
 
   const allSessions = pairAttendanceSessions(logs);
+  const resolveDayShift = (dateStr: string) =>
+    options.dailyShiftByDate && dateStr in options.dailyShiftByDate
+      ? options.dailyShiftByDate[dateStr]
+      : options.shift;
 
   // Filter sessions whose shift start date (inParts.dateStr) falls inside the selected month
   // OR belongs to the same ISO week as any day in the month for accurate weekly overtime calculation
@@ -230,10 +307,8 @@ export function calculateMonthlyAttendance(
   const dailyMap = new Map<string, DailyAttendanceRow>();
   for (const s of monthSessions) {
     const key = s.inParts.dateStr;
-    const dayShift =
-      options.dailyShiftByDate && key in options.dailyShiftByDate
-        ? options.dailyShiftByDate[key]
-        : options.shift;
+    const dayShift = resolveDayShift(key);
+    const sessionWorked = computeSessionWorkedMinutes(s, dayShift);
     const existing = dailyMap.get(key);
     if (!existing) {
       const lateMinutes = computeLateMinutes(s.inParts.minutesOfDay, dayShift);
@@ -243,7 +318,7 @@ export function calculateMonthlyAttendance(
         lastOutIso: s.outLog ? s.outLog.at_utc : null,
         firstInTime: s.inParts.timeStr,
         lastOutTime: s.outParts ? s.outParts.timeStr : null,
-        workedMinutes: s.workedMinutes,
+        workedMinutes: sessionWorked,
         lateMinutes,
         isMissingOut: s.outLog === null,
         isOvernight: s.isOvernight,
@@ -251,7 +326,7 @@ export function calculateMonthlyAttendance(
         logIds: s.outLog ? [s.inLog.id, s.outLog.id] : [s.inLog.id],
       });
     } else {
-      existing.workedMinutes += s.workedMinutes;
+      existing.workedMinutes += sessionWorked;
       existing.sessionsCount += 1;
       if (s.outLog) {
         existing.lastOutIso = s.outLog.at_utc;
@@ -300,7 +375,8 @@ export function calculateMonthlyAttendance(
       const firstInByDay = new Map<string, number>();
 
       for (const s of ws) {
-        workedMinutes += s.workedMinutes;
+        const dayShift = resolveDayShift(s.inParts.dateStr);
+        workedMinutes += computeSessionWorkedMinutes(s, dayShift);
         if (s.outLog === null) missingOutCount += 1;
         if (!firstInByDay.has(s.inParts.dateStr)) {
           firstInByDay.set(s.inParts.dateStr, s.inParts.minutesOfDay);

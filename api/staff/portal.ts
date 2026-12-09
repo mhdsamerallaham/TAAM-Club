@@ -18,6 +18,7 @@ import {
   AUTO_CHECKOUT_GRACE_HOURS,
   AUTO_CHECKOUT_SHIFT_HOURS,
   calculateMonthlyAttendance,
+  checkEarlyClockInWindow,
   computeOfficialShiftEndUtc,
   formatIstanbulTime,
   getMondayOfWeek,
@@ -371,6 +372,47 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         return;
       }
 
+      const tokenHash = sha256Hex(qrParsed.token);
+      const effectiveAction = qrParsed.actionType ?? expectedAction;
+
+      // ── MESAİDEN 1 SAAT ÖNCESİNDEN ERKEN GİRİŞ ENGELİ ─────────────────────
+      // Bugünkü haftalık şifte (yoksa varsayılan vardiyaya) göre kontrol edilir.
+      if (effectiveAction === 'in') {
+        const now = new Date();
+        const todayIstanbul = toIstanbulParts(now).dateStr;
+        const { data: todaySched } = await db
+          .from('staff_weekly_schedules')
+          .select('shift_id, is_off_day')
+          .eq('employee_id', auth.employee.id)
+          .eq('work_date', todayIstanbul)
+          .maybeSingle();
+
+        let effectiveShift: StaffShift | null = auth.employee.shift ?? null;
+        if (todaySched) {
+          if (todaySched.is_off_day) {
+            effectiveShift = null;
+          } else if (todaySched.shift_id) {
+            const { data: scShift } = await db
+              .from('staff_shifts')
+              .select('*')
+              .eq('id', todaySched.shift_id)
+              .maybeSingle();
+            effectiveShift = (scShift as StaffShift | null) ?? effectiveShift;
+          }
+        }
+
+        const earlyCheck = checkEarlyClockInWindow(now, effectiveShift);
+        if (!earlyCheck.allowed) {
+          sendJson(res, 400, {
+            error: earlyCheck.message,
+            code: 'TOO_EARLY_CLOCK_IN',
+            shiftStartTime: earlyCheck.shiftStartTime,
+            earliestAllowedTime: earlyCheck.earliestAllowedTime,
+          });
+          return;
+        }
+      }
+
       const settings = await getStaffSettingsMap();
 
       // Opsiyonel geofence (varsayılan KAPALI)
@@ -393,7 +435,6 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
 
       const maskSurname = settings.kiosk_mask_surname === 'true';
       const displayName = formatKioskDisplayName(auth.employee.full_name, maskSurname);
-      const tokenHash = sha256Hex(qrParsed.token);
 
       const { data: rpcRows, error: rpcErr } = await db.rpc('staff_consume_qr_and_record', {
         p_token_hash: tokenHash,

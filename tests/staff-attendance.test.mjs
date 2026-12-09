@@ -277,3 +277,64 @@ test('Otomatik Çıkış (8s mesai + 5s bekleme = 13s): resmi çıkış saatinde
   });
   assert.equal(outFlex, '2026-12-08T15:05:00.000Z');
 });
+
+test('Erken giriş mesai sayılmaz, sadece geç çıkış sayılır ve 1 saat öncesi giriş engellenir', () => {
+  const morningShift = {
+    id: 's-morning',
+    name: 'Sabah',
+    start_time: '10:00:00',
+    end_time: '18:00:00',
+    late_tolerance_min: 10,
+    weekly_target_hours: 48,
+    weekly_off_day: 0,
+  };
+  const eveningShift = {
+    id: 's-evening',
+    name: 'Akşam',
+    start_time: '14:00:00',
+    end_time: '22:00:00',
+    late_tolerance_min: 10,
+    weekly_target_hours: 48,
+    weekly_off_day: 0,
+  };
+
+  // 1) 1 saat öncesinden erken giriş engeli
+  const tooEarlyMorning = calc.checkEarlyClockInWindow('2026-12-08T05:45:00.000Z', morningShift); // 08:45 Istanbul
+  assert.equal(tooEarlyMorning.allowed, false);
+  assert.match(tooEarlyMorning.message, /Çok erkencisin/i);
+  assert.match(tooEarlyMorning.message, /10:00/);
+
+  const exactOneHourBefore = calc.checkEarlyClockInWindow('2026-12-08T06:00:00.000Z', morningShift); // 09:00 Istanbul
+  assert.equal(exactOneHourBefore.allowed, true);
+
+  const tooEarlyEvening = calc.checkEarlyClockInWindow('2026-12-08T09:30:00.000Z', eveningShift); // 12:30 Istanbul
+  assert.equal(tooEarlyEvening.allowed, false);
+  assert.match(tooEarlyEvening.message, /14:00/);
+  assert.match(tooEarlyEvening.message, /13:00/);
+
+  // 2) Erken giriş mesai sayılmaz, sadece geç çıkış sayılır
+  const logs = [
+    // Pzt Sabah (10:00-18:00): 09:15 giriş (45 dk erken), 18:30 çıkış (30 dk geç) -> 10:00..18:30 = 510 dk (8s 30dk)
+    { id: '1', employee_id: 'e1', type: 'in', at_utc: '2026-12-07T06:15:00Z', source: 'qr' },
+    { id: '2', employee_id: 'e1', type: 'out', at_utc: '2026-12-07T15:30:00Z', source: 'qr' },
+    // Sal Akşam (14:00-22:00): 13:20 giriş (40 dk erken), 22:00 çıkış -> 14:00..22:00 = 480 dk (8s 00dk)
+    { id: '3', employee_id: 'e1', type: 'in', at_utc: '2026-12-08T10:20:00Z', source: 'qr' },
+    { id: '4', employee_id: 'e1', type: 'out', at_utc: '2026-12-08T19:00:00Z', source: 'qr' },
+  ];
+
+  const summary = calc.calculateMonthlyAttendance(logs, {
+    month: '2026-12',
+    shift: morningShift,
+    dailyShiftByDate: {
+      '2026-12-07': morningShift,
+      '2026-12-08': eveningShift,
+    },
+  });
+
+  const byDate = Object.fromEntries(summary.dailyRows.map((r) => [r.dateIstanbul, r]));
+  assert.equal(byDate['2026-12-07'].workedMinutes, 510);
+  assert.equal(byDate['2026-12-07'].lateMinutes, 0);
+  assert.equal(byDate['2026-12-08'].workedMinutes, 480);
+  assert.equal(byDate['2026-12-08'].lateMinutes, 0);
+  assert.equal(summary.totalWorkedMinutes, 990);
+});
