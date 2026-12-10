@@ -12,18 +12,21 @@ import { InstagramIcon } from '@/components/ui/Icons';
 import type { Category, Product, InstagramPost } from '@/types';
 import {
   LayoutDashboard, UtensilsCrossed, Tag, Settings, LogOut,
-  Plus, Pencil, Trash2, Save, X, Check, AlertTriangle, Upload, ImagePlus, CalendarCheck, Users
+  Plus, Pencil, Trash2, Save, X, Check, AlertTriangle, Upload, ImagePlus, CalendarCheck, Users, MessageSquareText
 } from 'lucide-react';
 
 const loadReservationsTab = () => import('@/features/reservation/AdminReservationsTab');
 const loadStaffTab = () => import('@/features/staff/AdminStaffTab');
+const loadGoogleReviewsTab = () => import('@/features/gbp/AdminGoogleReviewsTab');
 
 const AdminReservationsTab = lazy(loadReservationsTab);
 const AdminStaffTab = lazy(loadStaffTab);
+const AdminGoogleReviewsTab = lazy(loadGoogleReviewsTab);
 
 function prefetchAdminTab(tabId: AdminTab) {
   if (tabId === 'reservations') void loadReservationsTab();
   else if (tabId === 'staff') void loadStaffTab();
+  else if (tabId === 'google-reviews') void loadGoogleReviewsTab();
   else if (tabId === 'products') {
     void getAllProducts();
     void getAllCategories();
@@ -55,7 +58,7 @@ function AdminTabSkeleton() {
 }
 
 // ─── Types & Auth Constants ────────────────────────────────────
-type AdminTab = 'reservations' | 'staff' | 'products' | 'categories' | 'instagram' | 'settings';
+type AdminTab = 'reservations' | 'staff' | 'google-reviews' | 'products' | 'categories' | 'instagram' | 'settings';
 
 const ALLOWED_ADMIN_HASHES = [
   'ead41fd9c34b76a66339e908e8331b459188e2afde918851bea1b291471222c0',
@@ -931,6 +934,7 @@ export default function AdminPage() {
     if (typeof window !== 'undefined') {
       const param = new URLSearchParams(window.location.search).get('tab');
       if (param === 'staff') return 'staff';
+      if (param === 'google-reviews') return 'google-reviews';
     }
     return 'reservations';
   });
@@ -975,6 +979,7 @@ export default function AdminPage() {
   const tabs: { id: AdminTab; label: string; icon: React.ReactNode; badge?: number }[] = [
     { id: 'reservations', label: 'Rezervasyonlar', icon: <CalendarCheck size={16} />, badge: unreadReservations },
     { id: 'staff', label: 'Personel İşlemleri', icon: <Users size={16} /> },
+    { id: 'google-reviews', label: 'Google Yorumlar', icon: <MessageSquareText size={16} /> },
     { id: 'products', label: t('admin.products'), icon: <UtensilsCrossed size={16} /> },
     { id: 'categories', label: t('admin.categories'), icon: <Tag size={16} /> },
     { id: 'instagram', label: t('admin.instagram'), icon: <InstagramIcon size={16} /> },
@@ -1117,6 +1122,7 @@ export default function AdminPage() {
               <AdminReservationsTab onUnreadCountChange={setUnreadReservations} />
             )}
             {activeTab === 'staff' && <AdminStaffTab />}
+            {activeTab === 'google-reviews' && <AdminGoogleReviewsTab />}
             {activeTab === 'products' && <ProductsManager />}
             {activeTab === 'categories' && <CategoriesManager />}
             {activeTab === 'instagram' && <InstagramManager />}
