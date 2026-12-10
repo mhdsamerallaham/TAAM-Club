@@ -103,9 +103,163 @@ const FULL_DAY_NAME: Record<string, string> = {
   Paz: 'Pazar',
 };
 
+const PORTAL_ME_CACHE_KEY = 'taam_staff_me_v1';
+const PORTAL_SUMMARY_CACHE_PREFIX = 'taam_staff_summary_v1_';
+
+function readSessionCache<T>(key: string): T | null {
+  try {
+    if (typeof sessionStorage === 'undefined') return null;
+    const raw = sessionStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { data: T; expiresAt: number };
+    if (parsed.expiresAt > Date.now()) return parsed.data;
+    sessionStorage.removeItem(key);
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function writeSessionCache<T>(key: string, data: T, ttlMs = 120_000): void {
+  try {
+    if (typeof sessionStorage === 'undefined') return;
+    sessionStorage.setItem(key, JSON.stringify({ data, expiresAt: Date.now() + ttlMs }));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function clearPortalSessionCache(): void {
+  try {
+    if (typeof sessionStorage === 'undefined') return;
+    sessionStorage.removeItem(PORTAL_ME_CACHE_KEY);
+    for (let i = sessionStorage.length - 1; i >= 0; i -= 1) {
+      const k = sessionStorage.key(i);
+      if (k && k.startsWith(PORTAL_SUMMARY_CACHE_PREFIX)) {
+        sessionStorage.removeItem(k);
+      }
+    }
+  } catch {
+    // ignore
+  }
+}
+
+/**
+ * Saniyede bir yalnızca bu küçük bileşen yeniden render edilir;
+ * 1600 satırlık ana StaffPortalPage hiç yeniden render edilmez (mobilde akıcı performans).
+ */
+function LiveShiftCountdown({
+  activeInMs,
+  officialEndMs,
+  firstInTime,
+  endTime,
+  lateMinutes,
+  autoCheckoutShiftH,
+  autoCheckoutGraceH,
+}: {
+  activeInMs: number;
+  officialEndMs: number | null;
+  firstInTime: string | null;
+  endTime: string | null;
+  lateMinutes: number;
+  autoCheckoutShiftH: number;
+  autoCheckoutGraceH: number;
+}) {
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (!document.hidden) setNowMs(Date.now());
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const elapsedMs = Math.max(0, nowMs - activeInMs);
+  const remainingMs = officialEndMs !== null ? officialEndMs - nowMs : null;
+  const shiftTotalMs =
+    officialEndMs !== null ? Math.max(1, officialEndMs - activeInMs) : 8 * 60 * 60 * 1000;
+  const todayProgressPct = Math.min(100, Math.round((elapsedMs / shiftTotalMs) * 100));
+
+  return (
+    <div className="space-y-3.5">
+      <div className="rounded-2xl bg-taam-off-white border border-taam-tile p-4 text-center space-y-1.5">
+        {remainingMs !== null && remainingMs > 0 ? (
+          <>
+            <div className="font-accent text-xs uppercase tracking-wider text-taam-gray font-semibold">
+              Mesai Bitimine Kalan Süre
+            </div>
+            <div className="font-mono font-bold text-4xl text-taam-blue tracking-wider">
+              {formatCountdownMs(remainingMs)}
+            </div>
+            <div className="font-accent text-xs sm:text-sm text-taam-charcoal/80">
+              Giriş: <strong>{firstInTime ?? '—'}</strong>
+              {endTime ? (
+                <>
+                  {' '}· Resmi Çıkış: <strong>{endTime}</strong>
+                </>
+              ) : null}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="font-accent text-xs uppercase tracking-wider text-emerald-700 font-semibold">
+              Resmi Mesai Süresi Tamamlandı
+            </div>
+            <div className="font-mono font-bold text-3xl text-emerald-700 tracking-wider">
+              +{formatCountdownMs(Math.abs(remainingMs ?? 0))}
+            </div>
+            <div className="font-accent text-xs sm:text-sm text-taam-charcoal/80">
+              Çıkış yapmayı unutmayın · Şu an içeridesiniz
+            </div>
+          </>
+        )}
+      </div>
+
+      <div className="w-full h-3 bg-taam-off-white rounded-full overflow-hidden border border-taam-tile">
+        <div
+          className={`h-full transition-all duration-500 ${
+            remainingMs !== null && remainingMs <= 0 ? 'bg-emerald-600' : 'bg-taam-blue'
+          }`}
+          style={{ width: `${todayProgressPct}%` }}
+        />
+      </div>
+
+      <div className="grid grid-cols-2 gap-2.5 text-center font-accent">
+        <div className="p-3 rounded-xl bg-taam-off-white border border-taam-tile/60">
+          <div className="text-xs text-taam-gray">Şu An Çalışılan</div>
+          <div className="font-mono font-bold text-base text-taam-charcoal mt-1">
+            {formatCountdownMs(elapsedMs)}
+          </div>
+        </div>
+        <div className="p-3 rounded-xl bg-taam-off-white border border-taam-tile/60">
+          <div className="text-xs text-taam-gray">Bugün Geç Kalma</div>
+          <div
+            className={`font-bold text-base mt-1 ${
+              lateMinutes > 0 ? 'text-amber-700' : 'text-emerald-700'
+            }`}
+          >
+            {lateMinutes > 0 ? `${lateMinutes} dk` : 'Zamanında'}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-start gap-2.5 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs font-accent text-amber-950 leading-relaxed">
+        <Info size={16} className="flex-shrink-0 mt-0.5 text-amber-700" />
+        <span>
+          Çıkış okutmazsanız sistem {autoCheckoutShiftH} saat mesai + {autoCheckoutGraceH} saat bekleme sonrası resmi çıkış saatinden (mesaisiz) otomatik çıkış yapar.
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function StaffPortalPage() {
-  const [loading, setLoading] = useState(true);
-  const [me, setMe] = useState<MeResponse>({ authenticated: false });
+  const defaultMonth = toIstanbulParts(new Date()).dateStr.slice(0, 7);
+  const [cachedInitialMe] = useState<MeResponse | null>(() =>
+    readSessionCache<MeResponse>(PORTAL_ME_CACHE_KEY),
+  );
+  const [loading, setLoading] = useState(!cachedInitialMe);
+  const [me, setMe] = useState<MeResponse>(cachedInitialMe ?? { authenticated: false });
   const [authScreen, setAuthScreen] = useState<AuthScreen>('login');
 
   // Form states
@@ -129,11 +283,11 @@ export default function StaffPortalPage() {
   const [infoMsg, setInfoMsg] = useState('');
 
   // Portal dashboard states
-  const defaultMonth = toIstanbulParts(new Date()).dateStr.slice(0, 7);
   const [selectedMonth, setSelectedMonth] = useState(defaultMonth);
-  const [summaryData, setSummaryData] = useState<SummaryResponse | null>(null);
+  const [summaryData, setSummaryData] = useState<SummaryResponse | null>(() =>
+    readSessionCache<SummaryResponse>(`${PORTAL_SUMMARY_CACHE_PREFIX}${defaultMonth}`),
+  );
   const [scheduleTab, setScheduleTab] = useState<'current' | 'next'>('current');
-  const [nowMs, setNowMs] = useState(() => Date.now());
   const [scannerAction, setScannerAction] = useState<'in' | 'out' | null>(null);
   const [pendingCameraQr, setPendingCameraQr] = useState<{
     token: string;
@@ -164,6 +318,8 @@ export default function StaffPortalPage() {
     try {
       const data = await staffFetch<MeResponse>('/api/staff/auth?action=me');
       setMe(data);
+      if (data.authenticated) writeSessionCache(PORTAL_ME_CACHE_KEY, data, 120_000);
+      else clearPortalSessionCache();
     } catch {
       setMe({ authenticated: false });
     } finally {
@@ -177,6 +333,7 @@ export default function StaffPortalPage() {
         `/api/staff/portal?action=summary&month=${encodeURIComponent(month)}`,
       );
       setSummaryData(data);
+      writeSessionCache(`${PORTAL_SUMMARY_CACHE_PREFIX}${month}`, data, 90_000);
     } catch {
       // ignore if pending
     }
@@ -186,7 +343,10 @@ export default function StaffPortalPage() {
     let active = true;
     staffFetch<MeResponse>('/api/staff/auth?action=me')
       .then((data) => {
-        if (active) setMe(data);
+        if (!active) return;
+        setMe(data);
+        if (data.authenticated) writeSessionCache(PORTAL_ME_CACHE_KEY, data, 120_000);
+        else clearPortalSessionCache();
       })
       .catch(() => {
         if (active) setMe({ authenticated: false });
@@ -220,7 +380,9 @@ export default function StaffPortalPage() {
         `/api/staff/portal?action=summary&month=${encodeURIComponent(selectedMonth)}`,
       )
         .then((data) => {
-          if (active) setSummaryData(data);
+          if (!active) return;
+          setSummaryData(data);
+          writeSessionCache(`${PORTAL_SUMMARY_CACHE_PREFIX}${selectedMonth}`, data, 90_000);
         })
         .catch(() => null);
     }
@@ -228,15 +390,6 @@ export default function StaffPortalPage() {
       active = false;
     };
   }, [me, selectedMonth]);
-
-  // İçerideyken geri sayım ve canlı mesai süresini saniyelik güncelle
-  useEffect(() => {
-    if (!summaryData?.isClockedIn) return;
-    const id = window.setInterval(() => {
-      setNowMs(Date.now());
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [summaryData?.isClockedIn]);
 
   // Normal kameradan gelen ?qt=...&qa=... parametrelerini URL'den hemen temizle
   useEffect(() => {
@@ -459,6 +612,7 @@ export default function StaffPortalPage() {
 
   async function handleLogout() {
     await staffFetch('/api/staff/auth?action=logout', { method: 'POST' }).catch(() => null);
+    clearPortalSessionCache();
     setMe({ authenticated: false });
     setSummaryData(null);
     setScanResult(null);
@@ -1045,15 +1199,6 @@ export default function StaffPortalPage() {
   const officialEndMs = todayInfo?.officialEndUtc
     ? new Date(todayInfo.officialEndUtc).getTime()
     : null;
-  const elapsedMs = activeInMs !== null ? Math.max(0, nowMs - activeInMs) : 0;
-  const remainingMs =
-    activeInMs !== null && officialEndMs !== null ? officialEndMs - nowMs : null;
-  const shiftTotalMs =
-    activeInMs !== null && officialEndMs !== null
-      ? Math.max(1, officialEndMs - activeInMs)
-      : 8 * 60 * 60 * 1000;
-  const todayProgressPct =
-    activeInMs !== null ? Math.min(100, Math.round((elapsedMs / shiftTotalMs) * 100)) : 0;
   const autoCheckoutShiftH = summaryData?.autoCheckoutPolicy?.shiftHours ?? 8;
   const autoCheckoutGraceH = summaryData?.autoCheckoutPolicy?.graceHours ?? 5;
   const activeSchedule =
@@ -1186,75 +1331,15 @@ export default function StaffPortalPage() {
             </div>
 
             {summaryData?.isClockedIn && activeInMs !== null ? (
-              <div className="space-y-3.5">
-                <div className="rounded-2xl bg-taam-off-white border border-taam-tile p-4 text-center space-y-1.5">
-                  {remainingMs !== null && remainingMs > 0 ? (
-                    <>
-                      <div className="font-accent text-xs uppercase tracking-wider text-taam-gray font-semibold">
-                        Mesai Bitimine Kalan Süre
-                      </div>
-                      <div className="font-mono font-bold text-4xl text-taam-blue tracking-wider">
-                        {formatCountdownMs(remainingMs)}
-                      </div>
-                      <div className="font-accent text-xs sm:text-sm text-taam-charcoal/80">
-                        Giriş: <strong>{todayInfo.firstInTime ?? summaryData.lastActionTime}</strong>
-                        {todayInfo.endTime ? (
-                          <>
-                            {' '}· Resmi Çıkış: <strong>{todayInfo.endTime}</strong>
-                          </>
-                        ) : null}
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <div className="font-accent text-xs uppercase tracking-wider text-emerald-700 font-semibold">
-                        Resmi Mesai Süresi Tamamlandı
-                      </div>
-                      <div className="font-mono font-bold text-3xl text-emerald-700 tracking-wider">
-                        +{formatCountdownMs(Math.abs(remainingMs ?? 0))}
-                      </div>
-                      <div className="font-accent text-xs sm:text-sm text-taam-charcoal/80">
-                        Çıkış yapmayı unutmayın · Şu an içeridesiniz
-                      </div>
-                    </>
-                  )}
-                </div>
-
-                <div className="w-full h-3 bg-taam-off-white rounded-full overflow-hidden border border-taam-tile">
-                  <div
-                    className={`h-full transition-all duration-500 ${
-                      remainingMs !== null && remainingMs <= 0 ? 'bg-emerald-600' : 'bg-taam-blue'
-                    }`}
-                    style={{ width: `${todayProgressPct}%` }}
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5 text-center font-accent">
-                  <div className="p-3 rounded-xl bg-taam-off-white border border-taam-tile/60">
-                    <div className="text-xs text-taam-gray">Şu An Çalışılan</div>
-                    <div className="font-mono font-bold text-base text-taam-charcoal mt-1">
-                      {formatCountdownMs(elapsedMs)}
-                    </div>
-                  </div>
-                  <div className="p-3 rounded-xl bg-taam-off-white border border-taam-tile/60">
-                    <div className="text-xs text-taam-gray">Bugün Geç Kalma</div>
-                    <div
-                      className={`font-bold text-base mt-1 ${
-                        todayInfo.lateMinutes > 0 ? 'text-amber-700' : 'text-emerald-700'
-                      }`}
-                    >
-                      {todayInfo.lateMinutes > 0 ? `${todayInfo.lateMinutes} dk` : 'Zamanında'}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2.5 rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs font-accent text-amber-950 leading-relaxed">
-                  <Info size={16} className="flex-shrink-0 mt-0.5 text-amber-700" />
-                  <span>
-                    Çıkış okutmazsanız sistem {autoCheckoutShiftH} saat mesai + {autoCheckoutGraceH} saat bekleme sonrası resmi çıkış saatinden (mesaisiz) otomatik çıkış yapar.
-                  </span>
-                </div>
-              </div>
+              <LiveShiftCountdown
+                activeInMs={activeInMs}
+                officialEndMs={officialEndMs}
+                firstInTime={todayInfo.firstInTime ?? summaryData.lastActionTime}
+                endTime={todayInfo.endTime}
+                lateMinutes={todayInfo.lateMinutes}
+                autoCheckoutShiftH={autoCheckoutShiftH}
+                autoCheckoutGraceH={autoCheckoutGraceH}
+              />
             ) : (
               <div className="grid grid-cols-3 gap-2.5 text-center font-accent">
                 <div className="p-3 rounded-xl bg-taam-off-white border border-taam-tile/60">

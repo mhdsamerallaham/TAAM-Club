@@ -189,8 +189,8 @@ export default function KioskPage() {
     };
 
     const interval = window.setInterval(() => {
-      void poll();
-    }, 2000);
+      if (!document.hidden) void poll();
+    }, 2500);
     return () => {
       cancelled = true;
       window.clearInterval(interval);

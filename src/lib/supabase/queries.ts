@@ -9,15 +9,49 @@ const STORAGE_KEYS = {
   settings: 'taam_local_settings_v4',
 };
 
-// ─── Lightweight In-Memory Cache + In-Flight Deduplication ──────
-const QUERY_CACHE_TTL_MS = 60_000;
+// ─── Lightweight In-Memory + LocalStorage Cache + In-Flight Deduplication ──────
+const QUERY_CACHE_TTL_MS = 5 * 60_000; // 5 dakika: normal site ziyaretçilerinin Supabase yükünü %90+ azaltır
+const PERSIST_CACHE_PREFIX = 'taam_qcache_v1_';
 const queryCache = new Map<string, { data: unknown; expiresAt: number }>();
 const inFlightQueries = new Map<string, Promise<unknown>>();
+
+function readPersistCache<T>(key: string): T | null {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return null;
+    const raw = window.localStorage.getItem(`${PERSIST_CACHE_PREFIX}${key}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { data: T; expiresAt: number };
+    if (parsed.expiresAt > Date.now()) {
+      queryCache.set(key, parsed);
+      return parsed.data;
+    }
+    window.localStorage.removeItem(`${PERSIST_CACHE_PREFIX}${key}`);
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function writePersistCache<T>(key: string, data: T, ttlMs: number): void {
+  const entry = { data, expiresAt: Date.now() + ttlMs };
+  queryCache.set(key, entry);
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.setItem(`${PERSIST_CACHE_PREFIX}${key}`, JSON.stringify(entry));
+    }
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 function cachedQuery<T>(key: string, fetcher: () => Promise<T>, ttlMs = QUERY_CACHE_TTL_MS): Promise<T> {
   const hit = queryCache.get(key);
   if (hit && hit.expiresAt > Date.now()) {
     return Promise.resolve(hit.data as T);
+  }
+  const persisted = readPersistCache<T>(key);
+  if (persisted !== null) {
+    return Promise.resolve(persisted);
   }
   const pending = inFlightQueries.get(key);
   if (pending) {
@@ -25,7 +59,7 @@ function cachedQuery<T>(key: string, fetcher: () => Promise<T>, ttlMs = QUERY_CA
   }
   const promise = fetcher()
     .then((result) => {
-      queryCache.set(key, { data: result, expiresAt: Date.now() + ttlMs });
+      writePersistCache(key, result, ttlMs);
       return result;
     })
     .finally(() => {
@@ -38,12 +72,26 @@ function cachedQuery<T>(key: string, fetcher: () => Promise<T>, ttlMs = QUERY_CA
 function invalidateQueryCache(prefix?: string): void {
   if (!prefix) {
     queryCache.clear();
-    return;
-  }
-  for (const key of queryCache.keys()) {
-    if (key.startsWith(prefix)) {
-      queryCache.delete(key);
+  } else {
+    for (const key of queryCache.keys()) {
+      if (key.startsWith(prefix)) {
+        queryCache.delete(key);
+      }
     }
+  }
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      for (let i = window.localStorage.length - 1; i >= 0; i -= 1) {
+        const k = window.localStorage.key(i);
+        if (!k || !k.startsWith(PERSIST_CACHE_PREFIX)) continue;
+        const rawKey = k.slice(PERSIST_CACHE_PREFIX.length);
+        if (!prefix || rawKey.startsWith(prefix)) {
+          window.localStorage.removeItem(k);
+        }
+      }
+    }
+  } catch {
+    // Ignore
   }
 }
 

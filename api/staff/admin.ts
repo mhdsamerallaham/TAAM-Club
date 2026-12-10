@@ -10,7 +10,12 @@ import { verifyAdminRequest } from './_lib/adminAuth.js';
 import { getStaffSupabase } from './_lib/supabase.js';
 import { generateTemporaryPassword, hashPassword } from './_lib/crypto.js';
 import { writeAuditLog } from './_lib/audit.js';
-import { getLatestConsentDocuments, getStaffSettingsMap, invalidateStaffMetaCache } from './_lib/authHelpers.js';
+import {
+  getLatestConsentDocuments,
+  getStaffSettingsMap,
+  invalidateKioskSessionCache,
+  invalidateStaffMetaCache,
+} from './_lib/authHelpers.js';
 import {
   addDays,
   calculateMonthlyAttendance,
@@ -78,12 +83,12 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
           .from('staff_kiosk_sessions')
           .select('id, device_label, created_at, last_seen_at, revoked_at')
           .order('created_at', { ascending: false })
-          .limit(30),
+          .limit(15),
         db
           .from('staff_audit_logs')
-          .select('*')
+          .select('id, actor_type, actor_id, action, target_id, created_at')
           .order('created_at', { ascending: false })
-          .limit(50),
+          .limit(30),
         getStaffSettingsMap(),
         getLatestConsentDocuments(),
       ]);
@@ -695,6 +700,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         .from('staff_kiosk_sessions')
         .update({ revoked_at: new Date().toISOString() })
         .eq('id', sessionId);
+      invalidateKioskSessionCache();
 
       await writeAuditLog({
         actorType: 'admin',

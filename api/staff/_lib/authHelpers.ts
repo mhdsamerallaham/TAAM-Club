@@ -113,13 +113,27 @@ export interface AuthenticatedKiosk {
   device_label: string;
 }
 
+const KIOSK_CACHE_TTL_MS = 30_000;
+const KIOSK_LAST_SEEN_THROTTLE_MS = 5 * 60 * 1000; // 5 dakikada en fazla 1 UPDATE
+const kioskSessionCache = new Map<string, { kiosk: AuthenticatedKiosk; expiresAt: number }>();
+const kioskLastSeenSentAt = new Map<string, number>();
+
+export function invalidateKioskSessionCache(): void {
+  kioskSessionCache.clear();
+}
+
 export async function getAuthenticatedKiosk(req: ApiReq): Promise<AuthenticatedKiosk | null> {
   const rawToken = readSignedCookie(req, KIOSK_SESSION_COOKIE);
   if (!rawToken) return null;
 
   const tokenHash = sha256Hex(rawToken);
-  const db = getStaffSupabase();
+  const now = Date.now();
+  const cached = kioskSessionCache.get(tokenHash);
+  if (cached && cached.expiresAt > now) {
+    return cached.kiosk;
+  }
 
+  const db = getStaffSupabase();
   const { data: kiosk } = await db
     .from('staff_kiosk_sessions')
     .select('id, device_label, revoked_at')
@@ -127,15 +141,25 @@ export async function getAuthenticatedKiosk(req: ApiReq): Promise<AuthenticatedK
     .is('revoked_at', null)
     .maybeSingle();
 
-  if (!kiosk) return null;
+  if (!kiosk) {
+    kioskSessionCache.delete(tokenHash);
+    return null;
+  }
 
-  // Hafif last_seen_at güncellemesi (hata olursa akışı etkilemez)
-  void db
-    .from('staff_kiosk_sessions')
-    .update({ last_seen_at: new Date().toISOString() })
-    .eq('id', kiosk.id);
+  const authKiosk: AuthenticatedKiosk = { id: kiosk.id, device_label: kiosk.device_label };
+  kioskSessionCache.set(tokenHash, { kiosk: authKiosk, expiresAt: now + KIOSK_CACHE_TTL_MS });
 
-  return { id: kiosk.id, device_label: kiosk.device_label };
+  // last_seen_at yazımını 5 dakikada en fazla 1 kez yap (her 2 sn poll'da DB UPDATE engellenir)
+  const lastUpdated = kioskLastSeenSentAt.get(kiosk.id) ?? 0;
+  if (now - lastUpdated >= KIOSK_LAST_SEEN_THROTTLE_MS) {
+    kioskLastSeenSentAt.set(kiosk.id, now);
+    void db
+      .from('staff_kiosk_sessions')
+      .update({ last_seen_at: new Date(now).toISOString() })
+      .eq('id', kiosk.id);
+  }
+
+  return authKiosk;
 }
 
 export async function getStaffSettingsMap(): Promise<Record<string, string>> {
