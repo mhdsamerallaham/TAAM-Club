@@ -9,7 +9,7 @@ import type {
 const ARABIC_CHAR_REGEX = /[\u0600-\u06FF]/;
 const TURKISH_CHAR_REGEX = /[çğıöşüÇĞİÖŞÜ]/;
 const TURKISH_WORD_REGEX =
-  /\b(çok|güzel|harika|lezzetli|teşekkür|tavsiye|mekan|servis|burger|tavuk|patates|sıcak|soğuk|geç|kötü|berbat|ilgili|güler|yüzlü|elinize|sağlık)\b/i;
+  /\b(çok|güzel|harika|lezzetli|teşekkür|tavsiye|mekan|servis|tavuk|patates|sıcak|soğuk|geç|kötü|berbat|ilgili|güler|yüzlü|elinize|sağlık)\b/i;
 const ENGLISH_WORD_REGEX =
   /\b(the|and|was|were|great|amazing|food|burger|chicken|service|staff|delicious|best|good|nice|love|loved|bad|slow|cold|recommend|restaurant|place|very|friendly)\b/i;
 
