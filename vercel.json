@@ -54,11 +54,34 @@
           "value": "no-referrer"
         }
       ]
+    },
+    {
+      "source": "/api/gbp/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, private"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
     }
   ],
   "regions": ["dub1"],
   "functions": {
     "api/staff/admin/export-excel.ts": {
+      "maxDuration": 30
+    },
+    "api/gbp/cron/run.ts": {
+      "maxDuration": 30
+    },
+    "api/gbp/admin.ts": {
       "maxDuration": 30
     }
   },
@@ -66,6 +89,10 @@
     {
       "path": "/api/staff/cron/cleanup",
       "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/gbp/cron/run",
+      "schedule": "0 8 * * *"
     }
   ],
   "redirects": [
