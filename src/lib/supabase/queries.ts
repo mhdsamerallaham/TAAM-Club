@@ -5,13 +5,13 @@ import type { Category, Product, InstagramPost } from '@/types';
 const STORAGE_KEYS = {
   categories: 'taam_local_categories_v4',
   products: 'taam_local_products_v7',
-  instagram: 'taam_local_instagram_v4',
+  instagram: 'taam_local_instagram_v5',
   settings: 'taam_local_settings_v4',
 };
 
 // ─── Lightweight In-Memory + LocalStorage Cache + In-Flight Deduplication ──────
 const QUERY_CACHE_TTL_MS = 5 * 60_000; // 5 dakika: normal site ziyaretçilerinin Supabase yükünü %90+ azaltır
-const PERSIST_CACHE_PREFIX = 'taam_qcache_v2_';
+const PERSIST_CACHE_PREFIX = 'taam_qcache_v3_';
 const queryCache = new Map<string, { data: unknown; expiresAt: number }>();
 const inFlightQueries = new Map<string, Promise<unknown>>();
 
@@ -621,6 +621,22 @@ export async function deleteProduct(id: string): Promise<void> {
 }
 
 // ─── Instagram Posts ───────────────────────────────────────────
+function normalizeInstagramPosts(posts: InstagramPost[]): InstagramPost[] {
+  return posts.map((post, idx) => {
+    const hasCustomStorageUpload = Boolean(post.image_url?.includes('.supabase.co/storage/'));
+    if (!hasCustomStorageUpload && (!post.image_url || post.image_url.includes('images.unsplash.com'))) {
+      const fallback = demoInstagramPosts[idx % demoInstagramPosts.length];
+      return {
+        ...post,
+        image_url: fallback.image_url,
+        caption_tr: fallback.caption_tr,
+        caption_en: fallback.caption_en,
+      };
+    }
+    return post;
+  });
+}
+
 export async function getInstagramPosts(): Promise<InstagramPost[]> {
   if (!isSupabaseConfigured) {
     return localInstagramPosts.filter((p) => p.is_active);
@@ -632,8 +648,8 @@ export async function getInstagramPosts(): Promise<InstagramPost[]> {
       .eq('is_active', true)
       .order('sort_order', { ascending: true });
 
-    if (error || !data) return localInstagramPosts.filter((p) => p.is_active);
-    return data;
+    if (error || !data || data.length === 0) return localInstagramPosts.filter((p) => p.is_active);
+    return normalizeInstagramPosts(data);
   });
 }
 
@@ -647,8 +663,8 @@ export async function getAllInstagramPosts(): Promise<InstagramPost[]> {
       .select('*')
       .order('sort_order', { ascending: true });
 
-    if (error || !data) return [...localInstagramPosts];
-    return data;
+    if (error || !data || data.length === 0) return [...localInstagramPosts];
+    return normalizeInstagramPosts(data);
   });
 }
 

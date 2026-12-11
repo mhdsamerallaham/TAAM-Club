@@ -167,7 +167,7 @@ function InstagramItem({ post, index }: { post: InstagramPost; index: number }) 
         loading="lazy"
         width={400}
         height={400}
-        className="w-full h-full object-cover"
+        className="w-full h-full object-cover object-top"
       />
       <div className="ig-overlay">
         <InstagramIcon size={28} className="text-white" />
@@ -583,10 +583,10 @@ export default function HomePage() {
             {/* Right: Images mosaic */}
             <div className="grid grid-cols-2 gap-3">
               {[
-                { src: 'https://images.unsplash.com/photo-1562967914-608f82629710?w=400&q=80', alt: 'Çıtır tavuk', tall: true },
-                { src: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&q=80', alt: 'Cookie dondurma', tall: false },
-                { src: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400&q=80', alt: 'Fries duo', tall: false },
-                { src: 'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400&q=80', alt: 'Burger', tall: false },
+                { src: '/images/menu/taam-imza-burger.webp', alt: 'Taam İmza Burger', tall: true },
+                { src: '/images/menu/citir-kanat.webp', alt: 'Çıtır Kanat', tall: false },
+                { src: '/images/menu/kastamonu-pastirmali-pizza.webp', alt: 'Kastamonu Pastırmalı Pizza', tall: false },
+                { src: '/images/menu/pancake.webp', alt: 'TAAM Pancake', tall: false },
               ].map((img, i) => (
                 <motion.div
                   key={i}
