@@ -4,14 +4,14 @@ import type { Category, Product, InstagramPost } from '@/types';
 
 const STORAGE_KEYS = {
   categories: 'taam_local_categories_v4',
-  products: 'taam_local_products_v6',
+  products: 'taam_local_products_v7',
   instagram: 'taam_local_instagram_v4',
   settings: 'taam_local_settings_v4',
 };
 
 // ─── Lightweight In-Memory + LocalStorage Cache + In-Flight Deduplication ──────
 const QUERY_CACHE_TTL_MS = 5 * 60_000; // 5 dakika: normal site ziyaretçilerinin Supabase yükünü %90+ azaltır
-const PERSIST_CACHE_PREFIX = 'taam_qcache_v1_';
+const PERSIST_CACHE_PREFIX = 'taam_qcache_v2_';
 const queryCache = new Map<string, { data: unknown; expiresAt: number }>();
 const inFlightQueries = new Map<string, Promise<unknown>>();
 
@@ -96,15 +96,16 @@ function invalidateQueryCache(prefix?: string): void {
 }
 
 const DRINK_IMAGE_OVERRIDES: Record<string, string> = {
-  'Su': '/images/drinks/su.jpg',
-  'Ayran': '/images/drinks/ayran.jpg',
-  'Soda': '/images/drinks/soda.jpg',
-  'Niğde Gazozu': '/images/drinks/nigde-gazozu.jpg',
-  'Cola Turka': '/images/drinks/cola-turka.jpg',
-  'Cola Turka Şekersiz': '/images/drinks/cola-turka-sekersiz.jpg',
-  'Meysu Portakallı Gazoz': '/images/drinks/meysu-portakalli-gazoz.jpg',
-  'Juss Tea Limon': '/images/drinks/juss-tea-limon.jpg',
-  'Juss Tea Şeftali': '/images/drinks/juss-tea-seftali.jpg',
+  'Su': '/images/menu/su.webp',
+  'Ayran': '/images/menu/ayran.webp',
+  'Soda': '/images/menu/soda.webp',
+  'Meyveli Soda': '/images/menu/meyveli-soda.webp',
+  'Niğde Gazozu': '/images/menu/gazoz.webp',
+  'Cola Turka': '/images/menu/cola-turka.webp',
+  'Cola Turka Şekersiz': '/images/menu/cola-turka-sekersiz.webp',
+  'Meysu Portakallı Gazoz': '/images/menu/portakalli-gazoz.webp',
+  'Juss Tea Limon': '/images/menu/ice-tea-limon.webp',
+  'Juss Tea Şeftali': '/images/menu/ice-tea-seftali.webp',
   'Juss Tea Ananas Mango': '/images/drinks/juss-tea-ananas-mango.jpg',
 };
 
@@ -145,13 +146,21 @@ function normalizeProduct(product: Product): Product {
       portion: canonical.portion ?? product.portion,
       is_new: canonical.is_new ?? product.is_new,
     };
-    if (product.name_tr === 'Sıcak Elmalı Crumble' && canonical.image_url) {
+    const hasCustomStorageUpload = Boolean(product.image_url?.includes('.supabase.co/storage/'));
+    if (canonical.image_url?.startsWith('/images/menu/') && !hasCustomStorageUpload) {
+      merged.image_url = canonical.image_url;
+    } else if (product.name_tr === 'Sıcak Elmalı Crumble' && canonical.image_url) {
       merged.image_url = canonical.image_url;
     }
   }
 
   const drinkOverride = DRINK_IMAGE_OVERRIDES[merged.name_tr];
-  if (drinkOverride && (!merged.image_url || merged.image_url.includes('images.unsplash.com'))) {
+  if (
+    drinkOverride &&
+    (!merged.image_url ||
+      merged.image_url.includes('images.unsplash.com') ||
+      merged.image_url.startsWith('/images/drinks/'))
+  ) {
     merged = { ...merged, image_url: drinkOverride };
   }
 
