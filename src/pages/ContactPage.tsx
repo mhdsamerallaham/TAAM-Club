@@ -2,7 +2,7 @@ import SEOHead from '@/components/seo/SEOHead';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useLangStore } from '@/hooks/useLang';
-import { MapPin, Clock, Mail, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { MapPin, Clock, Mail, Phone, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { InstagramIcon } from '@/components/ui/Icons';
 
 export default function ContactPage() {
@@ -16,6 +16,13 @@ export default function ContactPage() {
       value: t('contact.addressValue'),
       href: 'https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7',
       external: true,
+    },
+    {
+      icon: <Phone size={22} className="text-taam-red" />,
+      label: lang === 'tr' ? 'Telefon' : 'Phone',
+      value: '0539 389 15 37',
+      href: 'tel:+905393891537',
+      external: false,
     },
     {
       icon: <Mail size={22} className="text-taam-red" />,
@@ -216,6 +223,14 @@ export default function ContactPage() {
                     </th>
                     <td className="py-3 text-taam-gray">
                       İstanbul, Türkiye (<a href="https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7" target="_blank" rel="noopener noreferrer" className="text-taam-blue underline">Google Maps</a>)
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-3 font-semibold text-taam-charcoal">
+                      {lang === 'tr' ? 'Telefon' : 'Phone'}
+                    </th>
+                    <td className="py-3 text-taam-gray">
+                      <a href="tel:+905393891537" className="text-taam-blue underline">0539 389 15 37</a>
                     </td>
                   </tr>
                   <tr>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLangStore } from '@/hooks/useLang';
-import { MapPin, Mail, Clock, ArrowUpRight } from 'lucide-react';
+import { MapPin, Mail, Phone, Clock, ArrowUpRight } from 'lucide-react';
 import { InstagramIcon } from '@/components/ui/Icons';
 import { TaamLogo, TaamMotifs } from '@/components/ui/Logo';
 
@@ -124,6 +124,16 @@ export default function Footer() {
                 >
                   <MapPin size={14} className="mt-0.5 flex-shrink-0 text-taam-red group-hover:scale-110 transition-transform" />
                   <span className="font-accent text-sm">{t('contact.addressValue')}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+905393891537"
+                  className="flex items-center gap-2 text-white/70 hover:text-white transition-colors font-accent text-sm"
+                  aria-label="TAAM telefon numarası"
+                >
+                  <Phone size={14} className="flex-shrink-0 text-taam-red" />
+                  0539 389 15 37
                 </a>
               </li>
               <li>

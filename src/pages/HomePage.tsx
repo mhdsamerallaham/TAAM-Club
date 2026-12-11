@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import SEOHead from '@/components/seo/SEOHead';
-import { ArrowRight, MapPin, Clock, Mail, HelpCircle } from 'lucide-react';
+import { ArrowRight, MapPin, Clock, Mail, Phone, HelpCircle } from 'lucide-react';
 import { InstagramIcon } from '@/components/ui/Icons';
 import { TaamLogo, TaamMotifs } from '@/components/ui/Logo';
 import GoogleReviewsSection from '@/components/reviews/GoogleReviewsSection';
@@ -676,15 +676,22 @@ export default function HomePage() {
 
               <div className="flex flex-col gap-6">
                 {[
-                  { icon: <MapPin size={20} className="text-taam-red flex-shrink-0" />, label: t('contact.address'), value: t('contact.addressValue') },
-                  { icon: <Clock size={20} className="text-taam-red flex-shrink-0" />, label: t('contact.hours'), value: t('contact.hoursValue') },
-                  { icon: <Mail size={20} className="text-taam-red flex-shrink-0" />, label: t('contact.email'), value: 'info@taamclub.com' },
+                  { icon: <MapPin size={20} className="text-taam-red flex-shrink-0" />, label: t('contact.address'), value: t('contact.addressValue'), href: null },
+                  { icon: <Clock size={20} className="text-taam-red flex-shrink-0" />, label: t('contact.hours'), value: t('contact.hoursValue'), href: null },
+                  { icon: <Phone size={20} className="text-taam-red flex-shrink-0" />, label: lang === 'tr' ? 'Telefon' : 'Phone', value: '0539 389 15 37', href: 'tel:+905393891537' },
+                  { icon: <Mail size={20} className="text-taam-red flex-shrink-0" />, label: t('contact.email'), value: 'info@taamclub.com', href: 'mailto:info@taamclub.com' },
                 ].map((item) => (
                   <RevealSection key={item.label} className="flex items-start gap-4">
                     <div className="mt-0.5">{item.icon}</div>
                     <div>
                       <div className="font-accent text-white/50 text-xs uppercase tracking-widest mb-1">{item.label}</div>
-                      <div className="font-accent text-white text-sm whitespace-pre-line">{item.value}</div>
+                      {item.href ? (
+                        <a href={item.href} className="font-accent text-white hover:text-white/80 text-sm whitespace-pre-line transition-colors">
+                          {item.value}
+                        </a>
+                      ) : (
+                        <div className="font-accent text-white text-sm whitespace-pre-line">{item.value}</div>
+                      )}
                     </div>
                   </RevealSection>
                 ))}
