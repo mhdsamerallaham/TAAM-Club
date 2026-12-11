@@ -1,11 +1,13 @@
 import { type ApiReq, type ApiRes, sendJson } from '../_lib/http.js';
 import { getStaffSupabase } from '../_lib/supabase.js';
 import { autoCloseStaleClockIns } from '../_lib/autoCheckout.js';
+import { reconcileStaffLeaveDays } from '../_lib/leaveReconciler.js';
 
 /**
- * Günlük temizlik cron ucu (vercel.json -> 0 3 * * *).
- * Süresi dolmuş OTP, QR token, oturum, rate-limit kayıtlarını temizler
- * ve 8s mesai + 5s bekleme sonrası açık kalan girişleri otomatik kapatır.
+ * Günlük temizlik + izinli gün onarım cron ucu (vercel.json -> 0 3 * * *).
+ * Süresi dolmuş OTP, QR token, oturum, rate-limit kayıtlarını temizler,
+ * 8s mesai + 5s bekleme sonrası açık kalan girişleri otomatik kapatır ve
+ * son 35 günde kesimi geçmiş eksik izinli gün kayıtlarını idempotent tamamlar.
  * CRON_SECRET ile korunur.
  */
 export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
@@ -19,9 +21,14 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
 
   try {
     const db = getStaffSupabase();
-    const [cleanupRes, autoCheckout] = await Promise.all([
+    const [cleanupRes, autoCheckout, leaveReconcile] = await Promise.all([
       db.rpc('staff_cleanup_expired'),
       autoCloseStaleClockIns(),
+      reconcileStaffLeaveDays({
+        lookbackDays: 35,
+        actorType: 'cron',
+        actorId: 'cron:cleanup-reconcile',
+      }).catch(() => null),
     ]);
     if (cleanupRes.error) {
       sendJson(res, 500, { error: 'Temizlik çalıştırılamadı.' });
@@ -31,6 +38,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       ok: true,
       result: Array.isArray(cleanupRes.data) ? cleanupRes.data[0] : cleanupRes.data,
       autoCheckout,
+      leaveReconcile,
     });
   } catch (err) {
     console.error('[staff-cron] Hata:', err instanceof Error ? err.message : 'UNKNOWN');

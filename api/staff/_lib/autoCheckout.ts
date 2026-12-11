@@ -1,13 +1,14 @@
 import { getStaffSupabase } from './supabase.js';
 import { writeAuditLog } from './audit.js';
+import { getStaffSlotConfigs } from './slotConfig.js';
 import {
   AUTO_CHECKOUT_TOTAL_MS,
-  computeOfficialShiftEndUtc,
+  computeOfficialSlotEndUtc,
   formatIstanbulTime,
+  resolveEffectiveSlotConfig,
   shouldAutoCheckout,
   toIstanbulParts,
 } from '../../../src/features/staff/attendanceCalc.js';
-import type { StaffShift } from '../../../src/features/staff/types.js';
 
 export interface AutoCheckoutResult {
   closedCount: number;
@@ -21,17 +22,13 @@ export interface AutoCheckoutResult {
 
 /**
  * Giriş (in) yaptıktan sonra 8 saat mesai + 5 saat bekleme (toplam 13 saat) geçmesine rağmen
- * çıkış (out) yapmayan personeller için resmi çıkış saatinden (mesaisiz) otomatik çıkış oluşturur.
- *
- * - `employeeId` verilirse yalnızca o personeli kontrol eder (hızlı, portal & QR okutma anında).
- * - `employeeId` verilmezse tüm aktif personelleri kontrol eder (admin overview & günlük cron).
+ * çıkış (out) yapmayan personeller için sayılan giriş saatine göre 8 saatlik resmi çıkış
+ * saatinden (mesaisiz) otomatik çıkış oluşturur.
  */
 export async function autoCloseStaleClockIns(employeeId?: string): Promise<AutoCheckoutResult> {
   const db = getStaffSupabase();
   const nowMs = Date.now();
   const cutoffIso = new Date(nowMs - AUTO_CHECKOUT_TOTAL_MS).toISOString();
-
-  // Son 30 günün loglarını kontrol etmek yeterli (eski açık giriş kalmışsa da yakalar)
   const lookbackIso = new Date(nowMs - 30 * 24 * 60 * 60 * 1000).toISOString();
 
   let logQuery = db
@@ -52,7 +49,6 @@ export async function autoCloseStaleClockIns(employeeId?: string): Promise<AutoC
     return { closedCount: 0, closedEmployees: [] };
   }
 
-  // Her personel için en son kaydı bul
   const latestByEmp = new Map<string, { id: string; employee_id: string; type: string; at_utc: string }>();
   for (const row of recentLogs as { id: string; employee_id: string; type: string; at_utc: string }[]) {
     if (!row.employee_id) continue;
@@ -61,7 +57,6 @@ export async function autoCloseStaleClockIns(employeeId?: string): Promise<AutoC
     }
   }
 
-  // En son kaydı 'in' olan ve 13 saati (8s mesai + 5s bekleme) aşanları filtrele
   const staleIns: { employeeId: string; inAtUtc: string; workDate: string }[] = [];
   for (const [empId, latest] of latestByEmp.entries()) {
     if (latest.type === 'in' && latest.at_utc <= cutoffIso && shouldAutoCheckout(latest.at_utc, nowMs)) {
@@ -77,42 +72,10 @@ export async function autoCloseStaleClockIns(employeeId?: string): Promise<AutoC
     return { closedCount: 0, closedEmployees: [] };
   }
 
-  const targetEmpIds = staleIns.map((s) => s.employeeId);
-  const targetDates = Array.from(new Set(staleIns.map((s) => s.workDate)));
-
-  const [{ data: employees }, { data: shifts }, { data: schedules }] = await Promise.all([
-    db.from('staff_employees').select('id, shift_id').in('id', targetEmpIds),
-    db.from('staff_shifts').select('id, name, start_time, end_time'),
-    db
-      .from('staff_weekly_schedules')
-      .select('employee_id, work_date, shift_id, is_off_day')
-      .in('employee_id', targetEmpIds)
-      .in('work_date', targetDates),
-  ]);
-
-  const shiftMap = new Map<string, Pick<StaffShift, 'id' | 'name' | 'start_time' | 'end_time'>>(
-    ((shifts ?? []) as Pick<StaffShift, 'id' | 'name' | 'start_time' | 'end_time'>[]).map((s) => [s.id, s]),
-  );
-  const empDefaultShiftId = new Map<string, string | null>(
-    ((employees ?? []) as { id: string; shift_id: string | null }[]).map((e) => [e.id, e.shift_id]),
-  );
-  const scheduleMap = new Map<string, { shift_id: string | null; is_off_day: boolean }>();
-  for (const sc of (schedules ?? []) as {
-    employee_id: string;
-    work_date: string;
-    shift_id: string | null;
-    is_off_day: boolean;
-  }[]) {
-    scheduleMap.set(`${sc.employee_id}_${sc.work_date}`, {
-      shift_id: sc.shift_id,
-      is_off_day: sc.is_off_day,
-    });
-  }
-
+  const configs = await getStaffSlotConfigs();
   const closedEmployees: AutoCheckoutResult['closedEmployees'] = [];
 
   for (const item of staleIns) {
-    // Çifte yazımı önlemek için son kez kontrol et (eşzamanlı istek yarış koruması)
     const { data: verifyLatest } = await db
       .from('staff_attendance_logs')
       .select('type, at_utc')
@@ -125,20 +88,8 @@ export async function autoCloseStaleClockIns(employeeId?: string): Promise<AutoC
       continue;
     }
 
-    const sched = scheduleMap.get(`${item.employeeId}_${item.workDate}`);
-    let effectiveShift: Pick<StaffShift, 'start_time' | 'end_time'> | null = null;
-    if (sched) {
-      effectiveShift = sched.is_off_day
-        ? null
-        : sched.shift_id
-          ? shiftMap.get(sched.shift_id) ?? null
-          : null;
-    } else {
-      const defId = empDefaultShiftId.get(item.employeeId);
-      effectiveShift = defId ? shiftMap.get(defId) ?? null : null;
-    }
-
-    const autoOutAtUtc = computeOfficialShiftEndUtc(item.inAtUtc, effectiveShift);
+    const cfg = resolveEffectiveSlotConfig(item.workDate, configs);
+    const autoOutAtUtc = computeOfficialSlotEndUtc(item.inAtUtc, cfg);
     const autoOutIstanbulTime = formatIstanbulTime(autoOutAtUtc);
 
     const { error: insErr } = await db.from('staff_attendance_logs').insert({

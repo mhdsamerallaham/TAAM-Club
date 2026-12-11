@@ -63,7 +63,7 @@ export async function getAuthenticatedEmployee(req: ApiReq): Promise<Authenticat
     db
       .from('staff_employees')
       .select(
-        'id, personel_no, full_name, phone, email, status, shift_id, position_id, must_change_password, approved_at, created_at, shift:staff_shifts(*), position:staff_positions(id, name)',
+        'id, personel_no, full_name, phone, email, status, position_id, must_change_password, approved_at, created_at, position:staff_positions(id, name)',
       )
       .eq('id', session.employee_id)
       .maybeSingle(),
@@ -82,7 +82,6 @@ export async function getAuthenticatedEmployee(req: ApiReq): Promise<Authenticat
   const pendingConsents = latestDocs.filter((d) => !acceptedSet.has(`${d.document_type}:${d.version}`));
 
   const posObj = Array.isArray(emp.position) ? emp.position[0] : emp.position;
-  const shiftObj = Array.isArray(emp.shift) ? emp.shift[0] : emp.shift;
 
   const publicEmp: StaffEmployeePublic = {
     id: emp.id,
@@ -91,10 +90,8 @@ export async function getAuthenticatedEmployee(req: ApiReq): Promise<Authenticat
     phone: emp.phone,
     email: emp.email,
     status: emp.status,
-    shift_id: emp.shift_id,
     position_id: emp.position_id,
     position_name: posObj?.name ?? null,
-    shift: shiftObj ?? null,
     must_change_password: Boolean(emp.must_change_password),
     approved_at: emp.approved_at,
     created_at: emp.created_at,

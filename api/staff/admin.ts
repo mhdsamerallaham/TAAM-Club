@@ -17,12 +17,24 @@ import {
   invalidateStaffMetaCache,
 } from './_lib/authHelpers.js';
 import {
+  getEmploymentPeriodsByEmployee,
+  getLeaveDaysByEmployee,
+  getStaffSlotConfigs,
+  invalidateSlotConfigCache,
+  resolveEmployeePeriods,
+  revokeActiveLeaveDay,
+} from './_lib/slotConfig.js';
+import { reconcileStaffLeaveDays } from './_lib/leaveReconciler.js';
+import {
   addDays,
   calculateMonthlyAttendance,
-  getMondayOfWeek,
+  computeDateRangeRows,
+  getWeekdayOfDate,
+  parseHHMMToMinutes,
+  resolveEffectiveSlotConfig,
   toIstanbulParts,
 } from '../../src/features/staff/attendanceCalc.js';
-import type { AttendanceLogRecord, StaffShift } from '../../src/features/staff/types.js';
+import type { AttendanceLogRecord } from '../../src/features/staff/types.js';
 
 export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
   const admin = await verifyAdminRequest(req);
@@ -38,35 +50,46 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
   const db = getStaffSupabase();
 
   try {
-    // ── GET ?action=overview&month=YYYY-MM ───────────────────────────────────
+    // ── GET ?action=overview&month=YYYY-MM&day=YYYY-MM-DD ───────────────────
     if (method === 'GET' && action === 'overview') {
-      const nowParts = toIstanbulParts(new Date());
-      const defaultMonth = nowParts.dateStr.slice(0, 7);
+      const now = new Date();
+      const nowParts = toIstanbulParts(now);
+      const todayIstanbul = nowParts.dateStr;
+      const defaultMonth = todayIstanbul.slice(0, 7);
       const rawMonth = getQueryParam(req, 'month') || defaultMonth;
       const month = /^\d{4}-\d{2}$/.test(rawMonth) ? rawMonth : defaultMonth;
 
+      const rawDay = getQueryParam(req, 'day') || todayIstanbul;
+      const selectedDay = /^\d{4}-\d{2}-\d{2}$/.test(rawDay) ? rawDay : todayIstanbul;
+
       const [y, m] = month.split('-').map(Number);
-      const rangeStart = new Date(Date.UTC(y, m - 1, 1 - 8)).toISOString();
-      const rangeEnd = new Date(Date.UTC(y, m, 3)).toISOString();
+      const monthFirst = `${month}-01`;
+      const monthLast = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+
+      // Seçili gün başka aydaysa onu da kapsayacak tarih aralığı
+      const earliestDate = selectedDay < monthFirst ? addDays(selectedDay, -2) : addDays(monthFirst, -8);
+      const latestDate = selectedDay > monthLast ? addDays(selectedDay, 2) : addDays(monthLast, 7);
+      const rangeStart = new Date(`${earliestDate}T00:00:00+03:00`).toISOString();
+      const rangeEnd = new Date(`${latestDate}T23:59:59+03:00`).toISOString();
 
       const [
         { data: employees },
-        { data: shifts },
         { data: positions },
         { data: logs },
-        { data: weeklySchedules },
         { data: kioskSessions },
         { data: auditLogs },
         settings,
         consentDocs,
+        slotConfigs,
+        periodsMap,
+        leavesMap,
       ] = await Promise.all([
         db
           .from('staff_employees')
           .select(
-            'id, personel_no, full_name, phone, email, status, shift_id, position_id, must_change_password, approved_at, created_at',
+            'id, personel_no, full_name, phone, email, status, position_id, must_change_password, approved_at, created_at',
           )
           .order('created_at', { ascending: false }),
-        db.from('staff_shifts').select('*').order('is_default', { ascending: false }).order('name'),
         db.from('staff_positions').select('*').order('name'),
         db
           .from('staff_attendance_logs')
@@ -74,11 +97,6 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
           .gte('at_utc', rangeStart)
           .lte('at_utc', rangeEnd)
           .order('at_utc', { ascending: true }),
-        db
-          .from('staff_weekly_schedules')
-          .select('employee_id, work_date, shift_id, is_off_day')
-          .gte('work_date', rangeStart.slice(0, 10))
-          .lte('work_date', rangeEnd.slice(0, 10)),
         db
           .from('staff_kiosk_sessions')
           .select('id, device_label, created_at, last_seen_at, revoked_at')
@@ -91,31 +109,14 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
           .limit(30),
         getStaffSettingsMap(),
         getLatestConsentDocuments(),
+        getStaffSlotConfigs(),
+        getEmploymentPeriodsByEmployee(),
+        getLeaveDaysByEmployee(earliestDate, latestDate),
       ]);
 
-      const shiftMap = new Map<string, StaffShift>(
-        ((shifts ?? []) as StaffShift[]).map((s) => [s.id, s]),
-      );
       const posMap = new Map<string, string>(
         ((positions ?? []) as { id: string; name: string }[]).map((p) => [p.id, p.name]),
       );
-      const defaultWeeklyTargetHours = Number(settings.weekly_target_hours || 48);
-
-      const schedulesByEmp = new Map<string, Record<string, StaffShift | null>>();
-      for (const sc of (weeklySchedules ?? []) as {
-        employee_id: string;
-        work_date: string;
-        shift_id: string | null;
-        is_off_day: boolean;
-      }[]) {
-        const rec = schedulesByEmp.get(sc.employee_id) ?? {};
-        rec[sc.work_date] = sc.is_off_day
-          ? null
-          : sc.shift_id
-            ? shiftMap.get(sc.shift_id) ?? null
-            : null;
-        schedulesByEmp.set(sc.employee_id, rec);
-      }
 
       const logsByEmployee = new Map<string, AttendanceLogRecord[]>();
       const anonymousLogs: AttendanceLogRecord[] = [];
@@ -129,26 +130,114 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         }
       }
 
+      // "Bugün / Seçili Gün" paneli listeleri
+      const dayConfig = resolveEffectiveSlotConfig(selectedDay, slotConfigs);
+      const cutoffMin = parseHHMMToMinutes(dayConfig.leave_cutoff_time) ?? 16 * 60;
+      const isPastCutoff =
+        selectedDay < todayIstanbul ||
+        (selectedDay === todayIstanbul && nowParts.secondsOfDay >= cutoffMin * 60);
+      const isClosedDay = (dayConfig.closed_weekdays ?? []).includes(getWeekdayOfDate(selectedDay));
+
+      const checkedIn: {
+        employeeId: string;
+        personel_no: string | null;
+        full_name: string;
+        position_name: string | null;
+        firstInTime: string | null;
+        lastOutTime: string | null;
+        countedSlot: string | null;
+        lateMinutes: number;
+        isOnTime: boolean;
+        status: string;
+        isAfterCutoff: boolean;
+      }[] = [];
+
+      const onLeave: {
+        employeeId: string;
+        personel_no: string | null;
+        full_name: string;
+        position_name: string | null;
+        leaveSource: 'auto' | 'manual';
+      }[] = [];
+
+      const pendingCheckIn: {
+        employeeId: string;
+        personel_no: string | null;
+        full_name: string;
+        position_name: string | null;
+      }[] = [];
+
       const employeeAnalytics = (employees ?? []).map((emp) => {
-        const shift = emp.shift_id ? shiftMap.get(emp.shift_id) ?? null : null;
         const empLogs = logsByEmployee.get(emp.id) ?? [];
+        const periods = resolveEmployeePeriods(emp, periodsMap);
+        const empLeaves = leavesMap.get(emp.id) ?? [];
+
         const summary = calculateMonthlyAttendance(empLogs, {
           month,
-          shift,
-          dailyShiftByDate: schedulesByEmp.get(emp.id),
-          defaultWeeklyTargetHours,
+          configs: slotConfigs,
+          employmentPeriods: periods,
+          leaveDays: empLeaves,
+          nowUtc: now,
         });
+
+        // Seçili gün durumu (aynı saf modülden)
+        if (selectedDay <= todayIstanbul) {
+          const [dayRow] = computeDateRangeRows(empLogs, [selectedDay], {
+            configs: slotConfigs,
+            employmentPeriods: periods,
+            leaveDays: empLeaves,
+            nowUtc: now,
+          });
+          if (dayRow) {
+            const posName = emp.position_id ? posMap.get(emp.position_id) ?? null : null;
+            if (dayRow.status === 'leave') {
+              onLeave.push({
+                employeeId: emp.id,
+                personel_no: emp.personel_no,
+                full_name: emp.full_name,
+                position_name: posName,
+                leaveSource: dayRow.leaveSource ?? 'auto',
+              });
+            } else if (dayRow.status === 'pending') {
+              pendingCheckIn.push({
+                employeeId: emp.id,
+                personel_no: emp.personel_no,
+                full_name: emp.full_name,
+                position_name: posName,
+              });
+            } else {
+              checkedIn.push({
+                employeeId: emp.id,
+                personel_no: emp.personel_no,
+                full_name: emp.full_name,
+                position_name: posName,
+                firstInTime: dayRow.firstInTime,
+                lastOutTime: dayRow.lastOutTime,
+                countedSlot: dayRow.countedSlot,
+                lateMinutes: dayRow.lateMinutes,
+                isOnTime: dayRow.isOnTime,
+                status: dayRow.status,
+                isAfterCutoff: dayRow.isAfterCutoff,
+              });
+            }
+          }
+        }
+
         return {
           ...emp,
           position_name: emp.position_id ? posMap.get(emp.position_id) ?? null : null,
-          shift,
           summary,
         };
       });
 
       const anonymousSummary =
         anonymousLogs.length > 0
-          ? calculateMonthlyAttendance(anonymousLogs, { month, defaultWeeklyTargetHours })
+          ? calculateMonthlyAttendance(anonymousLogs, {
+              month,
+              configs: slotConfigs,
+              isAnonymous: true,
+              nowUtc: now,
+            })
           : null;
 
       // Pozisyona göre özet
@@ -173,59 +262,27 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
 
       sendJson(res, 200, {
         month,
+        todayIstanbul,
+        selectedDay,
+        dayPanel: {
+          date: selectedDay,
+          cutoffTime: dayConfig.leave_cutoff_time,
+          isPastCutoff,
+          isClosedDay,
+          checkedIn,
+          onLeave,
+          pendingCheckIn,
+        },
         employees: employeeAnalytics,
         anonymousSummary,
         positionSummary: Array.from(byPositionMap.values()),
-        shifts: shifts ?? [],
         positions: positions ?? [],
+        slotConfigs,
+        currentSlotConfig: resolveEffectiveSlotConfig(todayIstanbul, slotConfigs),
         kioskSessions: kioskSessions ?? [],
         auditLogs: auditLogs ?? [],
         settings,
         consentDocuments: consentDocs,
-      });
-      return;
-    }
-
-    // ── GET ?action=weekly-schedule&weekStart=YYYY-MM-DD ────────────────────
-    if (method === 'GET' && action === 'weekly-schedule') {
-      const todayIstanbul = toIstanbulParts(new Date()).dateStr;
-      const nextWeekMonday = addDays(getMondayOfWeek(todayIstanbul), 7);
-      const rawWeek = getQueryParam(req, 'weekStart') || nextWeekMonday;
-      const weekStart = /^\d{4}-\d{2}-\d{2}$/.test(rawWeek)
-        ? getMondayOfWeek(rawWeek)
-        : nextWeekMonday;
-      const weekEnd = addDays(weekStart, 6);
-
-      const [{ data: entries, error: scErr }, { data: allWeeks }] = await Promise.all([
-        db
-          .from('staff_weekly_schedules')
-          .select('id, week_start_date, employee_id, work_date, shift_id, is_off_day, note')
-          .eq('week_start_date', weekStart)
-          .order('work_date', { ascending: true }),
-        db
-          .from('staff_weekly_schedules')
-          .select('week_start_date')
-          .order('week_start_date', { ascending: false })
-          .limit(200),
-      ]);
-
-      if (scErr) {
-        sendJson(res, 500, {
-          error: 'Haftalık şift tablosu bulunamadı. Lütfen 008_staff_weekly_schedules.sql migration dosyasını çalıştırın.',
-        });
-        return;
-      }
-
-      const savedWeeks = Array.from(
-        new Set(((allWeeks ?? []) as { week_start_date: string }[]).map((w) => w.week_start_date)),
-      ).sort((a, b) => b.localeCompare(a));
-
-      sendJson(res, 200, {
-        weekStart,
-        weekEnd,
-        days: Array.from({ length: 7 }, (_, i) => addDays(weekStart, i)),
-        entries: entries ?? [],
-        savedWeeks,
       });
       return;
     }
@@ -236,11 +293,11 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
     }
 
     const body = await readJsonBody(req);
+    const todayIstanbul = toIstanbulParts(new Date()).dateStr;
 
-    // ── POST ?action=approve (Personeli onayla -> otomatik değişmez P-0001 üret) ─
+    // ── POST ?action=approve (Vardiya ataması YOK; istihdam dönemi açar) ────
     if (action === 'approve') {
       const employeeId = String(body.employeeId || '');
-      const shiftId = body.shiftId ? String(body.shiftId) : null;
       const positionId = body.positionId ? String(body.positionId) : null;
       if (!employeeId) {
         sendJson(res, 400, { error: 'employeeId gerekli.' });
@@ -249,7 +306,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
 
       const { data, error } = await db.rpc('staff_approve_employee', {
         p_employee_id: employeeId,
-        p_shift_id: shiftId,
+        p_shift_id: null,
         p_position_id: positionId,
       });
 
@@ -258,25 +315,40 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         return;
       }
 
+      // Aktif istihdam dönemini başlat (açık dönem yoksa)
+      const { data: openPeriod } = await db
+        .from('staff_employment_periods')
+        .select('id')
+        .eq('employee_id', employeeId)
+        .is('active_to', null)
+        .maybeSingle();
+
+      if (!openPeriod) {
+        await db.from('staff_employment_periods').insert({
+          employee_id: employeeId,
+          active_from: todayIstanbul,
+          active_to: null,
+        });
+      }
+
       const approved = data[0] as { employee_id: string; personel_no: string; status: string };
       await writeAuditLog({
         actorType: 'admin',
         actorId: admin.email,
         action: 'employee_approved',
         targetId: employeeId,
-        details: { personel_no: approved.personel_no, shift_id: shiftId, position_id: positionId },
+        details: { personel_no: approved.personel_no, position_id: positionId },
       });
 
       sendJson(res, 200, { ok: true, personelNo: approved.personel_no });
       return;
     }
 
-    // ── POST ?action=update-employee (Durum, vardiya, pozisyon, e-posta düzelt) ─
+    // ── POST ?action=update-employee (Durum, pozisyon, e-posta — vardiya YOK)
     if (action === 'update-employee') {
       const schema = z.object({
         employeeId: z.string().uuid(),
         status: z.enum(['pending', 'active', 'inactive']).optional(),
-        shiftId: z.string().uuid().nullable().optional(),
         positionId: z.string().uuid().nullable().optional(),
         email: z.string().trim().email().max(160).optional(),
       });
@@ -288,7 +360,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
 
       const { data: before } = await db
         .from('staff_employees')
-        .select('status, shift_id, position_id, email, personel_no')
+        .select('status, position_id, email, personel_no')
         .eq('id', parsed.data.employeeId)
         .single();
 
@@ -297,39 +369,44 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         return;
       }
 
-      // Eğer pending -> active yapılıyorsa ve personel_no yoksa approve RPC'sini çağır
       if (parsed.data.status === 'active' && !before.personel_no) {
         await db.rpc('staff_approve_employee', {
           p_employee_id: parsed.data.employeeId,
-          p_shift_id: parsed.data.shiftId ?? before.shift_id,
+          p_shift_id: null,
           p_position_id: parsed.data.positionId ?? before.position_id,
         });
       }
 
       const patch: Record<string, unknown> = {};
       if (parsed.data.status !== undefined) patch.status = parsed.data.status;
-      if (parsed.data.shiftId !== undefined) patch.shift_id = parsed.data.shiftId;
       if (parsed.data.positionId !== undefined) patch.position_id = parsed.data.positionId;
       if (parsed.data.email !== undefined) patch.email = parsed.data.email.toLowerCase();
 
       if (Object.keys(patch).length > 0) {
-        const { error } = await db
-          .from('staff_employees')
-          .update(patch)
-          .eq('id', parsed.data.employeeId);
-        if (error) {
-          sendJson(res, 400, { error: 'Güncelleme başarısız (e-posta başka hesapta kayıtlı olabilir).' });
-          return;
-        }
+        await db.from('staff_employees').update(patch).eq('id', parsed.data.employeeId);
       }
 
-      // Pasife alındıysa tüm aktif oturumlarını anında iptal et
-      if (parsed.data.status === 'inactive') {
+      // İstihdam dönemlerini durum değişikliğine göre güncelle
+      if (parsed.data.status === 'inactive' && before.status !== 'inactive') {
         await db
-          .from('staff_sessions')
-          .update({ revoked_at: new Date().toISOString() })
+          .from('staff_employment_periods')
+          .update({ active_to: todayIstanbul })
           .eq('employee_id', parsed.data.employeeId)
-          .is('revoked_at', null);
+          .is('active_to', null);
+      } else if (parsed.data.status === 'active' && before.status !== 'active') {
+        const { data: openP } = await db
+          .from('staff_employment_periods')
+          .select('id')
+          .eq('employee_id', parsed.data.employeeId)
+          .is('active_to', null)
+          .maybeSingle();
+        if (!openP) {
+          await db.from('staff_employment_periods').insert({
+            employee_id: parsed.data.employeeId,
+            active_from: todayIstanbul,
+            active_to: null,
+          });
+        }
       }
 
       await writeAuditLog({
@@ -344,7 +421,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       return;
     }
 
-    // ── POST ?action=reset-password (Yönetici yedeği: geçici şifre üret, 1 kez göster) ─
+    // ── POST ?action=reset-password ──────────────────────────────────────────
     if (action === 'reset-password') {
       const employeeId = String(body.employeeId || '');
       if (!employeeId) {
@@ -352,28 +429,22 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         return;
       }
 
-      const tempPassword = generateTemporaryPassword();
-      const nowIso = new Date().toISOString();
+      const tempPassword = generateTemporaryPassword(10);
+      const passwordHash = hashPassword(tempPassword);
 
-      const { error } = await db
+      await db
         .from('staff_employees')
         .update({
-          password_hash: hashPassword(tempPassword),
+          password_hash: passwordHash,
           must_change_password: true,
           failed_login_attempts: 0,
           locked_until: null,
         })
         .eq('id', employeeId);
 
-      if (error) {
-        sendJson(res, 400, { error: 'Şifre sıfırlanamadı.' });
-        return;
-      }
-
-      // Tüm eski oturumları iptal et
       await db
         .from('staff_sessions')
-        .update({ revoked_at: nowIso })
+        .update({ revoked_at: new Date().toISOString() })
         .eq('employee_id', employeeId)
         .is('revoked_at', null);
 
@@ -382,101 +453,213 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         actorId: admin.email,
         action: 'employee_password_reset_by_admin',
         targetId: employeeId,
-        details: { must_change_password: true },
       });
 
       sendJson(res, 200, { ok: true, temporaryPassword: tempPassword });
       return;
     }
 
-    // ── POST ?action=positions (Pozisyon ekle / düzenle / pasife al) ─────────
+    // ── POST ?action=positions ───────────────────────────────────────────────
     if (action === 'positions') {
-      const schema = z.object({
-        id: z.string().uuid().optional(),
-        name: z.string().trim().min(2).max(80),
-        is_active: z.boolean().default(true),
-      });
-      const parsed = schema.safeParse(body);
-      if (!parsed.success) {
-        sendJson(res, 400, { error: 'Geçersiz pozisyon verisi.' });
-        return;
-      }
-
-      if (parsed.data.id) {
-        await db
+      const mode = String(body.mode || 'create');
+      if (mode === 'create') {
+        const name = String(body.name || '').trim();
+        if (name.length < 2 || name.length > 60) {
+          sendJson(res, 400, { error: 'Pozisyon adı 2-60 karakter olmalıdır.' });
+          return;
+        }
+        const { data, error } = await db
           .from('staff_positions')
-          .update({ name: parsed.data.name, is_active: parsed.data.is_active, updated_at: new Date().toISOString() })
-          .eq('id', parsed.data.id);
-      } else {
-        await db.from('staff_positions').insert({ name: parsed.data.name, is_active: parsed.data.is_active });
-      }
-
-      await writeAuditLog({
-        actorType: 'admin',
-        actorId: admin.email,
-        action: parsed.data.id ? 'position_updated' : 'position_created',
-        targetId: parsed.data.id ?? null,
-        details: { name: parsed.data.name, is_active: parsed.data.is_active },
-      });
-
-      sendJson(res, 200, { ok: true });
-      return;
-    }
-
-    // ── POST ?action=shifts (Vardiya ekle / düzenle — start/end opsiyonel) ───
-    if (action === 'shifts') {
-      const schema = z.object({
-        id: z.string().uuid().optional(),
-        name: z.string().trim().min(2).max(100),
-        start_time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).nullable().optional(),
-        end_time: z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/).nullable().optional(),
-        late_tolerance_min: z.number().int().min(0).max(120),
-        weekly_target_hours: z.number().min(1).max(80),
-        weekly_off_day: z.number().int().min(0).max(6),
-      });
-      const parsed = schema.safeParse(body);
-      if (!parsed.success) {
-        sendJson(res, 400, { error: parsed.error.issues[0]?.message || 'Geçersiz vardiya verisi.' });
+          .insert({ name, is_active: true })
+          .select('*')
+          .single();
+        if (error) {
+          sendJson(res, 409, { error: 'Bu pozisyon adı zaten mevcut.' });
+          return;
+        }
+        await writeAuditLog({
+          actorType: 'admin',
+          actorId: admin.email,
+          action: 'position_created',
+          targetId: data.id,
+          details: { name },
+        });
+        sendJson(res, 200, { ok: true, position: data });
         return;
       }
 
-      const payload = {
-        name: parsed.data.name,
-        start_time: parsed.data.start_time || null,
-        end_time: parsed.data.end_time || null,
-        late_tolerance_min: parsed.data.late_tolerance_min,
-        weekly_target_hours: parsed.data.weekly_target_hours,
-        weekly_off_day: parsed.data.weekly_off_day,
-        updated_at: new Date().toISOString(),
-      };
+      if (mode === 'update') {
+        const id = String(body.id || '');
+        const patch: Record<string, unknown> = {};
+        if (typeof body.name === 'string' && body.name.trim().length >= 2) patch.name = body.name.trim();
+        if (typeof body.is_active === 'boolean') patch.is_active = body.is_active;
+        await db.from('staff_positions').update(patch).eq('id', id);
+        await writeAuditLog({
+          actorType: 'admin',
+          actorId: admin.email,
+          action: 'position_updated',
+          targetId: id,
+          details: patch,
+        });
+        sendJson(res, 200, { ok: true });
+        return;
+      }
+    }
 
-      if (parsed.data.id) {
-        await db.from('staff_shifts').update(payload).eq('id', parsed.data.id);
-      } else {
-        await db.from('staff_shifts').insert(payload);
+    // ── POST ?action=save-slot-config (Sürümlü sabit giriş saatleri ayarı) ───
+    if (action === 'save-slot-config') {
+      const schema = z.object({
+        effective_from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        entry_slots: z.array(z.string().regex(/^\d{2}:\d{2}$/)).min(1).max(6),
+        slot_window_minutes: z.number().int().min(15).max(180),
+        daily_standard_hours: z.number().min(1).max(16),
+        late_tolerance_minutes: z.number().int().min(0).max(60),
+        late_start_mode: z.enum(['actual', 'slot']),
+        early_before_first_slot_to_first: z.boolean(),
+        leave_cutoff_time: z.string().regex(/^\d{2}:\d{2}$/),
+        after_cutoff_checkin_mode: z.enum(['accept_flagged', 'reject']),
+        closed_weekdays: z.array(z.number().int().min(0).max(6)).max(7),
+        weekly_target_hours: z.number().min(1).max(84),
+      });
+
+      const parsed = schema.safeParse(body);
+      if (!parsed.success) {
+        sendJson(res, 400, {
+          error: parsed.error.issues[0]?.message || 'Geçersiz giriş saatleri ayarı.',
+        });
+        return;
       }
 
+      const sortedSlots = Array.from(new Set(parsed.data.entry_slots)).sort();
+      const { error } = await db.from('staff_slot_configs').upsert(
+        {
+          ...parsed.data,
+          entry_slots: sortedSlots,
+          created_by: admin.email,
+        },
+        { onConflict: 'effective_from' },
+      );
+
+      if (error) {
+        sendJson(res, 500, { error: 'Giriş saatleri ayarı kaydedilemedi. 010 migration çalıştırıldı mı?' });
+        return;
+      }
+
+      invalidateSlotConfigCache();
       await writeAuditLog({
         actorType: 'admin',
         actorId: admin.email,
-        action: parsed.data.id ? 'shift_updated' : 'shift_created',
-        targetId: parsed.data.id ?? null,
-        details: payload,
+        action: 'slot_config_saved',
+        targetId: parsed.data.effective_from,
+        details: { ...parsed.data, entry_slots: sortedSlots },
       });
 
       sendJson(res, 200, { ok: true });
       return;
     }
 
-    // ── POST ?action=manual-attendance (Manuel mesai düzeltme/ekleme + audit) ─
+    // ── POST ?action=manual-leave / revoke-leave ─────────────────────────────
+    if (action === 'manual-leave') {
+      const schema = z.object({
+        employeeId: z.string().uuid(),
+        leaveDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        reason: z.string().trim().min(2).max(200).optional(),
+      });
+      const parsed = schema.safeParse(body);
+      if (!parsed.success) {
+        sendJson(res, 400, { error: 'Geçersiz izinli gün verisi.' });
+        return;
+      }
+
+      const configs = await getStaffSlotConfigs();
+      const cfg = resolveEffectiveSlotConfig(parsed.data.leaveDate, configs);
+
+      await db.from('staff_leave_days').upsert(
+        {
+          employee_id: parsed.data.employeeId,
+          leave_date: parsed.data.leaveDate,
+          recorded_at: new Date().toISOString(),
+          source: 'manual',
+          status: 'active',
+          revoked_at: null,
+          revoked_reason: null,
+          cutoff_used: cfg.leave_cutoff_time,
+        },
+        { onConflict: 'employee_id,leave_date' },
+      );
+
+      await writeAuditLog({
+        actorType: 'admin',
+        actorId: admin.email,
+        action: 'leave_day_manual_set',
+        targetId: parsed.data.employeeId,
+        details: { leave_date: parsed.data.leaveDate, reason: parsed.data.reason || 'manuel' },
+      });
+
+      sendJson(res, 200, { ok: true });
+      return;
+    }
+
+    if (action === 'revoke-leave') {
+      const schema = z.object({
+        employeeId: z.string().uuid(),
+        leaveDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        reason: z.string().trim().min(2).max(200).optional(),
+      });
+      const parsed = schema.safeParse(body);
+      if (!parsed.success) {
+        sendJson(res, 400, { error: 'Geçersiz izin iptal verisi.' });
+        return;
+      }
+
+      const configs = await getStaffSlotConfigs();
+      const cfg = resolveEffectiveSlotConfig(parsed.data.leaveDate, configs);
+
+      await db.from('staff_leave_days').upsert(
+        {
+          employee_id: parsed.data.employeeId,
+          leave_date: parsed.data.leaveDate,
+          recorded_at: new Date().toISOString(),
+          source: 'manual',
+          status: 'revoked',
+          revoked_at: new Date().toISOString(),
+          revoked_reason: 'yönetici_iptali',
+          cutoff_used: cfg.leave_cutoff_time,
+        },
+        { onConflict: 'employee_id,leave_date' },
+      );
+
+      await writeAuditLog({
+        actorType: 'admin',
+        actorId: admin.email,
+        action: 'leave_day_revoked',
+        targetId: parsed.data.employeeId,
+        details: { leave_date: parsed.data.leaveDate, reason: parsed.data.reason || 'yönetici_iptali' },
+      });
+
+      sendJson(res, 200, { ok: true });
+      return;
+    }
+
+    if (action === 'reconcile-leaves') {
+      const result = await reconcileStaffLeaveDays({
+        lookbackDays: 35,
+        actorType: 'admin',
+        actorId: admin.email,
+      });
+      sendJson(res, 200, { ok: true, result });
+      return;
+    }
+
+    // ── POST ?action=manual-attendance (Eksik kayıt düzeltme + izinli iptali)
     if (action === 'manual-attendance') {
       const schema = z.object({
-        mode: z.enum(['add', 'update']),
+        mode: z.enum(['add', 'edit']),
         logId: z.string().uuid().optional(),
-        employeeId: z.string().uuid().optional(),
+        employeeId: z.string().uuid(),
         type: z.enum(['in', 'out']),
         atUtc: z.string().datetime(),
-        reason: z.string().trim().min(3, 'Düzeltme nedeni en az 3 karakter olmalıdır.').max(300),
+        reason: z.string().trim().min(3, 'Düzeltme nedeni zorunludur.').max(300),
       });
       const parsed = schema.safeParse(body);
       if (!parsed.success) {
@@ -484,12 +667,10 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         return;
       }
 
+      const workDate = toIstanbulParts(parsed.data.atUtc).dateStr;
+
       if (parsed.data.mode === 'add') {
-        if (!parsed.data.employeeId) {
-          sendJson(res, 400, { error: 'employeeId gerekli.' });
-          return;
-        }
-        const { data: inserted } = await db
+        const { data: created, error } = await db
           .from('staff_attendance_logs')
           .insert({
             employee_id: parsed.data.employeeId,
@@ -502,18 +683,26 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
           .select('id')
           .single();
 
+        if (error) {
+          sendJson(res, 500, { error: 'Manuel kayıt eklenemedi.' });
+          return;
+        }
+
+        // O gün için aktif izinli kaydı varsa silmeden revoked yap
+        if (parsed.data.type === 'in') {
+          await revokeActiveLeaveDay(parsed.data.employeeId, workDate, 'yönetici_düzeltmesi').catch(
+            () => null,
+          );
+        }
+
         await writeAuditLog({
           actorType: 'admin',
           actorId: admin.email,
           action: 'attendance_manual_added',
-          targetId: inserted?.id ?? parsed.data.employeeId,
-          details: {
-            employee_id: parsed.data.employeeId,
-            new_value: { type: parsed.data.type, at_utc: parsed.data.atUtc },
-            reason: parsed.data.reason,
-          },
+          targetId: created.id,
+          details: parsed.data,
         });
-        sendJson(res, 200, { ok: true });
+        sendJson(res, 200, { ok: true, id: created.id });
         return;
       }
 
@@ -521,23 +710,17 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         sendJson(res, 400, { error: 'logId gerekli.' });
         return;
       }
-      const { data: oldLog } = await db
+      const { data: before } = await db
         .from('staff_attendance_logs')
-        .select('id, employee_id, type, at_utc')
+        .select('type, at_utc, source')
         .eq('id', parsed.data.logId)
         .single();
-
-      if (!oldLog) {
-        sendJson(res, 404, { error: 'Mesai kaydı bulunamadı.' });
-        return;
-      }
 
       await db
         .from('staff_attendance_logs')
         .update({
           type: parsed.data.type,
           at_utc: parsed.data.atUtc,
-          source: 'admin_manual',
           edited_by: admin.email,
           edit_reason: parsed.data.reason,
           updated_at: new Date().toISOString(),
@@ -549,34 +732,26 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         actorId: admin.email,
         action: 'attendance_manual_edited',
         targetId: parsed.data.logId,
-        details: {
-          employee_id: oldLog.employee_id,
-          old_value: { type: oldLog.type, at_utc: oldLog.at_utc },
-          new_value: { type: parsed.data.type, at_utc: parsed.data.atUtc },
-          reason: parsed.data.reason,
-        },
+        details: { before, after: parsed.data },
       });
       sendJson(res, 200, { ok: true });
       return;
     }
 
-    // ── POST ?action=settings (kiosk_mask_surname, weekly_target_hours, geofence, qr_ttl) ─
+    // ── POST ?action=settings ────────────────────────────────────────────────
     if (action === 'settings') {
-      const allowedKeys = new Set([
-        'weekly_target_hours',
+      const allowedKeys = [
+        'qr_ttl_seconds',
         'kiosk_mask_surname',
         'geofence_enabled',
         'geofence_lat',
         'geofence_lng',
         'geofence_radius_m',
-        'qr_ttl_seconds',
-      ]);
+      ];
       const updates: { key: string; value: string; updated_at: string }[] = [];
-      const nowIso = new Date().toISOString();
-
-      for (const [k, v] of Object.entries(body)) {
-        if (allowedKeys.has(k)) {
-          updates.push({ key: k, value: String(v), updated_at: nowIso });
+      for (const k of allowedKeys) {
+        if (body[k] !== undefined) {
+          updates.push({ key: k, value: String(body[k]), updated_at: new Date().toISOString() });
         }
       }
       if (updates.length === 0) {
@@ -596,7 +771,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       return;
     }
 
-    // ── POST ?action=consents (Yeni KVKK/Sözleşme sürümü yayınla) ───────────
+    // ── POST ?action=consents ────────────────────────────────────────────────
     if (action === 'consents') {
       const schema = z.object({
         document_type: z.enum(['kvkk_aydinlatma', 'personel_sozlesme']),
@@ -618,7 +793,9 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
         published_at: new Date().toISOString(),
       });
       if (error) {
-        sendJson(res, 409, { error: 'Bu sürüm numarası zaten mevcut. Yeni bir sürüm numarası girin (örn. 1.1).' });
+        sendJson(res, 409, {
+          error: 'Bu sürüm numarası zaten mevcut. Yeni bir sürüm numarası girin (örn. 1.1).',
+        });
         return;
       }
       invalidateStaffMetaCache();
@@ -633,63 +810,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       return;
     }
 
-    // ── POST ?action=save-weekly-schedule (Haftalık 7 günlük şifti kaydet) ──
-    if (action === 'save-weekly-schedule') {
-      const schema = z.object({
-        weekStart: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-        entries: z.array(
-          z.object({
-            employeeId: z.string().uuid(),
-            workDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-            shiftId: z.string().uuid().nullable(),
-            isOffDay: z.boolean(),
-            note: z.string().max(120).optional(),
-          }),
-        ),
-      });
-
-      const parsed = schema.safeParse(body);
-      if (!parsed.success) {
-        sendJson(res, 400, { error: 'Geçersiz haftalık şift verisi.' });
-        return;
-      }
-
-      const weekStart = getMondayOfWeek(parsed.data.weekStart);
-      const nowIso = new Date().toISOString();
-      const rows = parsed.data.entries.map((e) => ({
-        week_start_date: weekStart,
-        employee_id: e.employeeId,
-        work_date: e.workDate,
-        shift_id: e.isOffDay ? null : e.shiftId,
-        is_off_day: e.isOffDay,
-        note: e.note?.trim() || null,
-        created_by: admin.email,
-        updated_at: nowIso,
-      }));
-
-      if (rows.length > 0) {
-        const { error: upErr } = await db
-          .from('staff_weekly_schedules')
-          .upsert(rows, { onConflict: 'employee_id,work_date' });
-        if (upErr) {
-          sendJson(res, 500, { error: 'Haftalık şift kaydedilemedi. 008 migration çalıştırıldı mı?' });
-          return;
-        }
-      }
-
-      await writeAuditLog({
-        actorType: 'admin',
-        actorId: admin.email,
-        action: 'weekly_schedule_saved',
-        targetId: weekStart,
-        details: { week_start: weekStart, cell_count: rows.length },
-      });
-
-      sendJson(res, 200, { ok: true, weekStart, savedCount: rows.length });
-      return;
-    }
-
-    // ── POST ?action=revoke-kiosk (Kiosk oturumunu sonlandır) ────────────────
+    // ── POST ?action=revoke-kiosk ────────────────────────────────────────────
     if (action === 'revoke-kiosk') {
       const sessionId = String(body.sessionId || '');
       if (!sessionId) {
