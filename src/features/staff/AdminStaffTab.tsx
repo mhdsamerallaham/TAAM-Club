@@ -1,38 +1,76 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  CalendarDays,
+  BarChart3,
+  Calendar,
   Check,
+  Clock,
   Download,
   ExternalLink,
+  FileText,
   KeyRound,
   Plus,
   RefreshCw,
+  Save,
   Search,
   ShieldOff,
   Sliders,
+  UserCheck,
+  UserMinus,
   Users,
-  BarChart3,
-  Clock,
-  FileText,
 } from 'lucide-react';
 import { adminStaffFetch, downloadAdminExcel, getCachedAdminStaff } from './api';
 import { toIstanbulParts } from './attendanceCalc';
-import AdminShiftScheduler from './AdminShiftScheduler';
 import AdminStaffAnalytics from './AdminStaffAnalytics';
 import type {
   ConsentDocument,
   MonthlyAttendanceSummary,
   StaffEmployeePublic,
   StaffPosition,
-  StaffShift,
+  StaffSlotConfig,
 } from './types';
 
 interface EmployeeWithSummary extends StaffEmployeePublic {
   summary: MonthlyAttendanceSummary;
 }
 
+interface DayPanelData {
+  date: string;
+  cutoffTime: string;
+  isPastCutoff: boolean;
+  isClosedDay: boolean;
+  checkedIn: {
+    employeeId: string;
+    personel_no: string | null;
+    full_name: string;
+    position_name: string | null;
+    firstInTime: string | null;
+    lastOutTime: string | null;
+    countedSlot: string | null;
+    lateMinutes: number;
+    isOnTime: boolean;
+    status: string;
+    isAfterCutoff: boolean;
+  }[];
+  onLeave: {
+    employeeId: string;
+    personel_no: string | null;
+    full_name: string;
+    position_name: string | null;
+    leaveSource: 'auto' | 'manual';
+  }[];
+  pendingCheckIn: {
+    employeeId: string;
+    personel_no: string | null;
+    full_name: string;
+    position_name: string | null;
+  }[];
+}
+
 interface AdminOverviewResponse {
   month: string;
+  todayIstanbul: string;
+  selectedDay: string;
+  dayPanel: DayPanelData;
   employees: EmployeeWithSummary[];
   anonymousSummary: MonthlyAttendanceSummary | null;
   positionSummary: {
@@ -41,8 +79,9 @@ interface AdminOverviewResponse {
     totalWorkedMinutes: number;
     overtimeMinutes: number;
   }[];
-  shifts: StaffShift[];
   positions: StaffPosition[];
+  slotConfigs: StaffSlotConfig[];
+  currentSlotConfig: StaffSlotConfig;
   kioskSessions: {
     id: string;
     device_label: string;
@@ -56,21 +95,33 @@ interface AdminOverviewResponse {
     actor_id: string;
     action: string;
     target_id: string | null;
-    details_json: Record<string, unknown>;
     created_at: string;
   }[];
   settings: Record<string, string>;
   consentDocuments: ConsentDocument[];
 }
 
-type SubTab = 'employees' | 'schedule' | 'analytics' | 'shifts' | 'settings';
+type SubTab = 'employees' | 'analytics' | 'positions_slots' | 'settings';
+
+const WEEKDAY_CHIPS = [
+  { id: 1, label: 'Pzt' },
+  { id: 2, label: 'Sal' },
+  { id: 3, label: 'Çar' },
+  { id: 4, label: 'Per' },
+  { id: 5, label: 'Cum' },
+  { id: 6, label: 'Cmt' },
+  { id: 0, label: 'Paz' },
+];
 
 export default function AdminStaffTab() {
-  const defaultMonth = toIstanbulParts(new Date()).dateStr.slice(0, 7);
-  const initialOverviewUrl = `/api/staff/admin?action=overview&month=${encodeURIComponent(defaultMonth)}`;
+  const todayIstanbul = toIstanbulParts(new Date()).dateStr;
+  const defaultMonth = todayIstanbul.slice(0, 7);
+  const initialOverviewUrl = `/api/staff/admin?action=overview&month=${encodeURIComponent(defaultMonth)}&day=${encodeURIComponent(todayIstanbul)}`;
   const cachedInitial = getCachedAdminStaff<AdminOverviewResponse>(initialOverviewUrl);
+
   const [subTab, setSubTab] = useState<SubTab>('employees');
   const [month, setMonth] = useState(defaultMonth);
+  const [selectedDay, setSelectedDay] = useState(todayIstanbul);
   const [data, setData] = useState<AdminOverviewResponse | null>(cachedInitial);
   const [loading, setLoading] = useState(!cachedInitial);
   const [error, setError] = useState('');
@@ -81,19 +132,41 @@ export default function AdminStaffTab() {
   const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'active' | 'inactive'>('all');
   const [positionFilter, setPositionFilter] = useState('all');
 
-  // Geçici şifre gösterim kutusu (1 kez gösterilir)
+  // Geçici şifre kutusu
   const [tempPwdInfo, setTempPwdInfo] = useState<{ name: string; password: string } | null>(null);
 
-  // Yeni pozisyon / vardiya / manuel düzeltme formları
+  // Formlar
   const [newPosName, setNewPosName] = useState('');
-  const [shiftForm, setShiftForm] = useState({
-    name: '',
-    start_time: '',
-    end_time: '',
-    late_tolerance_min: 10,
-    weekly_target_hours: 48,
-    weekly_off_day: 0,
+  const [slotForm, setSlotForm] = useState<{
+    effective_from: string;
+    slot1: string;
+    slot2: string;
+    slot3: string;
+    slot_window_minutes: number;
+    daily_standard_hours: number;
+    late_tolerance_minutes: number;
+    late_start_mode: 'actual' | 'slot';
+    early_before_first_slot_to_first: boolean;
+    leave_cutoff_time: string;
+    after_cutoff_checkin_mode: 'accept_flagged' | 'reject';
+    closed_weekdays: number[];
+    weekly_target_hours: number;
+  }>({
+    effective_from: todayIstanbul,
+    slot1: '10:00',
+    slot2: '12:00',
+    slot3: '14:00',
+    slot_window_minutes: 60,
+    daily_standard_hours: 8,
+    late_tolerance_minutes: 0,
+    late_start_mode: 'actual',
+    early_before_first_slot_to_first: true,
+    leave_cutoff_time: '16:00',
+    after_cutoff_checkin_mode: 'accept_flagged',
+    closed_weekdays: [],
+    weekly_target_hours: 45,
   });
+
   const [manualForm, setManualForm] = useState({
     employeeId: '',
     type: 'out' as 'in' | 'out',
@@ -107,36 +180,58 @@ export default function AdminStaffTab() {
     content: '',
   });
 
-  const showToast = (msg: string) => {
+  const showToast = useCallback((msg: string) => {
     setToast(msg);
     window.setTimeout(() => setToast(''), 4000);
-  };
-
-  const loadOverview = useCallback(async (targetMonth: string) => {
-    setLoading(true);
-    setError('');
-    try {
-      const res = await adminStaffFetch<AdminOverviewResponse>(
-        `/api/staff/admin?action=overview&month=${encodeURIComponent(targetMonth)}`,
-      );
-      setData(res);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Personel verileri yüklenemedi.');
-    } finally {
-      setLoading(false);
-    }
   }, []);
+
+  const syncSlotForm = useCallback((cfg: StaffSlotConfig, effectiveDefault: string) => {
+    setSlotForm({
+      effective_from: effectiveDefault,
+      slot1: cfg.entry_slots[0] || '10:00',
+      slot2: cfg.entry_slots[1] || '12:00',
+      slot3: cfg.entry_slots[2] || '14:00',
+      slot_window_minutes: cfg.slot_window_minutes,
+      daily_standard_hours: cfg.daily_standard_hours,
+      late_tolerance_minutes: cfg.late_tolerance_minutes,
+      late_start_mode: cfg.late_start_mode,
+      early_before_first_slot_to_first: cfg.early_before_first_slot_to_first,
+      leave_cutoff_time: cfg.leave_cutoff_time,
+      after_cutoff_checkin_mode: cfg.after_cutoff_checkin_mode,
+      closed_weekdays: cfg.closed_weekdays ?? [],
+      weekly_target_hours: cfg.weekly_target_hours,
+    });
+  }, []);
+
+  const loadOverview = useCallback(
+    async (targetMonth: string, targetDay: string) => {
+      setError('');
+      try {
+        const res = await adminStaffFetch<AdminOverviewResponse>(
+          `/api/staff/admin?action=overview&month=${encodeURIComponent(targetMonth)}&day=${encodeURIComponent(targetDay)}`,
+          { bypassCache: true },
+        );
+        setData(res);
+        syncSlotForm(res.currentSlotConfig, res.todayIstanbul);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Personel verileri yüklenemedi.');
+      } finally {
+        setLoading(false);
+      }
+    },
+    [syncSlotForm],
+  );
 
   useEffect(() => {
     let active = true;
     adminStaffFetch<AdminOverviewResponse>(
-      `/api/staff/admin?action=overview&month=${encodeURIComponent(month)}`,
+      `/api/staff/admin?action=overview&month=${encodeURIComponent(month)}&day=${encodeURIComponent(selectedDay)}`,
     )
       .then((res) => {
-        if (active) {
-          setData(res);
-          setError('');
-        }
+        if (!active) return;
+        setData(res);
+        syncSlotForm(res.currentSlotConfig, res.todayIstanbul);
+        setError('');
       })
       .catch((err) => {
         if (active) {
@@ -149,7 +244,7 @@ export default function AdminStaffTab() {
     return () => {
       active = false;
     };
-  }, [month]);
+  }, [month, selectedDay, syncSlotForm]);
 
   const filteredEmployees = useMemo(() => {
     if (!data) return [];
@@ -171,8 +266,8 @@ export default function AdminStaffTab() {
         method: 'POST',
         body: { employeeId: empId },
       });
-      showToast(`Personel onaylandı — Sicil No: ${res.personelNo}`);
-      await loadOverview(month);
+      showToast(`Personel onaylandı. Atanan Sicil No: ${res.personelNo}`);
+      await loadOverview(month, selectedDay);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Onay başarısız.');
     }
@@ -180,7 +275,7 @@ export default function AdminStaffTab() {
 
   async function handleUpdateEmployee(
     employeeId: string,
-    patch: { status?: string; shiftId?: string | null; positionId?: string | null; email?: string },
+    patch: { status?: 'pending' | 'active' | 'inactive'; positionId?: string | null; email?: string },
   ) {
     try {
       await adminStaffFetch('/api/staff/admin?action=update-employee', {
@@ -188,70 +283,107 @@ export default function AdminStaffTab() {
         body: { employeeId, ...patch },
       });
       showToast('Personel bilgisi güncellendi.');
-      await loadOverview(month);
+      await loadOverview(month, selectedDay);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Güncelleme başarısız.');
     }
   }
 
   async function handleResetPassword(emp: EmployeeWithSummary) {
-    if (!window.confirm(`${emp.full_name} için geçici şifre üretilsin mi? Mevcut oturumları kapatılır.`)) {
-      return;
-    }
+    if (!window.confirm(`${emp.full_name} için tek kullanımlık geçici şifre üretilsin mi?`)) return;
     try {
       const res = await adminStaffFetch<{ temporaryPassword: string }>(
         '/api/staff/admin?action=reset-password',
         { method: 'POST', body: { employeeId: emp.id } },
       );
       setTempPwdInfo({ name: emp.full_name, password: res.temporaryPassword });
-      showToast('Geçici şifre üretildi.');
+      showToast('Geçici şifre üretildi (yalnızca bir kez gösterilir).');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Şifre sıfırlanamadı.');
     }
   }
 
-  async function handleAddPosition(e: React.FormEvent) {
+  async function handleCreatePosition(e: React.FormEvent) {
     e.preventDefault();
     if (!newPosName.trim()) return;
     try {
       await adminStaffFetch('/api/staff/admin?action=positions', {
         method: 'POST',
-        body: { name: newPosName.trim(), is_active: true },
+        body: { mode: 'create', name: newPosName.trim() },
       });
       setNewPosName('');
-      showToast('Pozisyon eklendi.');
-      await loadOverview(month);
+      showToast('Yeni pozisyon eklendi.');
+      await loadOverview(month, selectedDay);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Pozisyon eklenemedi.');
     }
   }
 
-  async function handleAddShift(e: React.FormEvent) {
+  async function handleTogglePosition(pos: StaffPosition) {
+    try {
+      await adminStaffFetch('/api/staff/admin?action=positions', {
+        method: 'POST',
+        body: { mode: 'update', id: pos.id, is_active: !pos.is_active },
+      });
+      await loadOverview(month, selectedDay);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Pozisyon güncellenemedi.');
+    }
+  }
+
+  async function handleSaveSlotConfig(e: React.FormEvent) {
     e.preventDefault();
     try {
-      await adminStaffFetch('/api/staff/admin?action=shifts', {
+      const entry_slots = [slotForm.slot1, slotForm.slot2, slotForm.slot3]
+        .map((s) => s.trim())
+        .filter((s) => /^\d{2}:\d{2}$/.test(s));
+
+      await adminStaffFetch('/api/staff/admin?action=save-slot-config', {
         method: 'POST',
         body: {
-          name: shiftForm.name,
-          start_time: shiftForm.start_time || null,
-          end_time: shiftForm.end_time || null,
-          late_tolerance_min: Number(shiftForm.late_tolerance_min),
-          weekly_target_hours: Number(shiftForm.weekly_target_hours),
-          weekly_off_day: Number(shiftForm.weekly_off_day),
+          effective_from: slotForm.effective_from,
+          entry_slots,
+          slot_window_minutes: Number(slotForm.slot_window_minutes),
+          daily_standard_hours: Number(slotForm.daily_standard_hours),
+          late_tolerance_minutes: Number(slotForm.late_tolerance_minutes),
+          late_start_mode: slotForm.late_start_mode,
+          early_before_first_slot_to_first: slotForm.early_before_first_slot_to_first,
+          leave_cutoff_time: slotForm.leave_cutoff_time,
+          after_cutoff_checkin_mode: slotForm.after_cutoff_checkin_mode,
+          closed_weekdays: slotForm.closed_weekdays,
+          weekly_target_hours: Number(slotForm.weekly_target_hours),
         },
       });
-      setShiftForm({
-        name: '',
-        start_time: '',
-        end_time: '',
-        late_tolerance_min: 10,
-        weekly_target_hours: 48,
-        weekly_off_day: 0,
-      });
-      showToast('Vardiya kaydedildi.');
-      await loadOverview(month);
+      showToast(`${slotForm.effective_from} tarihinden itibaren geçerli ayarlar kaydedildi.`);
+      await loadOverview(month, selectedDay);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Vardiya kaydedilemedi.');
+      setError(err instanceof Error ? err.message : 'Ayarlar kaydedilemedi.');
+    }
+  }
+
+  async function handleManualLeave(employeeId: string, fullName: string) {
+    try {
+      await adminStaffFetch('/api/staff/admin?action=manual-leave', {
+        method: 'POST',
+        body: { employeeId, leaveDate: selectedDay, reason: 'yönetici_manuel_izinli' },
+      });
+      showToast(`${fullName} — ${selectedDay} için izinli işaretlendi.`);
+      await loadOverview(month, selectedDay);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'İzinli kaydı eklenemedi.');
+    }
+  }
+
+  async function handleRevokeLeave(employeeId: string, fullName: string) {
+    try {
+      await adminStaffFetch('/api/staff/admin?action=revoke-leave', {
+        method: 'POST',
+        body: { employeeId, leaveDate: selectedDay, reason: 'yönetici_iptali' },
+      });
+      showToast(`${fullName} — ${selectedDay} izinli kaydı iptal edildi.`);
+      await loadOverview(month, selectedDay);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'İzinli kaydı iptal edilemedi.');
     }
   }
 
@@ -259,7 +391,6 @@ export default function AdminStaffTab() {
     e.preventDefault();
     if (!manualForm.employeeId || !manualForm.dateTimeLocal || !manualForm.reason.trim()) return;
     try {
-      // Istanbul yerel saatini ISO UTC'ye çevir (tarayıcı TR'de olduğu için Date parse yeterlidir; +03:00 sabitlenir)
       const isoUtc = new Date(`${manualForm.dateTimeLocal}:00+03:00`).toISOString();
       await adminStaffFetch('/api/staff/admin?action=manual-attendance', {
         method: 'POST',
@@ -273,7 +404,7 @@ export default function AdminStaffTab() {
       });
       setManualForm({ employeeId: '', type: 'out', dateTimeLocal: '', reason: '' });
       showToast('Manuel kayıt eklendi ve denetim kaydına yazıldı.');
-      await loadOverview(month);
+      await loadOverview(month, selectedDay);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Manuel kayıt eklenemedi.');
     }
@@ -286,7 +417,7 @@ export default function AdminStaffTab() {
         body: patch,
       });
       showToast('Ayar kaydedildi.');
-      await loadOverview(month);
+      await loadOverview(month, selectedDay);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Ayar kaydedilemedi.');
     }
@@ -299,8 +430,8 @@ export default function AdminStaffTab() {
         method: 'POST',
         body: consentForm,
       });
-      showToast('Yeni KVKK/sözleşme sürümü yayınlandı. Personelden bir sonraki girişte onay istenecek.');
-      await loadOverview(month);
+      showToast('Yeni KVKK/sözleşme sürümü yayınlandı.');
+      await loadOverview(month, selectedDay);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Doküman yayınlanamadı.');
     }
@@ -313,7 +444,7 @@ export default function AdminStaffTab() {
         body: { sessionId },
       });
       showToast('Kiosk oturumu sonlandırıldı.');
-      await loadOverview(month);
+      await loadOverview(month, selectedDay);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Oturum sonlandırılamadı.');
     }
@@ -329,7 +460,7 @@ export default function AdminStaffTab() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Üst Başlık ve Hızlı Araçlar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
@@ -337,7 +468,7 @@ export default function AdminStaffTab() {
             Personel İşlemleri &amp; Mesai Takibi
           </h2>
           <p className="font-accent text-xs text-taam-gray">
-            QR giriş-çıkış, haftalık şift, performans analizi ve Excel dışa aktarma.
+            Sabit giriş saatleri (10:00 / 12:00 / 14:00), günlük 8+ saat ekstra mesai ve 16:00 izinli takibi.
           </p>
         </div>
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
@@ -357,7 +488,7 @@ export default function AdminStaffTab() {
           </button>
           <button
             type="button"
-            onClick={() => void loadOverview(month)}
+            onClick={() => void loadOverview(month, selectedDay)}
             className="px-3 py-2 rounded-xl border border-taam-tile bg-white text-taam-gray hover:text-taam-charcoal inline-flex items-center justify-center gap-1.5 font-accent text-xs"
             aria-label="Yenile"
           >
@@ -374,14 +505,174 @@ export default function AdminStaffTab() {
         </div>
       </div>
 
-      {/* Alt Sekmeler (Mobilde Yatay Kaydırmalı Geniş Dokunmatik Sekmeler) */}
+      {/* ═══ BUGÜN / GÜNLÜK DURUM PANELİ (Sade & Hızlı) ═══ */}
+      {data?.dayPanel && (
+        <section className="bg-white rounded-2xl border border-taam-tile p-4 sm:p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Calendar size={18} className="text-taam-blue" />
+              <h3 className="font-display text-lg text-taam-charcoal">
+                {selectedDay === data.todayIstanbul ? 'Bugün' : selectedDay} — Günlük Durum
+              </h3>
+              {data.dayPanel.isClosedDay && (
+                <span className="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 font-accent text-[11px] font-semibold">
+                  İşletme Kapalı Günü
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-2 font-accent text-xs">
+              <span className="text-taam-gray">
+                Kesim: <strong>{data.dayPanel.cutoffTime}</strong>
+              </span>
+              <input
+                type="date"
+                value={selectedDay}
+                max={data.todayIstanbul}
+                onChange={(e) => {
+                  if (e.target.value) setSelectedDay(e.target.value);
+                }}
+                className="px-2.5 py-1.5 rounded-xl border border-taam-tile bg-white text-xs"
+                aria-label="Gün seçin"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 font-accent text-xs">
+            {/* (a) Giriş Yapanlar */}
+            <div className="rounded-xl bg-emerald-50/50 border border-emerald-200/80 p-3.5 space-y-2">
+              <div className="flex items-center justify-between font-bold text-emerald-900">
+                <span className="inline-flex items-center gap-1.5">
+                  <UserCheck size={15} /> Giriş Yapanlar
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  {data.dayPanel.checkedIn.length}
+                </span>
+              </div>
+              {data.dayPanel.checkedIn.length === 0 ? (
+                <p className="text-taam-gray text-[11px]">Henüz giriş yapan yok.</p>
+              ) : (
+                <div className="space-y-1.5 max-h-48 overflow-y-auto">
+                  {data.dayPanel.checkedIn.map((item) => (
+                    <div
+                      key={item.employeeId}
+                      className="bg-white rounded-lg px-2.5 py-2 border border-emerald-100 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-semibold text-taam-charcoal truncate">{item.full_name}</div>
+                        <div className="text-[11px] text-taam-gray">
+                          {item.position_name || '—'} · Gerçek: {item.firstInTime}
+                        </div>
+                      </div>
+                      <div className="text-right flex-shrink-0">
+                        <div className="font-bold text-taam-blue">{item.countedSlot}</div>
+                        <div
+                          className={`text-[10px] font-semibold ${
+                            item.lateMinutes > 0 ? 'text-amber-700' : 'text-emerald-700'
+                          }`}
+                        >
+                          {item.lateMinutes > 0 ? `+${item.lateMinutes} dk geç` : 'Zamanında'}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* (b) İzinliler (Kesim sonrası veya manuel) */}
+            <div className="rounded-xl bg-sky-50/50 border border-sky-200/80 p-3.5 space-y-2">
+              <div className="flex items-center justify-between font-bold text-sky-900">
+                <span className="inline-flex items-center gap-1.5">
+                  <UserMinus size={15} /> İzinliler
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">
+                  {data.dayPanel.onLeave.length}
+                </span>
+              </div>
+              {data.dayPanel.onLeave.length === 0 ? (
+                <p className="text-taam-gray text-[11px]">
+                  {data.dayPanel.isPastCutoff
+                    ? 'Bu gün için izinli personel yok.'
+                    : `Kesim saati (${data.dayPanel.cutoffTime}) henüz geçmedi.`}
+                </p>
+              ) : (
+                <div className="space-y-1.5 max-h-48 overflow-y-auto">
+                  {data.dayPanel.onLeave.map((item) => (
+                    <div
+                      key={item.employeeId}
+                      className="bg-white rounded-lg px-2.5 py-2 border border-sky-100 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-semibold text-taam-charcoal truncate">{item.full_name}</div>
+                        <div className="text-[11px] text-taam-gray">
+                          {item.position_name || '—'} · {item.leaveSource === 'manual' ? 'Manuel' : 'Otomatik'}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => void handleRevokeLeave(item.employeeId, item.full_name)}
+                        className="px-2 py-1 rounded-lg border border-sky-200 text-sky-800 hover:bg-sky-50 text-[10px] font-semibold flex-shrink-0"
+                      >
+                        İptal Et
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* (c) Henüz Giriş Yapmayanlar (Kesim öncesi) */}
+            <div className="rounded-xl bg-taam-off-white border border-taam-tile p-3.5 space-y-2">
+              <div className="flex items-center justify-between font-bold text-taam-charcoal">
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock size={15} /> Henüz Giriş Yapmayanlar
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-white border border-taam-tile text-taam-gray">
+                  {data.dayPanel.pendingCheckIn.length}
+                </span>
+              </div>
+              {data.dayPanel.pendingCheckIn.length === 0 ? (
+                <p className="text-taam-gray text-[11px]">
+                  {data.dayPanel.isPastCutoff
+                    ? 'Kesim saati geçti; giriş yapmayanlar İzinliler listesinde.'
+                    : 'Tüm aktif personeller giriş yaptı.'}
+                </p>
+              ) : (
+                <div className="space-y-1.5 max-h-48 overflow-y-auto">
+                  {data.dayPanel.pendingCheckIn.map((item) => (
+                    <div
+                      key={item.employeeId}
+                      className="bg-white rounded-lg px-2.5 py-2 border border-taam-tile/70 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-semibold text-taam-charcoal truncate">{item.full_name}</div>
+                        <div className="text-[11px] text-taam-gray">
+                          {item.position_name || '—'} · Henüz giriş yok
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => void handleManualLeave(item.employeeId, item.full_name)}
+                        className="px-2 py-1 rounded-lg border border-taam-tile text-taam-gray hover:text-taam-blue text-[10px] font-semibold flex-shrink-0"
+                      >
+                        İzinli Yap
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Alt Sekmeler */}
       <div className="flex gap-2 overflow-x-auto pb-2 border-b border-taam-tile font-accent text-xs -mx-1 px-1">
         {[
           { id: 'employees', label: 'Personel Listesi', icon: Users },
-          { id: 'schedule', label: 'Şift Oluşturucu', icon: CalendarDays },
           { id: 'analytics', label: 'Analiz & Performans', icon: BarChart3 },
-          { id: 'shifts', label: 'Vardiyalar & Pozisyonlar', icon: Clock },
-          { id: 'settings', label: 'Ayarlar & Kiosk', icon: Sliders },
+          { id: 'positions_slots', label: 'Pozisyonlar & Giriş Ayarları', icon: Clock },
+          { id: 'settings', label: 'Ayarlar, KVKK & Kiosk', icon: Sliders },
         ].map((item) => {
           const Icon = item.icon;
           return (
@@ -412,11 +703,10 @@ export default function AdminStaffTab() {
         </div>
       )}
 
-      {/* Tek seferlik geçici şifre uyarısı */}
       {tempPwdInfo && (
         <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div className="font-accent text-xs text-amber-950">
-            <strong>{tempPwdInfo.name}</strong> için geçici şifre (yalnızca bir kez gösterilir; ilk girişte değiştirmesi zorunludur):{' '}
+            <strong>{tempPwdInfo.name}</strong> için geçici şifre (yalnızca bir kez gösterilir):{' '}
             <code className="bg-white px-2.5 py-1 rounded border border-amber-300 font-bold text-sm ml-1">
               {tempPwdInfo.password}
             </code>
@@ -432,7 +722,7 @@ export default function AdminStaffTab() {
       )}
 
       {loading && !data ? (
-        <div className="space-y-4 animate-pulse" aria-label="Personel verileri yükleniyor">
+        <div className="space-y-4 animate-pulse">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[0, 1, 2, 3].map((i) => (
               <div key={i} className="bg-white rounded-2xl border border-taam-tile p-4 h-20" />
@@ -441,13 +731,11 @@ export default function AdminStaffTab() {
           <div className="bg-white rounded-2xl border border-taam-tile p-4 space-y-3">
             <div className="h-4 bg-taam-tile/60 rounded w-1/3" />
             <div className="h-10 bg-taam-tile/40 rounded" />
-            <div className="h-10 bg-taam-tile/40 rounded" />
-            <div className="h-10 bg-taam-tile/40 rounded" />
           </div>
         </div>
       ) : !data ? null : (
         <>
-          {/* ─── 1. PERSONEL LİSTESİ ─── */}
+          {/* ─── 1. PERSONEL LİSTESİ (Vardiya yok) ─── */}
           {subTab === 'employees' && (
             <div className="space-y-4">
               <div className="flex flex-wrap gap-3 items-center bg-white p-4 rounded-2xl border border-taam-tile">
@@ -485,7 +773,7 @@ export default function AdminStaffTab() {
                 </select>
               </div>
 
-              {/* Mobil Personel Kartları */}
+              {/* Mobil Kartlar */}
               <div className="md:hidden space-y-3 font-accent">
                 {filteredEmployees.map((emp) => (
                   <div
@@ -534,9 +822,7 @@ export default function AdminStaffTab() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] text-taam-gray font-semibold mb-1">
-                        Pozisyon
-                      </label>
+                      <label className="block text-[11px] text-taam-gray font-semibold mb-1">Pozisyon</label>
                       <select
                         value={emp.position_id || ''}
                         onChange={(e) =>
@@ -595,7 +881,7 @@ export default function AdminStaffTab() {
                 ))}
               </div>
 
-              {/* Masaüstü Personel Tablosu (Vardiya sütunu kaldırıldı — haftalık şiftten yönetilir) */}
+              {/* Masaüstü Tablo */}
               <div className="hidden md:block bg-white rounded-2xl border border-taam-tile overflow-x-auto">
                 <table className="w-full text-left font-accent text-xs">
                   <thead className="bg-taam-off-white text-taam-gray border-b border-taam-tile">
@@ -708,6 +994,7 @@ export default function AdminStaffTab() {
           {subTab === 'analytics' && (
             <AdminStaffAnalytics
               employees={data.employees}
+              positions={data.positions}
               anonymousSummary={data.anonymousSummary}
               positionSummary={data.positionSummary}
               manualForm={manualForm}
@@ -716,206 +1003,316 @@ export default function AdminStaffTab() {
             />
           )}
 
-          {/* ─── 3. VARDİYALAR & POZİSYONLAR ─── */}
-          {subTab === 'shifts' && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white rounded-2xl border border-taam-tile p-5 space-y-4">
-                <h3 className="font-display text-xl text-taam-charcoal">Vardiya Tanımları</h3>
-                <div className="space-y-2 font-accent text-xs">
-                  {data.shifts.map((s) => (
-                    <div key={s.id} className="p-3 rounded-xl bg-taam-off-white border border-taam-tile flex justify-between">
-                      <div>
-                        <div className="font-semibold text-taam-charcoal">{s.name}</div>
-                        <div className="text-taam-gray mt-0.5">
-                          {s.start_time && s.end_time ? `${s.start_time.slice(0, 5)} – ${s.end_time.slice(0, 5)}` : 'Esnek (Saatsiz)'} · Tolerans: {s.late_tolerance_min} dk · Hedef: {s.weekly_target_hours} sa
-                        </div>
-                      </div>
-                    </div>
-                  ))}
+          {/* ─── 3. POZİSYONLAR & GİRİŞ SAATLERİ AYARLARI ─── */}
+          {subTab === 'positions_slots' && (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              {/* Giriş Saatleri ve Hesap Ayarları Kartı */}
+              <form
+                onSubmit={handleSaveSlotConfig}
+                className="bg-white rounded-2xl border border-taam-tile p-5 space-y-4 font-accent text-xs"
+              >
+                <div>
+                  <h3 className="font-display text-xl text-taam-charcoal">
+                    Giriş Saatleri ve Hesap Ayarları
+                  </h3>
+                  <p className="text-taam-gray mt-0.5">
+                    Varsayılanlar hazırdır; değişiklikler yalnızca seçilen tarihten itibaren geçerli olur, geçmiş ayları değiştirmez.
+                  </p>
                 </div>
-                <form onSubmit={handleAddShift} className="space-y-2.5 pt-2 border-t border-taam-tile font-accent text-xs">
-                  <div className="font-semibold text-taam-charcoal">Yeni Vardiya Ekle</div>
-                  <input
-                    type="text"
-                    value={shiftForm.name}
-                    onChange={(e) => setShiftForm((p) => ({ ...p, name: e.target.value }))}
-                    placeholder="Örn: Gece Vardiyası (16:00-00:00)"
-                    className="w-full px-3 py-2 rounded-xl border border-taam-tile"
-                    required
-                  />
-                  <div className="grid grid-cols-2 gap-2">
+
+                <div className="grid grid-cols-3 gap-2">
+                  <div>
+                    <label className="block text-taam-gray font-semibold mb-1">1. Giriş</label>
                     <input
                       type="time"
-                      value={shiftForm.start_time}
-                      onChange={(e) => setShiftForm((p) => ({ ...p, start_time: e.target.value }))}
-                      className="px-3 py-2 rounded-xl border border-taam-tile"
-                      aria-label="Başlangıç saati (opsiyonel)"
-                    />
-                    <input
-                      type="time"
-                      value={shiftForm.end_time}
-                      onChange={(e) => setShiftForm((p) => ({ ...p, end_time: e.target.value }))}
-                      className="px-3 py-2 rounded-xl border border-taam-tile"
-                      aria-label="Bitiş saati (opsiyonel)"
+                      value={slotForm.slot1}
+                      onChange={(e) => setSlotForm((p) => ({ ...p, slot1: e.target.value }))}
+                      className="w-full px-2.5 py-2 rounded-xl border border-taam-tile"
+                      required
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <label className="space-y-1">
-                      <span className="text-taam-gray">Geç Kalma Toleransı (dk)</span>
-                      <input
-                        type="number"
-                        value={shiftForm.late_tolerance_min}
-                        onChange={(e) => setShiftForm((p) => ({ ...p, late_tolerance_min: Number(e.target.value) }))}
-                        className="w-full px-3 py-2 rounded-xl border border-taam-tile"
-                      />
+                  <div>
+                    <label className="block text-taam-gray font-semibold mb-1">2. Giriş</label>
+                    <input
+                      type="time"
+                      value={slotForm.slot2}
+                      onChange={(e) => setSlotForm((p) => ({ ...p, slot2: e.target.value }))}
+                      className="w-full px-2.5 py-2 rounded-xl border border-taam-tile"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-taam-gray font-semibold mb-1">3. Giriş</label>
+                    <input
+                      type="time"
+                      value={slotForm.slot3}
+                      onChange={(e) => setSlotForm((p) => ({ ...p, slot3: e.target.value }))}
+                      className="w-full px-2.5 py-2 rounded-xl border border-taam-tile"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-taam-gray font-semibold mb-1">Günlük Standart (sa)</label>
+                    <input
+                      type="number"
+                      step="0.5"
+                      min={1}
+                      max={16}
+                      value={slotForm.daily_standard_hours}
+                      onChange={(e) =>
+                        setSlotForm((p) => ({ ...p, daily_standard_hours: Number(e.target.value) }))
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-taam-tile"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-taam-gray font-semibold mb-1">Geç Toleransı (dk)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={60}
+                      value={slotForm.late_tolerance_minutes}
+                      onChange={(e) =>
+                        setSlotForm((p) => ({ ...p, late_tolerance_minutes: Number(e.target.value) }))
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-taam-tile"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-taam-gray font-semibold mb-1">İzinli Kesim Saati</label>
+                    <input
+                      type="time"
+                      value={slotForm.leave_cutoff_time}
+                      onChange={(e) =>
+                        setSlotForm((p) => ({ ...p, leave_cutoff_time: e.target.value }))
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-taam-tile"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-taam-gray font-semibold mb-1">Haftalık Hedef (sa)</label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={84}
+                      value={slotForm.weekly_target_hours}
+                      onChange={(e) =>
+                        setSlotForm((p) => ({ ...p, weekly_target_hours: Number(e.target.value) }))
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-taam-tile"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-taam-gray font-semibold mb-1">Kesim Sonrası Giriş</label>
+                    <select
+                      value={slotForm.after_cutoff_checkin_mode}
+                      onChange={(e) =>
+                        setSlotForm((p) => ({
+                          ...p,
+                          after_cutoff_checkin_mode: e.target.value as 'accept_flagged' | 'reject',
+                        }))
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-taam-tile bg-white"
+                    >
+                      <option value="accept_flagged">Kabul et &amp; işaretle (Önerilen)</option>
+                      <option value="reject">Reddet (Yöneticiye yönlendir)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-taam-gray font-semibold mb-1">Geç Gelenin Sayımı</label>
+                    <select
+                      value={slotForm.late_start_mode}
+                      onChange={(e) =>
+                        setSlotForm((p) => ({
+                          ...p,
+                          late_start_mode: e.target.value as 'actual' | 'slot',
+                        }))
+                      }
+                      className="w-full px-3 py-2 rounded-xl border border-taam-tile bg-white"
+                    >
+                      <option value="actual">Gerçek girişten başla</option>
+                      <option value="slot">Sabit saatten başla (geç sadece kayıt)</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Opsiyonel İşletme Kapalı Günleri */}
+                <div>
+                  <label className="block text-taam-gray font-semibold mb-1.5">
+                    İşletme Kapalı Günleri (Opsiyonel — izinli yazılmaz)
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {WEEKDAY_CHIPS.map((d) => {
+                      const active = slotForm.closed_weekdays.includes(d.id);
+                      return (
+                        <button
+                          key={d.id}
+                          type="button"
+                          onClick={() =>
+                            setSlotForm((p) => ({
+                              ...p,
+                              closed_weekdays: active
+                                ? p.closed_weekdays.filter((x) => x !== d.id)
+                                : [...p.closed_weekdays, d.id],
+                            }))
+                          }
+                          className={`px-2.5 py-1 rounded-lg border font-semibold ${
+                            active
+                              ? 'bg-taam-blue text-white border-taam-blue'
+                              : 'bg-taam-off-white text-taam-gray border-taam-tile'
+                          }`}
+                        >
+                          {d.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-end justify-between gap-3 pt-2 border-t border-taam-tile">
+                  <div>
+                    <label className="block text-taam-gray font-semibold mb-1">
+                      Şu Tarihten İtibaren Geçerli
                     </label>
-                    <label className="space-y-1">
-                      <span className="text-taam-gray">Haftalık Hedef (saat)</span>
-                      <input
-                        type="number"
-                        value={shiftForm.weekly_target_hours}
-                        onChange={(e) => setShiftForm((p) => ({ ...p, weekly_target_hours: Number(e.target.value) }))}
-                        className="w-full px-3 py-2 rounded-xl border border-taam-tile"
-                      />
-                    </label>
+                    <input
+                      type="date"
+                      value={slotForm.effective_from}
+                      onChange={(e) => setSlotForm((p) => ({ ...p, effective_from: e.target.value }))}
+                      className="px-3 py-2 rounded-xl border border-taam-tile"
+                      required
+                    />
                   </div>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-taam-blue text-white font-semibold inline-flex items-center gap-1"
+                    className="px-4 py-2.5 rounded-xl bg-taam-blue text-white font-semibold inline-flex items-center gap-1.5"
                   >
-                    <Plus size={14} /> Vardiya Ekle
+                    <Save size={14} /> Ayarları Kaydet
                   </button>
-                </form>
-              </div>
+                </div>
+              </form>
 
+              {/* Pozisyonlar */}
               <div className="bg-white rounded-2xl border border-taam-tile p-5 space-y-4">
-                <h3 className="font-display text-xl text-taam-charcoal">Pozisyon Yönetimi</h3>
+                <h3 className="font-display text-xl text-taam-charcoal">Pozisyonlar</h3>
                 <div className="space-y-2 font-accent text-xs">
-                  {data.positions.map((pos) => (
-                    <div key={pos.id} className="p-3 rounded-xl bg-taam-off-white border border-taam-tile flex items-center justify-between">
-                      <span className={pos.is_active ? 'font-semibold text-taam-charcoal' : 'line-through text-taam-gray'}>
-                        {pos.name}
+                  {data.positions.map((p) => (
+                    <div
+                      key={p.id}
+                      className="p-3 rounded-xl bg-taam-off-white border border-taam-tile flex items-center justify-between"
+                    >
+                      <span className={p.is_active ? 'font-semibold text-taam-charcoal' : 'line-through text-taam-gray'}>
+                        {p.name}
                       </span>
                       <button
                         type="button"
-                        onClick={() =>
-                          void adminStaffFetch('/api/staff/admin?action=positions', {
-                            method: 'POST',
-                            body: { id: pos.id, name: pos.name, is_active: !pos.is_active },
-                          }).then(() => loadOverview(month))
-                        }
-                        className="text-xs text-taam-blue hover:underline"
+                        onClick={() => void handleTogglePosition(p)}
+                        className="px-2.5 py-1 rounded-lg border border-taam-tile bg-white text-[11px]"
                       >
-                        {pos.is_active ? 'Pasife Al' : 'Aktifleştir'}
+                        {p.is_active ? 'Pasife Al' : 'Aktifleştir'}
                       </button>
                     </div>
                   ))}
                 </div>
-                <form onSubmit={handleAddPosition} className="flex gap-2 pt-2 border-t border-taam-tile">
+                <form onSubmit={handleCreatePosition} className="flex gap-2 pt-3 border-t border-taam-tile">
                   <input
                     type="text"
                     value={newPosName}
                     onChange={(e) => setNewPosName(e.target.value)}
-                    placeholder="Yeni pozisyon adı (örn. Komi)"
+                    placeholder="Yeni pozisyon adı (örn. Şef)"
                     className="flex-1 px-3 py-2 rounded-xl border border-taam-tile font-accent text-xs"
+                    required
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-taam-blue text-white font-accent text-xs font-semibold"
+                    className="px-4 py-2 rounded-xl bg-taam-blue text-white font-accent text-xs font-semibold inline-flex items-center gap-1"
                   >
-                    Ekle
+                    <Plus size={14} /> Ekle
                   </button>
                 </form>
               </div>
             </div>
           )}
 
-          {/* ─── 4. AYARLAR, KVKK & KİOSK OTURUMLARI ─── */}
+          {/* ─── 4. AYARLAR, KVKK & KİOSK ─── */}
           {subTab === 'settings' && (
             <div className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Sistem Ayarları */}
-                <div className="bg-white rounded-2xl border border-taam-tile p-5 space-y-4 font-accent text-xs">
-                  <h3 className="font-display text-xl text-taam-charcoal">Genel Ayarlar</h3>
-                  <label className="flex items-center justify-between p-3 rounded-xl bg-taam-off-white">
-                    <span>Kiosk ekranında soyadını kısalt (örn. Ahmet Y.)</span>
-                    <input
-                      type="checkbox"
-                      checked={data.settings.kiosk_mask_surname === 'true'}
-                      onChange={(e) =>
-                        void handleSaveSettings({ kiosk_mask_surname: e.target.checked ? 'true' : 'false' })
-                      }
-                    />
-                  </label>
-                  <label className="flex items-center justify-between p-3 rounded-xl bg-taam-off-white">
-                    <span>İşyeri Konum Doğrulama (Geofence — varsayılan kapalı)</span>
-                    <input
-                      type="checkbox"
-                      checked={data.settings.geofence_enabled === 'true'}
-                      onChange={(e) =>
-                        void handleSaveSettings({ geofence_enabled: e.target.checked ? 'true' : 'false' })
-                      }
-                    />
-                  </label>
-                  <div className="flex items-center justify-between p-3 rounded-xl bg-taam-off-white">
-                    <span>Varsayılan Haftalık Mesai Hedefi (Saat)</span>
-                    <input
-                      type="number"
-                      defaultValue={data.settings.weekly_target_hours || '48'}
-                      onBlur={(e) => void handleSaveSettings({ weekly_target_hours: e.target.value })}
-                      className="w-20 px-2 py-1 rounded-lg border border-taam-tile bg-white text-right"
-                    />
-                  </div>
-                </div>
-
-                {/* Kiosk Oturumları */}
-                <div className="bg-white rounded-2xl border border-taam-tile p-5 space-y-3 font-accent text-xs">
-                  <h3 className="font-display text-xl text-taam-charcoal">Kiosk Cihaz Oturumları</h3>
-                  {data.kioskSessions.length === 0 ? (
-                    <p className="text-taam-gray">Henüz kiosk oturumu yok.</p>
-                  ) : (
-                    <div className="space-y-2 max-h-60 overflow-y-auto">
-                      {data.kioskSessions.map((ks) => (
-                        <div key={ks.id} className="p-3 rounded-xl bg-taam-off-white border border-taam-tile flex items-center justify-between gap-2">
-                          <div>
-                            <div className="font-semibold text-taam-charcoal">{ks.device_label}</div>
-                            <div className="text-[11px] text-taam-gray">
-                              Son görülme: {ks.last_seen_at.slice(0, 16).replace('T', ' ')} UTC
-                            </div>
-                          </div>
-                          {ks.revoked_at ? (
-                            <span className="text-[11px] text-gray-500">İptal edildi</span>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => void handleRevokeKiosk(ks.id)}
-                              className="px-2.5 py-1.5 rounded-lg bg-red-600 text-white font-semibold inline-flex items-center gap-1"
-                            >
-                              <ShieldOff size={12} /> Sonlandır
-                            </button>
-                          )}
-                        </div>
-                      ))}
+              <div className="bg-white rounded-2xl border border-taam-tile p-5 space-y-4 font-accent text-xs">
+                <h3 className="font-display text-xl text-taam-charcoal">Kiosk &amp; Güvenlik Ayarları</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-3.5 rounded-xl bg-taam-off-white border border-taam-tile space-y-2">
+                    <div className="font-semibold">QR Geçerlilik Süresi (sn)</div>
+                    <div className="flex gap-2">
+                      <input
+                        type="number"
+                        min={15}
+                        max={120}
+                        defaultValue={data.settings.qr_ttl_seconds || '45'}
+                        onBlur={(e) => void handleSaveSettings({ qr_ttl_seconds: e.target.value })}
+                        className="w-24 px-2.5 py-1.5 rounded-lg border border-taam-tile bg-white"
+                      />
                     </div>
-                  )}
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-taam-off-white border border-taam-tile space-y-2">
+                    <div className="font-semibold">Kiosk Soyad Kısaltma</div>
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={data.settings.kiosk_mask_surname === 'true'}
+                        onChange={(e) =>
+                          void handleSaveSettings({ kiosk_mask_surname: String(e.target.checked) })
+                        }
+                      />
+                      Açık (&ldquo;Ahmet Y.&rdquo; şeklinde göster)
+                    </label>
+                  </div>
                 </div>
               </div>
 
-              {/* KVKK & Sözleşme Sürümleme */}
+              <div className="bg-white rounded-2xl border border-taam-tile p-5 space-y-3 font-accent text-xs">
+                <h3 className="font-display text-xl text-taam-charcoal">Aktif Kiosk Cihazları</h3>
+                {data.kioskSessions.length === 0 ? (
+                  <p className="text-taam-gray">Kayıtlı kiosk oturumu yok.</p>
+                ) : (
+                  <div className="divide-y divide-taam-tile">
+                    {data.kioskSessions.map((ks) => (
+                      <div key={ks.id} className="py-2.5 flex items-center justify-between gap-3">
+                        <div>
+                          <div className="font-semibold text-taam-charcoal">{ks.device_label}</div>
+                          <div className="text-taam-gray text-[11px]">
+                            Son görülme: {ks.last_seen_at.slice(0, 16).replace('T', ' ')}
+                          </div>
+                        </div>
+                        {ks.revoked_at ? (
+                          <span className="text-red-600 font-semibold">Sonlandırıldı</span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => void handleRevokeKiosk(ks.id)}
+                            className="px-3 py-1.5 rounded-lg border border-red-200 text-red-700 inline-flex items-center gap-1"
+                          >
+                            <ShieldOff size={13} /> Oturumu Sonlandır
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               <form
                 onSubmit={handlePublishConsent}
                 className="bg-white rounded-2xl border border-taam-tile p-5 space-y-3 font-accent text-xs"
               >
-                <div className="flex items-center gap-2 text-taam-blue">
-                  <FileText size={18} />
+                <div className="flex items-center gap-2">
+                  <FileText size={16} className="text-taam-blue" />
                   <h3 className="font-display text-xl text-taam-charcoal">
-                    KVKK Aydınlatma &amp; Sözleşme Sürüm Yönetimi
+                    KVKK Aydınlatma Metni &amp; Sözleşme Sürümü Yayınla
                   </h3>
                 </div>
-                <p className="text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
-                  Not: Başlangıç metinleri yer tutucu taslaktır; canlıya geçmeden hukuki danışmanınızdan onay alınız. Yeni sürüm yayınladığınızda personelden bir sonraki girişte yeniden onay istenir.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <select
                     value={consentForm.document_type}
                     onChange={(e) =>
@@ -927,13 +1324,13 @@ export default function AdminStaffTab() {
                     className="px-3 py-2 rounded-xl border border-taam-tile bg-white"
                   >
                     <option value="kvkk_aydinlatma">KVKK Aydınlatma Metni</option>
-                    <option value="personel_sozlesme">Personel Takip Sözleşmesi</option>
+                    <option value="personel_sozlesme">Personel Sözleşme Onayı</option>
                   </select>
                   <input
                     type="text"
                     value={consentForm.version}
                     onChange={(e) => setConsentForm((p) => ({ ...p, version: e.target.value }))}
-                    placeholder="Yeni Sürüm (örn. 1.1)"
+                    placeholder="Sürüm (örn. 1.1)"
                     className="px-3 py-2 rounded-xl border border-taam-tile"
                     required
                   />
@@ -954,15 +1351,11 @@ export default function AdminStaffTab() {
                   className="w-full px-3 py-2 rounded-xl border border-taam-tile"
                   required
                 />
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded-xl bg-taam-blue text-white font-semibold"
-                >
+                <button type="submit" className="px-4 py-2 rounded-xl bg-taam-blue text-white font-semibold">
                   Yeni Sürümü Yayınla
                 </button>
               </form>
 
-              {/* Son Denetim Kayıtları */}
               <div className="bg-white rounded-2xl border border-taam-tile p-5 space-y-2 font-accent text-xs">
                 <h3 className="font-display text-lg text-taam-charcoal">Son Denetim Kayıtları (Audit Log)</h3>
                 <div className="max-h-56 overflow-y-auto divide-y divide-taam-tile">
@@ -979,16 +1372,6 @@ export default function AdminStaffTab() {
                 </div>
               </div>
             </div>
-          )}
-
-          {/* ═══ ALT SEKME: ŞİFT OLUŞTURUCU ═══ */}
-          {subTab === 'schedule' && (
-            <AdminShiftScheduler
-              employees={data.employees}
-              shifts={data.shifts}
-              onSaved={() => void loadOverview(month)}
-              showToast={showToast}
-            />
           )}
         </>
       )}

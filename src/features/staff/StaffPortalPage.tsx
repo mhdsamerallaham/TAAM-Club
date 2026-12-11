@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import {
   AlertTriangle,
   Calendar,
-  CalendarDays,
   CheckCircle2,
   Clock,
   Info,
@@ -36,23 +35,6 @@ interface MeResponse {
   pendingConsents?: ConsentDocument[];
 }
 
-interface PortalScheduleDay {
-  date: string;
-  dayLabel: string;
-  isToday: boolean;
-  isOffDay: boolean;
-  shiftName: string;
-  startTime: string | null;
-  endTime: string | null;
-}
-
-interface PortalWeekSchedule {
-  weekStart: string;
-  weekEnd: string;
-  hasSavedSchedule: boolean;
-  days: PortalScheduleDay[];
-}
-
 interface SummaryResponse {
   month: string;
   summary: MonthlyAttendanceSummary;
@@ -62,18 +44,22 @@ interface SummaryResponse {
   geofenceEnabled: boolean;
   today?: {
     dateIstanbul: string;
-    isOffDay: boolean;
-    shiftName: string;
-    startTime: string | null;
-    endTime: string | null;
-    workedMinutes: number;
+    status: 'worked' | 'leave' | 'pending' | 'missing_out' | 'after_cutoff';
+    countedSlot: string | null;
+    countStartTime: string | null;
     firstInTime: string | null;
     lastOutTime: string | null;
+    workedMinutes: number;
+    overtimeMinutes: number;
+    missingMinutes: number;
     lateMinutes: number;
+    isOnTime: boolean;
+    isAfterCutoff: boolean;
     officialEndUtc: string | null;
+    leaveCutoffTime: string;
+    entrySlots: string[];
+    dailyStandardHours: number;
   };
-  weeklySchedule?: PortalWeekSchedule;
-  nextWeekSchedule?: PortalWeekSchedule;
   autoCheckoutPolicy?: {
     shiftHours: number;
     graceHours: number;
@@ -92,16 +78,6 @@ function formatShortTrDate(dateStr: string): string {
   const [, m, d] = dateStr.split('-');
   return `${d}.${m}`;
 }
-
-const FULL_DAY_NAME: Record<string, string> = {
-  Pzt: 'Pazartesi',
-  Sal: 'Salı',
-  Çar: 'Çarşamba',
-  Per: 'Perşembe',
-  Cum: 'Cuma',
-  Cmt: 'Cumartesi',
-  Paz: 'Pazar',
-};
 
 const PORTAL_ME_CACHE_KEY = 'taam_staff_me_v1';
 const PORTAL_SUMMARY_CACHE_PREFIX = 'taam_staff_summary_v1_';
@@ -287,7 +263,6 @@ export default function StaffPortalPage() {
   const [summaryData, setSummaryData] = useState<SummaryResponse | null>(() =>
     readSessionCache<SummaryResponse>(`${PORTAL_SUMMARY_CACHE_PREFIX}${defaultMonth}`),
   );
-  const [scheduleTab, setScheduleTab] = useState<'current' | 'next'>('current');
   const [scannerAction, setScannerAction] = useState<'in' | 'out' | null>(null);
   const [pendingCameraQr, setPendingCameraQr] = useState<{
     token: string;
@@ -428,6 +403,7 @@ export default function StaffPortalPage() {
         staffFetch<{
           ok: boolean;
           greeting: string;
+          slotMessage?: string | null;
           recordedTimeIstanbul: string;
         }>('/api/staff/portal?action=scan', {
           method: 'POST',
@@ -438,7 +414,7 @@ export default function StaffPortalPage() {
         if (!active) return;
         setScanResult({
           ok: true,
-          message: res.greeting,
+          message: res.slotMessage ? `${res.greeting} — ${res.slotMessage}` : res.greeting,
           time: res.recordedTimeIstanbul,
         });
         return loadSummary(selectedMonth);
@@ -639,6 +615,7 @@ export default function StaffPortalPage() {
       const res = await staffFetch<{
         ok: boolean;
         greeting: string;
+        slotMessage?: string | null;
         recordedTimeIstanbul: string;
       }>('/api/staff/portal?action=scan', {
         method: 'POST',
@@ -647,7 +624,7 @@ export default function StaffPortalPage() {
 
       setScanResult({
         ok: true,
-        message: res.greeting,
+        message: res.slotMessage ? `${res.greeting} — ${res.slotMessage}` : res.greeting,
         time: res.recordedTimeIstanbul,
       });
       await loadSummary(selectedMonth);
@@ -1201,16 +1178,12 @@ export default function StaffPortalPage() {
     : null;
   const autoCheckoutShiftH = summaryData?.autoCheckoutPolicy?.shiftHours ?? 8;
   const autoCheckoutGraceH = summaryData?.autoCheckoutPolicy?.graceHours ?? 5;
-  const activeSchedule =
-    scheduleTab === 'next' && summaryData?.nextWeekSchedule
-      ? summaryData.nextWeekSchedule
-      : summaryData?.weeklySchedule;
 
   return (
     <div className="min-h-screen bg-taam-off-white pb-12">
       {helmetMeta}
 
-      {/* Üst Personel Bilgi Şeridi */}
+      {/* Üst Personel Bilgi Şeridi (Sabit vardiya gösterilmez) */}
       <header className="bg-taam-blue text-white px-4 pt-6 pb-8">
         <div className="max-w-lg mx-auto flex items-start justify-between gap-3">
           <div>
@@ -1223,11 +1196,6 @@ export default function StaffPortalPage() {
               {emp.position_name && <span>{emp.position_name}</span>}
             </div>
             <h1 className="font-display text-2xl sm:text-3xl mt-1 leading-tight">{emp.full_name}</h1>
-            {emp.shift && (
-              <p className="font-accent text-xs text-white/75 mt-1">
-                Vardiya: {emp.shift.name} • Haftalık Hedef: {emp.shift.weekly_target_hours} sa
-              </p>
-            )}
           </div>
           <button
             type="button"
@@ -1317,16 +1285,18 @@ export default function StaffPortalPage() {
               </div>
               <span
                 className={`px-3 py-1 rounded-full font-accent text-xs font-bold ${
-                  todayInfo.isOffDay
-                    ? 'bg-rose-100 text-rose-700'
-                    : 'bg-taam-blue/10 text-taam-blue'
+                  todayInfo.status === 'leave'
+                    ? 'bg-sky-100 text-sky-800'
+                    : todayInfo.countedSlot
+                      ? 'bg-taam-blue/10 text-taam-blue'
+                      : 'bg-taam-off-white text-taam-gray'
                 }`}
               >
-                {todayInfo.isOffDay
+                {todayInfo.status === 'leave'
                   ? 'İZİNLİ'
-                  : todayInfo.startTime && todayInfo.endTime
-                    ? `${todayInfo.shiftName} · ${todayInfo.startTime}–${todayInfo.endTime}`
-                    : todayInfo.shiftName}
+                  : todayInfo.countedSlot
+                    ? `${todayInfo.countedSlot} girişi (${todayInfo.isOnTime ? 'Zamanında' : `${todayInfo.lateMinutes} dk geç`})`
+                    : 'Henüz giriş yok'}
               </span>
             </div>
 
@@ -1335,160 +1305,51 @@ export default function StaffPortalPage() {
                 activeInMs={activeInMs}
                 officialEndMs={officialEndMs}
                 firstInTime={todayInfo.firstInTime ?? summaryData.lastActionTime}
-                endTime={todayInfo.endTime}
+                endTime={
+                  officialEndMs
+                    ? toIstanbulParts(new Date(officialEndMs)).timeStr
+                    : null
+                }
                 lateMinutes={todayInfo.lateMinutes}
                 autoCheckoutShiftH={autoCheckoutShiftH}
                 autoCheckoutGraceH={autoCheckoutGraceH}
               />
-            ) : (
-              <div className="grid grid-cols-3 gap-2.5 text-center font-accent">
-                <div className="p-3 rounded-xl bg-taam-off-white border border-taam-tile/60">
-                  <div className="text-xs text-taam-gray">Giriş</div>
-                  <div className="font-bold text-sm sm:text-base text-taam-charcoal mt-1">
-                    {todayInfo.firstInTime ?? '—'}
-                  </div>
-                </div>
-                <div className="p-3 rounded-xl bg-taam-off-white border border-taam-tile/60">
-                  <div className="text-xs text-taam-gray">Çıkış</div>
-                  <div className="font-bold text-sm sm:text-base text-taam-charcoal mt-1">
-                    {todayInfo.lastOutTime ?? '—'}
-                  </div>
-                </div>
-                <div className="p-3 rounded-xl bg-taam-off-white border border-taam-tile/60">
-                  <div className="text-xs text-taam-gray">Çalışma</div>
-                  <div className="font-bold text-sm sm:text-base text-taam-blue mt-1">
-                    {todayInfo.workedMinutes > 0 ? formatMinutesAsHours(todayInfo.workedMinutes) : '0 sa'}
-                  </div>
-                </div>
-              </div>
-            )}
-          </section>
-        )}
-
-        {/* Haftalık Şift Programım (Mobil Odaklı Net Liste) */}
-        {activeSchedule && (
-          <section className="bg-white rounded-2xl border border-taam-tile p-4 sm:p-5 space-y-3.5 shadow-xs">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-taam-blue">
-                <CalendarDays size={20} />
-                <h2 className="font-display text-xl text-taam-charcoal">Haftalık Şiftim</h2>
-              </div>
-              <span className="font-accent text-xs font-semibold text-taam-gray">
-                {formatShortTrDate(activeSchedule.weekStart)} – {formatShortTrDate(activeSchedule.weekEnd)}
-              </span>
-            </div>
-
-            {/* Dokunmatik Geniş Sekme Geçişi */}
-            <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-taam-tile bg-taam-off-white p-1 font-accent text-sm">
-              <button
-                type="button"
-                onClick={() => setScheduleTab('current')}
-                className={`min-h-[42px] px-3 py-2 rounded-lg font-semibold transition-colors ${
-                  scheduleTab === 'current'
-                    ? 'bg-taam-blue text-white shadow-xs'
-                    : 'text-taam-charcoal/70 hover:text-taam-charcoal'
-                }`}
-              >
-                Bu Hafta
-              </button>
-              <button
-                type="button"
-                onClick={() => setScheduleTab('next')}
-                className={`min-h-[42px] px-3 py-2 rounded-lg font-semibold transition-colors inline-flex items-center justify-center gap-1.5 ${
-                  scheduleTab === 'next'
-                    ? 'bg-taam-blue text-white shadow-xs'
-                    : 'text-taam-charcoal/70 hover:text-taam-charcoal'
-                }`}
-              >
-                Gelecek Hafta
-                {summaryData?.nextWeekSchedule?.hasSavedSchedule && (
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      scheduleTab === 'next' ? 'bg-emerald-300' : 'bg-emerald-500'
-                    }`}
-                  />
-                )}
-              </button>
-            </div>
-
-            {scheduleTab === 'next' && !activeSchedule.hasSavedSchedule ? (
-              <div className="rounded-2xl border border-dashed border-amber-300 bg-amber-50/70 p-6 text-center space-y-2">
-                <div className="w-11 h-11 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
-                  <CalendarDays size={22} />
-                </div>
-                <div className="font-accent font-bold text-base text-taam-charcoal">
-                  Gelecek hafta şifti henüz belirlenmedi
-                </div>
-                <p className="font-accent text-xs sm:text-sm text-taam-gray leading-relaxed">
-                  Yöneticiniz gelecek haftanın ({formatShortTrDate(activeSchedule.weekStart)} –{' '}
-                  {formatShortTrDate(activeSchedule.weekEnd)}) şiftini oluşturduğunda burada otomatik olarak görünecektir.
-                </p>
+            ) : todayInfo.status === 'leave' ? (
+              <div className="rounded-xl bg-sky-50 border border-sky-200 p-4 text-center font-accent text-sm text-sky-900">
+                Bugün ({todayInfo.leaveCutoffTime} kesimine kadar giriş yapılmadığı için) <strong>İzinli</strong> olarak kayıtlısınız.
               </div>
             ) : (
-              <div className="space-y-2 font-accent">
-                {!activeSchedule.hasSavedSchedule && (
-                  <div className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
-                    Bu hafta için özel şift girilmemiş; varsayılan vardiyanız gösteriliyor.
-                  </div>
-                )}
-                {activeSchedule.days.map((d) => {
-                  const isMorning = !d.isOffDay && d.startTime && Number(d.startTime.slice(0, 2)) < 12;
-                  const isEvening = !d.isOffDay && d.startTime && Number(d.startTime.slice(0, 2)) >= 12;
-                  const badgeTone = d.isOffDay
-                    ? 'bg-rose-100 text-rose-800 border-rose-200'
-                    : isMorning
-                      ? 'bg-amber-100 text-amber-900 border-amber-200'
-                      : isEvening
-                        ? 'bg-indigo-100 text-indigo-900 border-indigo-200'
-                        : 'bg-emerald-100 text-emerald-900 border-emerald-200';
-                  return (
-                    <div
-                      key={d.date}
-                      className={`flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl border transition-colors ${
-                        d.isToday
-                          ? 'bg-taam-blue/5 border-taam-blue ring-1 ring-taam-blue/30'
-                          : 'bg-taam-off-white/60 border-taam-tile/70'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-taam-charcoal">
-                              {FULL_DAY_NAME[d.dayLabel] ?? d.dayLabel}
-                            </span>
-                            {d.isToday && (
-                              <span className="px-2 py-0.5 rounded-full bg-taam-blue text-white text-[10px] font-bold uppercase tracking-wide">
-                                Bugün
-                              </span>
-                            )}
-                          </div>
-                          <div className="text-xs text-taam-gray mt-0.5">
-                            {formatShortTrDate(d.date)}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="text-right flex-shrink-0">
-                        <span
-                          className={`inline-block px-3 py-1 rounded-lg border text-xs sm:text-sm font-bold ${badgeTone}`}
-                        >
-                          {d.isOffDay ? 'İZİNLİ' : d.shiftName}
-                        </span>
-                        {!d.isOffDay && d.startTime && d.endTime && (
-                          <div className="font-mono text-xs font-semibold text-taam-charcoal mt-1">
-                            {d.startTime} – {d.endTime}
-                          </div>
-                        )}
-                      </div>
+              <div className="space-y-3">
+                <div className="grid grid-cols-3 gap-2.5 text-center font-accent">
+                  <div className="p-3 rounded-xl bg-taam-off-white border border-taam-tile/60">
+                    <div className="text-xs text-taam-gray">Giriş</div>
+                    <div className="font-bold text-sm sm:text-base text-taam-charcoal mt-1">
+                      {todayInfo.firstInTime ?? '—'}
                     </div>
-                  );
-                })}
+                  </div>
+                  <div className="p-3 rounded-xl bg-taam-off-white border border-taam-tile/60">
+                    <div className="text-xs text-taam-gray">Çıkış</div>
+                    <div className="font-bold text-sm sm:text-base text-taam-charcoal mt-1">
+                      {todayInfo.lastOutTime ?? '—'}
+                    </div>
+                  </div>
+                  <div className="p-3 rounded-xl bg-taam-off-white border border-taam-tile/60">
+                    <div className="text-xs text-taam-gray">Net Çalışma</div>
+                    <div className="font-bold text-sm sm:text-base text-taam-blue mt-1">
+                      {todayInfo.workedMinutes > 0 ? formatMinutesAsHours(todayInfo.workedMinutes) : '0 sa'}
+                    </div>
+                  </div>
+                </div>
+                <div className="text-xs font-accent text-taam-gray text-center">
+                  Sabit giriş saatleri: <strong>{todayInfo.entrySlots.join(' · ')}</strong> · Standart mesai:{' '}
+                  <strong>{todayInfo.dailyStandardHours} sa</strong>
+                </div>
               </div>
             )}
           </section>
         )}
 
-        {/* Haftalık İlerleme & Fazla Mesai Özeti */}
+        {/* Haftalık İlerleme & Ekstra Mesai Özeti */}
         {currentWeek && (
           <section className="bg-white rounded-2xl border border-taam-tile p-4 sm:p-5 space-y-4 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1582,9 +1443,9 @@ export default function StaffPortalPage() {
                 </strong>
               </div>
               <div>
-                <div className="text-taam-gray text-xs">Eksik Çıkış</div>
-                <strong className="text-sm text-taam-charcoal">
-                  {summaryData.summary.missingOutCount}
+                <div className="text-taam-gray text-xs">İzinli Gün</div>
+                <strong className="text-sm text-sky-700">
+                  {summaryData.summary.leaveDays} gün
                 </strong>
               </div>
             </div>
@@ -1597,23 +1458,57 @@ export default function StaffPortalPage() {
               summaryData.summary.dailyRows.map((row) => (
                 <div key={row.dateIstanbul} className="py-3.5 flex items-center justify-between gap-3">
                   <div>
-                    <div className="font-bold text-taam-charcoal">{row.dateIstanbul}</div>
-                    <div className="text-xs sm:text-sm text-taam-gray mt-0.5">
-                      Giriş: <strong className="text-taam-charcoal">{row.firstInTime ?? '-'}</strong> · Çıkış:{' '}
-                      <strong className="text-taam-charcoal">
-                        {row.lastOutTime ?? (row.isMissingOut ? 'Çıkış yok' : '-')}
-                      </strong>
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-taam-charcoal">{row.dateIstanbul}</span>
+                      {row.countedSlot && (
+                        <span className="px-2 py-0.5 rounded bg-taam-blue/10 text-taam-blue text-[11px] font-bold">
+                          Sayılan: {row.countedSlot}
+                        </span>
+                      )}
+                      {row.status === 'leave' && (
+                        <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">
+                          İzinli
+                        </span>
+                      )}
+                      {row.status === 'pending' && (
+                        <span className="px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[11px] font-semibold">
+                          Henüz giriş yok
+                        </span>
+                      )}
                     </div>
+                    {row.status !== 'leave' && row.status !== 'pending' && (
+                      <div className="text-xs sm:text-sm text-taam-gray mt-0.5">
+                        Giriş: <strong className="text-taam-charcoal">{row.firstInTime ?? '-'}</strong> · Çıkış:{' '}
+                        <strong className="text-taam-charcoal">
+                          {row.lastOutTime ?? (row.isMissingOut ? 'Çıkış yok' : '-')}
+                        </strong>
+                      </div>
+                    )}
                   </div>
                   <div className="text-right flex-shrink-0">
-                    <div className="font-bold text-sm sm:text-base text-taam-charcoal">
-                      {formatMinutesAsHours(row.workedMinutes)}
-                    </div>
-                    {row.lateMinutes > 0 && (
-                      <div className="text-amber-700 text-xs font-semibold">+{row.lateMinutes} dk geç</div>
-                    )}
-                    {row.isMissingOut && (
-                      <div className="text-red-600 text-xs font-semibold">Eksik çıkış</div>
+                    {row.status === 'leave' ? (
+                      <div className="text-xs font-semibold text-sky-700">İzinli</div>
+                    ) : row.status === 'pending' ? (
+                      <div className="text-xs text-taam-gray">—</div>
+                    ) : (
+                      <>
+                        <div className="font-bold text-sm sm:text-base text-taam-charcoal">
+                          {formatMinutesAsHours(row.workedMinutes)}
+                        </div>
+                        {row.overtimeMinutes > 0 && (
+                          <div className="text-emerald-700 text-xs font-semibold">
+                            +{formatMinutesAsHours(row.overtimeMinutes)} ekstra
+                          </div>
+                        )}
+                        {row.lateMinutes > 0 && (
+                          <div className="text-amber-700 text-xs font-semibold">
+                            +{row.lateMinutes} dk geç
+                          </div>
+                        )}
+                        {row.isMissingOut && (
+                          <div className="text-red-600 text-xs font-semibold">Eksik kayıt</div>
+                        )}
+                      </>
                     )}
                   </div>
                 </div>

@@ -10,7 +10,12 @@ import {
   Users,
 } from 'lucide-react';
 import { formatMinutesAsHours } from './attendanceCalc';
-import type { MonthlyAttendanceSummary, StaffEmployeePublic } from './types';
+import type {
+  DailyAttendanceStatus,
+  MonthlyAttendanceSummary,
+  StaffEmployeePublic,
+  StaffPosition,
+} from './types';
 
 export interface EmployeeAnalyticsItem extends StaffEmployeePublic {
   summary: MonthlyAttendanceSummary;
@@ -18,6 +23,7 @@ export interface EmployeeAnalyticsItem extends StaffEmployeePublic {
 
 interface AdminStaffAnalyticsProps {
   employees: EmployeeAnalyticsItem[];
+  positions: StaffPosition[];
   anonymousSummary: MonthlyAttendanceSummary | null;
   positionSummary: {
     positionName: string;
@@ -41,6 +47,14 @@ interface AdminStaffAnalyticsProps {
   >;
   onSubmitManual: (e: React.FormEvent) => void;
 }
+
+const STATUS_META: Record<DailyAttendanceStatus, { label: string; cls: string }> = {
+  worked: { label: 'Çalıştı', cls: 'bg-emerald-100 text-emerald-800' },
+  leave: { label: 'İzinli', cls: 'bg-sky-100 text-sky-800' },
+  pending: { label: 'Henüz Giriş Yok', cls: 'bg-gray-100 text-gray-700' },
+  missing_out: { label: 'Eksik Kayıt', cls: 'bg-red-100 text-red-800' },
+  after_cutoff: { label: 'Kesim Sonrası Giriş', cls: 'bg-amber-100 text-amber-800' },
+};
 
 function getPerformanceMeta(summary: MonthlyAttendanceSummary) {
   if (summary.daysWorked === 0) {
@@ -91,6 +105,7 @@ function getPerformanceMeta(summary: MonthlyAttendanceSummary) {
 
 export default function AdminStaffAnalytics({
   employees,
+  positions,
   anonymousSummary,
   positionSummary,
   manualForm,
@@ -99,13 +114,15 @@ export default function AdminStaffAnalytics({
 }: AdminStaffAnalyticsProps) {
   const [expandedEmpId, setExpandedEmpId] = useState<string | null>(null);
   const [selectedEmpId, setSelectedEmpId] = useState('all');
-  const [sortBy, setSortBy] = useState<'worked' | 'overtime' | 'late' | 'punctuality'>('worked');
+  const [selectedPosId, setSelectedPosId] = useState('all');
+  const [selectedStatus, setSelectedStatus] = useState<'all' | DailyAttendanceStatus>('all');
+  const [sortBy, setSortBy] = useState<'worked' | 'overtime' | 'late' | 'leave'>('worked');
 
-  // İşletme geneli KPI özeti
   const totals = useMemo(() => {
     let totalWorked = 0;
     let totalOvertime = 0;
     let totalDays = 0;
+    let totalLeaveDays = 0;
     let totalLateDays = 0;
     let totalLateMin = 0;
     let totalMissingOut = 0;
@@ -116,6 +133,7 @@ export default function AdminStaffAnalytics({
       totalWorked += e.summary.totalWorkedMinutes;
       totalOvertime += e.summary.overtimeMinutes;
       totalDays += e.summary.daysWorked;
+      totalLeaveDays += e.summary.leaveDays;
       totalLateDays += e.summary.lateDays;
       totalLateMin += e.summary.totalLateMinutes;
       totalMissingOut += e.summary.missingOutCount;
@@ -129,6 +147,7 @@ export default function AdminStaffAnalytics({
       totalWorked,
       totalOvertime,
       totalDays,
+      totalLeaveDays,
       totalLateDays,
       totalLateMin,
       totalMissingOut,
@@ -141,11 +160,7 @@ export default function AdminStaffAnalytics({
     list.sort((a, b) => {
       if (sortBy === 'overtime') return b.summary.overtimeMinutes - a.summary.overtimeMinutes;
       if (sortBy === 'late') return b.summary.totalLateMinutes - a.summary.totalLateMinutes;
-      if (sortBy === 'punctuality') {
-        const pa = getPerformanceMeta(a.summary).punctualityPct ?? -1;
-        const pb = getPerformanceMeta(b.summary).punctualityPct ?? -1;
-        return pb - pa;
-      }
+      if (sortBy === 'leave') return b.summary.leaveDays - a.summary.leaveDays;
       return b.summary.totalWorkedMinutes - a.summary.totalWorkedMinutes;
     });
     return list;
@@ -157,26 +172,26 @@ export default function AdminStaffAnalytics({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 font-accent">
         <div className="bg-white rounded-2xl border border-taam-tile p-4">
           <div className="flex items-center justify-between text-xs text-taam-gray">
-            <span>Toplam Çalışma</span>
+            <span>Toplam Net Çalışma</span>
             <Clock size={15} className="text-taam-blue" />
           </div>
           <div className="font-display text-2xl sm:text-3xl text-taam-charcoal mt-1">
             {formatMinutesAsHours(totals.totalWorked)}
           </div>
           <div className="text-[11px] text-taam-gray mt-1">
-            {totals.activeCount} aktif personel · {totals.totalDays} iş günü
+            {totals.activeCount} aktif · {totals.totalDays} çalışma · {totals.totalLeaveDays} izinli gün
           </div>
         </div>
 
         <div className="bg-emerald-50/70 rounded-2xl border border-emerald-200 p-4">
           <div className="flex items-center justify-between text-xs text-emerald-800 font-semibold">
-            <span>Toplam Fazla Mesai</span>
+            <span>Toplam Ekstra Mesai</span>
             <TrendingUp size={15} className="text-emerald-700" />
           </div>
           <div className="font-display text-2xl sm:text-3xl text-emerald-700 mt-1">
             {formatMinutesAsHours(totals.totalOvertime)}
           </div>
-          <div className="text-[11px] text-emerald-800/80 mt-1">Haftalık 48 sa üstü toplam</div>
+          <div className="text-[11px] text-emerald-800/80 mt-1">Günlük 8 sa üstü toplam</div>
         </div>
 
         <div className="bg-white rounded-2xl border border-taam-tile p-4">
@@ -206,7 +221,7 @@ export default function AdminStaffAnalytics({
           <div className="text-[11px] text-taam-gray mt-1">
             {totals.totalLateMin} dk geç ·{' '}
             <strong className={totals.totalMissingOut > 0 ? 'text-red-600' : ''}>
-              {totals.totalMissingOut} eksik çıkış
+              {totals.totalMissingOut} eksik kayıt
             </strong>
           </div>
         </div>
@@ -233,7 +248,7 @@ export default function AdminStaffAnalytics({
                   {formatMinutesAsHours(ps.totalWorkedMinutes)}
                 </div>
                 <div className="text-[11px] text-emerald-700 font-semibold mt-0.5">
-                  Fazla Mesai: {formatMinutesAsHours(ps.overtimeMinutes)}
+                  Ekstra Mesai: {formatMinutesAsHours(ps.overtimeMinutes)}
                 </div>
               </div>
             ))}
@@ -241,25 +256,23 @@ export default function AdminStaffAnalytics({
         </div>
       )}
 
-      {/* 3. Personel Bazlı Performans & Detay Kartları */}
+      {/* 3. Aylık Personel Özet & Performans Kartları */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-display text-lg sm:text-xl text-taam-charcoal">
-            Personel Performans &amp; Devamlılık Analizi
+            Aylık Personel Özeti &amp; Performans
           </h3>
           <div className="flex items-center gap-2 font-accent text-xs">
             <span className="text-taam-gray">Sırala:</span>
             <select
               value={sortBy}
-              onChange={(e) =>
-                setSortBy(e.target.value as 'worked' | 'overtime' | 'late' | 'punctuality')
-              }
+              onChange={(e) => setSortBy(e.target.value as 'worked' | 'overtime' | 'late' | 'leave')}
               className="px-3 py-1.5 rounded-xl border border-taam-tile bg-white text-taam-charcoal font-semibold"
             >
               <option value="worked">En Çok Çalışan</option>
-              <option value="overtime">En Çok Fazla Mesai</option>
-              <option value="punctuality">En Dakik (%)</option>
+              <option value="overtime">En Çok Ekstra Mesai</option>
               <option value="late">En Çok Geç Kalan</option>
+              <option value="leave">En Çok İzinli Gün</option>
             </select>
           </div>
         </div>
@@ -273,7 +286,6 @@ export default function AdminStaffAnalytics({
                 key={emp.id}
                 className="bg-white rounded-2xl border border-taam-tile p-4 space-y-3 font-accent"
               >
-                {/* Başlık: İsim, Sicil, Pozisyon & Performans Rozeti */}
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -286,7 +298,8 @@ export default function AdminStaffAnalytics({
                     </div>
                     <div className="text-xs text-taam-gray mt-0.5">
                       {emp.position_name || 'Pozisyon atanmamış'} ·{' '}
-                      <strong>{emp.summary.daysWorked} gün</strong> çalıştı
+                      <strong>{emp.summary.daysWorked} gün</strong> çalıştı ·{' '}
+                      <strong className="text-sky-700">{emp.summary.leaveDays} gün izinli</strong>
                     </div>
                   </div>
                   <span
@@ -296,40 +309,23 @@ export default function AdminStaffAnalytics({
                   </span>
                 </div>
 
-                {/* Dakiklik İlerleme Çubuğu */}
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-taam-gray">Zamanında Gelme (Dakiklik)</span>
-                    <strong className="text-taam-charcoal">
-                      {perf.punctualityPct !== null ? `%${perf.punctualityPct}` : '—'}
-                    </strong>
-                  </div>
-                  <div className="w-full h-2 bg-taam-off-white rounded-full overflow-hidden border border-taam-tile/60">
-                    <div
-                      className={`h-full rounded-full transition-all ${perf.barClass}`}
-                      style={{ width: `${perf.punctualityPct ?? 0}%` }}
-                    />
-                  </div>
-                </div>
-
-                {/* 4'lü Metrik Izgarası */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                   <div className="p-2.5 rounded-xl bg-taam-off-white">
-                    <div className="text-[11px] text-taam-gray">Toplam</div>
+                    <div className="text-[11px] text-taam-gray">Net Saat</div>
                     <div className="font-bold text-xs sm:text-sm text-taam-charcoal mt-0.5">
                       {formatMinutesAsHours(emp.summary.totalWorkedMinutes)}
                     </div>
                   </div>
                   <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200/70">
-                    <div className="text-[11px] text-emerald-800">Fazla Mesai</div>
+                    <div className="text-[11px] text-emerald-800">Ekstra Mesai</div>
                     <div className="font-bold text-xs sm:text-sm text-emerald-700 mt-0.5">
                       {formatMinutesAsHours(emp.summary.overtimeMinutes)}
                     </div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-taam-off-white">
-                    <div className="text-[11px] text-taam-gray">Günlük Ort.</div>
-                    <div className="font-bold text-xs sm:text-sm text-taam-charcoal mt-0.5">
-                      {perf.avgDailyMin > 0 ? formatMinutesAsHours(perf.avgDailyMin) : '—'}
+                  <div className="p-2.5 rounded-xl bg-sky-50 border border-sky-200/70">
+                    <div className="text-[11px] text-sky-800">İzinli Gün</div>
+                    <div className="font-bold text-xs sm:text-sm text-sky-700 mt-0.5">
+                      {emp.summary.leaveDays} gün
                     </div>
                   </div>
                   <div className="p-2.5 rounded-xl bg-taam-off-white">
@@ -346,16 +342,17 @@ export default function AdminStaffAnalytics({
                   </div>
                 </div>
 
-                {/* Ek Bilgi Satırı + Detay Aç/Kapat */}
                 <div className="flex items-center justify-between pt-1 border-t border-taam-tile/60 text-xs">
                   <div className="text-taam-gray space-x-2">
                     <span>
-                      Normal: <strong className="text-taam-charcoal">{formatMinutesAsHours(emp.summary.regularMinutes)}</strong>
+                      Eksik Süre:{' '}
+                      <strong className="text-taam-charcoal">
+                        {formatMinutesAsHours(emp.summary.missingMinutes)}
+                      </strong>
                     </span>
-                    {perf.avgLateMin > 0 && <span>· Ort. geç: {perf.avgLateMin} dk</span>}
                     {emp.summary.missingOutCount > 0 && (
                       <span className="text-red-600 font-semibold">
-                        · {emp.summary.missingOutCount} eksik çıkış
+                        · {emp.summary.missingOutCount} eksik kayıt
                       </span>
                     )}
                   </div>
@@ -376,77 +373,39 @@ export default function AdminStaffAnalytics({
                   </button>
                 </div>
 
-                {/* Genişletilmiş Haftalık + Günlük Kırılım */}
                 {isExpanded && (
                   <div className="pt-2 space-y-3 border-t border-taam-tile">
                     {emp.summary.weeklySummaries.length > 0 && (
                       <div className="space-y-1.5">
                         <div className="text-[11px] font-bold uppercase tracking-wider text-taam-gray">
-                          Haftalık Kırılım
+                          Haftalık Özet
                         </div>
-                        <div className="space-y-1.5">
-                          {emp.summary.weeklySummaries.map((w) => (
-                            <div
-                              key={w.weekStartDate}
-                              className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-taam-off-white text-xs"
-                            >
-                              <span className="font-semibold text-taam-charcoal">
-                                {w.weekStartDate.slice(5)} – {w.weekEndDate.slice(5)}
+                        {emp.summary.weeklySummaries.map((w) => (
+                          <div
+                            key={w.weekStartDate}
+                            className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-taam-off-white text-xs"
+                          >
+                            <span className="font-semibold text-taam-charcoal">
+                              {w.weekStartDate.slice(5)} – {w.weekEndDate.slice(5)}
+                            </span>
+                            <div className="flex flex-wrap items-center gap-2.5">
+                              <span>
+                                Net: <strong>{formatMinutesAsHours(w.workedMinutes)}</strong>
                               </span>
-                              <div className="flex items-center gap-3">
-                                <span>
-                                  Toplam: <strong>{formatMinutesAsHours(w.workedMinutes)}</strong>
+                              <span className="text-emerald-700 font-semibold">
+                                +{formatMinutesAsHours(w.overtimeMinutes)}
+                              </span>
+                              <span className="text-sky-700">{w.leaveDays} izin</span>
+                              {w.lateDays > 0 && (
+                                <span className="text-amber-700">
+                                  {w.lateDays}g geç ({w.totalLateMinutes}dk)
                                 </span>
-                                <span className="text-emerald-700 font-semibold">
-                                  +{formatMinutesAsHours(w.overtimeMinutes)}
-                                </span>
-                                {w.lateDays > 0 && (
-                                  <span className="text-amber-700">
-                                    {w.lateDays}g geç ({w.totalLateMinutes}dk)
-                                  </span>
-                                )}
-                              </div>
+                              )}
                             </div>
-                          ))}
-                        </div>
+                          </div>
+                        ))}
                       </div>
                     )}
-
-                    <div className="space-y-1.5">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-taam-gray">
-                        Günlük Giriş-Çıkış Kayıtları
-                      </div>
-                      {emp.summary.dailyRows.length === 0 ? (
-                        <div className="text-xs text-taam-gray py-2">Bu ay kayıt yok.</div>
-                      ) : (
-                        <div className="max-h-56 overflow-y-auto divide-y divide-taam-tile/60 rounded-xl border border-taam-tile/60">
-                          {emp.summary.dailyRows.map((row) => (
-                            <div
-                              key={row.dateIstanbul}
-                              className="px-3 py-2 flex items-center justify-between gap-2 text-xs bg-white"
-                            >
-                              <div>
-                                <div className="font-semibold text-taam-charcoal">{row.dateIstanbul}</div>
-                                <div className="text-taam-gray">
-                                  {row.firstInTime ?? '—'} → {row.lastOutTime ?? 'Çıkış yok'}
-                                </div>
-                              </div>
-                              <div className="text-right">
-                                <div className="font-bold text-taam-charcoal">
-                                  {formatMinutesAsHours(row.workedMinutes)}
-                                </div>
-                                {row.lateMinutes > 0 && (
-                                  <div className="text-amber-700 text-[11px]">+{row.lateMinutes} dk geç</div>
-                                )}
-                                {row.isMissingOut && (
-                                  <div className="text-red-600 text-[11px]">Eksik çıkış</div>
-                                )}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
                   </div>
                 )}
               </div>
@@ -458,7 +417,7 @@ export default function AdminStaffAnalytics({
           <div className="bg-gray-50 rounded-2xl border border-taam-tile p-4 font-accent text-xs flex flex-wrap items-center justify-between gap-2 text-taam-gray italic">
             <span>Silinmiş / Anonimleştirilmiş Personel Kayıtları</span>
             <span>
-              Toplam: <strong>{formatMinutesAsHours(anonymousSummary.totalWorkedMinutes)}</strong> ·
+              Net: <strong>{formatMinutesAsHours(anonymousSummary.totalWorkedMinutes)}</strong> ·
               Ekstra: <strong>{formatMinutesAsHours(anonymousSummary.overtimeMinutes)}</strong>
             </span>
           </div>
@@ -520,69 +479,111 @@ export default function AdminStaffAnalytics({
         </button>
       </form>
 
-      {/* 5. Tüm Personel Gün Bazında Detay */}
+      {/* 5. Gün Bazında Detaylı Tablo (Filtreli) */}
       <div className="bg-white rounded-2xl border border-taam-tile p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-taam-blue">
             <Calendar size={18} />
-            <h3 className="font-display text-lg text-taam-charcoal">Gün Bazında Tüm Kayıtlar</h3>
+            <h3 className="font-display text-lg text-taam-charcoal">Gün Bazında Detay</h3>
           </div>
-          <select
-            value={selectedEmpId}
-            onChange={(e) => setSelectedEmpId(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-taam-tile font-accent text-xs sm:text-sm bg-white"
-          >
-            <option value="all">Tüm Personel</option>
-            {employees.map((e) => (
-              <option key={e.id} value={e.id}>
-                {e.personel_no ? `${e.personel_no} — ` : ''}
-                {e.full_name}
-              </option>
-            ))}
-          </select>
+          <div className="flex flex-wrap gap-2 font-accent text-xs">
+            <select
+              value={selectedEmpId}
+              onChange={(e) => setSelectedEmpId(e.target.value)}
+              className="px-3 py-2 rounded-xl border border-taam-tile bg-white"
+            >
+              <option value="all">Tüm Personel</option>
+              {employees.map((e) => (
+                <option key={e.id} value={e.id}>
+                  {e.personel_no ? `${e.personel_no} — ` : ''}
+                  {e.full_name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={selectedPosId}
+              onChange={(e) => setSelectedPosId(e.target.value)}
+              className="px-3 py-2 rounded-xl border border-taam-tile bg-white"
+            >
+              <option value="all">Tüm Pozisyonlar</option>
+              {positions.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={selectedStatus}
+              onChange={(e) => setSelectedStatus(e.target.value as 'all' | DailyAttendanceStatus)}
+              className="px-3 py-2 rounded-xl border border-taam-tile bg-white"
+            >
+              <option value="all">Tüm Durumlar</option>
+              <option value="worked">Çalıştı</option>
+              <option value="leave">İzinli</option>
+              <option value="missing_out">Eksik Kayıt</option>
+              <option value="after_cutoff">Kesim Sonrası Giriş</option>
+              <option value="pending">Henüz Giriş Yok</option>
+            </select>
+          </div>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left font-accent text-xs min-w-[640px]">
+          <table className="w-full text-left font-accent text-xs min-w-[820px]">
             <thead className="bg-taam-off-white text-taam-gray border-b border-taam-tile">
               <tr>
                 <th className="p-2.5">Personel</th>
                 <th className="p-2.5">Pozisyon</th>
                 <th className="p-2.5">Tarih</th>
-                <th className="p-2.5">Giriş</th>
+                <th className="p-2.5">Gerçek Giriş</th>
+                <th className="p-2.5">Sayılan Giriş</th>
+                <th className="p-2.5">Geç (dk)</th>
                 <th className="p-2.5">Çıkış</th>
-                <th className="p-2.5">Çalışma</th>
-                <th className="p-2.5">Geç Kalma</th>
+                <th className="p-2.5">Net Süre</th>
+                <th className="p-2.5">Ekstra</th>
+                <th className="p-2.5">Eksik</th>
                 <th className="p-2.5">Durum</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-taam-tile">
               {employees
                 .filter((e) => selectedEmpId === 'all' || e.id === selectedEmpId)
+                .filter((e) => selectedPosId === 'all' || (e.position_id || '') === selectedPosId)
                 .flatMap((e) =>
-                  e.summary.dailyRows.map((r) => (
-                    <tr key={`${e.id}:${r.dateIstanbul}`}>
-                      <td className="p-2.5">
-                        <span className="font-bold text-taam-blue mr-1.5">{e.personel_no || '—'}</span>
-                        <span className="font-semibold text-taam-charcoal">{e.full_name}</span>
-                      </td>
-                      <td className="p-2.5 text-taam-gray">{e.position_name || '—'}</td>
-                      <td className="p-2.5 font-semibold">{r.dateIstanbul}</td>
-                      <td className="p-2.5">{r.firstInTime ?? '—'}</td>
-                      <td className="p-2.5">{r.lastOutTime ?? '—'}</td>
-                      <td className="p-2.5 font-bold">{formatMinutesAsHours(r.workedMinutes)}</td>
-                      <td className="p-2.5 text-amber-700">
-                        {r.lateMinutes > 0 ? `${r.lateMinutes} dk` : '—'}
-                      </td>
-                      <td className="p-2.5">
-                        {r.isMissingOut ? (
-                          <span className="text-red-600 font-semibold">Eksik çıkış</span>
-                        ) : (
-                          <span className="text-emerald-700 font-semibold">Tamamlandı</span>
-                        )}
-                      </td>
-                    </tr>
-                  )),
+                  e.summary.dailyRows
+                    .filter((r) => selectedStatus === 'all' || r.status === selectedStatus)
+                    .map((r) => {
+                      const meta = STATUS_META[r.status] ?? STATUS_META.worked;
+                      return (
+                        <tr key={`${e.id}:${r.dateIstanbul}`}>
+                          <td className="p-2.5 whitespace-nowrap">
+                            <span className="font-bold text-taam-blue mr-1.5">{e.personel_no || '—'}</span>
+                            <span className="font-semibold text-taam-charcoal">{e.full_name}</span>
+                          </td>
+                          <td className="p-2.5 text-taam-gray">{e.position_name || '—'}</td>
+                          <td className="p-2.5 font-semibold whitespace-nowrap">{r.dateIstanbul}</td>
+                          <td className="p-2.5">{r.firstInTime ?? '—'}</td>
+                          <td className="p-2.5 font-bold text-taam-blue">{r.countedSlot ?? '—'}</td>
+                          <td className="p-2.5 text-amber-700 font-semibold">
+                            {r.lateMinutes > 0 ? `${r.lateMinutes} dk` : '—'}
+                          </td>
+                          <td className="p-2.5">{r.lastOutTime ?? '—'}</td>
+                          <td className="p-2.5 font-bold">
+                            {r.workedMinutes > 0 ? formatMinutesAsHours(r.workedMinutes) : '—'}
+                          </td>
+                          <td className="p-2.5 text-emerald-700 font-semibold">
+                            {r.overtimeMinutes > 0 ? formatMinutesAsHours(r.overtimeMinutes) : '—'}
+                          </td>
+                          <td className="p-2.5 text-taam-gray">
+                            {r.missingMinutes > 0 ? formatMinutesAsHours(r.missingMinutes) : '—'}
+                          </td>
+                          <td className="p-2.5 whitespace-nowrap">
+                            <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${meta.cls}`}>
+                              {meta.label}
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    }),
                 )}
             </tbody>
           </table>
