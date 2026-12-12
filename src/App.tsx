@@ -42,6 +42,7 @@ const FounderBiographyPage = lazy(() =>
 const StaffPortalPage = lazy(() => import('@/features/staff/StaffPortalPage'));
 const KioskPage = lazy(() => import('@/features/staff/KioskPage'));
 const MenuCategoryPage = lazy(() => import('@/features/seo-pages/MenuCategoryPage'));
+const OnlineOrderPage = lazy(() => import('@/features/seo-pages/OnlineOrderPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 // Initialize i18n
@@ -66,6 +67,8 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/menu" element={<MenuPage />} />
               <Route path="/menu/:categorySlug" element={<MenuCategoryPage />} />
+              <Route path="/online-siparis" element={<OnlineOrderPage />} />
+              <Route path="/siparis" element={<OnlineOrderPage />} />
               <Route path="/en/menu" element={<MenuPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/en/about" element={<AboutPage />} />

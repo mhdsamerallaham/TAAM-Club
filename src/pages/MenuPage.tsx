@@ -7,9 +7,10 @@ import { useLangStore } from '@/hooks/useLang';
 import { getCategories, getAllProducts } from '@/lib/supabase/queries';
 import { demoCategories, demoProducts } from '@/data/demo';
 import type { Category, Product } from '@/types';
-import { ArrowRight, Flame, Leaf, Star, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Flame, Leaf, ShoppingBag, Star, Sparkles } from 'lucide-react';
 import { TaamMotifs } from '@/components/ui/Logo';
 import { CATEGORY_ID_TO_SEO_SLUG } from '@/features/seo-pages/menuCategoriesData';
+import { YEMEKSEPETI_URL, TRENDYOL_YEMEK_URL } from '@/features/seo-pages/OnlineOrderPage';
 
 // ─── Product Card ────────────────────────────────────
 function MenuProductCard({ product, lang }: { product: Product; lang: string }) {
@@ -272,6 +273,34 @@ export default function MenuPage() {
               </p>
               <div className="mt-4">
                 <TaamMotifs className="text-white/60" />
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 mt-5">
+                <a
+                  href={YEMEKSEPETI_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#FA0050] hover:bg-[#d90045] text-white font-accent font-semibold text-xs px-4 py-2.5 transition-colors"
+                >
+                  <ShoppingBag size={13} />
+                  {lang === 'en' ? 'Order on Yemeksepeti' : 'Yemeksepeti Sipariş'}
+                  <ArrowUpRight size={13} />
+                </a>
+                <a
+                  href={TRENDYOL_YEMEK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#F27A1A] hover:bg-[#d96912] text-white font-accent font-semibold text-xs px-4 py-2.5 transition-colors"
+                >
+                  <ShoppingBag size={13} />
+                  {lang === 'en' ? 'Order on Trendyol' : 'Trendyol Yemek'}
+                  <ArrowUpRight size={13} />
+                </a>
+                <Link
+                  to="/online-siparis"
+                  className="inline-flex items-center gap-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-accent text-xs px-3.5 py-2.5 transition-colors"
+                >
+                  {lang === 'en' ? 'Delivery Info' : 'Paket Servis Bilgisi'}
+                </Link>
               </div>
             </div>
             <div

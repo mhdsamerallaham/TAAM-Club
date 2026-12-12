@@ -470,7 +470,63 @@ export const BLOG_POSTS: BlogPost[] = [
         a: 'Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa / İstanbul (TEM Cadde AVM). Telefon: 0539 389 15 37.',
       },
     ],
-    relatedSlugs: ['gaziosmanpasada-gurme-burger-nerede-yenir', 'panuozzo-nedir-italyan-ekmegi-taam-yorumu', 'taam-club-menusu-ilk-kez-gelenler-rehberi'],
+    relatedSlugs: ['gaziosmanpasada-gurme-burger-nerede-yenir', 'panuozzo-nedir-italyan-ekmegi-taam-yorumu', 'yemeksepeti-trendyol-taam-siparis-rehberi'],
+  },
+  {
+    slug: 'yemeksepeti-trendyol-taam-siparis-rehberi',
+    title: "Yemeksepeti ve Trendyol Yemek'te TAAM Club Online Sipariş Rehberi",
+    metaTitle: 'TAAM Club Yemeksepeti & Trendyol Yemek Sipariş Rehberi',
+    metaDescription:
+      'TAAM Club (Taam by Güzide Mertcan) Yemeksepeti ve Trendyol Yemek resmî sipariş linkleri, paket serviste en çok tercih edilen burgerler ve teslimat saatleri.',
+    targetKeyword: 'taam club online sipariş',
+    searchIntent: 'Ticari / sipariş',
+    category: 'Menü & Mutfak',
+    tags: ['Online Sipariş', 'Yemeksepeti', 'Trendyol Yemek', 'Paket Servis', 'TAAM Club'],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-12',
+    updatedAt: '2026-12-12',
+    status: 'published',
+    image: '/images/menu/butun-tavuk.webp',
+    imageAlt: 'TAAM Club Yemeksepeti ve Trendyol Yemek paket servis siparişi',
+    readTimeMinutes: 3,
+    directAnswer:
+      'TAAM Club (Taam by Güzide Mertcan) ürünlerini Yemeksepeti ve Trendyol Yemek üzerinden her gün 10:00 – 22:00 saatleri arasında online sipariş verebilir veya Gaziosmanpaşa TEM Cadde AVM şubemizden gel-al yapabilirsiniz.',
+    sections: [
+      {
+        heading: 'TAAM Club Resmî Online Sipariş Kanalları',
+        paragraphs: [
+          'Evde, ofiste veya aile sofrasında TAAM Club lezzetlerini hızlıca sipariş etmek için resmî platform mağazalarımızı kullanabilirsiniz:',
+        ],
+        bullets: [
+          'Yemeksepeti Resmî Mağaza: yemek.go.link/gM56E',
+          'Trendyol Yemek (TGO Yemek) Resmî Mağaza: tgoyemek.com/restoranlar/495028',
+          'Gel-Al & Telefonla Bilgi: 0539 389 15 37 (Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa / TEM Cadde AVM)',
+        ],
+      },
+      {
+        heading: 'Paket Serviste En Çok Tercih Edilen TAAM Lezzetleri',
+        paragraphs: [
+          'Sıcaklığını ve çıtırlığını koruyan özel ambalajlarla gönderilen favori ürünlerimiz:',
+        ],
+        bullets: [
+          'Smash Burgerler: Kastamonu Ateşi, Taam İmza Burger ve Trüflü Mantarlı (patates kızartması dahil).',
+          'Bütün Tavuk / Aile Kutusu (980 TL): 4 kişilik paylaşım için 1 bütün çevirme tavuk + 3 garnitür + Lübnan ekmeği.',
+          'Çıtır Kanat & Çıtır Tavuk Parçaları: 6, 10 ve 14 adetlik kutularda el yapımı soslarla.',
+          'Panuozzo ve Taş Fırın Pizzalar: Etli Panuozzo, Kastamonu Pastırmalı Pizza ve Dubai Pizza.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'TAAM Club Yemeksepeti ve Trendyol Yemek’te hangi saatlerde açık?',
+        a: 'TAAM Club haftanın 7 günü 10:00 – 22:00 saatleri arasında hizmet verir.',
+      },
+      {
+        q: 'Paket serviste burgerlerin yanında patates geliyor mu?',
+        a: 'Evet, tüm smash burger çeşitlerimiz patates kızartması ile servis edilir.',
+      },
+    ],
+    relatedSlugs: ['taam-club-menu-fiyatlari-2026', 'gaziosmanpasada-gurme-burger-nerede-yenir'],
   },
 ];
 

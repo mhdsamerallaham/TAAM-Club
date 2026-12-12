@@ -20,6 +20,7 @@ export default function Footer() {
   ];
 
   const guideLinks = [
+    { label: 'Online Sipariş (Yemeksepeti / Trendyol)', href: '/online-siparis' },
     { label: 'Kurucu Hakkında (Güzide Mertcan)', href: '/kurucu-hakkinda' },
     { label: 'TAAM Club Nerede? (TEM Cadde AVM)', href: '/iletisim-ulasim' },
     { label: 'MasterChef Güzide Restoranı', href: '/masterchef-guzide-restorani-nerede' },

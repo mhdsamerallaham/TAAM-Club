@@ -314,6 +314,48 @@ function buildStaticRoutes(brand, publishedPosts) {
       };
     }),
     {
+      path: '/online-siparis',
+      canonical: '/online-siparis',
+      lang: 'tr',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.9',
+      changefreq: 'weekly',
+      title: 'TAAM Club Online Sipariş | Yemeksepeti & Trendyol Yemek',
+      description:
+        'TAAM Club (Taam by Güzide Mertcan) online sipariş verin: Yemeksepeti ve Trendyol Yemek resmî mağaza linkleri, paket servis saatleri ve güncel menü.',
+      h1: 'TAAM Club Online Sipariş — Yemeksepeti & Trendyol Yemek',
+      bodyHtml: `
+        <p><strong>TAAM Club (Taam by Güzide Mertcan)</strong> ürünlerini online paket servis olarak <strong>Yemeksepeti</strong> ve <strong>Trendyol Yemek</strong> üzerinden her gün 10:00 – 22:00 saatleri arasında sipariş verebilirsiniz.</p>
+        <h2>Resmî Online Sipariş Bağlantıları</h2>
+        <ul>
+          <li><a href="https://yemek.go.link/gM56E" rel="noopener noreferrer">Yemeksepeti — TAAM Club Sipariş Ver</a></li>
+          <li><a href="https://tgoyemek.com/restoranlar/495028#smash-burger" rel="noopener noreferrer">Trendyol Yemek — TAAM Club Sipariş Ver</a></li>
+          <li>Gel-Al &amp; Telefon: <a href="tel:+905393891537">0539 389 15 37</a> (Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa / TEM Cadde AVM)</li>
+        </ul>
+        <p><a href="/menu">Tüm Menü ve Fiyatlar</a> · <a href="/menu/smash-burger">Smash Burgerler</a> · <a href="/menu/panuozzo">Panuozzo</a> · <a href="/menu/pizza">Pizzalar</a> · <a href="/iletisim-ulasim">Adres ve Yol Tarifi</a></p>
+      `,
+      extraSchema: [
+        {
+          '@type': 'WebPage',
+          name: 'TAAM Club Online Sipariş',
+          url: `${SITE_URL}/online-siparis`,
+          potentialAction: [
+            {
+              '@type': 'OrderAction',
+              name: 'Yemeksepeti Sipariş',
+              target: 'https://yemek.go.link/gM56E',
+            },
+            {
+              '@type': 'OrderAction',
+              name: 'Trendyol Yemek Sipariş',
+              target: 'https://tgoyemek.com/restoranlar/495028#smash-burger',
+            },
+          ],
+        },
+      ],
+    },
+    {
       path: '/iletisim-ulasim',
       canonical: '/iletisim-ulasim',
       lang: 'tr',
