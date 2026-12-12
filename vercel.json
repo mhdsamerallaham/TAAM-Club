@@ -106,6 +106,64 @@
       ],
       "destination": "https://www.taamclub.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/guzide-mertcan",
+      "destination": "/kurucu-hakkinda",
+      "permanent": true
+    },
+    {
+      "source": "/guzide-mertcan-kimdir",
+      "destination": "/kurucu-hakkinda",
+      "permanent": true
+    },
+    {
+      "source": "/menu",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/menu",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/contact",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en",
+      "permanent": true
     }
   ],
   "rewrites": [

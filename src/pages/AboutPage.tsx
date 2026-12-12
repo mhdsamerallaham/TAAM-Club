@@ -4,7 +4,7 @@ import { motion, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useLangStore } from '@/hooks/useLang';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin, Clock, Phone } from 'lucide-react';
 
 function RevealSection({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   const ref = useRef(null);
@@ -64,9 +64,9 @@ export default function AboutPage() {
   return (
     <>
       <SEOHead
-        title={lang === 'tr' ? 'Hakkımızda & Hikayemiz | TAAM Club Istanbul' : 'About Us & Our Story | TAAM Club Istanbul'}
-        description={lang === 'tr' ? "TAAM Club hikayesi: İstanbul'da sıradanlıktan uzak gurme burger felsefesi, taze malzemeler ve yenilikçi sokak gastronomisi vizyonu." : "The story of TAAM Club: Gourmet burger philosophy, farm-fresh ingredients, and next-gen culinary culture in Istanbul."}
-        canonicalPath="/about"
+        title={lang === 'tr' ? 'MasterChef Güzide Restoranı Nerede? | TAAM by Güzide Mertcan' : 'About TAAM Club by Güzide Mertcan | Location, Story & Menu'}
+        description={lang === 'tr' ? "MasterChef Güzide Mertcan'ın restoranı TAAM Club (Taam by Güzide Mertcan), Gaziosmanpaşa TEM Cadde AVM'de. Her gün 10:00–22:00 açık; adres, ulaşım ve menü." : "TAAM Club by MasterChef Güzide Mertcan in Gaziosmanpasa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00. Story, address, directions, and full menu."}
+        canonicalPath={lang === 'en' ? '/en/about' : '/about'}
         breadcrumbs={[
           { name: lang === 'tr' ? 'Ana Sayfa' : 'Home', item: '/' },
           { name: lang === 'tr' ? 'Hakkımızda' : 'About', item: '/about' },
@@ -116,8 +116,8 @@ export default function AboutPage() {
               className="relative h-72 md:h-96 lg:h-[480px] img-zoom rounded-tl-3xl overflow-hidden"
             >
               <img
-                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80"
-                alt="TAAM Club signature burger"
+                src="/images/menu/kastamonu-atesi.webp"
+                alt="TAAM Club by Güzide Mertcan Kastamonu Ateşi Smash Burger"
                 className="zoom-target w-full h-full object-cover"
                 loading="eager"
               />
@@ -150,6 +150,49 @@ export default function AboutPage() {
         </div>
       </div>
 
+      {/* Quick Answer Band: MasterChef Güzide'nin Restoranı Nerede? */}
+      <section className="bg-white border-b border-taam-tile py-10" aria-label="MasterChef Güzide Mertcan restoranı adres ve ulaşım">
+        <div className="container-taam">
+          <div className="bg-taam-off-white rounded-2xl border border-taam-tile p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="font-accent text-taam-red text-xs uppercase tracking-widest block mb-2">
+                {lang === 'tr' ? 'TAAM by Güzide Mertcan — Hızlı Bilgiler' : 'TAAM by Güzide Mertcan — Quick Info'}
+              </span>
+              <h2 className="font-display text-taam-charcoal text-2xl md:text-3xl leading-tight mb-3">
+                {lang === 'tr'
+                  ? "MasterChef Güzide Mertcan'ın Restoranı Nerede?"
+                  : 'Where is MasterChef Güzide Mertcan’s Restaurant?'}
+              </h2>
+              <p className="font-accent text-taam-gray text-sm leading-relaxed mb-4">
+                {lang === 'tr'
+                  ? "TAAM Club (Taam by Güzide Mertcan), İstanbul Gaziosmanpaşa'da Mevlana Mahallesi 881. Sokak No: 13 (TEM Cadde AVM) adresinde yer almaktadır. Haftanın her günü 10:00 – 22:00 saatleri arasında smash burger, çıtır & çevirme tavuk, taş fırın pizza, panuozzo ve kahvaltı tabaklarıyla hizmet verir."
+                  : 'TAAM Club by Güzide Mertcan is located at Mevlana Mahallesi 881. Sokak No: 13, Gaziosmanpasa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00.'}
+              </p>
+              <div className="flex flex-wrap gap-4 text-xs font-accent text-taam-charcoal">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin size={14} className="text-taam-red" /> Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa (TEM Cadde AVM)
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock size={14} className="text-taam-red" /> Her Gün 10:00 – 22:00
+                </span>
+                <a href="tel:+905393891537" className="inline-flex items-center gap-1.5 text-taam-blue font-semibold hover:underline">
+                  <Phone size={14} className="text-taam-red" /> 0539 389 15 37
+                </a>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-3 flex-shrink-0">
+              <Link to="/menu" className="btn-taam btn-taam-red text-xs px-5 py-3 inline-flex items-center gap-1.5">
+                {lang === 'tr' ? 'Menü & Fiyatları Gör' : 'View Menu & Prices'}
+                <ArrowRight size={14} />
+              </Link>
+              <Link to="/iletisim-ulasim" className="btn-taam btn-taam-outline text-xs px-5 py-3 inline-flex items-center gap-1.5">
+                {lang === 'tr' ? 'Adres & Yol Tarifi' : 'Directions'}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Mission */}
       <div className="bg-white section-padding">
         <div className="container-taam">
@@ -171,11 +214,11 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-2 gap-3">
               {[
-                'https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80',
-                'https://images.unsplash.com/photo-1562967914-608f82629710?w=400&q=80',
-                'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&q=80',
-                'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400&q=80',
-              ].map((src, i) => (
+                { src: '/images/menu/taam-imza-burger.webp', alt: 'Taam İmza Burger' },
+                { src: '/images/menu/citir-kanat.webp', alt: 'TAAM Çıtır Kanat' },
+                { src: '/images/menu/etli-panuozzo.webp', alt: 'Etli Panuozzo' },
+                { src: '/images/menu/eksi-mayali-kahvalti.webp', alt: 'Ekşi Mayalı Kahvaltı' },
+              ].map((img, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, scale: 0.95 }}
@@ -185,8 +228,8 @@ export default function AboutPage() {
                   className="img-zoom rounded-xl overflow-hidden aspect-square"
                 >
                   <img
-                    src={src}
-                    alt={`TAAM Club food ${i + 1}`}
+                    src={img.src}
+                    alt={img.alt}
                     loading="lazy"
                     className="zoom-target w-full h-full object-cover"
                   />

@@ -41,6 +41,7 @@ const FounderBiographyPage = lazy(() =>
 );
 const StaffPortalPage = lazy(() => import('@/features/staff/StaffPortalPage'));
 const KioskPage = lazy(() => import('@/features/staff/KioskPage'));
+const MenuCategoryPage = lazy(() => import('@/features/seo-pages/MenuCategoryPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 // Initialize i18n
@@ -64,10 +65,14 @@ export default function App() {
             <Route element={<Layout />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/menu" element={<MenuPage />} />
+              <Route path="/menu/:categorySlug" element={<MenuCategoryPage />} />
+              <Route path="/en/menu" element={<MenuPage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/en/about" element={<AboutPage />} />
               <Route path="/careers" element={<CareerPage />} />
               <Route path="/kariyer" element={<CareerPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/en/contact" element={<ContactPage />} />
               <Route path="/iletisim-ulasim" element={<LocationGuidePage />} />
               <Route path="/nerede" element={<LocationGuidePage />} />
               <Route path="/gaziosmanpasa-burger-restaurant" element={<GaziosmanpasaPage />} />

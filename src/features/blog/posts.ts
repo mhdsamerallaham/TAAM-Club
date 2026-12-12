@@ -67,47 +67,49 @@ export interface BlogPost {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'gaziosmanpasada-gurme-burger-nerede-yenir',
-    title: "Gaziosmanpaşa'da Gurme Burger Nerede Yenir? TAAM Club Rehberi",
-    metaTitle: "Gaziosmanpaşa'da Gurme Burger Nerede Yenir? | TAAM Club",
+    title: "Gaziosmanpaşa'da Gurme Burger Nerede Yenir? (2026 Fiyat & Menü Rehberi)",
+    metaTitle: "Gaziosmanpaşa'da Gurme Burger Nerede Yenir? | TAAM Club (2026)",
     metaDescription:
-      "İstanbul Gaziosmanpaşa'da taze smash burger, el yapımı soslar ve çıtır tavuk lezzetlerini arayanlar için TAAM Club menü, adres ve ulaşım rehberi.",
+      "Gaziosmanpaşa TEM Cadde AVM'de smash burger nerede yenir? TAAM Club (Taam by Güzide Mertcan) 80g–240g burger çeşitleri, güncel fiyatları, adres ve saatler.",
     targetKeyword: "gaziosmanpaşa'da gurme burger nerede yenir",
     searchIntent: 'Yerel ticari / keşif',
     category: 'Gaziosmanpaşa',
-    tags: ['Gaziosmanpaşa', 'Gurme Burger', 'Smash Burger', 'İstanbul'],
+    tags: ['Gaziosmanpaşa', 'Gurme Burger', 'Smash Burger', 'TEM Cadde AVM', 'İstanbul'],
     author: 'TAAM Club Editör Ekibi',
     publishedAt: '2026-11-20',
-    updatedAt: '2026-12-01',
+    updatedAt: '2026-12-12',
     status: 'published',
-    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'TAAM Club Gaziosmanpaşa imza smash burger sunumu',
-    readTimeMinutes: 4,
+    image: '/images/menu/kastamonu-atesi.webp',
+    imageAlt: 'TAAM Club Gaziosmanpaşa Kastamonu Ateşi imza smash burger',
+    readTimeMinutes: 5,
     directAnswer:
-      "Gaziosmanpaşa'da günlük taze hazırlanan smash burger ve el yapımı soslar arıyorsanız, TAAM Club haftanın her günü 10:00 – 22:00 saatleri arasında hizmet verir. S (80 g), M (160 g) ve L (240 g) gramaj seçenekleriyle her damak tadına uygun gurme burger çeşitleri sunar.",
+      "Gaziosmanpaşa'da günlük taze hazırlanan smash burger ve el yapımı soslar arıyorsanız, MasterChef Güzide Mertcan'ın restoranı TAAM Club (Taam by Güzide Mertcan) TEM Cadde AVM'de her gün 10:00 – 22:00 saatleri arasında hizmet verir. S (80 g), M (160 g) ve L (240 g) seçenekleriyle 530 TL'den başlayan fiyatlarla patates kızartması dahil servis edilir.",
     sections: [
       {
-        heading: "İyi Bir Gurme Burgeri Ne Ayırır?",
+        heading: "İyi Bir Gurme Smash Burgeri Ne Ayırır?",
         paragraphs: [
           "İstanbul'da burger kültürünün hızla büyümesiyle birlikte misafirler artık yalnızca hızlı bir öğün değil; etin pişirme tekniği, ekmeğin dokusu ve sosların dengesi konusunda tutarlı bir standart bekliyor. Smash burger tekniğinde et, yüksek ısılı döküm yüzeyde hızla mühürlenir; böylece dış katmanda karamelize çıtır bir doku oluşurken iç kısım sulu kalır.",
-          "TAAM Club mutfağında burgerler sipariş anında hazırlanır. Tek köfte (80 g), çift köfte (160 g) veya üçlü köfte (240 g) seçenekleri sayesinde ister hafif bir öğle yemeği ister doyurucu bir akşam yemeği tercih edebilirsiniz.",
+          "TAAM Club mutfağında tüm burgerler sipariş anında hazırlanır. Tek köfte (S - 80 g), çift köfte (M - 160 g) veya üçlü köfte (L - 240 g) seçenekleri sayesinde ister hafif bir öğle yemeği ister doyurucu bir akşam yemeği tercih edebilirsiniz.",
         ],
       },
       {
-        heading: "TAAM Club Gaziosmanpaşa'da Öne Çıkan Burger Seçenekleri",
+        heading: "TAAM Club Gaziosmanpaşa'da Öne Çıkan Burgerler ve 2026 Fiyatları",
         paragraphs: [
-          "Menüde hem klasik tatları sevenler hem de yöresel ve gurme dokunuşlar arayanlar için farklı seçenekler yer alır:",
+          "Tüm smash burger çeşitlerimiz patates kızartması ile birlikte servis edilir. Güncel menüde öne çıkan imza burgerler:",
         ],
         bullets: [
-          'Kastamonu Ateşi: Smash burger köftesi, burger peyniri, çıtır çemensiz pastırma, taze roka ve ev yapımı ballı hardal mayonez sos.',
-          'Trüflü Mantarlı: Kars kaşarı, trüf yağında sotelenmiş yabani mantar ve trüflü aioli sos.',
-          'TAAM Burger: Karamelize soğan, mantar, cheddar peyniri, kornişon turşusu ve ranch sos.',
-          'Mexican Burger: Meksika fasulyesi, mor soğan, jalapeno, roka ve sriracha sos.',
+          'Kastamonu Ateşi (590 TL / 760 TL / 930 TL): Smash burger köftesi, burger peyniri, çıtır çemensiz pastırma, taze roka ve ev yapımı ballı hardal mayo sos.',
+          'Trüflü Mantarlı (620 TL / 790 TL / 960 TL): Kars kaşarı, trüf yağında sotelenmiş yabani mantar, trüflü aioli sos ve kornişon turşusu.',
+          'Füme Kaburgalı (620 TL / 800 TL / 970 TL): Smash burger köftesi, kuru et, küflü peynir ve roka.',
+          'Taam İmza Burger (530 TL / 690 TL / 890 TL): Karamelize soğan, mantar, cheddar peyniri, kornişon turşusu ve ranch sos.',
+          'Meksika Acılı (530 TL / 690 TL / 860 TL): Meksika fasulyesi, mor soğan, jalapeno, roka ve sriracha sos.',
         ],
       },
       {
-        heading: 'Ulaşım ve Ziyaret Bilgileri',
+        heading: 'Adres, Otopark ve Ulaşım Bilgileri',
         paragraphs: [
-          "TAAM Club, Gaziosmanpaşa'da merkezi bir noktada yer alır. Adres detayı: [BURAYA_BİLGİ: Tam açık adres ve en yakın tramvay/otobüs durağı]. Haftanın yedi günü 10:00 – 22:00 arasında restoran içi oturum ve gel-al servisi sunulmaktadır.",
+          "TAAM Club, İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer alır. TEM otoyolu bağlantısı üzerinde olması sayesinde Gaziosmanpaşa, Sultangazi, Eyüpsultan, Bayrampaşa ve Esenler'den araçla veya toplu taşımayla kolayca ulaşılabilir; TEM Cadde AVM otopark imkânı mevcuttur.",
+          "Haftanın yedi günü 10:00 – 22:00 saatleri arasında restoran içi oturum ve hızlı gel-al servisi sunulur. Bilgi için 0539 389 15 37 numarasından ulaşabilirsiniz.",
         ],
       },
     ],
@@ -117,11 +119,11 @@ export const BLOG_POSTS: BlogPost[] = [
         a: 'TAAM Club haftanın her günü (Pazartesi–Pazar) 10:00 ile 22:00 saatleri arasında açıktır.',
       },
       {
-        q: 'Burgerlerde gramaj seçeneği var mı?',
-        a: 'Evet. Signature ve Classic Smash Burger çeşitlerinin tamamı S (80 g), M (160 g) ve L (240 g) seçenekleriyle sunulur.',
+        q: 'Burgerlerde gramaj seçeneği var mı ve patates dahil mi?',
+        a: 'Evet. Signature ve Classic Smash Burger çeşitlerinin tamamı S (80 g), M (160 g) ve L (240 g) seçenekleriyle, yanında patates kızartması dahil olarak sunulur.',
       },
     ],
-    relatedSlugs: ['gurme-burger-nedir-siradan-burgerden-farki', 'taam-club-menusu-ilk-kez-gelenler-rehberi'],
+    relatedSlugs: ['taam-club-menu-fiyatlari-2026', 'gurme-burger-nedir-siradan-burgerden-farki', 'panuozzo-nedir-italyan-ekmegi-taam-yorumu'],
   },
   {
     slug: 'taam-club-citir-tavuk-yaklasimi',
@@ -349,38 +351,126 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'panuozzo-nedir-italyan-ekmegi-taam-yorumu',
-    title: "Panuozzo Nedir? Taş Fırın Hamurunun TAAM Club'taki 4 Özel Yorumu",
-    metaTitle: 'Panuozzo Nedir? TAAM Club Panuozzo Çeşitleri | TAAM Club',
+    title: "Panuozzo Nedir? Nasıl Yenir? TAAM Club Panuozzo Çeşitleri ve Fiyatları",
+    metaTitle: 'Panuozzo Nedir? Nasıl Yenir? TAAM Club Fiyatları (2026)',
     metaDescription:
-      "İtalya'nın Napoli bölgesinden doğan panuozzo nedir, nasıl yapılır? TAAM Club'ta 180 g özel hamurla hazırlanan 4 panuozzo çeşidini keşfedin.",
-    targetKeyword: 'panuozzo nedir istanbul',
+      "Napoli'nin meşhur taş fırın sandviçi Panuozzo nedir, pizza ile farkı ne? TAAM Club'ta 180 g uzun fermentasyonlu hamurla 4 Panuozzo çeşidi ve güncel fiyatları.",
+    targetKeyword: 'panuozzo nedir',
     searchIntent: 'Bilgilendirici + menü keşfi',
     category: 'Lezzet Rehberi',
-    tags: ['Panuozzo', 'Taş Fırın', 'İtalyan Mutfağı', 'TAAM Club'],
+    tags: ['Panuozzo', 'Taş Fırın', 'İtalyan Mutfağı', 'TAAM Club', 'Fiyatlar'],
     author: 'TAAM Club Editör Ekibi',
     publishedAt: '2026-11-30',
-    updatedAt: '2026-12-01',
+    updatedAt: '2026-12-12',
     status: 'published',
-    image: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'TAAM Club 180 gram uzun fermentasyonlu hamurla hazırlanan Panuozzo',
-    readTimeMinutes: 3,
+    image: '/images/menu/etli-panuozzo.webp',
+    imageAlt: 'TAAM Club 180 gram uzun fermentasyonlu hamurla hazırlanan Etli Panuozzo',
+    readTimeMinutes: 4,
     directAnswer:
-      'Panuozzo, İtalya kökenli, uzun süre fermente edilmiş pizza hamurunun taş fırında iki aşamalı pişirilerek sıcak sandviç formunda doldurulmasıyla hazırlanan bir fırın lezzetidir. TAAM Club’ta tüm panuozzolar 180 g özel hamurla hazırlanır.',
+      'Panuozzo, İtalya’nın Napoli bölgesinden doğan, uzun süre fermente edilmiş pizza hamurunun taş fırında iki kez pişirilerek sıcak gurme sandviç formunda doldurulmasıyla hazırlanan bir fırın lezzetidir. TAAM Club’ta (Taam by Güzide Mertcan) tüm panuozzolar 180 g özel hamurla 640 TL – 940 TL arasında hazırlanır.',
     sections: [
       {
-        heading: 'TAAM Club Menüsündeki 4 Panuozzo Çeşidi',
+        heading: 'Panuozzo ile Pizza Arasındaki Fark Nedir?',
         paragraphs: [
-          'Klasik İtalyan dokusunu yerel şarküteri ve çıtır lezzetlerle buluşturan dört farklı panuozzo seçeneğimiz bulunur:',
+          'Her iki lezzet de aynı yüksek kaliteli uzun fermentasyonlu pizza hamurundan hazırlanır. Ancak Panuozzo hamuru uzatılarak ekmek formunda taş fırında ilk pişirmesini tamamlar, ortadan ikiye kesilip gurme malzemelerle doldurulduktan sonra peynirin erimesi ve ekmeğin çıtırlaşması için kısa bir ikinci fırınlamadan geçer.',
+          'Bu iki aşamalı teknik sayesinde dışı çıtır çıtır, içi yumuşak ve elde rahatça yenebilen doyurucu bir sıcak sandviç elde edilir.',
+        ],
+      },
+      {
+        heading: 'TAAM Club Menüsündeki 4 Panuozzo Çeşidi ve Güncel Fiyatları',
+        paragraphs: [
+          'Klasik İtalyan dokusunu Kastamonu pastırması ve çıtır tavuk gibi imza lezzetlerle buluşturan dört farklı panuozzo seçeneğimiz bulunur:',
         ],
         bullets: [
-          'Etli Panuozzo: Kastamonu pastırma, Kars gravyer, mor soğan, harissa sos ve roka.',
-          'Sosisli Panuozzo: Cheddar sos, kornişon turşusu, kibrit patates, dana helal sosis ve parmesan peyniri.',
-          'Acılı Tavuklu Panuozzo: Panelenmiş çıtır tavuk parçaları, sriracha sos, kırmızı soğan ve roka.',
-          'Caprese Classic Panuozzo: Pembe domates, suda mozzarella, pesto sos, fesleğen ve domates sos (vejetaryen).',
+          'Etli Panuozzo (940 TL): Kastamonu pastırma, Kars gravyer, mor soğan, harissa sos ve roka.',
+          'Sosisli Panuozzo (670 TL): Cheddar sos, kornişon turşusu, dana helal sosis ve parmesan peyniri.',
+          'Acılı Tavuklu Panuozzo (640 TL): Panelenmiş çıtır tavuk parçaları, sriracha sos, kırmızı soğan ve roka.',
+          'Caprese Classic Panuozzo (640 TL): Pembe domates, suda mozzarella, pesto sos, fesleğen ve domates sos (vejetaryen).',
         ],
       },
     ],
-    relatedSlugs: ['taam-club-menusu-ilk-kez-gelenler-rehberi', 'el-yapimi-soslarimiz-ve-hikayeleri'],
+    faq: [
+      {
+        q: 'Panuozzo nasıl yenir?',
+        a: 'Panuozzo sıcak servis edilir ve çıtır taş fırın ekmeği dağılmadan iki elle sandviç gibi kolayca yenir.',
+      },
+      {
+        q: 'İstanbul Gaziosmanpaşa’da Panuozzo nerede yenir?',
+        a: 'TAAM Club (TEM Cadde AVM, Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa) her gün 10:00 – 22:00 arasında taze taş fırın Panuozzo çeşitleri sunar.',
+      },
+    ],
+    relatedSlugs: ['taam-club-menu-fiyatlari-2026', 'taam-club-menusu-ilk-kez-gelenler-rehberi', 'el-yapimi-soslarimiz-ve-hikayeleri'],
+  },
+  {
+    slug: 'taam-club-menu-fiyatlari-2026',
+    title: 'TAAM Club (Taam by Güzide Mertcan) Menü Fiyatları — Aralık 2026',
+    metaTitle: 'TAAM Club Menü Fiyatları (Aralık 2026) | Taam by Güzide Mertcan',
+    metaDescription:
+      'TAAM Club (Taam by Güzide Mertcan) Aralık 2026 güncel menü fiyat listesi: Smash Burger, Tavuk Burger, Çevirme Tavuk, Pizza, Panuozzo, Kahvaltı ve Çocuk Menüsü.',
+    targetKeyword: 'taam club menü fiyatları',
+    searchIntent: 'Ticari / fiyat araştırması',
+    category: 'Menü & Mutfak',
+    tags: ['TAAM Club Fiyatları', 'Taam by Güzide Mertcan', 'Menü', 'Gaziosmanpaşa', '2026'],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-12',
+    updatedAt: '2026-12-12',
+    status: 'published',
+    image: '/images/menu/taam-imza-burger.webp',
+    imageAlt: 'TAAM Club Aralık 2026 güncel menü ve fiyatları',
+    readTimeMinutes: 5,
+    directAnswer:
+      'TAAM Club (Taam by Güzide Mertcan) Aralık 2026 güncel fiyatlarında Smash Burgerler 530 TL’den, Tavuk Burgerler 510 TL’den, Pizzalar 530 TL’den, Panuozzolar 640 TL’den, Kahvaltı tabakları 680 TL’den ve Çocuk Menüleri 490 TL’den başlamaktadır.',
+    sections: [
+      {
+        heading: 'Smash Burger & Tavuk Burger Fiyatları',
+        paragraphs: [
+          'Tüm smash burgerler S (80 g), M (160 g) ve L (240 g) seçenekleriyle ve patates kızartması dahil servis edilir:',
+        ],
+        bullets: [
+          'Cheese Burger / Meksika Acılı: S 530 TL · M 690 TL · L 860 TL',
+          'Taam İmza Burger: S 530 TL · M 690 TL · L 890 TL',
+          'Kastamonu Ateşi: S 590 TL · M 760 TL · L 930 TL',
+          'Trüflü Mantarlı: S 620 TL · M 790 TL · L 960 TL',
+          'Füme Kaburgalı: S 620 TL · M 800 TL · L 970 TL',
+          'Tavuk Burgerler (Classic, Ranch Soslu, Coleslaw, Acı Reçelli, Şavarma): 510 TL – 620 TL',
+        ],
+      },
+      {
+        heading: 'Çıtır Tavuk, Çevirme Tavuk, Pizza & Panuozzo Fiyatları',
+        paragraphs: [
+          'Paylaşımlık kutulardan taş fırın pizzalara ve İtalyan panuozzolara kadar ana kategoriler:',
+        ],
+        bullets: [
+          'Çıtır Kanat (6 / 10 / 14 Adet): 420 TL / 575 TL / 730 TL',
+          'Çıtır Tavuk Parçaları (6 / 10 / 14 Adet): 410 TL / 520 TL / 630 TL',
+          'Çevirme (Rotisserie) Tavuk: Tavuklu Pilav 420 TL · Bowl Yarım Tavuk 640 TL · 3 Mezeli Yarım Tavuk 740 TL · Bütün Tavuk Aile Kutusu (4 Kişilik) 980 TL',
+          'Pizzalar: Margherita 530 TL · Sebzeli 680 TL · Çikolatalı 740 TL · Kastamonu Sucuklu 750 TL · Dört Peynirli 760 TL · Trüflü Mantarlı 810 TL · Dubai Pizza 940 TL · Kastamonu Pastırmalı 950 TL',
+          'Panuozzo Çeşitleri: Acılı Tavuklu & Caprese Classic 640 TL · Sosisli 670 TL · Etli Panuozzo 940 TL',
+        ],
+      },
+      {
+        heading: 'Kahvaltı Tabakları, Salata Bar ve Çocuk Menüsü Fiyatları',
+        paragraphs: [
+          'Her gün 10:00’dan itibaren sunulan kahvaltı ve hafif seçenekler:',
+        ],
+        bullets: [
+          'Kahvaltı Tabakları: Pişi 680 TL · Simitli Kahvaltı 710 TL · Yumurtalı Ekmek 730 TL · French Toast 780 TL · Pancake 800 TL · Sosisli Kruvasanlı 840 TL · Kruvasanlı 850 TL · Ekşi Mayalı Kahvaltı 860 TL',
+          'Salata Bar (Kendi Kaseni Kendin Yap): 550 TL (Ekstra ürün: 70 TL)',
+          'Çocuk Menüsü (Et veya Tavuk Burger + Patates + Ayran): 490 TL',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'TAAM Club’ta ortalama kişi başı hesap ne kadar tutar?',
+        a: 'Seçilen ana yemek (burger, tavuk, pizza veya kahvaltı) ve içeceğe göre kişi başı ortalama 600 TL – 950 TL aralığındadır.',
+      },
+      {
+        q: 'TAAM Club adresi ve telefonu nedir?',
+        a: 'Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa / İstanbul (TEM Cadde AVM). Telefon: 0539 389 15 37.',
+      },
+    ],
+    relatedSlugs: ['gaziosmanpasada-gurme-burger-nerede-yenir', 'panuozzo-nedir-italyan-ekmegi-taam-yorumu', 'taam-club-menusu-ilk-kez-gelenler-rehberi'],
   },
 ];
 

@@ -19,8 +19,22 @@ export interface SEOHeadProps {
 }
 
 const SITE_URL = 'https://www.taamclub.com';
-const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&h=630&fit=crop&q=85';
+const DEFAULT_IMAGE = `${SITE_URL}/images/menu/kastamonu-atesi.webp`;
 const BRAND_NAME = 'TAAM Club';
+
+const EN_EQUIVALENTS: Record<string, string> = {
+  '/': '/en',
+  '/menu': '/en/menu',
+  '/about': '/en/about',
+  '/contact': '/en/contact',
+};
+
+const TR_EQUIVALENTS: Record<string, string> = {
+  '/en': '/',
+  '/en/menu': '/menu',
+  '/en/about': '/about',
+  '/en/contact': '/contact',
+};
 
 export const SEOHead: React.FC<SEOHeadProps> = ({
   title,
@@ -37,13 +51,16 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 
   // Normalize canonical URL (no trailing slash except root)
   const cleanPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
-  const canonicalUrl = cleanPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${cleanPath.replace(/\/+$/, '')}`;
-  const trAlternate = cleanPath === '/en' ? `${SITE_URL}/` : canonicalUrl;
-  const enAlternate = `${SITE_URL}/en`;
+  const normalizedPath = cleanPath === '/' ? '/' : cleanPath.replace(/\/+$/, '');
+  const canonicalUrl = normalizedPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${normalizedPath}`;
+  const trPath = TR_EQUIVALENTS[normalizedPath] ?? normalizedPath;
+  const enPath = EN_EQUIVALENTS[normalizedPath] ?? (normalizedPath.startsWith('/en') ? normalizedPath : '/en');
+  const trAlternate = trPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${trPath}`;
+  const enAlternate = `${SITE_URL}${enPath}`;
 
   // Truncate to recommended character budgets
-  const metaTitle = title.length > 60 ? `${title.slice(0, 57)}...` : title;
-  const metaDescription = description.length > 155 ? `${description.slice(0, 152)}...` : description;
+  const metaTitle = title.length > 65 ? `${title.slice(0, 62)}...` : title;
+  const metaDescription = description.length > 160 ? `${description.slice(0, 157)}...` : description;
 
   // Root WebSite & Restaurant entities with explicit Developer attribution
   const rootGraphEntities: Array<Record<string, unknown>> = [
@@ -62,11 +79,12 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       '@type': ['Restaurant', 'FastFoodRestaurant'],
       '@id': `${SITE_URL}/#organization`,
       'name': BRAND_NAME,
-      'alternateName': ['TAAM', 'TAAM Club by Güzide Mertcan', 'TAAM Restaurant', "Güzide Mertcan'ın Restoranı"],
+      'alternateName': ['TAAM', 'Taam by Güzide Mertcan', 'TAAM Club by Güzide Mertcan', 'Taamclub', 'TAAM Restaurant', "Güzide Mertcan'ın Restoranı"],
       'url': SITE_URL,
+      'hasMenu': `${SITE_URL}/menu`,
       'logo': `${SITE_URL}/taam-logo.svg`,
       'image': DEFAULT_IMAGE,
-      'description': 'MasterChef 2019 yarışmacısı Güzide Mertcan\'a ait TAAM Club; İstanbul Gaziosmanpaşa\'da gurme smash burgerler, çıtır tavuk, taş fırın pizza ve el yapımı soslar sunan modern restorandır.',
+      'description': 'MasterChef 2019 yarışmacısı Güzide Mertcan\'a ait TAAM Club (Taam by Güzide Mertcan); İstanbul Gaziosmanpaşa TEM Cadde AVM\'de gurme smash burgerler, çıtır tavuk, çevirme tavuk, taş fırın pizza, panuozzo ve kahvaltı sunan modern restorandır.',
       'founder': {
         '@type': 'Person',
         '@id': `${SITE_URL}/kurucu-hakkinda#person`,
@@ -86,7 +104,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       'email': 'info@taamclub.com',
       'hasMap': 'https://maps.app.goo.gl/NT6mi5H2JUG4ynMF8',
       'priceRange': '₺₺',
-      'servesCuisine': ['American', 'Burgers', 'Crispy Chicken', 'Fast Casual', 'Desserts'],
+      'servesCuisine': ['Gourmet Burgers', 'Smash Burger', 'Crispy Chicken', 'Rotisserie Chicken', 'Pizza', 'Panuozzo', 'Breakfast', 'Desserts'],
       'address': {
         '@type': 'PostalAddress',
         'streetAddress': 'Mevlana Mahallesi, 881. Sokak, No: 13',

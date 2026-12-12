@@ -21,11 +21,11 @@ export default function Footer() {
 
   const guideLinks = [
     { label: 'Kurucu Hakkında (Güzide Mertcan)', href: '/kurucu-hakkinda' },
-    { label: 'Güzide Mertcan Kimdir?', href: '/guzide-mertcan-kimdir' },
-    { label: 'TAAM Club Nerede?', href: '/iletisim-ulasim' },
-    { label: 'Gaziosmanpaşa Burger', href: '/gaziosmanpasa-burger-restaurant' },
+    { label: 'TAAM Club Nerede? (TEM Cadde AVM)', href: '/iletisim-ulasim' },
     { label: 'MasterChef Güzide Restoranı', href: '/masterchef-guzide-restorani-nerede' },
-    { label: 'TAAM Club Nedir?', href: '/hakkimizda' },
+    { label: 'Smash Burger Menüsü', href: '/menu/smash-burger' },
+    { label: 'Panuozzo Çeşitleri', href: '/menu/panuozzo' },
+    { label: 'Kahvaltı Tabakları', href: '/menu/kahvalti' },
     { label: 'English Guide', href: '/en' },
   ];
 

@@ -20,12 +20,12 @@ const DIST = path.join(ROOT, 'dist');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
 const SITE_URL = 'https://www.taamclub.com';
-const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&h=630&fit=crop&q=85';
+const DEFAULT_IMAGE = `${SITE_URL}/images/menu/kastamonu-atesi.webp`;
 const TODAY = new Date().toISOString().slice(0, 10);
 
-function loadBlogData() {
-  const postsPath = path.join(ROOT, 'src', 'features', 'blog', 'posts.ts');
-  const source = fs.readFileSync(postsPath, 'utf8');
+function loadTsModule(relPath) {
+  const fullPath = path.join(ROOT, relPath);
+  const source = fs.readFileSync(fullPath, 'utf8');
   const transpiled = ts.transpileModule(source, {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
@@ -37,6 +37,18 @@ function loadBlogData() {
   const fn = new Function('exports', 'module', transpiled);
   fn(mod.exports, mod);
   return mod.exports;
+}
+
+function loadBlogData() {
+  return loadTsModule('src/features/blog/posts.ts');
+}
+
+function loadDemoCatalog() {
+  return loadTsModule('src/data/demo.ts');
+}
+
+function loadCategorySeoData() {
+  return loadTsModule('src/features/seo-pages/menuCategoriesData.ts');
 }
 
 function escapeHtml(str) {
@@ -62,12 +74,13 @@ function buildRestaurantEntity(brand) {
     '@type': ['Restaurant', 'FastFoodRestaurant'],
     '@id': `${SITE_URL}/#organization`,
     name: brand.name,
-    alternateName: ['TAAM', 'TAAM Club Restaurant', 'TAAM Club by Güzide Mertcan', "Güzide Mertcan'ın Restoranı"],
+    alternateName: ['TAAM', 'Taam by Güzide Mertcan', 'TAAM Club Restaurant', 'TAAM Club by Güzide Mertcan', 'Taamclub', "Güzide Mertcan'ın Restoranı"],
     url: SITE_URL,
+    hasMenu: `${SITE_URL}/menu`,
     logo: `${SITE_URL}/taam-logo.svg`,
     image: DEFAULT_IMAGE,
     description:
-      'MasterChef Türkiye 2019 3.\'sü Güzide Mertcan\'a ait TAAM Club; İstanbul Gaziosmanpaşa Mevlana Mahallesi\'nde gurme smash burgerler, çıtır tavuk, taş fırın lezzetleri ve el yapımı soslar sunan modern restorandır.',
+      'MasterChef Türkiye 2019 3.\'sü Güzide Mertcan\'a ait TAAM Club (Taam by Güzide Mertcan); İstanbul Gaziosmanpaşa Mevlana Mahallesi TEM Cadde AVM\'de gurme smash burgerler, çıtır & çevirme tavuk, taş fırın pizza, panuozzo ve kahvaltı sunan modern restorandır.',
     founder: {
       '@type': 'Person',
       '@id': `${SITE_URL}/kurucu-hakkinda#person`,
@@ -87,7 +100,7 @@ function buildRestaurantEntity(brand) {
     email: brand.email,
     hasMap: brand.googleMapsUrl,
     priceRange: brand.priceRange,
-    servesCuisine: ['Gourmet Burgers', 'Crispy Chicken', 'Fast Casual', 'Desserts'],
+    servesCuisine: ['Gourmet Burgers', 'Smash Burger', 'Crispy Chicken', 'Rotisserie Chicken', 'Pizza', 'Panuozzo', 'Breakfast', 'Desserts'],
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Mevlana Mahallesi, 881. Sokak, No: 13',
@@ -137,6 +150,57 @@ function buildWebSiteEntity() {
 }
 
 function buildStaticRoutes(brand, publishedPosts) {
+  const { demoCategories = [], demoProducts = [] } = loadDemoCatalog();
+  const { MENU_CATEGORY_SEO_PAGES = [] } = loadCategorySeoData();
+
+  const renderProductPrice = (p) => {
+    if (Array.isArray(p.variants) && p.variants.length > 0) {
+      return p.variants.map((v) => `${escapeHtml(v.label_tr)}: ${v.price} TL`).join(' | ');
+    }
+    return `${p.price} TL`;
+  };
+
+  const fullMenuHtml = demoCategories
+    .map((cat) => {
+      const items = demoProducts.filter((p) => p.category_id === cat.id && p.is_active);
+      if (items.length === 0) return '';
+      const catSeo = MENU_CATEGORY_SEO_PAGES.find((c) => c.categoryId === cat.id);
+      const heading = catSeo
+        ? `<h2><a href="/menu/${escapeHtml(catSeo.slug)}">${escapeHtml(cat.name_tr)}</a></h2>`
+        : `<h2>${escapeHtml(cat.name_tr)}</h2>`;
+      const list = items
+        .map(
+          (p) =>
+            `<li><strong>${escapeHtml(p.name_tr)}</strong> — ${renderProductPrice(p)}${p.description_tr ? `<br/><span>${escapeHtml(p.description_tr)}</span>` : ''}</li>`,
+        )
+        .join('\n');
+      return `<section>${heading}<ul>${list}</ul></section>`;
+    })
+    .filter(Boolean)
+    .join('\n');
+
+  const fullMenuSectionsSchema = demoCategories
+    .map((cat) => {
+      const items = demoProducts.filter((p) => p.category_id === cat.id && p.is_active);
+      if (items.length === 0) return null;
+      return {
+        '@type': 'MenuSection',
+        name: cat.name_tr,
+        hasMenuItem: items.map((p) => ({
+          '@type': 'MenuItem',
+          name: p.name_tr,
+          description: p.description_tr || '',
+          offers: {
+            '@type': 'Offer',
+            price: p.price,
+            priceCurrency: 'TRY',
+            availability: 'https://schema.org/InStock',
+          },
+        })),
+      };
+    })
+    .filter(Boolean);
+
   const routes = [
     {
       path: '/',
@@ -176,25 +240,79 @@ function buildStaticRoutes(brand, publishedPosts) {
       lang: 'tr',
       inSitemap: true,
       lastmod: TODAY,
-      priority: '0.9',
+      priority: '0.95',
       changefreq: 'weekly',
-      title: 'TAAM Club Menü | Gurme Burger, Çıtır Tavuk ve Tatlılar',
+      title: 'TAAM Club & Taam by Güzide Mertcan Menü ve Fiyatları (2026)',
       description:
-        'TAAM Club menüsü: gurme smash burgerler, çıtır tavuk, kanatlar, taş fırın panuozzo, el yapımı soslar, tatlılar ve içecekler.',
-      h1: 'TAAM Club Menü',
+        'Taam by Güzide Mertcan (TAAM Club) güncel menü ve fiyat listesi: Smash Burger, Tavuk Burger, Çıtır & Çevirme Tavuk, Pizza, Panuozzo, Kahvaltı ve Salata Bar.',
+      h1: 'TAAM Club (Taam by Güzide Mertcan) Güncel Menü ve Fiyat Listesi',
       bodyHtml: `
-        <p>TAAM Club menüsünde günlük hazırlanan gurme smash burgerler, özel marinasyonlu çıtır tavuklar, taş fırın panuozzo çeşitleri, el yapımı soslar, salatalar, tatlılar ve içecekler yer alır.</p>
-        <p>Güncel ürün çeşitleri ve fiyat bilgisi için <a href="/menu">menü sayfasını</a> inceleyebilir, ulaşım için <a href="/iletisim-ulasim">İletişim ve Ulaşım</a> sayfamıza göz atabilirsiniz.</p>
+        <p>TAAM Club (Taam by Güzide Mertcan) Gaziosmanpaşa TEM Cadde AVM güncel menü ve fiyatları aşağıda düz metin olarak yer almaktadır. Her gün 10:00 – 22:00 saatleri arasında hizmet veriyoruz. Telefon: <a href="tel:+905393891537">0539 389 15 37</a> · <a href="/iletisim-ulasim">Adres ve Yol Tarifi</a>.</p>
+        <nav aria-label="Menü Kategorileri">
+          <ul>
+            ${MENU_CATEGORY_SEO_PAGES.map((c) => `<li><a href="/menu/${escapeHtml(c.slug)}">${escapeHtml(c.shortLabel)} Fiyatları</a></li>`).join('\n')}
+          </ul>
+        </nav>
+        ${fullMenuHtml}
       `,
       extraSchema: [
         {
           '@type': 'Menu',
-          name: 'TAAM Club Menü',
+          '@id': `${SITE_URL}/menu#menu`,
+          name: 'TAAM Club (Taam by Güzide Mertcan) Menüsü',
           url: `${SITE_URL}/menu`,
           inLanguage: 'tr-TR',
+          hasMenuSection: fullMenuSectionsSchema,
         },
       ],
     },
+    ...MENU_CATEGORY_SEO_PAGES.map((cat) => {
+      const items = demoProducts.filter((p) => p.category_id === cat.categoryId && p.is_active);
+      return {
+        path: `/menu/${cat.slug}`,
+        canonical: `/menu/${cat.slug}`,
+        lang: 'tr',
+        inSitemap: true,
+        lastmod: TODAY,
+        priority: '0.9',
+        changefreq: 'weekly',
+        title: cat.title,
+        description: cat.description,
+        h1: cat.h1,
+        bodyHtml: `
+          <p>${escapeHtml(cat.intro)}</p>
+          <h2>Güncel ${escapeHtml(cat.shortLabel)} Fiyatları</h2>
+          <ul>
+            ${items
+              .map(
+                (p) =>
+                  `<li><strong>${escapeHtml(p.name_tr)}</strong> — ${renderProductPrice(p)}${p.description_tr ? `<br/><span>${escapeHtml(p.description_tr)}</span>` : ''}</li>`,
+              )
+              .join('\n')}
+          </ul>
+          ${cat.faqs.length > 0 ? `<h2>Sıkça Sorulan Sorular</h2>${cat.faqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('\n')}` : ''}
+          <p><a href="/menu">Tüm TAAM Club Menüsü ve Fiyatları</a> · <a href="/iletisim-ulasim">Adres &amp; Yol Tarifi</a> · <a href="tel:+905393891537">0539 389 15 37</a></p>
+        `,
+        extraSchema: [
+          {
+            '@type': 'MenuSection',
+            name: cat.h1,
+            url: `${SITE_URL}/menu/${cat.slug}`,
+            hasMenuItem: items.map((p) => ({
+              '@type': 'MenuItem',
+              name: p.name_tr,
+              description: p.description_tr || '',
+              offers: {
+                '@type': 'Offer',
+                price: p.price,
+                priceCurrency: 'TRY',
+                availability: 'https://schema.org/InStock',
+              },
+            })),
+          },
+        ],
+      };
+    }),
     {
       path: '/iletisim-ulasim',
       canonical: '/iletisim-ulasim',
@@ -393,9 +511,9 @@ function buildStaticRoutes(brand, publishedPosts) {
     },
     {
       path: '/guzide-mertcan-kimdir',
-      canonical: '/guzide-mertcan-kimdir',
+      canonical: '/kurucu-hakkinda',
       lang: 'tr',
-      inSitemap: true,
+      inSitemap: false,
       lastmod: TODAY,
       priority: '0.85',
       changefreq: 'monthly',
@@ -440,9 +558,9 @@ function buildStaticRoutes(brand, publishedPosts) {
     },
     {
       path: '/guzide-mertcan',
-      canonical: '/guzide-mertcan',
+      canonical: '/kurucu-hakkinda',
       lang: 'tr',
-      inSitemap: true,
+      inSitemap: false,
       lastmod: TODAY,
       priority: '0.85',
       changefreq: 'monthly',
@@ -507,12 +625,70 @@ function buildStaticRoutes(brand, publishedPosts) {
       lang: 'tr',
       inSitemap: true,
       lastmod: TODAY,
-      priority: '0.75',
+      priority: '0.85',
       changefreq: 'monthly',
-      title: 'Hakkımızda | TAAM Club İstanbul',
-      description: 'TAAM Club hikayesi, mutfak felsefesi ve değerleri. İstanbul Gaziosmanpaşa.',
-      h1: 'TAAM Club Hikayesi',
-      bodyHtml: '<p>TAAM Club, İstanbul Gaziosmanpaşa\'da kaliteli malzeme ve özenli pişirme teknikleriyle gurme burger ve çıtır tavuk deneyimi sunar.</p>',
+      title: 'MasterChef Güzide Restoranı Nerede? | TAAM by Güzide Mertcan',
+      description:
+        "MasterChef Güzide Mertcan'ın restoranı TAAM Club (Taam by Güzide Mertcan), Gaziosmanpaşa TEM Cadde AVM'de. Her gün 10:00–22:00 açık; adres, ulaşım ve menü.",
+      h1: "TAAM by Güzide Mertcan — MasterChef Güzide'nin Restoranı Nerede?",
+      bodyHtml: `
+        <p><strong>MasterChef Güzide Mertcan'ın restoranı TAAM Club (Taam by Güzide Mertcan)</strong>, İstanbul Gaziosmanpaşa'da Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer almaktadır.</p>
+        <ul>
+          <li>Adres: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa / İstanbul (TEM Cadde AVM)</li>
+          <li>Çalışma Saatleri: Her gün 10:00 – 22:00</li>
+          <li>Telefon: <a href="tel:+905393891537">0539 389 15 37</a></li>
+          <li>Menü &amp; Fiyatlar: <a href="/menu">TAAM Club Güncel Menü ve Fiyatları</a></li>
+          <li>Ulaşım &amp; Harita: <a href="/iletisim-ulasim">Adres, Otopark ve Yol Tarifi</a></li>
+        </ul>
+      `,
+      extraSchema: [],
+    },
+    {
+      path: '/en/about',
+      canonical: '/en/about',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.7',
+      changefreq: 'monthly',
+      title: 'About TAAM Club by Güzide Mertcan | Location, Story & Menu',
+      description:
+        'TAAM Club by MasterChef Güzide Mertcan in Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00. Story, address, directions, and menu.',
+      h1: 'About TAAM Club by Güzide Mertcan',
+      bodyHtml:
+        '<p>TAAM Club by MasterChef Güzide Mertcan is located at Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00. Phone: +90 539 389 15 37.</p><p><a href="/en/menu">View Full Menu</a> · <a href="/en/contact">Directions &amp; Contact</a></p>',
+      extraSchema: [],
+    },
+    {
+      path: '/en/menu',
+      canonical: '/en/menu',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.75',
+      changefreq: 'weekly',
+      title: 'TAAM Club by Güzide Mertcan Menu & Prices | Istanbul',
+      description:
+        'Full menu and current prices for TAAM Club by Güzide Mertcan in Istanbul: Smash Burgers, Crispy & Rotisserie Chicken, Pizza, Panuozzo, Breakfast & Salad Bar.',
+      h1: 'TAAM Club Menu & Prices (Istanbul)',
+      bodyHtml:
+        '<p>Explore TAAM Club by Güzide Mertcan menu in Gaziosmanpaşa, Istanbul (TEM Cadde AVM): Smash Burgers, Crispy Chicken, Rotisserie Chicken, Stone-Oven Pizza, Panuozzo, Breakfast, and Salad Bar.</p><p><a href="/menu">Turkish Full Menu &amp; Price List</a> · <a href="/en/contact">Address &amp; Hours</a></p>',
+      extraSchema: [],
+    },
+    {
+      path: '/en/contact',
+      canonical: '/en/contact',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.7',
+      changefreq: 'monthly',
+      title: 'TAAM Club Contact & Directions | Address, Hours & Phone',
+      description:
+        'TAAM Club by Güzide Mertcan in Gaziosmanpaşa (TEM Cadde AVM), Istanbul. Address, Google Maps directions, parking, daily 10:00–22:00 hours, phone +90 539 389 15 37.',
+      h1: 'Contact TAAM Club Istanbul',
+      bodyHtml:
+        '<p>Address: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Hours: Daily 10:00–22:00. Phone: <a href="tel:+905393891537">+90 539 389 15 37</a>. Email: info@taamclub.com.</p>',
       extraSchema: [],
     },
     {
@@ -555,12 +731,23 @@ function buildStaticRoutes(brand, publishedPosts) {
       lang: 'tr',
       inSitemap: true,
       lastmod: TODAY,
-      priority: '0.75',
+      priority: '0.85',
       changefreq: 'monthly',
-      title: 'İletişim | TAAM Club İstanbul',
-      description: 'TAAM Club iletişim bilgileri, e-posta, konum haritası ve çalışma saatleri.',
-      h1: 'TAAM Club İletişim',
-      bodyHtml: '<p>TAAM Club iletişim: info@taamclub.com. Çalışma saatleri: Her gün 10:00 – 22:00. Detaylı ulaşım için <a href="/iletisim-ulasim">İletişim ve Ulaşım</a> sayfasına göz atın.</p>',
+      title: 'TAAM Club Nerede? Adres, Yol Tarifi, Saatler & Telefon',
+      description:
+        'TAAM Club (Taam by Güzide Mertcan) Gaziosmanpaşa TEM Cadde AVM adres, harita, otopark, 10:00–22:00 çalışma saatleri ve 0539 389 15 37 telefon bilgileri.',
+      h1: 'TAAM Club İletişim — Adres, Yol Tarifi, Saatler ve Telefon',
+      bodyHtml: `
+        <p><strong>TAAM Club (Taam by Güzide Mertcan)</strong>, İstanbul Gaziosmanpaşa'da Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde her gün 10:00 – 22:00 saatleri arasında hizmet verir.</p>
+        <ul>
+          <li>Açık Adres: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa / İstanbul (TEM Cadde AVM)</li>
+          <li>Telefon: <a href="tel:+905393891537">0539 389 15 37</a></li>
+          <li>E-posta: info@taamclub.com</li>
+          <li>Çalışma Saatleri: Pazartesi – Pazar 10:00 – 22:00</li>
+          <li>Otopark: TEM Cadde AVM otopark imkânı mevcuttur.</li>
+          <li>Yol Tarifi: <a href="${escapeHtml(brand.googleMapsUrl)}">Google Haritalar Yol Tarifi</a> · <a href="/iletisim-ulasim">Detaylı Ulaşım Rehberi</a></li>
+        </ul>
+      `,
       extraSchema: [],
     },
     {
@@ -702,14 +889,27 @@ function renderHtml(template, route, brand) {
     '@graph': [buildWebSiteEntity(), buildRestaurantEntity(brand), ...(route.extraSchema || [])],
   };
 
+  const EN_EQ = { '/': '/en', '/menu': '/en/menu', '/about': '/en/about', '/contact': '/en/contact' };
+  const TR_EQ = { '/en': '/', '/en/menu': '/menu', '/en/about': '/about', '/en/contact': '/contact' };
+  const trHref = TR_EQ[route.canonical]
+    ? TR_EQ[route.canonical] === '/'
+      ? `${SITE_URL}/`
+      : `${SITE_URL}${TR_EQ[route.canonical]}`
+    : canonicalUrl;
+  const enHref = EN_EQ[route.canonical]
+    ? `${SITE_URL}${EN_EQ[route.canonical]}`
+    : route.canonical.startsWith('/en')
+      ? canonicalUrl
+      : `${SITE_URL}/en`;
+
   const headInjection = `
     <title>${escapeHtml(metaTitle)}</title>
     <meta name="description" content="${escapeHtml(metaDesc)}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
-    <link rel="alternate" hreflang="tr" href="${escapeHtml(route.lang === 'en' ? `${SITE_URL}/` : canonicalUrl)}" />
-    <link rel="alternate" hreflang="en" href="${escapeHtml(`${SITE_URL}/en`)}" />
-    <link rel="alternate" hreflang="x-default" href="${escapeHtml(`${SITE_URL}/`)}" />
+    <link rel="alternate" hreflang="tr" href="${escapeHtml(trHref)}" />
+    <link rel="alternate" hreflang="en" href="${escapeHtml(enHref)}" />
+    <link rel="alternate" hreflang="x-default" href="${escapeHtml(trHref)}" />
     <meta property="og:site_name" content="TAAM Club" />
     <meta property="og:type" content="${escapeHtml(ogType)}" />
     <meta property="og:title" content="${escapeHtml(metaTitle)}" />

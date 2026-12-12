@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import SEOHead from '@/components/seo/SEOHead';
 import { motion, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -6,8 +7,9 @@ import { useLangStore } from '@/hooks/useLang';
 import { getCategories, getAllProducts } from '@/lib/supabase/queries';
 import { demoCategories, demoProducts } from '@/data/demo';
 import type { Category, Product } from '@/types';
-import { Flame, Leaf, Star, Sparkles } from 'lucide-react';
+import { ArrowRight, Flame, Leaf, Star, Sparkles } from 'lucide-react';
 import { TaamMotifs } from '@/components/ui/Logo';
+import { CATEGORY_ID_TO_SEO_SLUG } from '@/features/seo-pages/menuCategoriesData';
 
 // ─── Product Card ────────────────────────────────────
 function MenuProductCard({ product, lang }: { product: Product; lang: string }) {
@@ -152,6 +154,15 @@ function CategorySection({ category, products, lang }: { category: Category; pro
         </h2>
         <div className="flex-1 h-px bg-taam-tile" aria-hidden="true" />
         <span className="font-accent text-taam-gray text-sm">{products.length} ürün</span>
+        {CATEGORY_ID_TO_SEO_SLUG[category.id] && (
+          <Link
+            to={`/menu/${CATEGORY_ID_TO_SEO_SLUG[category.id]}`}
+            className="hidden sm:inline-flex items-center gap-1 text-xs font-accent text-taam-blue hover:text-taam-red transition-colors"
+          >
+            {lang === 'en' ? 'Details' : 'Kategori Sayfası'}
+            <ArrowRight size={12} />
+          </Link>
+        )}
       </motion.div>
 
       <div className="divide-y divide-taam-tile/50">
@@ -232,9 +243,10 @@ export default function MenuPage() {
   return (
     <>
       <SEOHead
-        title={lang === 'tr' ? 'Gurme Burger ve Çıtır Tavuk Menüsü | TAAM Club' : 'Gourmet Burgers & Crispy Chicken Menu | TAAM Club'}
-        description={lang === 'tr' ? 'TAAM Club zengin lezzet menüsü: Ranch Tavuk Burger, çıtır tavuk tenders, Fries Duo ve fırından yeni çıkmış gurme tatlılar. Güncel fiyatlar.' : 'TAAM Club full menu: Ranch Chicken Burger, crispy chicken tenders, Fries Duo, and warm artisanal desserts with current prices in Istanbul.'}
-        canonicalPath="/menu"
+        title={lang === 'tr' ? 'TAAM Club & Taam by Güzide Mertcan Menü ve Fiyatları' : 'TAAM Club by Güzide Mertcan Menu & Prices | Istanbul'}
+        description={lang === 'tr' ? 'Taam by Güzide Mertcan (TAAM Club) güncel menü ve fiyat listesi: Smash Burger, Tavuk Burger, Çıtır & Çevirme Tavuk, Pizza, Panuozzo, Kahvaltı ve Salata Bar.' : 'TAAM Club by Güzide Mertcan full menu and current prices in Istanbul: Smash Burgers, Crispy & Rotisserie Chicken, Pizza, Panuozzo, Breakfast & Salad Bar.'}
+        canonicalPath={lang === 'en' ? '/en/menu' : '/menu'}
+        ogType="restaurant.menu"
         breadcrumbs={[
           { name: lang === 'tr' ? 'Ana Sayfa' : 'Home', item: '/' },
           { name: lang === 'tr' ? 'Menü' : 'Menu', item: '/menu' },
@@ -248,11 +260,16 @@ export default function MenuPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="font-accent text-white/50 text-xs uppercase tracking-widest block mb-2">
-                — by Güzide Mertcan
+                — TAAM Club • Taam by Güzide Mertcan
               </span>
               <h1 className="text-display-lg text-white leading-none">
                 {t('menu.title')}
               </h1>
+              <p className="font-accent text-white/70 text-sm mt-3 max-w-xl">
+                {lang === 'tr'
+                  ? 'Taam by Güzide Mertcan (TAAM Club) Gaziosmanpaşa güncel menüsü ve fiyatları: Smash Burger, Çıtır & Çevirme Tavuk, Pizza, Panuozzo ve Kahvaltı Tabakları.'
+                  : 'TAAM Club by Güzide Mertcan full menu and prices in Gaziosmanpasa, Istanbul.'}
+              </p>
               <div className="mt-4">
                 <TaamMotifs className="text-white/60" />
               </div>

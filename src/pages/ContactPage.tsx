@@ -61,9 +61,9 @@ export default function ContactPage() {
   return (
     <>
       <SEOHead
-        title={lang === 'tr' ? 'İletişim & Konum Bilgileri | TAAM Club Istanbul' : 'Contact & Location Info | TAAM Club Istanbul'}
-        description={lang === 'tr' ? "TAAM Club iletişim bilgileri, adres, e-posta ve çalışma saatleri. İstanbul'da lezzetin kalbine yol tarifi alın ve bizi ziyaret edin." : "Contact details, address, email, and hours for TAAM Club. Get directions to Istanbul's premier gourmet burger restaurant."}
-        canonicalPath="/contact"
+        title={lang === 'tr' ? 'TAAM Club Nerede? Adres, Yol Tarifi, Saatler & Telefon' : 'TAAM Club Contact & Directions | Address, Hours & Phone'}
+        description={lang === 'tr' ? "TAAM Club (Taam by Güzide Mertcan) Gaziosmanpaşa TEM Cadde AVM adres, harita, otopark, 10:00–22:00 çalışma saatleri ve 0539 389 15 37 telefon bilgileri." : "TAAM Club by Güzide Mertcan in Gaziosmanpasa (TEM Cadde AVM), Istanbul. Address, map directions, parking, daily 10:00–22:00 hours, and phone 0539 389 15 37."}
+        canonicalPath={lang === 'en' ? '/en/contact' : '/contact'}
         breadcrumbs={[
           { name: lang === 'tr' ? 'Ana Sayfa' : 'Home', item: '/' },
           { name: lang === 'tr' ? 'İletişim' : 'Contact', item: '/contact' },
@@ -222,7 +222,17 @@ export default function ContactPage() {
                       {lang === 'tr' ? 'Tam Adres' : 'Full Address'}
                     </th>
                     <td className="py-3 text-taam-gray">
-                      İstanbul, Türkiye (<a href="https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7" target="_blank" rel="noopener noreferrer" className="text-taam-blue underline">Google Maps</a>)
+                      Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa / İstanbul — TEM Cadde AVM (<a href="https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7" target="_blank" rel="noopener noreferrer" className="text-taam-blue underline">Google Maps Yol Tarifi</a>)
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-3 font-semibold text-taam-charcoal">
+                      {lang === 'tr' ? 'Otopark & Ulaşım' : 'Parking & Access'}
+                    </th>
+                    <td className="py-3 text-taam-gray">
+                      {lang === 'tr'
+                        ? 'TEM otoyolu bağlantısı üzerinde; TEM Cadde AVM otopark imkânı ve Gaziosmanpaşa / Sultangazi / Eyüpsultan toplu taşıma hatlarına yürüme mesafesinde.'
+                        : 'Located on the TEM highway corridor with TEM Cadde AVM parking and direct public transit access.'}
                     </td>
                   </tr>
                   <tr>
