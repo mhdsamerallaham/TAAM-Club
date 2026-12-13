@@ -528,6 +528,157 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     relatedSlugs: ['taam-club-menu-fiyatlari-2026', 'gaziosmanpasada-gurme-burger-nerede-yenir'],
   },
+  {
+    slug: 'mehmet-yalcinkaya-taam-club-acilisi-guzide-mertcan',
+    title: "Ünlü Şef Mehmet Yalçınkaya, Güzide Mertcan'ın TAAM Club Açılışına Katıldı",
+    metaTitle: "Şef Mehmet Yalçınkaya, Güzide Mertcan'ın TAAM Club Açılışında",
+    metaDescription:
+      "MasterChef Türkiye jürisi ünlü şef Mehmet Yalçınkaya, 25 Kasım 2026'da Güzide Mertcan'ın Gaziosmanpaşa TEM Cadde AVM'deki TAAM Club açılışına katılarak destek verdi.",
+    targetKeyword: 'mehmet yalçınkaya taam club açılışı',
+    searchIntent: 'Haber / marka & şef araması',
+    category: 'Rezervasyon & Deneyim',
+    tags: [
+      'Mehmet Yalçınkaya',
+      'MasterChef Mehmet Şef',
+      'Güzide Mertcan',
+      'TAAM Club Açılışı',
+      'TAAM Yemek Kulübü',
+      'TEM Cadde AVM',
+      'Gaziosmanpaşa Restoran',
+    ],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-13',
+    updatedAt: '2026-12-13',
+    status: 'published',
+    image: '/images/blog/taam-acilis-mehmet-yalcinkaya.webp',
+    imageAlt: "Ünlü şef Mehmet Yalçınkaya, Güzide Mertcan ve Mustafa Candaroğlu TAAM Club açılış kurdele kesim töreninde",
+    readTimeMinutes: 4,
+    directAnswer:
+      "MasterChef Türkiye jürisi ünlü şef Mehmet Yalçınkaya, eski yarışmacısı Güzide Mertcan'ın İstanbul Gaziosmanpaşa TEM Cadde AVM'de açtığı TAAM Club (TAAM Yemek Kulübü) restoranının 25 Kasım 2026 tarihli resmi açılış törenine katılarak kurdele kesti ve mutfak disiplinini övgüyle değerlendirdi.",
+    sections: [
+      {
+        heading: "MasterChef Jürisi Mehmet Yalçınkaya'dan Güzide Mertcan'a Tam Destek",
+        paragraphs: [
+          "MasterChef Türkiye'nin sevilen jüri üyesi ünlü şef Mehmet Yalçınkaya, MasterChef Türkiye 2019 sezonunu 3. sırada tamamlayan eski yarışmacısı Güzide Mertcan'ın İstanbul Gaziosmanpaşa'da hayata geçirdiği yeni işletmesi TAAM Club'ın (Taam by Güzide Mertcan / TAAM Yemek Kulübü) resmi açılış töreninde yer aldı.",
+          "25 Kasım 2026 tarihinde yoğun katılımla gerçekleşen kurdele kesim töreninde Mehmet Şef'in yanı sıra Arnavutköy Belediye Başkanı Mustafa Candaroğlu, MasterChef ekibinden isimler, iş dünyasından konuklar ve çok sayıda davetli Güzide Mertcan'ı bu özel gününde yalnız bırakmadı.",
+        ],
+      },
+      {
+        heading: "Mehmet Şef'in Mutfak Değerlendirmesi: 'Tam Bir Şef Disiplini'",
+        paragraphs: [
+          "Açılış töreni sırasında TAAM Club'ın açık mutfak alanını, hazırlık istasyonlarını ve servis işleyişini yakından inceleyen Mehmet Yalçınkaya, mekânın profesyonel düzenine dikkat çekti. İşletmenin standartlara bağlı, düzenli ve titiz yapısını vurgulayan Mehmet Şef, TAAM Club'ın tam bir şef disipliniyle çalıştığını belirterek Güzide Mertcan'ı ve ekibini tebrik etti.",
+        ],
+      },
+      {
+        heading: 'TEM Cadde AVM’de Gastro Market ve Modern Restoran Konsepti',
+        paragraphs: [
+          "Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 adresindeki TEM Cadde AVM içerisinde konumlanan TAAM Club, gastro market ve modern restoran konseptini bir arada sunuyor. Açık mutfak düzeniyle misafirlerin tüm hazırlık sürecini şeffaf biçimde izleyebildiği restoranda öne çıkan lezzetler:",
+        ],
+        bullets: [
+          'Smash Burgerler: S (80 g), M (160 g) ve L (240 g) seçenekleriyle Kastamonu Ateşi, Trüflü Mantarlı, Füme Kaburgalı ve Taam İmza Burger.',
+          'Taş Fırın Panuozzo & Roma Usulü Pizzalar: 180 g uzun fermentasyonlu hamurla Etli Panuozzo, Kastamonu Pastırmalı Pizza ve Dubai Pizza.',
+          'Çıtır Tavuk & Rotisserie Çevirme Tavuk: 24 saat marinasyonlu çıtır kanat, çıtır tavuk parçaları ve 4 kişilik Bütün Tavuk Aile Kutusu.',
+          'Kahvaltı Tabakları & Artisan Tatlılar: Ekşi Mayalı ve Kruvasanlı Kahvaltı, Çikolata Burger, Pancake ve el yapımı soslar.',
+        ],
+      },
+      {
+        heading: 'Ziyaret, Çalışma Saatleri ve Online Sipariş',
+        paragraphs: [
+          "TAAM Club (Taam by Güzide Mertcan), haftanın 7 günü 10:00 – 22:00 saatleri arasında Gaziosmanpaşa TEM Cadde AVM'de hizmet vermektedir. Güncel menü fiyatlarını incelemek, yol tarifi almak veya Yemeksepeti & Trendyol Yemek üzerinden sipariş vermek için web sitemizdeki Menü ve Online Sipariş sayfalarını ziyaret edebilir, 0539 389 15 37 numarasından bize ulaşabilirsiniz.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Mehmet Yalçınkaya, TAAM Club açılışına ne zaman katıldı?',
+        a: 'Ünlü şef Mehmet Yalçınkaya, Güzide Mertcan’ın TAAM Club restoranının 25 Kasım 2026 tarihinde gerçekleşen resmi açılış törenine katılarak kurdele kesiminde yer aldı.',
+      },
+      {
+        q: 'Mehmet Şef, TAAM Club hakkında ne söyledi?',
+        a: 'Açık mutfağı ve operasyon düzenini inceleyen Mehmet Yalçınkaya, mekânın profesyonel işleyişine dikkat çekerek işletmenin tam bir şef disipliniyle çalıştığını vurguladı.',
+      },
+      {
+        q: 'Güzide Mertcan’ın restoranı TAAM Club nerede?',
+        a: 'İstanbul Gaziosmanpaşa, Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresindedir. Her gün 10:00 – 22:00 saatleri arasında açıktır.',
+      },
+    ],
+    relatedSlugs: [
+      'arnavutkoy-belediye-baskani-mustafa-candaroglu-taam-club-acilisi',
+      'taam-club-menu-fiyatlari-2026',
+      'gaziosmanpasada-gurme-burger-nerede-yenir',
+    ],
+  },
+  {
+    slug: 'arnavutkoy-belediye-baskani-mustafa-candaroglu-taam-club-acilisi',
+    title: 'Arnavutköy Belediye Başkanı Mustafa Candaroğlu, TAAM Club Açılış Törenine Katıldı',
+    metaTitle: 'Mustafa Candaroğlu, TAAM Club Açılış Töreninde | Güzide Mertcan',
+    metaDescription:
+      "Arnavutköy Belediye Başkanı Mustafa Candaroğlu, 25 Kasım 2026'da Güzide Mertcan'ın Gaziosmanpaşa TEM Cadde AVM'deki TAAM Club resmi açılış törenine katıldı.",
+    targetKeyword: 'mustafa candaroğlu taam club açılışı',
+    searchIntent: 'Haber / kurumsal & açılış araması',
+    category: 'Rezervasyon & Deneyim',
+    tags: [
+      'Mustafa Candaroğlu',
+      'Arnavutköy Belediye Başkanı',
+      'TAAM Club Açılışı',
+      'Güzide Mertcan',
+      'TEM Cadde AVM',
+      'Gaziosmanpaşa',
+      'Mehmet Yalçınkaya',
+    ],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-13',
+    updatedAt: '2026-12-13',
+    status: 'published',
+    image: '/images/blog/taam-acilis-mustafa-candaroglu.webp',
+    imageAlt: 'Arnavutköy Belediye Başkanı Mustafa Candaroğlu, Güzide Mertcan ve Mustafa Mertcan TAAM Club önünde',
+    readTimeMinutes: 3,
+    directAnswer:
+      "Arnavutköy Belediye Başkanı Mustafa Candaroğlu, 25 Kasım 2026 tarihinde İstanbul Gaziosmanpaşa TEM Cadde AVM'de gerçekleşen TAAM Club (Taam by Güzide Mertcan) resmi açılış törenine katılarak kurdele kesti ve işletmeye hayırlı olsun dileklerini iletti.",
+    sections: [
+      {
+        heading: 'TAAM Club Resmi Açılışında Protokol ve Gastronomi Dünyası Buluştu',
+        paragraphs: [
+          "MasterChef Türkiye 2019 yarışmasıyla geniş kitlelerin tanıdığı Güzide Mertcan'ın İstanbul Gaziosmanpaşa'da kurduğu TAAM Club (TAAM Yemek Kulübü), 25 Kasım 2026 tarihinde düzenlenen görkemli bir törenle kapılarını açtı.",
+          "Arnavutköy Belediye Başkanı Mustafa Candaroğlu, açılış törenine katılarak Güzide Mertcan ve ailesini tebrik etti. Kurdele kesiminde Mustafa Candaroğlu'na ünlü şef Mehmet Yalçınkaya, Mustafa Mertcan, MasterChef ekibinden isimler ve çok sayıda davetli eşlik etti.",
+        ],
+      },
+      {
+        heading: 'Bölgeye Yeni Bir Gastronomi ve Buluşma Noktası',
+        paragraphs: [
+          "Gaziosmanpaşa TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13) içerisinde yer alan TAAM Club; Gaziosmanpaşa, Arnavutköy, Sultangazi, Eyüpsultan ve çevre ilçelerden gelen misafirler için modern restoran ve gastro market deneyimini bir araya getiriyor.",
+          "Açılışta mekânı gezen davetliler, açık mutfak mimarisi, aile dostu geniş oturma alanları ve taze günlük üretim anlayışıyla hazırlanan menüye yoğun ilgi gösterdi.",
+        ],
+      },
+      {
+        heading: 'TAAM Club Menüsü ve Ulaşım Bilgileri',
+        paragraphs: [
+          "TAAM Club mutfağında %100 yerli dana smash burgerler, 24 saat marine çıtır tavuk ve rotisserie çevirme tavuk çeşitleri, 180 g uzun fermentasyonlu hamurla taş fırın pizza ve panuozzolar, zengin kahvaltı tabakları ve çocuk menüleri sunuluyor.",
+        ],
+        bullets: [
+          'Açık Adres: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa / İstanbul (TEM Cadde AVM)',
+          'Çalışma Saatleri: Haftanın her günü 10:00 – 22:00',
+          'Telefon: 0539 389 15 37',
+          'Online Sipariş: Yemeksepeti ve Trendyol Yemek üzerinden paket servis imkânı',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'TAAM Club açılış törenine kimler katıldı?',
+        a: '25 Kasım 2026’daki resmi açılışa Arnavutköy Belediye Başkanı Mustafa Candaroğlu, MasterChef jürisi ünlü şef Mehmet Yalçınkaya, MasterChef ekibinden isimler ve çok sayıda davetli katıldı.',
+      },
+      {
+        q: 'TAAM Club hangi AVM içinde yer alıyor?',
+        a: 'TAAM Club, İstanbul Gaziosmanpaşa Mevlana Mahallesi’ndeki TEM Cadde AVM içerisinde yer almaktadır.',
+      },
+    ],
+    relatedSlugs: [
+      'mehmet-yalcinkaya-taam-club-acilisi-guzide-mertcan',
+      'taam-club-menu-fiyatlari-2026',
+      'yemeksepeti-trendyol-taam-siparis-rehberi',
+    ],
+  },
 ];
 
 export function getPublishedBlogPosts(): BlogPost[] {
