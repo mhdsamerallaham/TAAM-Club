@@ -164,6 +164,18 @@
       ],
       "destination": "/en",
       "permanent": true
+    },
+    {
+      "source": "/careers",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/careers",
+      "permanent": true
     }
   ],
   "rewrites": [
