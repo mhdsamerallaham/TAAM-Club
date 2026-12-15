@@ -8,7 +8,6 @@ import {
   ChefHat,
   Handshake,
   Mail,
-  Phone,
   Send,
   ShieldCheck,
   TrendingUp,
@@ -153,35 +152,58 @@ export default function FranchisePage() {
           aria-hidden="true"
         />
         <div className="container-taam relative z-10">
-          <div className="max-w-3xl">
-            <motion.span
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 font-accent text-white/60 text-xs uppercase tracking-widest mb-3"
-            >
-              <Building2 size={14} className="text-taam-red" />
-              Franchise & İş Birliği — TAAM Club
-            </motion.span>
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="text-display-md text-white leading-tight"
-            >
-              Yemek Sektöründe Güçlü Bir İş Birliği: TAAM Club Franchise
-            </motion.h1>
-            <div className="mt-4">
-              <TaamMotifs className="text-white/60" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7">
+              <motion.span
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                className="inline-flex items-center gap-2 font-accent text-white/60 text-xs uppercase tracking-widest mb-3"
+              >
+                <Building2 size={14} className="text-taam-red" />
+                Franchise & İş Birliği — TAAM Club
+              </motion.span>
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7 }}
+                className="text-display-md text-white leading-tight"
+              >
+                Yemek Sektöründe Güçlü Bir İş Birliği: TAAM Club Franchise
+              </motion.h1>
+              <div className="mt-4">
+                <TaamMotifs className="text-white/60" />
+              </div>
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15, duration: 0.7 }}
+                className="font-accent text-white/75 text-base md:text-lg leading-relaxed mt-5 max-w-2xl"
+              >
+                MasterChef Güzide Mertcan’ın vizyonuyla büyüyen <strong>TAAM Club</strong>, modern lokanta ve restoran işletmeciliğinde kârlı, standartlaştırılmış ve yüksek müşteri sadakatine sahip franchise modeliyle şehrinizde yerini alıyor.
+              </motion.p>
             </div>
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15, duration: 0.7 }}
-              className="font-accent text-white/75 text-base md:text-lg leading-relaxed mt-5 max-w-2xl"
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2, duration: 0.7 }}
+              className="lg:col-span-5"
             >
-              MasterChef Güzide Mertcan’ın vizyonuyla büyüyen <strong>TAAM Club</strong>, modern lokanta ve restoran işletmeciliğinde kârlı, standartlaştırılmış ve yüksek müşteri sadakatine sahip franchise modeliyle şehrinizde yerini alıyor.
-            </motion.p>
+              <div className="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl max-w-sm mx-auto lg:ml-auto lg:mr-0 aspect-[4/5]">
+                <img
+                  src="/images/franchise-hero.webp"
+                  alt="Güzide Mertcan ve Mustafa Mertcan — TAAM Club Franchise & İş Birliği"
+                  className="w-full h-full object-cover object-top"
+                  loading="eager"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-taam-blue-dark/70 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <div className="font-display text-white text-xl leading-none">TAAM CLUB</div>
+                  <div className="font-accent text-white/75 text-xs mt-1">by Güzide Mertcan</div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>
@@ -406,12 +428,6 @@ export default function FranchisePage() {
                 </div>
                 <div className="flex flex-wrap gap-2.5">
                   <a
-                    href="tel:+905393891537"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-accent text-xs font-semibold transition-colors"
-                  >
-                    <Phone size={14} /> 0539 389 15 37
-                  </a>
-                  <a
                     href="mailto:info@taamclub.com"
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-taam-red hover:opacity-90 text-white font-accent text-xs font-semibold transition-opacity"
                   >
@@ -450,10 +466,9 @@ export default function FranchisePage() {
                     <td className="py-3 text-taam-gray">Lokasyon değerlendirmesi, mimari konsept, personel eğitimi, merkezi tedarik ve dijital pazarlama</td>
                   </tr>
                   <tr>
-                    <th scope="row" className="py-3 font-semibold text-taam-charcoal">Başvuru E-posta & Telefon</th>
+                    <th scope="row" className="py-3 font-semibold text-taam-charcoal">Başvuru E-posta</th>
                     <td className="py-3 text-taam-gray">
-                      <a href="mailto:info@taamclub.com" className="text-taam-blue underline">info@taamclub.com</a> ·{' '}
-                      <a href="tel:+905393891537" className="text-taam-blue underline">0539 389 15 37</a>
+                      <a href="mailto:info@taamclub.com" className="text-taam-blue underline">info@taamclub.com</a>
                     </td>
                   </tr>
                 </tbody>

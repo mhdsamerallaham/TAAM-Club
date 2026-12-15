@@ -812,7 +812,6 @@ function buildStaticRoutes(brand, publishedPosts) {
         <ul>
           <li>Online Başvuru Formu: Ad, Soyad, Telefon, Şehir ve İlçe bilgileriyle 30 saniyede ön başvuru.</li>
           <li>E-posta: <a href="mailto:info@taamclub.com">info@taamclub.com</a></li>
-          <li>Telefon: <a href="tel:+905393891537">0539 389 15 37</a></li>
           <li>Merkez Şube: Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa / İstanbul (TEM Cadde AVM)</li>
         </ul>
         <p><a href="/menu">TAAM Club Menü &amp; Fiyatları</a> · <a href="/kurucu-hakkinda">Kurucu: Güzide Mertcan</a> · <a href="/iletisim-ulasim">İletişim ve Ulaşım</a></p>
