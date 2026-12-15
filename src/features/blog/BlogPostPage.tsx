@@ -2,7 +2,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock, User } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
 import NotFoundPage from '@/pages/NotFoundPage';
-import { getBlogPostBySlug, getPublishedBlogPosts, SITE_CANONICAL_ORIGIN } from './posts';
+import { SITE_CANONICAL_ORIGIN } from './posts';
+import { getLocalizedBlogPostBySlug, getLocalizedBlogPosts } from './postsEn';
 import { useLangStore } from '@/hooks/useLang';
 import { toLocalizedPath } from '@/lib/langRoutes';
 
@@ -10,13 +11,13 @@ export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
   const { lang } = useLangStore();
   const isEn = lang === 'en';
-  const post = slug ? getBlogPostBySlug(slug) : undefined;
+  const post = slug ? getLocalizedBlogPostBySlug(slug, lang) : undefined;
 
   if (!post) {
     return <NotFoundPage />;
   }
 
-  const allPosts = getPublishedBlogPosts();
+  const allPosts = getLocalizedBlogPosts(lang);
   const related = allPosts.filter((p) => post.relatedSlugs.includes(p.slug)).slice(0, 3);
 
   const articleSchema: Record<string, unknown> = {
@@ -127,7 +128,9 @@ export default function BlogPostPage() {
             {/* SSS */}
             {post.faq && post.faq.length > 0 && (
               <section className="pt-6 border-t border-taam-tile space-y-4">
-                <h2 className="font-display text-2xl text-taam-charcoal">Sık Sorulan Sorular</h2>
+                <h2 className="font-display text-2xl text-taam-charcoal">
+                  {isEn ? 'Frequently Asked Questions' : 'Sık Sorulan Sorular'}
+                </h2>
                 {post.faq.map((f) => (
                   <div key={f.q}>
                     <h3 className="font-accent font-bold text-sm text-taam-blue mb-1">{f.q}</h3>
@@ -139,11 +142,11 @@ export default function BlogPostPage() {
 
             {/* İç Link CTA */}
             <div className="pt-6 border-t border-taam-tile flex flex-wrap gap-3">
-              <Link to="/menu" className="btn-taam btn-taam-red text-sm px-6 py-3">
-                TAAM Club Menüsünü Gör
+              <Link to={toLocalizedPath('/menu', lang)} className="btn-taam btn-taam-red text-sm px-6 py-3">
+                {isEn ? 'View TAAM Club Menu' : 'TAAM Club Menüsünü Gör'}
               </Link>
-              <Link to="/iletisim-ulasim" className="btn-taam btn-taam-outline text-sm px-6 py-3">
-                Adres &amp; Yol Tarifi
+              <Link to={toLocalizedPath('/iletisim-ulasim', lang)} className="btn-taam btn-taam-outline text-sm px-6 py-3">
+                {isEn ? 'Address & Directions' : 'Adres & Yol Tarifi'}
               </Link>
             </div>
           </div>
@@ -151,12 +154,14 @@ export default function BlogPostPage() {
           {/* İlgili Yazılar */}
           {related.length > 0 && (
             <section className="mt-10">
-              <h2 className="font-display text-2xl text-taam-charcoal mb-4">İlgili Yazılar</h2>
+              <h2 className="font-display text-2xl text-taam-charcoal mb-4">
+                {isEn ? 'Related Articles' : 'İlgili Yazılar'}
+              </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {related.map((r) => (
                   <Link
                     key={r.slug}
-                    to={`/blog/${r.slug}`}
+                    to={toLocalizedPath(`/blog/${r.slug}`, lang)}
                     className="bg-white rounded-2xl border border-taam-tile p-5 hover:border-taam-blue transition-colors"
                   >
                     <div className="font-accent text-[11px] font-bold text-taam-blue mb-1">

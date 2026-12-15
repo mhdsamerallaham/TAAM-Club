@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Award, BookOpen, Utensils } from 'lucide-react';
 import { useLangStore } from '@/hooks/useLang';
+import { toLocalizedPath } from '@/lib/langRoutes';
 
 export default function FounderHomeSection() {
   const { lang } = useLangStore();
@@ -113,17 +114,11 @@ export default function FounderHomeSection() {
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
-                to="/kurucu-hakkinda"
+                to={toLocalizedPath('/kurucu-hakkinda', lang)}
                 className="btn-taam btn-taam-primary text-sm px-6 py-3.5 group inline-flex items-center gap-2"
               >
                 {lang === 'tr' ? 'Kurucu Hakkında' : 'Meet the Founder'}
                 <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                to="/guzide-mertcan-kimdir"
-                className="btn-taam btn-taam-outline text-sm px-5 py-3.5"
-              >
-                {lang === 'tr' ? 'Biyografi & SSS' : 'Biography & FAQ'}
               </Link>
               <a
                 href="https://www.instagram.com/guzidemertcan/?hl=tr"

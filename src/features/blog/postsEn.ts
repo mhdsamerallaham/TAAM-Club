@@ -1,0 +1,469 @@
+import type { BlogPost } from './posts';
+import { getPublishedBlogPosts, getBlogPostBySlug } from './posts';
+
+interface BlogPostTranslation {
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+  category: string;
+  author: string;
+  directAnswer: string;
+  sections: BlogPost['sections'];
+  faq?: BlogPost['faq'];
+}
+
+const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
+  'gaziosmanpasada-gurme-burger-nerede-yenir': {
+    title: 'Where to Eat Gourmet Burgers in Gaziosmanpaşa? (2026 Menu & Price Guide)',
+    metaTitle: 'Where to Eat Gourmet Burgers in Gaziosmanpaşa? | TAAM Club',
+    metaDescription:
+      'Looking for smash burgers in Gaziosmanpaşa TEM Cadde AVM, Istanbul? Discover TAAM Club (by Güzide Mertcan) 80g–240g smash burgers, current prices, address, and hours.',
+    category: 'Gaziosmanpaşa',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'For freshly seared smash burgers and house-made sauces in Gaziosmanpaşa, MasterChef Güzide Mertcan’s restaurant TAAM Club (TEM Cadde AVM) is open daily from 10:00 to 22:00. Available in S (80 g), M (160 g), and L (240 g) starting from 530 TL with fries included.',
+    sections: [
+      {
+        heading: 'What Sets a Great Gourmet Smash Burger Apart?',
+        paragraphs: [
+          'As Istanbul’s burger culture evolves, guests expect more than a quick meal — they look for consistent searing technique, fresh bread texture, and balanced house-made sauces. With the smash technique, beef is seared on a screaming-hot griddle for a caramelized crispy edge and juicy interior.',
+          'At TAAM Club, every burger is cooked to order. Choose single (S - 80 g), double (M - 160 g), or triple (L - 240 g) patties to match your appetite.',
+        ],
+      },
+      {
+        heading: 'Signature Burgers & 2026 Prices at TAAM Club Gaziosmanpaşa',
+        paragraphs: ['All smash burgers are served with crispy french fries. Highlights from our menu:'],
+        bullets: [
+          'Kastamonu Fire (590 TL / 760 TL / 930 TL): Smash patty, burger cheese, crispy fenugreek-free pastrami, fresh arugula, and house honey mustard mayo.',
+          'Truffle Mushroom (620 TL / 790 TL / 960 TL): Aged Kars kashar cheese, wild mushrooms sautéed in truffle oil, truffle aioli, and gherkin pickles.',
+          'Smoked Rib (620 TL / 800 TL / 970 TL): Smash patty, smoked dried beef, blue cheese, and arugula.',
+          'TAAM Signature Burger (530 TL / 690 TL / 890 TL): Caramelized onions, mushrooms, cheddar cheese, gherkin pickles, and ranch sauce.',
+          'Mexican Spicy (530 TL / 690 TL / 860 TL): Red kidney beans, red onion, jalapeño, arugula, and sriracha sauce.',
+        ],
+      },
+      {
+        heading: 'Address, Parking & Directions',
+        paragraphs: [
+          'TAAM Club is located at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul. Positioned right along the TEM highway corridor, it is easily accessible from Gaziosmanpaşa, Sultangazi, Eyüpsultan, Bayrampaşa, and Esenler, with TEM Cadde AVM parking available.',
+          'Open 7 days a week from 10:00 to 22:00 for dine-in and express takeaway. Call 0539 389 15 37 for inquiries.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'What are TAAM Club Gaziosmanpaşa’s opening hours?',
+        a: 'TAAM Club is open every day (Monday–Sunday) from 10:00 to 22:00.',
+      },
+      {
+        q: 'Are patty weight options available and are fries included?',
+        a: 'Yes. All Signature and Classic Smash Burgers come in S (80 g), M (160 g), and L (240 g), served with french fries included.',
+      },
+    ],
+  },
+  'taam-club-citir-tavuk-yaklasimi': {
+    title: 'How to Make Perfect Crispy Chicken? TAAM Club’s 24-Hour Marinade Approach',
+    metaTitle: '24-Hour Marinated Crispy Chicken at TAAM Club Istanbul',
+    metaDescription:
+      'Discover how golden, juicy crispy chicken pieces and wings are crafted at TAAM Club using our signature 24-hour marinade.',
+    category: 'Menu & Kitchen',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'The secret to unforgettable crispy chicken is long marination, balanced moisture, and temperature-controlled frying to order. At TAAM Club, Crispy Chicken Pieces are marinated for 24 hours and served in 6, 10, or 14 piece portions.',
+    sections: [
+      {
+        heading: 'Why 24-Hour Marination Matters',
+        paragraphs: [
+          'Quickly seasoned coatings often leave the inside bland. A 24-hour cold marinade allows herbs and spices to penetrate evenly while locking in juiciness during cooking.',
+          'We apply this exact standard to our Crispy Chicken Pieces as well as our Ranch, Spicy Jam, Classic, and Coleslaw Chicken Burgers.',
+        ],
+      },
+      {
+        heading: 'Chicken Selections on the TAAM Club Menu',
+        paragraphs: ['Looking for slow-roasted flavor instead of fried? Explore our Rotisserie Chicken section too:'],
+        bullets: [
+          'Crispy Wings: 6, 10, or 14 pieces served with your choice of house sauces.',
+          'Crispy Chicken Pieces: 24-hour marinated thigh fillets in 6, 10, or 14 piece boxes.',
+          'Crispy Chicken Wrap: Crispy chicken, fresh lettuce, pickles, fries, and ranch wrapped in Lebanese flatbread.',
+          'Rotisserie Half Chicken & Whole Chicken Family Box: Slow-roasted chicken with daily mezes and Lebanese bread.',
+        ],
+      },
+    ],
+  },
+  'gurme-burger-nedir-siradan-burgerden-farki': {
+    title: 'What Is a Gourmet Burger? 5 Key Differences from Ordinary Fast-Food',
+    metaTitle: 'What Is a Gourmet Burger? 5 Key Differences | TAAM Club',
+    metaDescription:
+      'Explore the 5 essential differences between a gourmet smash burger and ordinary fast-food: beef quality, artisan cheese, regional toppings, and house sauces.',
+    category: 'Flavor Guide',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'A gourmet burger replaces frozen patties and industrial condiments with freshly ground beef, buttery brioche buns, characterful regional cheeses, and house-made sauces seared to order.',
+    sections: [
+      {
+        heading: '5 Differences Between Ordinary & Gourmet Burgers',
+        paragraphs: ['Calling a burger “gourmet” is about the culinary discipline behind every single layer:'],
+        bullets: [
+          'Fresh beef & searing: High-heat smash searing creates rich caramelization through the Maillard reaction.',
+          'Artisan cheeses: Aged Kars kashar, Kars gruyere, and blue cheese elevate flavor beyond standard slices.',
+          'Regional ingredients: Fenugreek-free Kastamonu pastrami and wild mushrooms create unmistakable depth.',
+          'House-made sauces: Truffle aioli, honey mustard mayo, spicy jam, and harissa made fresh in-house.',
+          'Portion transparency: Clear 80 g, 160 g, and 240 g patty weights give guests complete control.',
+        ],
+      },
+    ],
+  },
+  'taam-club-menusu-ilk-kez-gelenler-rehberi': {
+    title: 'TAAM Club Menu Guide: What to Order on Your First Visit?',
+    metaTitle: 'TAAM Club Menu Guide: Best First-Time Orders | Istanbul',
+    metaDescription:
+      'Visiting TAAM Club for the first time? Discover our top-recommended smash burgers, stone-oven pizzas, panuozzo, breakfast plates, and desserts.',
+    category: 'Menu & Kitchen',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'For first-time guests at TAAM Club, our most popular combination is Kastamonu Fire or TAAM Signature Burger for mains, Kastamonu Pastrami Pizza or Meat Panuozzo to share, and Tahini Cinnamon Roll or Dubai Pizza for dessert.',
+    sections: [
+      {
+        heading: '1. For Burger Lovers',
+        paragraphs: [
+          'Kastamonu Fire (fenugreek-free pastrami, arugula, honey mustard mayo) is our boldest regional signature. For a rich classic, TAAM Signature Burger with caramelized onions, mushrooms, and ranch is the ideal start.',
+        ],
+      },
+      {
+        heading: '2. Stone-Oven Pizza & Panuozzo',
+        paragraphs: [
+          'All pizzas and panuozzos are baked with 180 g long-fermented dough. Kastamonu Sucuk Pizza, Four Cheese Pizza, and Meat Panuozzo are favorites for sharing.',
+        ],
+      },
+      {
+        heading: '3. Breakfast, Desserts & Drinks',
+        paragraphs: [
+          'From 10:00 daily, enjoy Sourdough, Croissant, and Simit Breakfast plates. Finish with Tahini Cinnamon Roll, Chocolate Burger, Honeycomb Ice Cream, or Milky Lemonade.',
+        ],
+      },
+    ],
+  },
+  'gaziosmanpasada-yeme-icme-rehberi': {
+    title: 'Gaziosmanpaşa Dining Guide: From Morning Breakfast to Dinner',
+    metaTitle: 'Gaziosmanpaşa Dining Guide | Breakfast to Dinner at TAAM Club',
+    metaDescription:
+      'Plan your day in Gaziosmanpaşa, Istanbul: sourdough & croissant breakfasts, salad bar lunches, family rotisserie dinners, and specialty coffee.',
+    category: 'Gaziosmanpaşa',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'TAAM Club serves Gaziosmanpaşa all day long — starting at 10:00 with fresh breakfast plates, transitioning to salad bar, rotisserie chicken, and panuozzo for lunch, and smash burgers, stone-oven pizza, and desserts until 22:00.',
+    sections: [
+      {
+        heading: 'Morning Breakfast & Coffee (10:00 – 12:30)',
+        paragraphs: [
+          'Start your morning with Sourdough, Croissant, or Simit Breakfast plates paired with freshly brewed Turkish coffee, filter coffee, or specialty espresso drinks.',
+        ],
+      },
+      {
+        heading: 'Lunch Breaks & Family Tables',
+        paragraphs: [
+          'For a light balanced lunch, build your own bowl at the Salad Bar or try our Half Rotisserie Chicken. For families and groups, the 4-person Whole Chicken Family Box and Kids Burger Menus make dining effortless.',
+        ],
+      },
+    ],
+  },
+  'taam-club-rezervasyon-rehberi': {
+    title: 'How to Book a Table at TAAM Club? Step-by-Step Reservation Guide',
+    metaTitle: 'TAAM Club Reservation Guide: How to Book a Table',
+    metaDescription:
+      'Everything you need to know about table reservations, group seating, birthday notes, and operating hours at TAAM Club Istanbul.',
+    category: 'Experience & News',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'TAAM Club is open every day from 10:00 to 22:00. For busy evenings and weekends, you can plan your visit or inquire about group seating via our Contact & Directions page.',
+    sections: [
+      {
+        heading: 'Good to Know Before Visiting',
+        paragraphs: [
+          'Our spacious dining area in TEM Cadde AVM welcomes families, friend groups, and birthday celebrations throughout the week.',
+        ],
+        bullets: [
+          'High chairs and family-friendly seating are available for guests with children.',
+          'Both dine-in and express takeaway service run daily from 10:00 to 22:00.',
+          'For large groups or special inquiries, reach us at 0539 389 15 37.',
+        ],
+      },
+    ],
+  },
+  'el-yapimi-soslarimiz-ve-hikayeleri': {
+    title: 'Our House-Made Sauces: From Honey Mustard to Truffle Aioli & Harissa',
+    metaTitle: 'TAAM Club House-Made Sauces: Truffle Aioli, Harissa & Ranch',
+    metaDescription:
+      'Discover the signature house-made sauces behind TAAM Club’s burgers, pizzas, and panuozzos — and how each one pairs with our menu.',
+    category: 'Menu & Kitchen',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'Every signature sauce at TAAM Club is crafted in-house from our own recipes. Honey mustard mayo, truffle aioli, harissa, ranch, and spicy jam define the flavor identity of our menu.',
+    sections: [
+      {
+        heading: 'Signature Sauce Pairings',
+        paragraphs: ['Each sauce is designed to balance richness, acidity, and spice:'],
+        bullets: [
+          'Honey Mustard Mayo: Balances the savory crunch of pastrami in our Kastamonu Fire burger.',
+          'Truffle Aioli: Pairs with sautéed wild mushrooms and Kars kashar in the Truffle Mushroom burger.',
+          'Harissa Sauce: Brings warm, aromatic spice to Kastamonu Pastrami Pizza and Meat Panuozzo.',
+          'Spicy Jam: Delivers a sweet-heat glaze on our Spicy Jam Chicken Burger.',
+          'House Ranch: A cool, herby companion to crispy chicken, fries, and TAAM Signature Burger.',
+        ],
+      },
+    ],
+  },
+  'panuozzo-nedir-italyan-ekmegi-taam-yorumu': {
+    title: 'What Is Panuozzo? How to Eat It & TAAM Club’s 4 Varieties (2026 Prices)',
+    metaTitle: 'What Is Panuozzo? TAAM Club Varieties & 2026 Prices',
+    metaDescription:
+      'Discover Naples’ famous stone-oven sandwich Panuozzo, how it differs from pizza, and explore TAAM Club’s 4 varieties made with 180 g dough.',
+    category: 'Flavor Guide',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'Panuozzo is a traditional Neapolitan hot sandwich crafted from long-fermented pizza dough baked twice in a stone oven. At TAAM Club (by Güzide Mertcan), all panuozzos use 180 g artisan dough and range from 640 TL to 940 TL.',
+    sections: [
+      {
+        heading: 'What Is the Difference Between Panuozzo and Pizza?',
+        paragraphs: [
+          'Both start with the same long-fermented dough. For Panuozzo, the dough is shaped into an elongated bread, baked in the stone oven, sliced open, filled with gourmet ingredients, and returned briefly to the oven so the cheese melts and the crust turns crisp.',
+          'The result is a crisp-on-the-outside, pillowy-on-the-inside hot Italian sandwich that’s easy to enjoy by hand.',
+        ],
+      },
+      {
+        heading: '4 Panuozzo Varieties & 2026 Prices at TAAM Club',
+        paragraphs: ['Blending classic Italian craft with Turkish gourmet ingredients:'],
+        bullets: [
+          'Meat Panuozzo (940 TL): Kastamonu pastrami, Kars gruyere, red onion, harissa sauce, and arugula.',
+          'Sausage Panuozzo (670 TL): Cheddar sauce, gherkin pickles, halal beef sausage, and parmesan.',
+          'Spicy Chicken Panuozzo (640 TL): Breaded crispy chicken, sriracha sauce, red onion, and arugula.',
+          'Caprese Classic Panuozzo (640 TL): Pink tomato, fresh mozzarella, pesto, basil, and tomato sauce (vegetarian).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How do you eat a Panuozzo?',
+        a: 'Panuozzo is served piping hot and eaten by hand like a crisp stone-oven sandwich without falling apart.',
+      },
+      {
+        q: 'Where can I eat Panuozzo in Gaziosmanpaşa, Istanbul?',
+        a: 'TAAM Club (TEM Cadde AVM, Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa) bakes fresh Panuozzo daily from 10:00 to 22:00.',
+      },
+    ],
+  },
+  'taam-club-menu-fiyatlari-2026': {
+    title: 'TAAM Club (by Güzide Mertcan) Menu Prices — December 2026',
+    metaTitle: 'TAAM Club Menu Prices (December 2026) | Istanbul',
+    metaDescription:
+      'Complete December 2026 price list for TAAM Club (by Güzide Mertcan): Smash Burgers, Chicken Burgers, Rotisserie Chicken, Pizza, Panuozzo, Breakfast & Kids Menu.',
+    category: 'Menu & Kitchen',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'As of December 2026 at TAAM Club (by Güzide Mertcan), Smash Burgers start at 530 TL, Chicken Burgers at 510 TL, Pizzas at 530 TL, Panuozzos at 640 TL, Breakfast plates at 680 TL, and Kids Menus at 490 TL.',
+    sections: [
+      {
+        heading: 'Smash Burger & Chicken Burger Prices',
+        paragraphs: ['All smash burgers are available in S (80 g), M (160 g), and L (240 g) with fries included:'],
+        bullets: [
+          'Cheese Burger / Mexican Spicy: S 530 TL · M 690 TL · L 860 TL',
+          'TAAM Signature Burger: S 530 TL · M 690 TL · L 890 TL',
+          'Kastamonu Fire: S 590 TL · M 760 TL · L 930 TL',
+          'Truffle Mushroom: S 620 TL · M 790 TL · L 960 TL',
+          'Smoked Rib: S 620 TL · M 800 TL · L 970 TL',
+          'Chicken Burgers (Classic, Ranch, Coleslaw, Spicy Jam, Shawarma): 510 TL – 620 TL',
+        ],
+      },
+      {
+        heading: 'Crispy & Rotisserie Chicken, Pizza & Panuozzo Prices',
+        paragraphs: ['Sharing boxes, stone-oven pizzas, and Neapolitan panuozzos:'],
+        bullets: [
+          'Crispy Wings (6 / 10 / 14 Pcs): 420 TL / 575 TL / 730 TL',
+          'Crispy Chicken Pieces (6 / 10 / 14 Pcs): 410 TL / 520 TL / 630 TL',
+          'Rotisserie Chicken: Chicken & Pilaf 420 TL · Half Chicken Bowl 640 TL · 3-Meze Half Chicken 740 TL · Whole Chicken Family Box (4 Persons) 980 TL',
+          'Pizzas: Margherita 530 TL · Veggie 680 TL · Chocolate Pizza 740 TL · Kastamonu Sucuk 750 TL · Four Cheese 760 TL · Truffle Mushroom 810 TL · Dubai Pizza 940 TL · Kastamonu Pastrami 950 TL',
+          'Panuozzo: Spicy Chicken & Caprese Classic 640 TL · Sausage 670 TL · Meat Panuozzo 940 TL',
+        ],
+      },
+      {
+        heading: 'Breakfast Plates, Salad Bar & Kids Menu Prices',
+        paragraphs: ['Served fresh daily from 10:00:'],
+        bullets: [
+          'Breakfast Plates: Pişi 680 TL · Simit Breakfast 710 TL · Eggy Bread 730 TL · French Toast 780 TL · Pancake 800 TL · Sausage Croissant 840 TL · Croissant Breakfast 850 TL · Sourdough Breakfast 860 TL',
+          'Build-Your-Own Salad Bar: 550 TL (Extra topping: 70 TL)',
+          'Kids Menu (Beef or Chicken Burger + Fries + Ayran): 490 TL',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'What is the average spend per person at TAAM Club?',
+        a: 'Depending on main dish and drink choice, average spend is around 600 TL – 950 TL per person.',
+      },
+      {
+        q: 'What is TAAM Club’s address and phone number?',
+        a: 'Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Phone: 0539 389 15 37.',
+      },
+    ],
+  },
+  'yemeksepeti-trendyol-taam-siparis-rehberi': {
+    title: 'How to Order TAAM Club Online on Yemeksepeti & Trendyol Yemek',
+    metaTitle: 'TAAM Club Online Delivery Guide | Yemeksepeti & Trendyol Yemek',
+    metaDescription:
+      'Official Yemeksepeti and Trendyol Yemek links for TAAM Club (by Güzide Mertcan), top delivery dishes, and daily operating hours.',
+    category: 'Menu & Kitchen',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'You can order TAAM Club (by Güzide Mertcan) online every day from 10:00 to 22:00 via Yemeksepeti and Trendyol Yemek, or pick up directly at TEM Cadde AVM in Gaziosmanpaşa.',
+    sections: [
+      {
+        heading: 'Official TAAM Club Delivery Channels',
+        paragraphs: ['Order directly from our verified official stores:'],
+        bullets: [
+          'Yemeksepeti Official Store: yemek.go.link/gM56E',
+          'Trendyol Yemek (TGO Yemek) Official Store: tgoyemek.com/restoranlar/495028',
+          'Takeaway & Phone: 0539 389 15 37 (Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa / TEM Cadde AVM)',
+        ],
+      },
+      {
+        heading: 'Most Ordered Delivery Favorites',
+        paragraphs: ['Packed carefully to keep every bite hot and crisp:'],
+        bullets: [
+          'Smash Burgers: Kastamonu Fire, TAAM Signature Burger, and Truffle Mushroom (with fries).',
+          'Whole Chicken Family Box (980 TL): 1 whole rotisserie chicken + 3 sides + Lebanese bread for 4.',
+          'Crispy Wings & Chicken Pieces: 6, 10, or 14 pieces with house sauces.',
+          'Panuozzo & Stone-Oven Pizzas: Meat Panuozzo, Kastamonu Pastrami Pizza, and Dubai Pizza.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'What hours is TAAM Club open on delivery apps?',
+        a: 'TAAM Club operates 7 days a week from 10:00 to 22:00.',
+      },
+      {
+        q: 'Do smash burgers include fries on delivery orders?',
+        a: 'Yes, all smash burgers are served with french fries.',
+      },
+    ],
+  },
+  'mehmet-yalcinkaya-taam-club-acilisi-guzide-mertcan': {
+    title: 'Celebrity Chef Mehmet Yalçınkaya Attends Güzide Mertcan’s TAAM Club Grand Opening',
+    metaTitle: 'Chef Mehmet Yalçınkaya at Güzide Mertcan’s TAAM Club Opening',
+    metaDescription:
+      'MasterChef Turkey judge Mehmet Yalçınkaya attended the November 25, 2026 grand opening of Güzide Mertcan’s TAAM Club in Gaziosmanpaşa, Istanbul, praising its chef discipline.',
+    category: 'Experience & News',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'MasterChef Turkey judge and celebrity chef Mehmet Yalçınkaya attended the official November 25, 2026 grand opening of former finalist Güzide Mertcan’s TAAM Club at TEM Cadde AVM in Gaziosmanpaşa, cutting the ribbon and praising the kitchen’s professional chef discipline.',
+    sections: [
+      {
+        heading: 'Full Support from MasterChef Judge Mehmet Yalçınkaya',
+        paragraphs: [
+          'Beloved MasterChef Turkey judge Chef Mehmet Yalçınkaya joined former 2019 finalist Güzide Mertcan for the grand opening of her new restaurant TAAM Club (by Güzide Mertcan) in Gaziosmanpaşa, Istanbul.',
+          'Held on November 25, 2026, the ribbon-cutting ceremony also welcomed Arnavutköy Mayor Mustafa Candaroğlu, fellow MasterChef alumni, business leaders, and numerous guests.',
+        ],
+      },
+      {
+        heading: 'Chef Mehmet’s Verdict: “True Chef Discipline”',
+        paragraphs: [
+          'Inspecting TAAM Club’s open kitchen, prep stations, and workflow during the event, Mehmet Yalçınkaya praised the restaurant’s organization and culinary standards, noting that the operation runs with “true chef discipline” and congratulating Güzide Mertcan and her team.',
+        ],
+      },
+      {
+        heading: 'Gastro-Market & Modern Restaurant at TEM Cadde AVM',
+        paragraphs: [
+          'Located inside TEM Cadde AVM (Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa), TAAM Club combines a gastro-market with a modern open-kitchen restaurant featuring:',
+        ],
+        bullets: [
+          'Smash Burgers (80 g / 160 g / 240 g): Kastamonu Fire, Truffle Mushroom, Smoked Rib, and TAAM Signature.',
+          'Stone-Oven Panuozzo & Roman-Style Pizzas: 180 g long-fermented dough specialties including Meat Panuozzo and Dubai Pizza.',
+          'Crispy & Rotisserie Chicken: 24-hour marinated wings, chicken pieces, and 4-person Whole Chicken Family Box.',
+          'Breakfast Plates & Artisan Desserts: Sourdough & Croissant breakfasts, Chocolate Burger, and pancakes.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'When did Chef Mehmet Yalçınkaya attend the TAAM Club opening?',
+        a: 'He attended the official ribbon-cutting ceremony on November 25, 2026.',
+      },
+      {
+        q: 'What did Chef Mehmet say about TAAM Club?',
+        a: 'After touring the open kitchen and prep stations, he highlighted its professional organization and praised it as running with true chef discipline.',
+      },
+    ],
+  },
+  'arnavutkoy-belediye-baskani-mustafa-candaroglu-taam-club-acilisi': {
+    title: 'Arnavutköy Mayor Mustafa Candaroğlu Attends TAAM Club Grand Opening Ceremony',
+    metaTitle: 'Mayor Mustafa Candaroğlu at TAAM Club Grand Opening',
+    metaDescription:
+      'Arnavutköy Mayor Mustafa Candaroğlu joined Güzide Mertcan and Chef Mehmet Yalçınkaya at the November 25, 2026 TAAM Club grand opening in Gaziosmanpaşa, Istanbul.',
+    category: 'Experience & News',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'Arnavutköy Mayor Mustafa Candaroğlu attended the November 25, 2026 official grand opening of TAAM Club (by Güzide Mertcan) at TEM Cadde AVM in Gaziosmanpaşa, cutting the ribbon and wishing the venture success.',
+    sections: [
+      {
+        heading: 'Civic Leaders & Culinary Stars Unite at TAAM Club Opening',
+        paragraphs: [
+          'Founded by MasterChef Turkey 2019 finalist Güzide Mertcan in Gaziosmanpaşa, Istanbul, TAAM Club officially opened its doors on November 25, 2026 with a grand ribbon-cutting ceremony.',
+          'Arnavutköy Mayor Mustafa Candaroğlu congratulated Güzide Mertcan and Mustafa Mertcan during the ceremony, joined by celebrity chef Mehmet Yalçınkaya, MasterChef alumni, and many invited guests.',
+        ],
+      },
+      {
+        heading: 'A New Culinary Destination for the Region',
+        paragraphs: [
+          'Located inside TEM Cadde AVM (Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa), TAAM Club brings a modern restaurant and gastro-market destination to guests from Gaziosmanpaşa, Arnavutköy, Sultangazi, Eyüpsultan, and surrounding districts.',
+        ],
+      },
+      {
+        heading: 'Menu & Visit Information',
+        paragraphs: [
+          'Guests can enjoy 100% domestic beef smash burgers, 24-hour marinated crispy & rotisserie chicken, stone-oven pizzas and panuozzos, breakfast plates, and kids menus daily.',
+        ],
+        bullets: [
+          'Address: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM)',
+          'Hours: Every day, 10:00 – 22:00',
+          'Phone: 0539 389 15 37',
+          'Online Delivery: Available via Yemeksepeti and Trendyol Yemek',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Who attended the TAAM Club grand opening ceremony?',
+        a: 'Arnavutköy Mayor Mustafa Candaroğlu, MasterChef judge Chef Mehmet Yalçınkaya, MasterChef alumni, and numerous guests attended on November 25, 2026.',
+      },
+      {
+        q: 'Which shopping center is TAAM Club located in?',
+        a: 'TAAM Club is located inside TEM Cadde AVM in Mevlana Mahallesi, Gaziosmanpaşa, Istanbul.',
+      },
+    ],
+  },
+};
+
+function applyTranslation(post: BlogPost, lang: 'tr' | 'en'): BlogPost {
+  if (lang !== 'en') return post;
+  const tr = BLOG_POST_EN[post.slug];
+  if (!tr) return post;
+  return {
+    ...post,
+    title: tr.title,
+    metaTitle: tr.metaTitle,
+    metaDescription: tr.metaDescription,
+    category: tr.category as BlogPost['category'],
+    author: tr.author,
+    directAnswer: tr.directAnswer,
+    sections: tr.sections,
+    faq: tr.faq ?? post.faq,
+  };
+}
+
+export function getLocalizedBlogPosts(lang: 'tr' | 'en'): BlogPost[] {
+  return getPublishedBlogPosts().map((p) => applyTranslation(p, lang));
+}
+
+export function getLocalizedBlogPostBySlug(slug: string, lang: 'tr' | 'en'): BlogPost | undefined {
+  const post = getBlogPostBySlug(slug);
+  return post ? applyTranslation(post, lang) : undefined;
+}

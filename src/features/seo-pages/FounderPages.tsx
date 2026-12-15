@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
 import { BRAND_ENTITY, SITE_CANONICAL_ORIGIN } from '@/features/blog/posts';
+import { useLangStore } from '@/hooks/useLang';
+import { toLocalizedPath } from '@/lib/langRoutes';
 
 const FOUNDER_LINKS = {
   instagram: 'https://www.instagram.com/guzidemertcan/?hl=tr',
@@ -150,52 +152,32 @@ function FounderBookJsonLd() {
 }
 
 function FounderInternalLinks() {
+  const { lang } = useLangStore();
+  const isEn = lang === 'en';
+  const links = [
+    { to: '/kurucu-hakkinda', label: isEn ? 'About the Founder' : 'Kurucu Hakkında' },
+    { to: '/masterchef-guzide-restorani-nerede', label: isEn ? 'Where is the Restaurant?' : 'Restoran Nerede?' },
+    { to: '/menu', label: isEn ? 'TAAM Club Menu' : 'TAAM Club Menü' },
+    { to: '/online-siparis', label: isEn ? 'Online Order' : 'Online Sipariş' },
+    { to: '/iletisim-ulasim', label: isEn ? 'Address & Directions' : 'Adres & Yol Tarifi' },
+    { to: '/blog', label: 'TAAM Club Blog' },
+  ];
   return (
     <div className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8">
-      <h2 className="font-display text-xl text-taam-charcoal mb-4">İlgili TAAM Club Sayfaları</h2>
+      <h2 className="font-display text-xl text-taam-charcoal mb-4">
+        {isEn ? 'Related TAAM Club Pages' : 'İlgili TAAM Club Sayfaları'}
+      </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm font-accent">
-        <Link
-          to="/kurucu-hakkinda"
-          className="p-3.5 rounded-xl bg-taam-off-white hover:bg-taam-tile/60 transition-colors flex items-center justify-between text-taam-charcoal font-medium"
-        >
-          <span>Kurucu Hakkında</span>
-          <ArrowRight size={15} className="text-taam-blue" />
-        </Link>
-        <Link
-          to="/guzide-mertcan-kimdir"
-          className="p-3.5 rounded-xl bg-taam-off-white hover:bg-taam-tile/60 transition-colors flex items-center justify-between text-taam-charcoal font-medium"
-        >
-          <span>Güzide Mertcan Kimdir?</span>
-          <ArrowRight size={15} className="text-taam-blue" />
-        </Link>
-        <Link
-          to="/masterchef-guzide-restorani-nerede"
-          className="p-3.5 rounded-xl bg-taam-off-white hover:bg-taam-tile/60 transition-colors flex items-center justify-between text-taam-charcoal font-medium"
-        >
-          <span>Restoran Nerede?</span>
-          <ArrowRight size={15} className="text-taam-blue" />
-        </Link>
-        <Link
-          to="/menu"
-          className="p-3.5 rounded-xl bg-taam-off-white hover:bg-taam-tile/60 transition-colors flex items-center justify-between text-taam-charcoal font-medium"
-        >
-          <span>TAAM Club Menü</span>
-          <ArrowRight size={15} className="text-taam-blue" />
-        </Link>
-        <Link
-          to="/iletisim-ulasim"
-          className="p-3.5 rounded-xl bg-taam-off-white hover:bg-taam-tile/60 transition-colors flex items-center justify-between text-taam-charcoal font-medium"
-        >
-          <span>Adres &amp; Yol Tarifi</span>
-          <ArrowRight size={15} className="text-taam-blue" />
-        </Link>
-        <Link
-          to="/blog"
-          className="p-3.5 rounded-xl bg-taam-off-white hover:bg-taam-tile/60 transition-colors flex items-center justify-between text-taam-charcoal font-medium"
-        >
-          <span>TAAM Club Blog</span>
-          <ArrowRight size={15} className="text-taam-blue" />
-        </Link>
+        {links.map((item) => (
+          <Link
+            key={item.to}
+            to={toLocalizedPath(item.to, lang)}
+            className="p-3.5 rounded-xl bg-taam-off-white hover:bg-taam-tile/60 transition-colors flex items-center justify-between text-taam-charcoal font-medium"
+          >
+            <span>{item.label}</span>
+            <ArrowRight size={15} className="text-taam-blue" />
+          </Link>
+        ))}
       </div>
     </div>
   );
@@ -203,33 +185,50 @@ function FounderInternalLinks() {
 
 // ─── 1. /kurucu-hakkinda ─────────────────────────────────────────────────────
 export function FounderAboutPage() {
-  const pageUrl = `${SITE_CANONICAL_ORIGIN}/kurucu-hakkinda`;
+  const { lang } = useLangStore();
+  const isEn = lang === 'en';
+  const pageUrl = `${SITE_CANONICAL_ORIGIN}${isEn ? '/kurucu-hakkinda/en' : '/kurucu-hakkinda'}`;
   const ogImage = `${SITE_CANONICAL_ORIGIN}/images/founder/guzide-mertcan-2.jpg`;
 
-  const faq = [
-    {
-      q: 'TAAM Club’ın kurucusu kimdir?',
-      a: 'TAAM Club’ın kurucusu ve sahibi, MasterChef Türkiye 2019 sezonunu üçüncü olarak tamamlayan şef, restoran işletmecisi, içerik üreticisi ve yazar Güzide Mertcan’dır.',
-    },
-    {
-      q: 'TAAM Club konsepti nedir ve nerededir?',
-      a: 'TAAM Club, İstanbul Gaziosmanpaşa’da (TEM Cadde AVM / Mevlana Mahallesi, 881. Sokak, No: 13) gastro-market, restoran ve cafe & bakery konseptlerini bir araya getiren mekandır. Menüde artizan pizzalar, smash burgerler, çevirme/çıtır tavuk çeşitleri, kahvaltı tabakları ve el yapımı tatlılar yer alır.',
-    },
-    {
-      q: 'Güzide Mertcan’ın romanının adı nedir?',
-      a: 'Güzide Mertcan’ın Ephesus Yayınları etiketiyle yayımlanan, hikayesi Fransa’ya uzanan aşk ve dram türündeki ilk romanının adı "Bal Kabaklı Cheesecake"tir.',
-    },
-  ];
+  const faq = isEn
+    ? [
+        {
+          q: 'Who is the founder of TAAM Club?',
+          a: 'TAAM Club was founded by Güzide Mertcan — chef, restaurateur, content creator, and author who finished third on MasterChef Turkey 2019.',
+        },
+        {
+          q: 'What is the TAAM Club concept and where is it located?',
+          a: 'TAAM Club is located in Gaziosmanpaşa, Istanbul (TEM Cadde AVM / Mevlana Mahallesi, 881. Sokak, No: 13), uniting a gastro-market, modern restaurant, and cafe & bakery featuring artisan pizzas, smash burgers, rotisserie & crispy chicken, breakfast plates, and handcrafted desserts.',
+        },
+        {
+          q: 'What is the name of Güzide Mertcan’s novel?',
+          a: 'Her debut romance & drama novel published by Ephesus Publishing is titled "Bal Kabaklı Cheesecake" (Pumpkin Cheesecake), with a story stretching to France.',
+        },
+      ]
+    : [
+        {
+          q: 'TAAM Club’ın kurucusu kimdir?',
+          a: 'TAAM Club’ın kurucusu ve sahibi, MasterChef Türkiye 2019 sezonunu üçüncü olarak tamamlayan şef, restoran işletmecisi, içerik üreticisi ve yazar Güzide Mertcan’dır.',
+        },
+        {
+          q: 'TAAM Club konsepti nedir ve nerededir?',
+          a: 'TAAM Club, İstanbul Gaziosmanpaşa’da (TEM Cadde AVM / Mevlana Mahallesi, 881. Sokak, No: 13) gastro-market, restoran ve cafe & bakery konseptlerini bir araya getiren mekandır. Menüde artizan pizzalar, smash burgerler, çevirme/çıtır tavuk çeşitleri, kahvaltı tabakları ve el yapımı tatlılar yer alır.',
+        },
+        {
+          q: 'Güzide Mertcan’ın romanının adı nedir?',
+          a: 'Güzide Mertcan’ın Ephesus Yayınları etiketiyle yayımlanan, hikayesi Fransa’ya uzanan aşk ve dram türündeki ilk romanının adı "Bal Kabaklı Cheesecake"tir.',
+        },
+      ];
 
   const schemas = [
     {
       '@type': 'ProfilePage',
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
-      name: 'Kurucu Hakkında: Güzide Mertcan | TAAM Club',
+      name: isEn ? 'About the Founder: Güzide Mertcan | TAAM Club' : 'Kurucu Hakkında: Güzide Mertcan | TAAM Club',
       mainEntity: { '@id': `${SITE_CANONICAL_ORIGIN}/kurucu-hakkinda#person` },
       dateModified: BRAND_ENTITY.lastUpdated,
-      inLanguage: 'tr-TR',
+      inLanguage: isEn ? 'en-US' : 'tr-TR',
     },
     FounderPersonJsonLd(pageUrl),
     FounderBookJsonLd(),
@@ -247,14 +246,18 @@ export function FounderAboutPage() {
   return (
     <>
       <SEOHead
-        title="Kurucu Hakkında: Güzide Mertcan | TAAM Club"
-        description="TAAM Club kurucusu Güzide Mertcan: MasterChef 2019 3.'lüğü, TEM Cadde AVM Gaziosmanpaşa restoran konsepti, Bal Kabaklı Cheesecake romanı ve resmi hesapları."
+        title={isEn ? 'About the Founder: Güzide Mertcan | TAAM Club' : 'Kurucu Hakkında: Güzide Mertcan | TAAM Club'}
+        description={
+          isEn
+            ? 'Güzide Mertcan, founder of TAAM Club: MasterChef Turkey 2019 3rd place, TEM Cadde AVM Istanbul restaurant concept, debut novel, and official channels.'
+            : "TAAM Club kurucusu Güzide Mertcan: MasterChef 2019 3.'lüğü, TEM Cadde AVM Gaziosmanpaşa restoran konsepti, Bal Kabaklı Cheesecake romanı ve resmi hesapları."
+        }
         canonicalPath="/kurucu-hakkinda"
         ogType="profile"
         ogImage={ogImage}
         breadcrumbs={[
-          { name: 'Ana Sayfa', item: '/' },
-          { name: 'Kurucu Hakkında', item: '/kurucu-hakkinda' },
+          { name: isEn ? 'Home' : 'Ana Sayfa', item: isEn ? '/en' : '/' },
+          { name: isEn ? 'About the Founder' : 'Kurucu Hakkında', item: isEn ? '/kurucu-hakkinda/en' : '/kurucu-hakkinda' },
         ]}
         schema={schemas}
       />
@@ -265,13 +268,21 @@ export function FounderAboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-7">
               <span className="font-accent text-white/60 text-xs uppercase tracking-widest block mb-3">
-                — Kurucu Hakkında · TAAM Club
+                {isEn ? '— About the Founder · TAAM Club' : '— Kurucu Hakkında · TAAM Club'}
               </span>
               <h1 className="text-display-md text-white leading-none">
                 Güzide Mertcan
               </h1>
               <p className="font-accent text-white/85 text-sm sm:text-base mt-5 leading-relaxed">
-                Güzide Mertcan, 2 Nisan 1988&apos;de İzmir&apos;de doğmuş; <strong>MasterChef Türkiye 2019</strong> ile tanındıktan sonra kariyerini restoran işletmeciliği (<strong>TAAM Club</strong>), dijital içerik üreticiliği ve yazarlıkla genişletmiş bir isimdir.
+                {isEn ? (
+                  <>
+                    Born on April 2, 1988 in Izmir, Güzide Mertcan rose to national recognition on <strong>MasterChef Turkey 2019</strong> and expanded her career into restaurant entrepreneurship (<strong>TAAM Club</strong>), digital content creation, and authorship.
+                  </>
+                ) : (
+                  <>
+                    Güzide Mertcan, 2 Nisan 1988&apos;de İzmir&apos;de doğmuş; <strong>MasterChef Türkiye 2019</strong> ile tanındıktan sonra kariyerini restoran işletmeciliği (<strong>TAAM Club</strong>), dijital içerik üreticiliği ve yazarlıkla genişletmiş bir isimdir.
+                  </>
+                )}
               </p>
               <div className="flex flex-wrap gap-3 mt-6">
                 <a
@@ -288,7 +299,7 @@ export function FounderAboutPage() {
                   rel="noopener noreferrer"
                   className="btn-taam btn-taam-outline-white text-xs sm:text-sm px-5 py-3 inline-flex items-center gap-2"
                 >
-                  YouTube Kanalı <ArrowUpRight size={15} />
+                  {isEn ? 'YouTube Channel' : 'YouTube Kanalı'} <ArrowUpRight size={15} />
                 </a>
               </div>
             </div>
@@ -297,7 +308,7 @@ export function FounderAboutPage() {
               <div className="rounded-2xl overflow-hidden border-2 border-white/15 shadow-2xl bg-taam-charcoal aspect-[4/4]">
                 <img
                   src="/images/founder/guzide-mertcan-1.jpg"
-                  alt="TAAM Club kurucusu Güzide Mertcan portre fotoğrafı"
+                  alt={isEn ? 'TAAM Club founder Güzide Mertcan portrait' : 'TAAM Club kurucusu Güzide Mertcan portre fotoğrafı'}
                   width={800}
                   height={800}
                   className="w-full h-full object-cover object-top"
@@ -311,50 +322,70 @@ export function FounderAboutPage() {
       {/* Main Content */}
       <article className="bg-taam-off-white section-padding">
         <div className="container-taam max-w-5xl space-y-8">
-          {/* Eğitim & Yarışma Öncesi */}
+          {/* Education & Pre-Competition */}
           <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-4 font-accent text-sm text-taam-gray leading-relaxed">
             <div className="flex items-center gap-3 text-taam-blue">
               <GraduationCap size={22} />
               <h2 className="font-display text-2xl sm:text-3xl text-taam-charcoal">
-                Eğitimi ve Yarışma Öncesi Kariyeri
+                {isEn ? 'Education & Early Career' : 'Eğitimi ve Yarışma Öncesi Kariyeri'}
               </h2>
             </div>
-            <p>
-              <strong>Üniversite eğitimi:</strong> 2 Nisan 1988&apos;de İzmir&apos;de dünyaya gelen Güzide Mertcan, yükseköğrenimini <strong>Manisa Celal Bayar Üniversitesi Peyzaj Bölümü</strong>&apos;nde tamamladı.
-            </p>
-            <p>
-              <strong>Uzmanlık ve mutfak tutkusu:</strong> İstanbul&apos;da uzman estetisyenlik eğitimi alarak profesyonel iş hayatında yer aldıktan sonra uzun yıllardır beslediği mutfak tutkusunu gastronomi alanına taşıdı.
-            </p>
+            {isEn ? (
+              <>
+                <p>
+                  <strong>University Education:</strong> Born on April 2, 1988 in Izmir, Güzide Mertcan completed her degree in <strong>Landscape Design at Manisa Celal Bayar University</strong>.
+                </p>
+                <p>
+                  <strong>Culinary Passion:</strong> After training as a certified aesthetician in Istanbul and working professionally, she brought her lifelong passion for cooking into the culinary world.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  <strong>Üniversite eğitimi:</strong> 2 Nisan 1988&apos;de İzmir&apos;de dünyaya gelen Güzide Mertcan, yükseköğrenimini <strong>Manisa Celal Bayar Üniversitesi Peyzaj Bölümü</strong>&apos;nde tamamladı.
+                </p>
+                <p>
+                  <strong>Uzmanlık ve mutfak tutkusu:</strong> İstanbul&apos;da uzman estetisyenlik eğitimi alarak profesyonel iş hayatında yer aldıktan sonra uzun yıllardır beslediği mutfak tutkusunu gastronomi alanına taşıdı.
+                </p>
+              </>
+            )}
           </section>
 
-          {/* MasterChef Serüveni */}
+          {/* MasterChef Journey */}
           <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 font-accent text-sm text-taam-gray leading-relaxed">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               <div className="md:col-span-7 space-y-4">
                 <div className="flex items-center gap-3 text-taam-blue">
                   <Award size={22} />
                   <h2 className="font-display text-2xl sm:text-3xl text-taam-charcoal">
-                    MasterChef Türkiye Serüveni
+                    {isEn ? 'MasterChef Turkey Journey' : 'MasterChef Türkiye Serüveni'}
                   </h2>
                 </div>
-                <p>
-                  <strong>2019 Sezonu:</strong> TV8 ekranlarında yayınlanan <strong>MasterChef Türkiye 2019</strong> sezonunda sakin tavrı, disiplinli çalışma stili ve tabak estetiğiyle izleyicilerin büyük beğenisini kazandı. Cemre Uyanık&apos;ın şampiyon olduğu sezonu <strong>üçüncü sırada</strong> tamamlayarak son üçe adını yazdırdı.
-                </p>
-                <p>
-                  <strong>MasterChef All Star (2023) ve Konukluklar:</strong> 2023 yılında düzenlenen <strong>MasterChef All Star</strong> kadrosunda yeniden yarıştı ve sonraki sezonlarda programa konuk olarak katılarak mutfak deneyimini paylaşmaya devam etti.
-                </p>
-                <Link
-                  to="/guzide-mertcan-kimdir"
-                  className="inline-flex items-center gap-1.5 text-taam-blue font-semibold hover:underline"
-                >
-                  Güzide Mertcan Kimdir? Detaylı Biyografi ve SSS <ArrowRight size={15} />
-                </Link>
+                {isEn ? (
+                  <>
+                    <p>
+                      <strong>2019 Season:</strong> On TV8’s <strong>MasterChef Turkey 2019</strong>, she earned widespread admiration for her calm demeanor, disciplined kitchen style, and plating aesthetics — finishing in <strong>3rd place</strong> among the final three.
+                    </p>
+                    <p>
+                      <strong>MasterChef All Star (2023) & Guest Appearances:</strong> She returned to compete in <strong>MasterChef All Star (2023)</strong> and continued sharing her culinary expertise in guest appearances.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      <strong>2019 Sezonu:</strong> TV8 ekranlarında yayınlanan <strong>MasterChef Türkiye 2019</strong> sezonunda sakin tavrı, disiplinli çalışma stili ve tabak estetiğiyle izleyicilerin büyük beğenisini kazandı. Cemre Uyanık&apos;ın şampiyon olduğu sezonu <strong>üçüncü sırada</strong> tamamlayarak son üçe adını yazdırdı.
+                    </p>
+                    <p>
+                      <strong>MasterChef All Star (2023) ve Konukluklar:</strong> 2023 yılında düzenlenen <strong>MasterChef All Star</strong> kadrosunda yeniden yarıştı ve sonraki sezonlarda programa konuk olarak katılarak mutfak deneyimini paylaşmaya devam etti.
+                    </p>
+                  </>
+                )}
               </div>
               <div className="md:col-span-5">
                 <div className="rounded-xl overflow-hidden border border-taam-tile aspect-[16/10]">
                   <img
                     src="/images/founder/guzide-mertcan-3.jpg"
-                    alt="Güzide Mertcan MasterChef Türkiye şef ceketiyle"
+                    alt={isEn ? 'Güzide Mertcan in MasterChef Turkey chef jacket' : 'Güzide Mertcan MasterChef Türkiye şef ceketiyle'}
                     loading="lazy"
                     width={800}
                     height={500}
@@ -365,32 +396,47 @@ export function FounderAboutPage() {
             </div>
           </section>
 
-          {/* TAAM Club & Yazarlık & Dijital */}
+          {/* TAAM Club & Author & Digital */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-4 font-accent text-sm text-taam-gray leading-relaxed">
               <div className="flex items-center gap-3 text-taam-blue">
                 <Utensils size={22} />
-                <h2 className="font-display text-2xl text-taam-charcoal">TAAM Club Konsepti</h2>
+                <h2 className="font-display text-2xl text-taam-charcoal">
+                  {isEn ? 'The TAAM Club Concept' : 'TAAM Club Konsepti'}
+                </h2>
               </div>
               <div className="rounded-xl overflow-hidden border border-taam-tile aspect-[16/9]">
                 <img
                   src="/images/founder/guzide-mertcan-2.jpg"
-                  alt="Güzide Mertcan — TAAM Club kurucusu"
+                  alt={isEn ? 'Güzide Mertcan — Founder of TAAM Club' : 'Güzide Mertcan — TAAM Club kurucusu'}
                   loading="lazy"
                   width={800}
                   height={450}
                   className="w-full h-full object-cover object-top"
                 />
               </div>
-              <p>
-                İstanbul Gaziosmanpaşa&apos;da (<strong>TEM Cadde AVM / Mevlana Mahallesi, 881. Sokak, No: 13</strong>) <strong>TAAM Club</strong> adıyla gastro-market, restoran ve cafe &amp; bakery konseptlerini bir araya getiren mekanını açtı.
-              </p>
-              <p>
-                Menüde uzun fermantasyonlu artizan pizzalar, smash burgerler, çevirme ve 24 saat marinasyonlu çıtır tavuk çeşitleri, zengin kahvaltı tabakları ve el yapımı tatlılar yer alıyor.
-              </p>
+              {isEn ? (
+                <>
+                  <p>
+                    In Gaziosmanpaşa, Istanbul (<strong>TEM Cadde AVM / Mevlana Mahallesi, 881. Sokak, No: 13</strong>), she launched <strong>TAAM Club</strong>, uniting a gastro-market, modern restaurant, and cafe &amp; bakery under one roof.
+                  </p>
+                  <p>
+                    The menu features long-fermented artisan pizzas, smash burgers, rotisserie &amp; 24-hour marinated crispy chicken, breakfast plates, and handcrafted desserts.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    İstanbul Gaziosmanpaşa&apos;da (<strong>TEM Cadde AVM / Mevlana Mahallesi, 881. Sokak, No: 13</strong>) <strong>TAAM Club</strong> adıyla gastro-market, restoran ve cafe &amp; bakery konseptlerini bir araya getiren mekanını açtı.
+                  </p>
+                  <p>
+                    Menüde uzun fermantasyonlu artizan pizzalar, smash burgerler, çevirme ve 24 saat marinasyonlu çıtır tavuk çeşitleri, zengin kahvaltı tabakları ve el yapımı tatlılar yer alıyor.
+                  </p>
+                </>
+              )}
               <div className="flex flex-wrap gap-3 pt-1">
-                <Link to="/menu" className="btn-taam btn-taam-primary text-xs px-4 py-2.5">
-                  Menüyü İncele
+                <Link to={toLocalizedPath('/menu', lang)} className="btn-taam btn-taam-primary text-xs px-4 py-2.5">
+                  {isEn ? 'Explore Menu' : 'Menüyü İncele'}
                 </Link>
                 <a
                   href={BRAND_ENTITY.googleMapsUrl}
@@ -398,7 +444,7 @@ export function FounderAboutPage() {
                   rel="noopener noreferrer"
                   className="btn-taam btn-taam-outline text-xs px-4 py-2.5 inline-flex items-center gap-1.5"
                 >
-                  <MapPin size={14} /> Haritada Aç
+                  <MapPin size={14} /> {isEn ? 'Open in Maps' : 'Haritada Aç'}
                 </a>
               </div>
             </section>
@@ -407,56 +453,76 @@ export function FounderAboutPage() {
               <div className="flex items-center gap-3 text-taam-blue">
                 <BookOpen size={22} />
                 <h2 className="font-display text-2xl text-taam-charcoal">
-                  İlk Romanı: &ldquo;Bal Kabaklı Cheesecake&rdquo;
+                  {isEn ? 'Debut Novel: “Bal Kabaklı Cheesecake”' : 'İlk Romanı: “Bal Kabaklı Cheesecake”'}
                 </h2>
               </div>
-              <p>
-                Yemek kitaplarının dışında kurgu edebiyata da adım atan Güzide Mertcan, <strong>Ephesus Yayınları</strong> etiketiyle <strong>&ldquo;Bal Kabaklı Cheesecake&rdquo;</strong> adlı aşk ve dram türündeki ilk romanını yayımladı. Hikayesi Fransa&apos;ya uzanan bu eserle yazarlık kariyerine başladı.
-              </p>
+              {isEn ? (
+                <p>
+                  Expanding beyond cookbooks into fiction, Güzide Mertcan published her debut romance &amp; drama novel <strong>“Bal Kabaklı Cheesecake”</strong> (Pumpkin Cheesecake) with <strong>Ephesus Publishing</strong>, featuring a story that stretches to France.
+                </p>
+              ) : (
+                <p>
+                  Yemek kitaplarının dışında kurgu edebiyata da adım atan Güzide Mertcan, <strong>Ephesus Yayınları</strong> etiketiyle <strong>&ldquo;Bal Kabaklı Cheesecake&rdquo;</strong> adlı aşk ve dram türündeki ilk romanını yayımladı. Hikayesi Fransa&apos;ya uzanan bu eserle yazarlık kariyerine başladı.
+                </p>
+              )}
               <div className="flex items-center gap-3 text-taam-blue pt-2">
                 <Video size={20} />
-                <h3 className="font-display text-xl text-taam-charcoal">Dijital İçerikler</h3>
+                <h3 className="font-display text-xl text-taam-charcoal">
+                  {isEn ? 'Digital Content' : 'Dijital İçerikler'}
+                </h3>
               </div>
-              <p>
-                <a
-                  href={FOUNDER_LINKS.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-taam-blue font-semibold hover:underline"
-                >
-                  Instagram
-                </a>{' '}
-                ve{' '}
-                <a
-                  href={FOUNDER_LINKS.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-taam-blue font-semibold hover:underline"
-                >
-                  Güzide Mertcan YouTube kanalı
-                </a>{' '}
-                üzerinden dünya mutfağı tarifleri, pratik yemekler, aile yaşamı ve sohbet formatında videolar üretmeye devam ediyor.
-              </p>
+              {isEn ? (
+                <p>
+                  On{' '}
+                  <a href={FOUNDER_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="text-taam-blue font-semibold hover:underline">
+                    Instagram
+                  </a>{' '}
+                  and the{' '}
+                  <a href={FOUNDER_LINKS.youtube} target="_blank" rel="noopener noreferrer" className="text-taam-blue font-semibold hover:underline">
+                    Güzide Mertcan YouTube channel
+                  </a>
+                  , she continues sharing international recipes, practical home dishes, family life, and conversation videos.
+                </p>
+              ) : (
+                <p>
+                  <a href={FOUNDER_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="text-taam-blue font-semibold hover:underline">
+                    Instagram
+                  </a>{' '}
+                  ve{' '}
+                  <a href={FOUNDER_LINKS.youtube} target="_blank" rel="noopener noreferrer" className="text-taam-blue font-semibold hover:underline">
+                    Güzide Mertcan YouTube kanalı
+                  </a>{' '}
+                  üzerinden dünya mutfağı tarifleri, pratik yemekler, aile yaşamı ve sohbet formatında videolar üretmeye devam ediyor.
+                </p>
+              )}
             </section>
           </div>
 
-          {/* Aile Hayatı */}
+          {/* Family Life */}
           <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-3 font-accent text-sm text-taam-gray leading-relaxed">
             <div className="flex items-center gap-3 text-taam-blue">
               <Heart size={22} />
-              <h2 className="font-display text-2xl text-taam-charcoal">Aile Hayatı</h2>
+              <h2 className="font-display text-2xl text-taam-charcoal">
+                {isEn ? 'Family Life' : 'Aile Hayatı'}
+              </h2>
             </div>
-            <p>
-              Güzide Mertcan, teknoloji ve eğlence simülatörleri alanında faaliyet gösteren <strong>DOF Robotik</strong>&apos;in kurucusu ve yönetim kurulu başkanı iş insanı <strong>Mustafa Mertcan</strong> ile evlidir ve <strong>üç çocuk annesidir</strong>.
-            </p>
+            {isEn ? (
+              <p>
+                Güzide Mertcan is married to businessman <strong>Mustafa Mertcan</strong>, founder and chairman of <strong>DOF Robotics</strong> (specializing in amusement simulators and robotics), and is a proud <strong>mother of three</strong>.
+              </p>
+            ) : (
+              <p>
+                Güzide Mertcan, teknoloji ve eğlence simülatörleri alanında faaliyet gösteren <strong>DOF Robotik</strong>&apos;in kurucusu ve yönetim kurulu başkanı iş insanı <strong>Mustafa Mertcan</strong> ile evlidir ve <strong>üç çocuk annesidir</strong>.
+              </p>
+            )}
           </section>
 
-          {/* Resmi Hesaplar ve Basın Kaynakları (Backlink / Referans Bölümü) */}
+          {/* Official Accounts & Press */}
           <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-4">
             <div className="flex items-center gap-3 text-taam-blue">
               <Newspaper size={22} />
               <h2 className="font-display text-2xl text-taam-charcoal">
-                Resmi Hesaplar &amp; Basında Güzide Mertcan
+                {isEn ? 'Official Accounts & Press Coverage' : 'Resmi Hesaplar & Basında Güzide Mertcan'}
               </h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -483,9 +549,11 @@ export function FounderAboutPage() {
             </div>
           </section>
 
-          {/* SSS */}
+          {/* FAQ */}
           <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-4">
-            <h2 className="font-display text-2xl text-taam-charcoal">Sık Sorulan Sorular</h2>
+            <h2 className="font-display text-2xl text-taam-charcoal">
+              {isEn ? 'Frequently Asked Questions' : 'Sık Sorulan Sorular'}
+            </h2>
             <div className="divide-y divide-taam-tile">
               {faq.map((item) => (
                 <div key={item.q} className="py-4 first:pt-0 last:pb-0">

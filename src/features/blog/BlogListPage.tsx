@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Clock } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
-import { getPublishedBlogPosts } from './posts';
+import { getLocalizedBlogPosts } from './postsEn';
 import { useLangStore } from '@/hooks/useLang';
 import { toLocalizedPath } from '@/lib/langRoutes';
 
@@ -11,7 +11,7 @@ const PAGE_SIZE = 6;
 export default function BlogListPage() {
   const { lang } = useLangStore();
   const isEn = lang === 'en';
-  const posts = useMemo(() => getPublishedBlogPosts(), []);
+  const posts = useMemo(() => getLocalizedBlogPosts(lang), [lang]);
   const allLabel = isEn ? 'All' : 'Tümü';
   const categories = useMemo(
     () => [allLabel, ...Array.from(new Set(posts.map((p) => p.category)))],
@@ -128,7 +128,7 @@ export default function BlogListPage() {
                     to={toLocalizedPath(`/blog/${post.slug}`, lang)}
                     className="inline-flex items-center gap-1.5 font-accent text-xs font-bold text-taam-blue hover:text-taam-red transition-colors"
                   >
-                    Yazıyı Oku <ArrowRight size={14} />
+                    {isEn ? 'Read Article' : 'Yazıyı Oku'} <ArrowRight size={14} />
                   </Link>
                 </div>
               </article>
