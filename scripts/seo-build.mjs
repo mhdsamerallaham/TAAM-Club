@@ -793,6 +793,54 @@ function buildStaticRoutes(brand, publishedPosts) {
       extraSchema: [],
     },
     {
+      path: '/franchise',
+      canonical: '/franchise',
+      lang: 'tr',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.9',
+      changefreq: 'monthly',
+      title: 'TAAM Club Franchise Başvurusu | Lokanta & Yemek Sektörü İş Birliği',
+      description:
+        'TAAM Club (Taam by Güzide Mertcan) franchise başvurusu. Yemek sektörü ve lokanta yatırımcıları için hızlı ön başvuru. Yatırım ve franchise koşulları ön değerlendirme sonrası paylaşılmaktadır.',
+      h1: 'TAAM Club Franchise Başvurusu — Yemek Sektörü & Lokanta İş Birliği',
+      bodyHtml: `
+        <p><strong>TAAM Club (Taam by Güzide Mertcan)</strong>, lokanta ve yemek sektöründe güçlü marka bilinirliği, açık mutfak standardı ve zengin menüsüyle (smash burger, çıtır &amp; çevirme tavuk, taş fırın pizza, panuozzo, kahvaltı) Türkiye genelinde franchise ve iş birliği başvuruları kabul etmektedir.</p>
+        <p><strong>Yatırım ve franchise koşulları ön değerlendirme sonrası paylaşılmaktadır.</strong></p>
+        <h2>Hızlı Başvuru Bilgileri</h2>
+        <ul>
+          <li>Online Başvuru Formu: Ad, Soyad, Telefon, Şehir ve İlçe bilgileriyle 30 saniyede ön başvuru.</li>
+          <li>E-posta: <a href="mailto:info@taamclub.com">info@taamclub.com</a></li>
+          <li>Telefon: <a href="tel:+905393891537">0539 389 15 37</a></li>
+          <li>Merkez Şube: Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa / İstanbul (TEM Cadde AVM)</li>
+        </ul>
+        <p><a href="/menu">TAAM Club Menü &amp; Fiyatları</a> · <a href="/kurucu-hakkinda">Kurucu: Güzide Mertcan</a> · <a href="/iletisim-ulasim">İletişim ve Ulaşım</a></p>
+      `,
+      extraSchema: [
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'TAAM Club franchise yatırım ve bayilik şartları nelerdir?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yatırım ve franchise koşulları ön değerlendirme sonrası paylaşılmaktadır. Web sitemizdeki kısa franchise başvuru formunu doldurabilirsiniz.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Lokanta veya yemek sektörü tecrübem olmadan başvurabilir miyim?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Evet. Tüm franchise iş ortaklarımıza kapsamlı mutfak, servis ve operasyon eğitimi verilmektedir.',
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
       path: '/careers',
       canonical: '/careers',
       lang: 'tr',

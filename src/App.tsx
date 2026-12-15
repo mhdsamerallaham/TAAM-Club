@@ -10,6 +10,7 @@ const MenuPage = lazy(() => import('@/pages/MenuPage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
 const CareerPage = lazy(() => import('@/pages/CareerPage'));
+const FranchisePage = lazy(() => import('@/pages/FranchisePage'));
 const AdminPage = lazy(() => import('@/pages/AdminPage'));
 const ReservationLandingPage = lazy(() => import('@/features/reservation/ReservationLandingPage'));
 const ReservationStatusPage = lazy(() => import('@/features/reservation/ReservationStatusPage'));
@@ -74,6 +75,8 @@ export default function App() {
               <Route path="/en/about" element={<AboutPage />} />
               <Route path="/careers" element={<CareerPage />} />
               <Route path="/kariyer" element={<CareerPage />} />
+              <Route path="/franchise" element={<FranchisePage />} />
+              <Route path="/franchise-basvuru" element={<FranchisePage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/en/contact" element={<ContactPage />} />
               <Route path="/iletisim-ulasim" element={<LocationGuidePage />} />

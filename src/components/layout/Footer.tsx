@@ -14,6 +14,7 @@ export default function Footer() {
     { label: t('nav.home'), href: '/' },
     { label: t('nav.menu'), href: '/menu' },
     { label: t('nav.about'), href: '/about' },
+    { label: 'Franchise', href: '/franchise' },
     { label: t('nav.blog', 'Blog'), href: '/blog' },
     { label: t('nav.careers', 'Kariyer'), href: '/careers' },
     { label: t('nav.contact'), href: '/contact' },

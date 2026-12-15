@@ -32,6 +32,7 @@ export default function Navbar() {
     { label: t('nav.menu'), href: '/menu' },
     { label: t('nav.about'), href: '/about' },
     { label: t('nav.founder', 'Kurucu'), href: '/kurucu-hakkinda' },
+    { label: 'Franchise', href: '/franchise' },
     { label: t('nav.blog', 'Blog'), href: '/blog' },
     { label: t('nav.careers', 'Kariyer'), href: '/careers' },
     { label: t('nav.contact'), href: '/contact' },
