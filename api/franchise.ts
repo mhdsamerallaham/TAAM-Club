@@ -1,11 +1,18 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
 import crypto from 'node:crypto';
 import nodemailer from 'nodemailer';
-import { requireAdmin } from './staff/_lib/adminAuth.js';
-import { getSupabaseAdmin } from './staff/_lib/supabase.js';
+import { verifyAdminRequest } from './staff/_lib/adminAuth.js';
+import { getStaffSupabase } from './staff/_lib/supabase.js';
 import { readSmtpConfigFromEnv } from './staff/_lib/mailer.js';
 import { checkRateLimit } from './staff/_lib/rateLimit.js';
-import { applySecurityHeaders, getClientIp, readJsonBody, sendJson } from './staff/_lib/http.js';
+import {
+  applySecurityHeaders,
+  getClientIp,
+  getQueryParam,
+  readJsonBody,
+  sendJson,
+  type ApiReq,
+  type ApiRes,
+} from './staff/_lib/http.js';
 
 const FRANCHISE_INBOX = 'info@taamclub.com';
 const ALLOWED_STATUSES = new Set(['new', 'contacted', 'in_review', 'approved', 'rejected']);
@@ -26,9 +33,9 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
-async function handlePublicApply(req: VercelRequest, res: VercelResponse) {
+async function handlePublicApply(req: ApiReq, res: ApiRes) {
   const ip = getClientIp(req);
-  const rl = checkRateLimit(`franchise:apply:${ip}`, 5, 10 * 60_000);
+  const rl = await checkRateLimit(`franchise:apply:${ip}`, 5, 600);
   if (!rl.allowed) {
     return sendJson(res, 429, {
       ok: false,
@@ -38,7 +45,7 @@ async function handlePublicApply(req: VercelRequest, res: VercelResponse) {
 
   let body: Record<string, unknown>;
   try {
-    body = await readJsonBody<Record<string, unknown>>(req);
+    body = await readJsonBody(req);
   } catch {
     return sendJson(res, 400, { ok: false, error: 'Geçersiz istek gövdesi.' });
   }
@@ -78,7 +85,7 @@ async function handlePublicApply(req: VercelRequest, res: VercelResponse) {
   let dbSaved = false;
 
   try {
-    const sb = getSupabaseAdmin();
+    const sb = getStaffSupabase();
     const { data, error } = await sb
       .from('franchise_applications')
       .insert({
@@ -205,19 +212,19 @@ async function handlePublicApply(req: VercelRequest, res: VercelResponse) {
   return sendJson(res, 200, { ok: true, id: savedId, mailSent, dbSaved });
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req: ApiReq, res: ApiRes) {
   applySecurityHeaders(res);
 
   if (req.method === 'POST') {
     return handlePublicApply(req, res);
   }
 
-  const admin = await requireAdmin(req);
+  const admin = await verifyAdminRequest(req);
   if (!admin) {
     return sendJson(res, 401, { ok: false, error: 'Yetkisiz erişim. Lütfen yönetici hesabıyla giriş yapın.' });
   }
 
-  const sb = getSupabaseAdmin();
+  const sb = getStaffSupabase();
 
   if (req.method === 'GET') {
     const { data, error } = await sb
@@ -239,7 +246,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === 'PATCH') {
     let body: Record<string, unknown>;
     try {
-      body = await readJsonBody<Record<string, unknown>>(req);
+      body = await readJsonBody(req);
     } catch {
       return sendJson(res, 400, { ok: false, error: 'Geçersiz istek.' });
     }
@@ -279,7 +286,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   if (req.method === 'DELETE') {
-    const id = String(req.query.id ?? '').trim();
+    const id = getQueryParam(req, 'id').trim();
     if (!id) {
       return sendJson(res, 400, { ok: false, error: 'Silinecek başvuru ID gerekli.' });
     }
