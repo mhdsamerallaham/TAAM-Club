@@ -11,6 +11,7 @@ import { ArrowRight, ArrowUpRight, Flame, Leaf, ShoppingBag, Star, Sparkles } fr
 import { TaamMotifs } from '@/components/ui/Logo';
 import { CATEGORY_ID_TO_SEO_SLUG } from '@/features/seo-pages/menuCategoriesData';
 import { YEMEKSEPETI_URL, TRENDYOL_YEMEK_URL } from '@/features/seo-pages/OnlineOrderPage';
+import { toLocalizedPath } from '@/lib/langRoutes';
 
 // ─── Product Card ────────────────────────────────────
 function MenuProductCard({ product, lang }: { product: Product; lang: string }) {
@@ -154,10 +155,12 @@ function CategorySection({ category, products, lang }: { category: Category; pro
           {name}
         </h2>
         <div className="flex-1 h-px bg-taam-tile" aria-hidden="true" />
-        <span className="font-accent text-taam-gray text-sm">{products.length} ürün</span>
+        <span className="font-accent text-taam-gray text-sm">
+          {products.length} {lang === 'en' ? 'items' : 'ürün'}
+        </span>
         {CATEGORY_ID_TO_SEO_SLUG[category.id] && (
           <Link
-            to={`/menu/${CATEGORY_ID_TO_SEO_SLUG[category.id]}`}
+            to={toLocalizedPath(`/menu/${CATEGORY_ID_TO_SEO_SLUG[category.id]}`, lang as 'tr' | 'en')}
             className="hidden sm:inline-flex items-center gap-1 text-xs font-accent text-taam-blue hover:text-taam-red transition-colors"
           >
             {lang === 'en' ? 'Details' : 'Kategori Sayfası'}
@@ -246,7 +249,7 @@ export default function MenuPage() {
       <SEOHead
         title={lang === 'tr' ? 'TAAM Club & Taam by Güzide Mertcan Menü ve Fiyatları' : 'TAAM Club by Güzide Mertcan Menu & Prices | Istanbul'}
         description={lang === 'tr' ? 'Taam by Güzide Mertcan (TAAM Club) güncel menü ve fiyat listesi: Smash Burger, Tavuk Burger, Çıtır & Çevirme Tavuk, Pizza, Panuozzo, Kahvaltı ve Salata Bar.' : 'TAAM Club by Güzide Mertcan full menu and current prices in Istanbul: Smash Burgers, Crispy & Rotisserie Chicken, Pizza, Panuozzo, Breakfast & Salad Bar.'}
-        canonicalPath={lang === 'en' ? '/en/menu' : '/menu'}
+        canonicalPath="/menu"
         ogType="restaurant.menu"
         breadcrumbs={[
           { name: lang === 'tr' ? 'Ana Sayfa' : 'Home', item: '/' },
@@ -296,7 +299,7 @@ export default function MenuPage() {
                   <ArrowUpRight size={13} />
                 </a>
                 <Link
-                  to="/online-siparis"
+                  to={toLocalizedPath('/online-siparis', lang)}
                   className="inline-flex items-center gap-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-accent text-xs px-3.5 py-2.5 transition-colors"
                 >
                   {lang === 'en' ? 'Delivery Info' : 'Paket Servis Bilgisi'}

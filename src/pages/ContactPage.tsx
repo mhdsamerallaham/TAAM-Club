@@ -63,7 +63,7 @@ export default function ContactPage() {
       <SEOHead
         title={lang === 'tr' ? 'TAAM Club Nerede? Adres, Yol Tarifi, Saatler & Telefon' : 'TAAM Club Contact & Directions | Address, Hours & Phone'}
         description={lang === 'tr' ? "TAAM Club (Taam by Güzide Mertcan) Gaziosmanpaşa TEM Cadde AVM adres, harita, otopark, 10:00–22:00 çalışma saatleri ve 0539 389 15 37 telefon bilgileri." : "TAAM Club by Güzide Mertcan in Gaziosmanpasa (TEM Cadde AVM), Istanbul. Address, map directions, parking, daily 10:00–22:00 hours, and phone 0539 389 15 37."}
-        canonicalPath={lang === 'en' ? '/en/contact' : '/contact'}
+        canonicalPath="/contact"
         breadcrumbs={[
           { name: lang === 'tr' ? 'Ana Sayfa' : 'Home', item: '/' },
           { name: lang === 'tr' ? 'İletişim' : 'Contact', item: '/contact' },

@@ -14,6 +14,7 @@ import { useReservationModalStore } from '@/features/reservation/store';
 import { useLangStore } from '@/hooks/useLang';
 import { getFeaturedProducts, getInstagramPosts } from '@/lib/supabase/queries';
 import { demoProducts, demoInstagramPosts } from '@/data/demo';
+import { toLocalizedPath } from '@/lib/langRoutes';
 import type { Product, InstagramPost } from '@/types';
 
 // ─── Animation variants ────────────────────────────────────
@@ -353,11 +354,11 @@ export default function HomePage() {
                     onClick={() => useReservationModalStore.getState().openModal()}
                     className="btn-taam btn-taam-red text-sm px-6 py-3.5 group"
                   >
-                    Rezervasyon Yap
+                    {lang === 'en' ? 'Book a Table' : 'Rezervasyon Yap'}
                     <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                   </button>
                   <Link
-                    to="/menu"
+                    to={toLocalizedPath('/menu', lang)}
                     className="btn-taam btn-taam-outline-white text-sm px-6 py-3.5"
                   >
                     {t('hero.cta')}
@@ -365,7 +366,7 @@ export default function HomePage() {
                 </>
               ) : (
                 <Link
-                  to="/menu"
+                  to={toLocalizedPath('/menu', lang)}
                   className="btn-taam btn-taam-red text-sm px-6 py-3.5 group"
                 >
                   {t('hero.cta')}
@@ -373,10 +374,10 @@ export default function HomePage() {
                 </Link>
               )}
               <Link
-                to="/about"
+                to={toLocalizedPath('/about', lang)}
                 className="btn-taam btn-taam-outline-white text-sm px-6 py-3.5"
               >
-                TAAM Nedir?
+                {lang === 'en' ? 'What is TAAM?' : 'TAAM Nedir?'}
               </Link>
             </motion.div>
           </div>
@@ -389,9 +390,9 @@ export default function HomePage() {
             className="hidden lg:flex flex-col gap-6 md:mb-20 lg:mb-24 text-right"
           >
             {[
-              { number: '12K+', label: 'Takipçi' },
-              { number: '100%', label: 'Taze Malzeme' },
-              { number: '5★', label: 'Lezzet' },
+              { number: '12K+', label: lang === 'en' ? 'Followers' : 'Takipçi' },
+              { number: '100%', label: lang === 'en' ? 'Fresh Ingredients' : 'Taze Malzeme' },
+              { number: '5★', label: lang === 'en' ? 'Flavor' : 'Lezzet' },
             ].map((stat) => (
               <div key={stat.label}>
                 <div className="font-display text-white text-4xl leading-none">{stat.number}</div>
@@ -416,7 +417,9 @@ export default function HomePage() {
           <RevealSection>
             <div className="flex items-start gap-4 mb-4">
               <div className="w-1 h-8 bg-taam-red flex-shrink-0 mt-2" aria-hidden="true" />
-              <span className="font-accent text-taam-gray text-xs uppercase tracking-widest">TAAM Club Felsefesi</span>
+              <span className="font-accent text-taam-gray text-xs uppercase tracking-widest">
+                {lang === 'en' ? 'TAAM Club Philosophy' : 'TAAM Club Felsefesi'}
+              </span>
             </div>
           </RevealSection>
 
@@ -441,11 +444,11 @@ export default function HomePage() {
               {t('brand.sub')}
             </p>
             <Link
-              to="/about"
+              to={toLocalizedPath('/about', lang)}
               className="self-start sm:self-auto flex-shrink-0 btn-taam btn-taam-outline text-sm px-5 py-3 group"
-              aria-label="TAAM Club hakkında daha fazla bilgi"
+              aria-label={lang === 'en' ? 'Learn more about TAAM Club' : 'TAAM Club hakkında daha fazla bilgi'}
             >
-              Daha Fazla
+              {lang === 'en' ? 'Learn More' : 'Daha Fazla'}
               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </RevealSection>
@@ -635,7 +638,7 @@ export default function HomePage() {
                 aria-label="TAAM Club Instagram sayfasını ziyaret et"
               >
                 <InstagramIcon size={14} />
-                Instagram'da Takip Et
+                {lang === 'en' ? 'Follow on Instagram' : "Instagram'da Takip Et"}
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </a>
             </RevealSection>

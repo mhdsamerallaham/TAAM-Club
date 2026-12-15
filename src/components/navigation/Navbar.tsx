@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useLangStore } from '@/hooks/useLang';
 import { TaamLogo } from '@/components/ui/Logo';
 import { RESERVATIONS_PUBLIC_ENABLED } from '@/features/reservation/config';
 import { useReservationModalStore } from '@/features/reservation/store';
+import { stripEnPath, toLocalizedPath } from '@/lib/langRoutes';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -14,7 +15,17 @@ export default function Navbar() {
   const { t } = useTranslation();
   const { lang, setLang } = useLangStore();
   const location = useLocation();
-  const isHome = location.pathname === '/';
+  const navigate = useNavigate();
+  const basePath = stripEnPath(location.pathname);
+  const isHome = basePath === '/';
+
+  const switchLanguage = (nextLang: 'tr' | 'en') => {
+    setLang(nextLang);
+    const targetUrl = toLocalizedPath(location.pathname, nextLang);
+    if (targetUrl !== location.pathname) {
+      navigate(targetUrl);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -28,14 +39,14 @@ export default function Navbar() {
   }, [menuOpen]);
 
   const navLinks = [
-    { label: t('nav.home'), href: '/' },
-    { label: t('nav.menu'), href: '/menu' },
-    { label: t('nav.about'), href: '/about' },
-    { label: t('nav.founder', 'Kurucu'), href: '/kurucu-hakkinda' },
-    { label: 'Franchise', href: '/franchise' },
-    { label: t('nav.blog', 'Blog'), href: '/blog' },
-    { label: t('nav.careers', 'Kariyer'), href: '/careers' },
-    { label: t('nav.contact'), href: '/contact' },
+    { label: t('nav.home'), href: toLocalizedPath('/', lang) },
+    { label: t('nav.menu'), href: toLocalizedPath('/menu', lang) },
+    { label: t('nav.about'), href: toLocalizedPath('/about', lang) },
+    { label: t('nav.founder', lang === 'en' ? 'Founder' : 'Kurucu'), href: toLocalizedPath('/kurucu-hakkinda', lang) },
+    { label: t('nav.franchise', 'Franchise'), href: toLocalizedPath('/franchise', lang) },
+    { label: t('nav.blog', 'Blog'), href: toLocalizedPath('/blog', lang) },
+    { label: t('nav.careers', lang === 'en' ? 'Careers' : 'Kariyer'), href: toLocalizedPath('/careers', lang) },
+    { label: t('nav.contact'), href: toLocalizedPath('/contact', lang) },
   ];
 
   const isTransparent = isHome && !scrolled && !menuOpen;
@@ -56,7 +67,7 @@ export default function Navbar() {
         <div className="container-taam">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center group py-2" aria-label="TAAM Club - Ana Sayfa">
+            <Link to={toLocalizedPath('/', lang)} className="flex items-center group py-2" aria-label="TAAM Club">
               <TaamLogo className="h-6 md:h-8 w-auto text-white transition-opacity duration-200 group-hover:opacity-90" />
             </Link>
 
@@ -78,7 +89,7 @@ export default function Navbar() {
             <div className="hidden md:flex items-center gap-6">
               {/* Lang Toggle */}
               <button
-                onClick={() => setLang(lang === 'tr' ? 'en' : 'tr')}
+                onClick={() => switchLanguage(lang === 'tr' ? 'en' : 'tr')}
                 className="font-accent font-700 text-xs tracking-widest uppercase text-white/70 hover:text-white transition-colors duration-200"
                 aria-label={`Switch to ${lang === 'tr' ? 'English' : 'Turkish'}`}
               >
@@ -93,12 +104,12 @@ export default function Navbar() {
                   onClick={openReservationModal}
                   className="btn-taam btn-taam-outline-white text-sm px-4 py-2.5"
                 >
-                  Rezervasyon Yap
+                  {lang === 'en' ? 'Book a Table' : 'Rezervasyon Yap'}
                 </button>
               )}
 
               <Link
-                to="/menu"
+                to={toLocalizedPath('/menu', lang)}
                 className="btn-taam btn-taam-red text-sm px-5 py-2.5"
               >
                 {t('nav.viewMenu')}
@@ -108,7 +119,7 @@ export default function Navbar() {
             {/* Mobile: Lang + Hamburger */}
             <div className="flex md:hidden items-center gap-4">
               <button
-                onClick={() => setLang(lang === 'tr' ? 'en' : 'tr')}
+                onClick={() => switchLanguage(lang === 'tr' ? 'en' : 'tr')}
                 className="font-accent font-700 text-xs tracking-widest uppercase text-white/70"
                 aria-label="Dil değiştir"
               >
@@ -153,15 +164,15 @@ export default function Navbar() {
           >
             {/* Close header */}
             <div className="flex items-center justify-between mb-12">
-              <Link to="/" onClick={() => setMenuOpen(false)} aria-label="TAAM Club">
+              <Link to={toLocalizedPath('/', lang)} onClick={() => setMenuOpen(false)} aria-label="TAAM Club">
                 <TaamLogo className="h-6 w-auto text-white" />
               </Link>
               <button
                 onClick={() => setMenuOpen(false)}
                 className="text-white/70 hover:text-white text-sm font-accent uppercase tracking-widest"
-                aria-label="Kapat"
+                aria-label={lang === 'en' ? 'Close' : 'Kapat'}
               >
-                Kapat ✕
+                {lang === 'en' ? 'Close ✕' : 'Kapat ✕'}
               </button>
             </div>
 
@@ -202,11 +213,11 @@ export default function Navbar() {
                   }}
                   className="btn-taam btn-taam-outline-white w-full text-center text-base py-3.5 mb-3"
                 >
-                  Rezervasyon Yap
+                  {lang === 'en' ? 'Book a Table' : 'Rezervasyon Yap'}
                 </button>
               )}
               <Link
-                to="/menu"
+                to={toLocalizedPath('/menu', lang)}
                 onClick={() => setMenuOpen(false)}
                 className="btn-taam btn-taam-red w-full text-center text-base py-4"
               >

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
+import { stripEnPath, toLocalizedPath } from '@/lib/langRoutes';
 
 export interface BreadcrumbItem {
   name: string;
@@ -22,20 +23,6 @@ const SITE_URL = 'https://www.taamclub.com';
 const DEFAULT_IMAGE = `${SITE_URL}/images/menu/kastamonu-atesi.webp`;
 const BRAND_NAME = 'TAAM Club';
 
-const EN_EQUIVALENTS: Record<string, string> = {
-  '/': '/en',
-  '/menu': '/en/menu',
-  '/about': '/en/about',
-  '/contact': '/en/contact',
-};
-
-const TR_EQUIVALENTS: Record<string, string> = {
-  '/en': '/',
-  '/en/menu': '/menu',
-  '/en/about': '/about',
-  '/en/contact': '/contact',
-};
-
 export const SEOHead: React.FC<SEOHeadProps> = ({
   title,
   description,
@@ -49,12 +36,13 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   const { i18n } = useTranslation();
   const currentLang = i18n.language?.startsWith('en') ? 'en' : 'tr';
 
-  // Normalize canonical URL (no trailing slash except root)
-  const cleanPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
-  const normalizedPath = cleanPath === '/' ? '/' : cleanPath.replace(/\/+$/, '');
-  const canonicalUrl = normalizedPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${normalizedPath}`;
-  const trPath = TR_EQUIVALENTS[normalizedPath] ?? normalizedPath;
-  const enPath = EN_EQUIVALENTS[normalizedPath] ?? (normalizedPath.startsWith('/en') ? normalizedPath : '/en');
+  // Normalize canonical URL using /<page>/en convention for English
+  const rawPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
+  const baseTrPath = stripEnPath(rawPath);
+  const trPath = baseTrPath;
+  const enPath = toLocalizedPath(baseTrPath, 'en');
+  const activePath = currentLang === 'en' ? enPath : trPath;
+  const canonicalUrl = activePath === '/' ? `${SITE_URL}/` : `${SITE_URL}${activePath}`;
   const trAlternate = trPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${trPath}`;
   const enAlternate = `${SITE_URL}${enPath}`;
 

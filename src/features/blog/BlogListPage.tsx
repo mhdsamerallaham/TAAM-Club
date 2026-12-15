@@ -3,25 +3,32 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Clock } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
 import { getPublishedBlogPosts } from './posts';
+import { useLangStore } from '@/hooks/useLang';
+import { toLocalizedPath } from '@/lib/langRoutes';
 
 const PAGE_SIZE = 6;
 
 export default function BlogListPage() {
+  const { lang } = useLangStore();
+  const isEn = lang === 'en';
   const posts = useMemo(() => getPublishedBlogPosts(), []);
+  const allLabel = isEn ? 'All' : 'Tümü';
   const categories = useMemo(
-    () => ['Tümü', ...Array.from(new Set(posts.map((p) => p.category)))],
-    [posts]
+    () => [allLabel, ...Array.from(new Set(posts.map((p) => p.category)))],
+    [posts, allLabel]
   );
 
-  const [selectedCategory, setSelectedCategory] = useState('Tümü');
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [page, setPage] = useState(1);
+
+  const activeCategory = selectedCategory ?? allLabel;
 
   const filtered = useMemo(
     () =>
-      selectedCategory === 'Tümü'
+      activeCategory === allLabel
         ? posts
-        : posts.filter((p) => p.category === selectedCategory),
-    [posts, selectedCategory]
+        : posts.filter((p) => p.category === activeCategory),
+    [posts, activeCategory, allLabel]
   );
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -30,23 +37,25 @@ export default function BlogListPage() {
   return (
     <>
       <SEOHead
-        title="TAAM Club Blog | Gurme Burger, Menü ve Gaziosmanpaşa Rehberleri"
-        description="TAAM Club blog: Gaziosmanpaşa yeme-içme rehberi, gurme smash burger, 24 saat marinasyonlu çıtır tavuk, panuozzo ve ev yapımı sos hikâyeleri."
+        title={isEn ? 'TAAM Club Blog | Gourmet Burgers, Menu & Istanbul Guides' : 'TAAM Club Blog | Gurme Burger, Menü ve Gaziosmanpaşa Rehberleri'}
+        description={isEn ? 'TAAM Club blog: Gourmet smash burgers, 24-hour marinated crispy chicken, panuozzo, and culinary stories from Istanbul.' : 'TAAM Club blog: Gaziosmanpaşa yeme-içme rehberi, gurme smash burger, 24 saat marinasyonlu çıtır tavuk, panuozzo ve ev yapımı sos hikâyeleri.'}
         canonicalPath="/blog"
         breadcrumbs={[
-          { name: 'Ana Sayfa', item: '/' },
-          { name: 'Blog', item: '/blog' },
+          { name: isEn ? 'Home' : 'Ana Sayfa', item: isEn ? '/en' : '/' },
+          { name: 'Blog', item: isEn ? '/blog/en' : '/blog' },
         ]}
       />
 
       <div className="bg-taam-blue pt-24 pb-14 md:pt-32 md:pb-16 text-white">
         <div className="container-taam">
           <span className="font-accent text-white/60 text-xs uppercase tracking-widest block mb-2">
-            — TAAM Club Dergi &amp; Rehber
+            {isEn ? '— TAAM Club Journal & Guides' : '— TAAM Club Dergi & Rehber'}
           </span>
           <h1 className="text-display-lg text-white leading-none">Blog</h1>
           <p className="font-accent text-white/75 text-sm sm:text-base mt-4 max-w-xl">
-            Gurme burger kültürü, mutfak reçetelerimiz, menü önerileri ve Gaziosmanpaşa lezzet rehberleri.
+            {isEn
+              ? 'Gourmet burger culture, kitchen recipes, menu highlights, and culinary guides from Istanbul.'
+              : 'Gurme burger kültürü, mutfak reçetelerimiz, menü önerileri ve Gaziosmanpaşa lezzet rehberleri.'}
           </p>
         </div>
       </div>
@@ -64,7 +73,7 @@ export default function BlogListPage() {
                   setPage(1);
                 }}
                 className={`px-4 py-2 rounded-full font-accent text-xs font-bold transition-colors cursor-pointer ${
-                  selectedCategory === cat
+                  activeCategory === cat
                     ? 'bg-taam-blue text-white'
                     : 'bg-white border border-taam-tile text-taam-charcoal hover:border-taam-blue'
                 }`}
@@ -82,7 +91,7 @@ export default function BlogListPage() {
                 className="bg-white rounded-2xl border border-taam-tile overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
               >
                 <div>
-                  <Link to={`/blog/${post.slug}`} className="block overflow-hidden h-52 bg-taam-off-white">
+                  <Link to={toLocalizedPath(`/blog/${post.slug}`, lang)} className="block overflow-hidden h-52 bg-taam-off-white">
                     <img
                       src={post.image}
                       alt={post.imageAlt}
@@ -101,11 +110,11 @@ export default function BlogListPage() {
                         <Calendar size={12} /> {post.publishedAt}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Clock size={12} /> {post.readTimeMinutes} dk
+                        <Clock size={12} /> {post.readTimeMinutes} {isEn ? 'min' : 'dk'}
                       </span>
                     </div>
                     <h2 className="font-display text-2xl text-taam-charcoal leading-tight mb-2.5">
-                      <Link to={`/blog/${post.slug}`} className="hover:text-taam-blue transition-colors">
+                      <Link to={toLocalizedPath(`/blog/${post.slug}`, lang)} className="hover:text-taam-blue transition-colors">
                         {post.title}
                       </Link>
                     </h2>
@@ -116,7 +125,7 @@ export default function BlogListPage() {
                 </div>
                 <div className="px-6 pb-6">
                   <Link
-                    to={`/blog/${post.slug}`}
+                    to={toLocalizedPath(`/blog/${post.slug}`, lang)}
                     className="inline-flex items-center gap-1.5 font-accent text-xs font-bold text-taam-blue hover:text-taam-red transition-colors"
                   >
                     Yazıyı Oku <ArrowRight size={14} />

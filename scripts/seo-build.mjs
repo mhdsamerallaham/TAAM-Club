@@ -686,8 +686,8 @@ function buildStaticRoutes(brand, publishedPosts) {
       extraSchema: [],
     },
     {
-      path: '/en/about',
-      canonical: '/en/about',
+      path: '/about/en',
+      canonical: '/about/en',
       lang: 'en',
       inSitemap: true,
       lastmod: TODAY,
@@ -698,12 +698,12 @@ function buildStaticRoutes(brand, publishedPosts) {
         'TAAM Club by MasterChef Güzide Mertcan in Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00. Story, address, directions, and menu.',
       h1: 'About TAAM Club by Güzide Mertcan',
       bodyHtml:
-        '<p>TAAM Club by MasterChef Güzide Mertcan is located at Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00. Phone: +90 539 389 15 37.</p><p><a href="/en/menu">View Full Menu</a> · <a href="/en/contact">Directions &amp; Contact</a></p>',
+        '<p>TAAM Club by MasterChef Güzide Mertcan is located at Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00. Phone: +90 539 389 15 37.</p><p><a href="/menu/en">View Full Menu</a> · <a href="/contact/en">Directions &amp; Contact</a></p>',
       extraSchema: [],
     },
     {
-      path: '/en/menu',
-      canonical: '/en/menu',
+      path: '/menu/en',
+      canonical: '/menu/en',
       lang: 'en',
       inSitemap: true,
       lastmod: TODAY,
@@ -714,12 +714,12 @@ function buildStaticRoutes(brand, publishedPosts) {
         'Full menu and current prices for TAAM Club by Güzide Mertcan in Istanbul: Smash Burgers, Crispy & Rotisserie Chicken, Pizza, Panuozzo, Breakfast & Salad Bar.',
       h1: 'TAAM Club Menu & Prices (Istanbul)',
       bodyHtml:
-        '<p>Explore TAAM Club by Güzide Mertcan menu in Gaziosmanpaşa, Istanbul (TEM Cadde AVM): Smash Burgers, Crispy Chicken, Rotisserie Chicken, Stone-Oven Pizza, Panuozzo, Breakfast, and Salad Bar.</p><p><a href="/menu">Turkish Full Menu &amp; Price List</a> · <a href="/en/contact">Address &amp; Hours</a></p>',
+        '<p>Explore TAAM Club by Güzide Mertcan menu in Gaziosmanpaşa, Istanbul (TEM Cadde AVM): Smash Burgers, Crispy Chicken, Rotisserie Chicken, Stone-Oven Pizza, Panuozzo, Breakfast, and Salad Bar.</p><p><a href="/menu">Turkish Full Menu &amp; Price List</a> · <a href="/contact/en">Address &amp; Hours</a></p>',
       extraSchema: [],
     },
     {
-      path: '/en/contact',
-      canonical: '/en/contact',
+      path: '/contact/en',
+      canonical: '/contact/en',
       lang: 'en',
       inSitemap: true,
       lastmod: TODAY,
@@ -731,6 +731,55 @@ function buildStaticRoutes(brand, publishedPosts) {
       h1: 'Contact TAAM Club Istanbul',
       bodyHtml:
         '<p>Address: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Hours: Daily 10:00–22:00. Phone: <a href="tel:+905393891537">+90 539 389 15 37</a>. Email: info@taamclub.com.</p>',
+      extraSchema: [],
+    },
+    {
+      path: '/franchise/en',
+      canonical: '/franchise/en',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.75',
+      changefreq: 'monthly',
+      ogImage: `${SITE_URL}/images/og-franchise.jpg`,
+      title: 'TAAM Club Franchise Application | Restaurant & Food Partnership',
+      description:
+        'Apply for a TAAM Club (by Güzide Mertcan) restaurant franchise. Fast 30-second pre-application for food & hospitality investors. Terms shared after preliminary review.',
+      h1: 'TAAM Club Franchise & Partnership',
+      bodyHtml:
+        '<p>TAAM Club (by Güzide Mertcan) welcomes franchise and restaurant partnership applications across Istanbul and Turkey. Investment and franchise terms are shared after preliminary evaluation. Contact: <a href="mailto:info@taamclub.com">info@taamclub.com</a>.</p>',
+      extraSchema: [],
+    },
+    {
+      path: '/online-siparis/en',
+      canonical: '/online-siparis/en',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.7',
+      changefreq: 'weekly',
+      title: 'TAAM Club Online Order | Yemeksepeti & Trendyol Yemek',
+      description:
+        'Order TAAM Club (by Güzide Mertcan) online via Yemeksepeti and Trendyol Yemek. Daily 10:00–22:00 delivery & takeaway in Istanbul.',
+      h1: 'TAAM Club Online Order',
+      bodyHtml:
+        '<p>Order TAAM Club online via <a href="https://yemek.go.link/gM56E">Yemeksepeti</a> or <a href="https://tgoyemek.com/restoranlar/495028#smash-burger">Trendyol Yemek</a>. Open daily 10:00–22:00.</p>',
+      extraSchema: [],
+    },
+    {
+      path: '/careers/en',
+      canonical: '/careers/en',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.6',
+      changefreq: 'monthly',
+      title: 'Careers & Job Opportunities | TAAM Club Istanbul',
+      description:
+        'Join the TAAM Club team in Gaziosmanpaşa, Istanbul. Open kitchen, stone-oven pizza, barista, and service positions.',
+      h1: 'Careers at TAAM Club',
+      bodyHtml:
+        '<p>Join the TAAM Club team in Istanbul. Send your application through our careers page or email info@taamclub.com.</p>',
       extraSchema: [],
     },
     {
@@ -979,18 +1028,14 @@ function renderHtml(template, route, brand) {
     '@graph': [buildWebSiteEntity(), buildRestaurantEntity(brand), ...(route.extraSchema || [])],
   };
 
-  const EN_EQ = { '/': '/en', '/menu': '/en/menu', '/about': '/en/about', '/contact': '/en/contact' };
-  const TR_EQ = { '/en': '/', '/en/menu': '/menu', '/en/about': '/about', '/en/contact': '/contact' };
-  const trHref = TR_EQ[route.canonical]
-    ? TR_EQ[route.canonical] === '/'
-      ? `${SITE_URL}/`
-      : `${SITE_URL}${TR_EQ[route.canonical]}`
-    : canonicalUrl;
-  const enHref = EN_EQ[route.canonical]
-    ? `${SITE_URL}${EN_EQ[route.canonical]}`
-    : route.canonical.startsWith('/en')
-      ? canonicalUrl
-      : `${SITE_URL}/en`;
+  const baseTr =
+    route.canonical === '/en'
+      ? '/'
+      : route.canonical.endsWith('/en')
+        ? route.canonical.slice(0, -3) || '/'
+        : route.canonical;
+  const trHref = baseTr === '/' ? `${SITE_URL}/` : `${SITE_URL}${baseTr}`;
+  const enHref = baseTr === '/' ? `${SITE_URL}/en` : `${SITE_URL}${baseTr}/en`;
 
   const headInjection = `
     <title>${escapeHtml(metaTitle)}</title>

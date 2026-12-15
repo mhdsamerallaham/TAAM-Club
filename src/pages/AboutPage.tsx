@@ -4,6 +4,7 @@ import { motion, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useLangStore } from '@/hooks/useLang';
+import { toLocalizedPath } from '@/lib/langRoutes';
 import { ArrowRight, MapPin, Clock, Phone } from 'lucide-react';
 
 function RevealSection({ children, className = '' }: { children: React.ReactNode; className?: string }) {
@@ -66,7 +67,7 @@ export default function AboutPage() {
       <SEOHead
         title={lang === 'tr' ? 'MasterChef Güzide Restoranı Nerede? | TAAM by Güzide Mertcan' : 'About TAAM Club by Güzide Mertcan | Location, Story & Menu'}
         description={lang === 'tr' ? "MasterChef Güzide Mertcan'ın restoranı TAAM Club (Taam by Güzide Mertcan), Gaziosmanpaşa TEM Cadde AVM'de. Her gün 10:00–22:00 açık; adres, ulaşım ve menü." : "TAAM Club by MasterChef Güzide Mertcan in Gaziosmanpasa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00. Story, address, directions, and full menu."}
-        canonicalPath={lang === 'en' ? '/en/about' : '/about'}
+        canonicalPath="/about"
         breadcrumbs={[
           { name: lang === 'tr' ? 'Ana Sayfa' : 'Home', item: '/' },
           { name: lang === 'tr' ? 'Hakkımızda' : 'About', item: '/about' },
@@ -181,11 +182,11 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="flex flex-wrap gap-3 flex-shrink-0">
-              <Link to="/menu" className="btn-taam btn-taam-red text-xs px-5 py-3 inline-flex items-center gap-1.5">
+              <Link to={toLocalizedPath('/menu', lang)} className="btn-taam btn-taam-red text-xs px-5 py-3 inline-flex items-center gap-1.5">
                 {lang === 'tr' ? 'Menü & Fiyatları Gör' : 'View Menu & Prices'}
                 <ArrowRight size={14} />
               </Link>
-              <Link to="/iletisim-ulasim" className="btn-taam btn-taam-outline text-xs px-5 py-3 inline-flex items-center gap-1.5">
+              <Link to={toLocalizedPath('/iletisim-ulasim', lang)} className="btn-taam btn-taam-outline text-xs px-5 py-3 inline-flex items-center gap-1.5">
                 {lang === 'tr' ? 'Adres & Yol Tarifi' : 'Directions'}
               </Link>
             </div>

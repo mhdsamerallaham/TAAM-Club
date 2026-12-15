@@ -3,9 +3,13 @@ import { ArrowLeft, Calendar, Clock, User } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
 import NotFoundPage from '@/pages/NotFoundPage';
 import { getBlogPostBySlug, getPublishedBlogPosts, SITE_CANONICAL_ORIGIN } from './posts';
+import { useLangStore } from '@/hooks/useLang';
+import { toLocalizedPath } from '@/lib/langRoutes';
 
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
+  const { lang } = useLangStore();
+  const isEn = lang === 'en';
   const post = slug ? getBlogPostBySlug(slug) : undefined;
 
   if (!post) {
@@ -53,10 +57,10 @@ export default function BlogPostPage() {
       <div className="bg-taam-blue pt-24 pb-12 md:pt-32 md:pb-16 text-white">
         <div className="container-taam max-w-3xl">
           <Link
-            to="/blog"
+            to={toLocalizedPath('/blog', lang)}
             className="inline-flex items-center gap-1.5 font-accent text-xs text-white/70 hover:text-white mb-5"
           >
-            <ArrowLeft size={14} /> Tüm Blog Yazıları
+            <ArrowLeft size={14} /> {isEn ? 'All Blog Posts' : 'Tüm Blog Yazıları'}
           </Link>
           <div className="flex flex-wrap items-center gap-3 text-xs font-accent text-white/70 mb-3">
             <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-white font-semibold">
@@ -66,10 +70,10 @@ export default function BlogPostPage() {
               <User size={12} /> {post.author}
             </span>
             <span className="inline-flex items-center gap-1">
-              <Calendar size={12} /> Yayın: {post.publishedAt} (Güncelleme: {post.updatedAt})
+              <Calendar size={12} /> {isEn ? 'Published:' : 'Yayın:'} {post.publishedAt} ({isEn ? 'Updated:' : 'Güncelleme:'} {post.updatedAt})
             </span>
             <span className="inline-flex items-center gap-1">
-              <Clock size={12} /> {post.readTimeMinutes} dk okuma
+              <Clock size={12} /> {post.readTimeMinutes} {isEn ? 'min read' : 'dk okuma'}
             </span>
           </div>
           <h1 className="text-display-sm text-white leading-tight">{post.title}</h1>
@@ -91,7 +95,7 @@ export default function BlogPostPage() {
           {/* Cevap-Önce (GEO / AI Snippet) Özeti */}
           <div className="bg-white rounded-2xl border-l-4 border-taam-blue p-6 mb-8 shadow-xs">
             <div className="font-accent text-xs font-bold uppercase tracking-widest text-taam-blue mb-1.5">
-              Kısa Özet
+              {isEn ? 'Quick Summary' : 'Kısa Özet'}
             </div>
             <p className="font-accent text-sm sm:text-base text-taam-charcoal leading-relaxed">
               {post.directAnswer}

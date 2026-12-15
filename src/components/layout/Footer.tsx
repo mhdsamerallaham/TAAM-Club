@@ -1,34 +1,45 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLangStore } from '@/hooks/useLang';
 import { MapPin, Mail, Phone, Clock, ArrowUpRight } from 'lucide-react';
 import { InstagramIcon } from '@/components/ui/Icons';
 import { TaamLogo, TaamMotifs } from '@/components/ui/Logo';
+import { toLocalizedPath } from '@/lib/langRoutes';
 
 export default function Footer() {
   const { t } = useTranslation();
   const { lang, setLang } = useLangStore();
+  const location = useLocation();
+  const navigate = useNavigate();
   const currentYear = new Date().getFullYear();
 
+  const switchLanguage = (nextLang: 'tr' | 'en') => {
+    setLang(nextLang);
+    const targetUrl = toLocalizedPath(location.pathname, nextLang);
+    if (targetUrl !== location.pathname) {
+      navigate(targetUrl);
+    }
+  };
+
   const navLinks = [
-    { label: t('nav.home'), href: '/' },
-    { label: t('nav.menu'), href: '/menu' },
-    { label: t('nav.about'), href: '/about' },
-    { label: 'Franchise', href: '/franchise' },
-    { label: t('nav.blog', 'Blog'), href: '/blog' },
-    { label: t('nav.careers', 'Kariyer'), href: '/careers' },
-    { label: t('nav.contact'), href: '/contact' },
+    { label: t('nav.home'), href: toLocalizedPath('/', lang) },
+    { label: t('nav.menu'), href: toLocalizedPath('/menu', lang) },
+    { label: t('nav.about'), href: toLocalizedPath('/about', lang) },
+    { label: 'Franchise', href: toLocalizedPath('/franchise', lang) },
+    { label: t('nav.blog', 'Blog'), href: toLocalizedPath('/blog', lang) },
+    { label: t('nav.careers', lang === 'en' ? 'Careers' : 'Kariyer'), href: toLocalizedPath('/careers', lang) },
+    { label: t('nav.contact'), href: toLocalizedPath('/contact', lang) },
   ];
 
   const guideLinks = [
-    { label: 'Online Sipariş (Yemeksepeti / Trendyol)', href: '/online-siparis' },
-    { label: 'Kurucu Hakkında (Güzide Mertcan)', href: '/kurucu-hakkinda' },
-    { label: 'TAAM Club Nerede? (TEM Cadde AVM)', href: '/iletisim-ulasim' },
-    { label: 'MasterChef Güzide Restoranı', href: '/masterchef-guzide-restorani-nerede' },
-    { label: 'Smash Burger Menüsü', href: '/menu/smash-burger' },
-    { label: 'Panuozzo Çeşitleri', href: '/menu/panuozzo' },
-    { label: 'Kahvaltı Tabakları', href: '/menu/kahvalti' },
-    { label: 'English Guide', href: '/en' },
+    { label: lang === 'en' ? 'Online Order (Yemeksepeti / Trendyol)' : 'Online Sipariş (Yemeksepeti / Trendyol)', href: toLocalizedPath('/online-siparis', lang) },
+    { label: lang === 'en' ? 'About the Founder (Güzide Mertcan)' : 'Kurucu Hakkında (Güzide Mertcan)', href: toLocalizedPath('/kurucu-hakkinda', lang) },
+    { label: lang === 'en' ? 'Location & Directions (TEM Cadde AVM)' : 'TAAM Club Nerede? (TEM Cadde AVM)', href: toLocalizedPath('/iletisim-ulasim', lang) },
+    { label: lang === 'en' ? 'MasterChef Güzide Restaurant' : 'MasterChef Güzide Restoranı', href: toLocalizedPath('/masterchef-guzide-restorani-nerede', lang) },
+    { label: lang === 'en' ? 'Smash Burgers Menu' : 'Smash Burger Menüsü', href: toLocalizedPath('/menu/smash-burger', lang) },
+    { label: lang === 'en' ? 'Panuozzo Selection' : 'Panuozzo Çeşitleri', href: toLocalizedPath('/menu/panuozzo', lang) },
+    { label: lang === 'en' ? 'Breakfast Plates' : 'Kahvaltı Tabakları', href: toLocalizedPath('/menu/kahvalti', lang) },
+    { label: lang === 'en' ? 'Turkish Homepage' : 'English Guide', href: lang === 'en' ? '/' : '/en' },
   ];
 
   return (
@@ -76,7 +87,7 @@ export default function Footer() {
           {/* Navigation */}
           <div>
             <h3 className="font-accent text-white/40 text-xs uppercase tracking-widest mb-5">
-              Sayfalar
+              {lang === 'en' ? 'Pages' : 'Sayfalar'}
             </h3>
             <ul className="flex flex-col gap-3" role="list">
               {navLinks.map((link) => (
@@ -95,7 +106,7 @@ export default function Footer() {
           {/* Guides & Local SEO */}
           <div>
             <h3 className="font-accent text-white/40 text-xs uppercase tracking-widest mb-5">
-              Rehberler
+              {lang === 'en' ? 'Guides' : 'Rehberler'}
             </h3>
             <ul className="flex flex-col gap-3" role="list">
               {guideLinks.map((link) => (
@@ -172,7 +183,7 @@ export default function Footer() {
           </div>
           <div className="flex items-center gap-4">
             <button
-              onClick={() => setLang('tr')}
+              onClick={() => switchLanguage('tr')}
               className={`text-xs font-accent uppercase tracking-widest transition-colors ${lang === 'tr' ? 'text-white' : 'text-white/40 hover:text-white/70'}`}
               aria-label="Türkçe"
             >
@@ -180,7 +191,7 @@ export default function Footer() {
             </button>
             <span className="text-white/20">|</span>
             <button
-              onClick={() => setLang('en')}
+              onClick={() => switchLanguage('en')}
               className={`text-xs font-accent uppercase tracking-widest transition-colors ${lang === 'en' ? 'text-white' : 'text-white/40 hover:text-white/70'}`}
               aria-label="English"
             >

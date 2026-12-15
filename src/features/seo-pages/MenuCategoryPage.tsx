@@ -7,9 +7,13 @@ import { demoProducts } from '@/data/demo';
 import { getAllProducts } from '@/lib/supabase/queries';
 import type { Product } from '@/types';
 import { MENU_CATEGORY_SEO_BY_SLUG, MENU_CATEGORY_SEO_PAGES } from './menuCategoriesData';
+import { useLangStore } from '@/hooks/useLang';
+import { toLocalizedPath } from '@/lib/langRoutes';
 
 export default function MenuCategoryPage() {
   const { categorySlug } = useParams<{ categorySlug: string }>();
+  const { lang } = useLangStore();
+  const isEn = lang === 'en';
   const config = categorySlug ? MENU_CATEGORY_SEO_BY_SLUG.get(categorySlug) : undefined;
   const [remoteProducts, setRemoteProducts] = useState<Product[] | null>(null);
 
@@ -73,10 +77,10 @@ export default function MenuCategoryPage() {
       <div className="bg-taam-blue pt-20 pb-12 md:pt-28 md:pb-16">
         <div className="container-taam">
           <Link
-            to="/menu"
+            to={toLocalizedPath('/menu', lang)}
             className="inline-flex items-center gap-2 text-white/70 hover:text-white font-accent text-xs uppercase tracking-widest mb-5 transition-colors"
           >
-            <ArrowLeft size={14} /> Tüm TAAM Club Menüsü
+            <ArrowLeft size={14} /> {isEn ? 'Full TAAM Club Menu' : 'Tüm TAAM Club Menüsü'}
           </Link>
           <h1 className="text-display-md text-white leading-tight max-w-3xl">{config.h1}</h1>
           <p className="font-accent text-white/75 text-base md:text-lg mt-4 max-w-2xl leading-relaxed">
@@ -90,10 +94,10 @@ export default function MenuCategoryPage() {
               <Phone size={14} /> 0539 389 15 37
             </a>
             <Link
-              to="/iletisim-ulasim"
+              to={toLocalizedPath('/iletisim-ulasim', lang)}
               className="btn-taam btn-taam-outline-white text-xs px-5 py-2.5 inline-flex items-center gap-2"
             >
-              <MapPin size={14} /> Adres & Yol Tarifi
+              <MapPin size={14} /> {isEn ? 'Address & Directions' : 'Adres & Yol Tarifi'}
             </Link>
           </div>
         </div>
@@ -151,11 +155,11 @@ export default function MenuCategoryPage() {
                         )}
                       </div>
                       <h3 className="font-display text-taam-charcoal text-lg md:text-xl leading-snug">
-                        {product.name_tr}
+                        {isEn ? product.name_en : product.name_tr}
                       </h3>
-                      {product.description_tr && (
+                      {(isEn ? product.description_en : product.description_tr) && (
                         <p className="font-accent text-taam-gray text-sm leading-relaxed mt-1">
-                          {product.description_tr}
+                          {isEn ? product.description_en : product.description_tr}
                         </p>
                       )}
                       {product.variants && product.variants.length > 0 && (
@@ -165,7 +169,7 @@ export default function MenuCategoryPage() {
                               key={idx}
                               className="inline-flex items-center gap-1 bg-taam-off-white text-taam-charcoal text-xs font-accent px-2 py-0.5 rounded border border-taam-tile"
                             >
-                              <span className="text-taam-gray">{v.label_tr}:</span>
+                              <span className="text-taam-gray">{isEn ? v.label_en : v.label_tr}:</span>
                               <span className="text-taam-blue font-bold">₺{v.price}</span>
                             </span>
                           ))}
@@ -208,12 +212,14 @@ export default function MenuCategoryPage() {
 
           {/* Other Menu Categories */}
           <section className="mt-12 pt-8 border-t border-taam-tile">
-            <h2 className="font-display text-taam-charcoal text-xl mb-4">Diğer Menü Kategorilerimiz</h2>
+            <h2 className="font-display text-taam-charcoal text-xl mb-4">
+              {isEn ? 'Other Menu Categories' : 'Diğer Menü Kategorilerimiz'}
+            </h2>
             <div className="flex flex-wrap gap-2">
               {MENU_CATEGORY_SEO_PAGES.filter((c) => c.slug !== config.slug).map((cat) => (
                 <Link
                   key={cat.slug}
-                  to={`/menu/${cat.slug}`}
+                  to={toLocalizedPath(`/menu/${cat.slug}`, lang)}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white text-taam-charcoal font-accent text-xs transition-colors border border-taam-tile"
                 >
                   {cat.shortLabel}
@@ -221,10 +227,10 @@ export default function MenuCategoryPage() {
                 </Link>
               ))}
               <Link
-                to="/menu"
+                to={toLocalizedPath('/menu', lang)}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-taam-blue text-white hover:bg-taam-blue-dark font-accent text-xs transition-colors"
               >
-                Tüm Menü & Fiyat Listesi
+                {isEn ? 'Full Menu & Price List' : 'Tüm Menü & Fiyat Listesi'}
                 <ArrowRight size={12} />
               </Link>
             </div>

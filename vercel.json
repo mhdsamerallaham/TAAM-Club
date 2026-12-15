@@ -143,7 +143,7 @@
           "value": "en"
         }
       ],
-      "destination": "/en/menu",
+      "destination": "/menu/en",
       "permanent": true
     },
     {
@@ -155,7 +155,7 @@
           "value": "en"
         }
       ],
-      "destination": "/en/about",
+      "destination": "/about/en",
       "permanent": true
     },
     {
@@ -167,7 +167,7 @@
           "value": "en"
         }
       ],
-      "destination": "/en/contact",
+      "destination": "/contact/en",
       "permanent": true
     },
     {
@@ -191,7 +191,22 @@
           "value": "en"
         }
       ],
-      "destination": "/careers",
+      "destination": "/careers/en",
+      "permanent": true
+    },
+    {
+      "source": "/en/menu",
+      "destination": "/menu/en",
+      "permanent": true
+    },
+    {
+      "source": "/en/about",
+      "destination": "/about/en",
+      "permanent": true
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/contact/en",
       "permanent": true
     }
   ],
