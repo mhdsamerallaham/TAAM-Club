@@ -33,7 +33,7 @@ export default function FranchisePage() {
     setError('');
     setSubmitting(true);
     try {
-      const res = await fetch('/api/franchise/apply', {
+      const res = await fetch('/api/franchise', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

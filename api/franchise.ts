@@ -1,12 +1,14 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import crypto from 'node:crypto';
 import nodemailer from 'nodemailer';
-import { getSupabaseAdmin } from '../staff/_lib/supabase.js';
-import { readSmtpConfigFromEnv } from '../staff/_lib/mailer.js';
-import { checkRateLimit } from '../staff/_lib/rateLimit.js';
-import { applySecurityHeaders, getClientIp, readJsonBody, sendJson } from '../staff/_lib/http.js';
+import { requireAdmin } from './staff/_lib/adminAuth.js';
+import { getSupabaseAdmin } from './staff/_lib/supabase.js';
+import { readSmtpConfigFromEnv } from './staff/_lib/mailer.js';
+import { checkRateLimit } from './staff/_lib/rateLimit.js';
+import { applySecurityHeaders, getClientIp, readJsonBody, sendJson } from './staff/_lib/http.js';
 
 const FRANCHISE_INBOX = 'info@taamclub.com';
+const ALLOWED_STATUSES = new Set(['new', 'contacted', 'in_review', 'approved', 'rejected']);
 
 function cleanStr(val: unknown, maxLen: number): string {
   return String(val ?? '')
@@ -24,13 +26,7 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
-  applySecurityHeaders(res);
-
-  if (req.method !== 'POST') {
-    return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
-  }
-
+async function handlePublicApply(req: VercelRequest, res: VercelResponse) {
   const ip = getClientIp(req);
   const rl = checkRateLimit(`franchise:apply:${ip}`, 5, 10 * 60_000);
   if (!rl.allowed) {
@@ -81,7 +77,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   let savedId: string | null = null;
   let dbSaved = false;
 
-  // 1. Save to Supabase (graceful fallback if migration 011 not yet applied)
   try {
     const sb = getSupabaseAdmin();
     const { data, error } = await sb
@@ -103,13 +98,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       savedId = String(data.id);
       dbSaved = true;
     } else if (error) {
-      console.error('[franchise/apply] Supabase insert warning:', error.message);
+      console.error('[franchise] Supabase insert warning:', error.message);
     }
   } catch (err) {
-    console.error('[franchise/apply] Supabase error:', err instanceof Error ? err.message : err);
+    console.error('[franchise] Supabase error:', err instanceof Error ? err.message : err);
   }
 
-  // 2. Send notification email to info@taamclub.com (+ optional applicant confirmation)
   let mailSent = false;
   try {
     const cfg = readSmtpConfigFromEnv();
@@ -171,7 +165,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
       mailSent = true;
 
-      // 3. Automatic confirmation email to applicant if email provided
       if (email) {
         const confirmText = [
           `Merhaba ${fullName},`,
@@ -199,7 +192,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
     }
   } catch (err) {
-    console.error('[franchise/apply] Mail send error:', err instanceof Error ? err.message : err);
+    console.error('[franchise] Mail send error:', err instanceof Error ? err.message : err);
   }
 
   if (!dbSaved && !mailSent) {
@@ -209,10 +202,95 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
-  return sendJson(res, 200, {
-    ok: true,
-    id: savedId,
-    mailSent,
-    dbSaved,
-  });
+  return sendJson(res, 200, { ok: true, id: savedId, mailSent, dbSaved });
+}
+
+export default async function handler(req: VercelRequest, res: VercelResponse) {
+  applySecurityHeaders(res);
+
+  if (req.method === 'POST') {
+    return handlePublicApply(req, res);
+  }
+
+  const admin = await requireAdmin(req);
+  if (!admin) {
+    return sendJson(res, 401, { ok: false, error: 'Yetkisiz erişim. Lütfen yönetici hesabıyla giriş yapın.' });
+  }
+
+  const sb = getSupabaseAdmin();
+
+  if (req.method === 'GET') {
+    const { data, error } = await sb
+      .from('franchise_applications')
+      .select('id, first_name, last_name, phone, email, city, district, status, admin_notes, created_at, updated_at')
+      .order('created_at', { ascending: false })
+      .limit(500);
+
+    if (error) {
+      return sendJson(res, 500, {
+        ok: false,
+        error: 'Franchise başvuruları yüklenemedi. 011_franchise_applications.sql migration dosyasının çalıştırıldığından emin olun.',
+      });
+    }
+
+    return sendJson(res, 200, { ok: true, items: data ?? [] });
+  }
+
+  if (req.method === 'PATCH') {
+    let body: Record<string, unknown>;
+    try {
+      body = await readJsonBody<Record<string, unknown>>(req);
+    } catch {
+      return sendJson(res, 400, { ok: false, error: 'Geçersiz istek.' });
+    }
+
+    const id = String(body.id ?? '').trim();
+    if (!id) {
+      return sendJson(res, 400, { ok: false, error: 'Başvuru ID gerekli.' });
+    }
+
+    const patch: Record<string, unknown> = {
+      updated_at: new Date().toISOString(),
+    };
+
+    if (typeof body.status === 'string') {
+      if (!ALLOWED_STATUSES.has(body.status)) {
+        return sendJson(res, 400, { ok: false, error: 'Geçersiz durum değeri.' });
+      }
+      patch.status = body.status;
+    }
+
+    if (typeof body.admin_notes === 'string') {
+      patch.admin_notes = body.admin_notes.trim().slice(0, 2000);
+    }
+
+    const { data, error } = await sb
+      .from('franchise_applications')
+      .update(patch)
+      .eq('id', id)
+      .select('id, first_name, last_name, phone, email, city, district, status, admin_notes, created_at, updated_at')
+      .single();
+
+    if (error) {
+      return sendJson(res, 500, { ok: false, error: 'Başvuru güncellenemedi.' });
+    }
+
+    return sendJson(res, 200, { ok: true, item: data });
+  }
+
+  if (req.method === 'DELETE') {
+    const id = String(req.query.id ?? '').trim();
+    if (!id) {
+      return sendJson(res, 400, { ok: false, error: 'Silinecek başvuru ID gerekli.' });
+    }
+
+    const { error } = await sb.from('franchise_applications').delete().eq('id', id);
+    if (error) {
+      return sendJson(res, 500, { ok: false, error: 'Başvuru silinemedi.' });
+    }
+
+    return sendJson(res, 200, { ok: true });
+  }
+
+  return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
 }

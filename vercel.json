@@ -73,7 +73,7 @@
       ]
     },
     {
-      "source": "/api/franchise/(.*)",
+      "source": "/api/franchise(.*)",
       "headers": [
         {
           "key": "Cache-Control",

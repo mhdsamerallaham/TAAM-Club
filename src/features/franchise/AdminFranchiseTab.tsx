@@ -75,7 +75,7 @@ export default function AdminFranchiseTab() {
     }
     try {
       const headers = await getAdminHeaders();
-      const res = await fetch('/api/franchise/admin', { headers });
+      const res = await fetch('/api/franchise', { headers });
       const json = (await res.json()) as { ok?: boolean; items?: FranchiseApplication[]; error?: string };
       if (!res.ok || !json.ok) {
         setError(json.error || 'Franchise başvuruları yüklenemedi.');
@@ -98,7 +98,7 @@ export default function AdminFranchiseTab() {
     (async () => {
       try {
         const headers = await getAdminHeaders();
-        const res = await fetch('/api/franchise/admin', { headers });
+        const res = await fetch('/api/franchise', { headers });
         const json = (await res.json()) as { ok?: boolean; items?: FranchiseApplication[]; error?: string };
         if (!active) return;
         if (!res.ok || !json.ok) {
@@ -125,7 +125,7 @@ export default function AdminFranchiseTab() {
     setSavingId(id);
     try {
       const headers = await getAdminHeaders();
-      const res = await fetch('/api/franchise/admin', {
+      const res = await fetch('/api/franchise', {
         method: 'PATCH',
         headers,
         body: JSON.stringify({ id, ...patch }),
@@ -150,7 +150,7 @@ export default function AdminFranchiseTab() {
     setSavingId(id);
     try {
       const headers = await getAdminHeaders();
-      const res = await fetch(`/api/franchise/admin?id=${encodeURIComponent(id)}`, {
+      const res = await fetch(`/api/franchise?id=${encodeURIComponent(id)}`, {
         method: 'DELETE',
         headers,
       });
