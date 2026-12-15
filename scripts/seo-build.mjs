@@ -800,6 +800,7 @@ function buildStaticRoutes(brand, publishedPosts) {
       lastmod: TODAY,
       priority: '0.9',
       changefreq: 'monthly',
+      ogImage: `${SITE_URL}/images/og-franchise.jpg`,
       title: 'TAAM Club Franchise Başvurusu | Lokanta & Yemek Sektörü İş Birliği',
       description:
         'TAAM Club (Taam by Güzide Mertcan) franchise başvurusu. Yemek sektörü ve lokanta yatırımcıları için hızlı ön başvuru. Yatırım ve franchise koşulları ön değerlendirme sonrası paylaşılmaktadır.',
@@ -1006,6 +1007,9 @@ function renderHtml(template, route, brand) {
     <meta property="og:description" content="${escapeHtml(metaDesc)}" />
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
     <meta property="og:image" content="${escapeHtml(ogImage)}" />
+    <meta property="og:image:secure_url" content="${escapeHtml(ogImage)}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="${route.lang === 'en' ? 'en_US' : 'tr_TR'}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(metaTitle)}" />

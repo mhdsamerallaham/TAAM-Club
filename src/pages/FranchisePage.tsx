@@ -133,6 +133,7 @@ export default function FranchisePage() {
         title="TAAM Club Franchise Başvurusu | Lokanta & Yemek Sektörü İş Birliği"
         description="TAAM Club (Taam by Güzide Mertcan) franchise başvurusu. Yemek sektörü ve lokanta yatırımcıları için hızlı ön başvuru formu. Yatırım koşulları ön değerlendirme sonrası paylaşılır."
         canonicalPath="/franchise"
+        ogImage="https://www.taamclub.com/images/og-franchise.jpg"
         breadcrumbs={[
           { name: 'Ana Sayfa', item: '/' },
           { name: 'Franchise Başvurusu', item: '/franchise' },
