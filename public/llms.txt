@@ -1,6 +1,6 @@
 # TAAM Club
 
-> TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa'da gurme smash burgerler, çıtır tavuk, taş fırın panuozzo ve el yapımı soslar sunan modern bir restorandır. Her gün 10:00 – 22:00 saatleri arasında hizmet verir.
+> TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa'da gurme smash burgerler, çıtır tavuk, pizza, panuozzo ve el yapımı soslar sunan modern bir restorandır. Her gün 10:00 – 22:00 saatleri arasında hizmet verir.
 
 ## Temel Bilgiler
 - Marka: TAAM Club (by Güzide Mertcan)
@@ -15,26 +15,25 @@
 
 ## Temel Sayfalar
 - [Ana Sayfa](https://www.taamclub.com/): Marka tanıtımı ve öne çıkan lezzetler
-- [Menü](https://www.taamclub.com/menu): Gurme smash burgerler, çıtır tavuk, taş fırın lezzetleri, soslar, tatlılar ve içecekler
-- [Nerede? İletişim ve Ulaşım](https://www.taamclub.com/iletisim-ulasim): Adres, Google Haritalar konumu, toplu taşıma ve çalışma saatleri
+- [Menü](https://www.taamclub.com/menu): Gurme smash burgerler, çıtır tavuk, pizza, panuozzo, kahvaltı, soslar, tatlılar ve içecekler
+- [Nerede? İletişim ve Ulaşım](https://www.taamclub.com/iletisim-ulasim): Adres, Google Haritalar konumu, ulaşım ve çalışma saatleri
 - [Gaziosmanpaşa Burger ve Restoran](https://www.taamclub.com/gaziosmanpasa-burger-restaurant): Gaziosmanpaşa'da gurme burger ve çıtır tavuk rehberi
-- [Kurucu Hakkında: Güzide Mertcan](https://www.taamclub.com/kurucu-hakkinda): Güzide Mertcan biyografisi, MasterChef 2019 3.'lüğü, TAAM Club konsepti, "Bal Kabaklı Cheesecake" romanı ve resmi hesaplar
-- [Güzide Mertcan Kimdir?](https://www.taamclub.com/guzide-mertcan-kimdir): Yaşı, eğitimi, eşi, MasterChef serüveni ve TAAM Club hakkında sık sorulan sorular
+- [Kurucu Hakkında: Güzide Mertcan](https://www.taamclub.com/kurucu-hakkinda): TAAM Club kuruluş hikâyesi ve mutfak vizyonu
+- [Güzide Mertcan Kimdir?](https://www.taamclub.com/guzide-mertcan-kimdir): MasterChef 2019 3.'lüğü, TAAM Club kurucusu ve resmi hesaplar
 - [MasterChef Güzide Restoranı Nerede?](https://www.taamclub.com/masterchef-guzide-restorani-nerede): Konum, yol tarifi ve sık sorulan sorular
-- [Güzide Mertcan ve TAAM Club](https://www.taamclub.com/guzide-mertcan): Marka ve mutfak yaklaşımı
-- [Hakkımızda / TAAM Club Nedir?](https://www.taamclub.com/hakkimizda): Temel marka bilgileri ve resmi kanallar
+- [TAAM Club Nedir?](https://www.taamclub.com/taam-club-nedir): TAAM konsepti ve menü çeşitliliği
 - [English Overview](https://www.taamclub.com/en): TAAM Club Istanbul restaurant overview in English
 - [Blog](https://www.taamclub.com/blog): Gurme burger, çıtır tavuk ve Gaziosmanpaşa rehberleri
 
 ## Blog Yazıları
 - [Gaziosmanpaşa'da Gurme Burger Nerede Yenir? (2026 Fiyat & Menü Rehberi)](https://www.taamclub.com/blog/gaziosmanpasada-gurme-burger-nerede-yenir): Gaziosmanpaşa TEM Cadde AVM'de smash burger nerede yenir? TAAM Club (Taam by Güzide Mertcan) 80g–240g burger çeşitleri, güncel fiyatları, adres ve saatler.
-- [Çıtır Tavuk Nasıl Yapılır? TAAM Club'ın 24 Saat Marinasyon Yaklaşımı](https://www.taamclub.com/blog/taam-club-citir-tavuk-yaklasimi): Dışı altın sarısı çıtır, içi sulu tavuk parçaları ve kanatlar nasıl hazırlanır? TAAM Club mutfağının 24 saatlik marinasyon ve servis detayları.
+- [Çıtır Marine Tavuk: TAAM Club'ın 24 Saat Marinasyon Yaklaşımı](https://www.taamclub.com/blog/taam-club-citir-tavuk-yaklasimi): Dışı altın sarısı çıtır, içi sulu 24 saat marine tavuk kanat, tavuk parçaları, dürüm ve tavuk burger çeşitleri. TAAM Club menü ve yol tarifi.
 - [Gurme Burger Nedir? Sıradan Fast-Food Burgerden 5 Temel Farkı](https://www.taamclub.com/blog/gurme-burger-nedir-siradan-burgerden-farki): Gurme smash burgeri sıradan burgerden ayıran ekmek, et, peynir, pişirme tekniği ve el yapımı sos farklarını yakından inceleyin.
 - [TAAM Club Menüsü Rehberi: İlk Kez Gelenler İçin Ne Sipariş Edilmeli?](https://www.taamclub.com/blog/taam-club-menusu-ilk-kez-gelenler-rehberi): TAAM Club'a ilk kez geliyorsanız hangi smash burger, pizza, panuozzo, kahvaltı veya tatlıyı seçmelisiniz? Güncel menü rehberi.
 - [Gaziosmanpaşa'da Yeme-İçme Rehberi: Kahvaltıdan Akşam Yemeğine](https://www.taamclub.com/blog/gaziosmanpasada-yeme-icme-rehberi): İstanbul Gaziosmanpaşa'da kahvaltı, öğle molası, aile yemeği ve kahve-tatlı için gün boyu planlama rehberi.
 - [TAAM Club'ta Masa Nasıl Ayırtılır? Adım Adım Rezervasyon Rehberi](https://www.taamclub.com/blog/taam-club-rezervasyon-rehberi): TAAM Club'ta online masa rezervasyonu, kalabalık grup talepleri, doğum günü notları ve rezervasyon sorgulama hakkında bilmeniz gerekenler.
 - [El Yapımı Soslarımız: Ballı Hardaldan Trüflü Aioli ve Harissaya](https://www.taamclub.com/blog/el-yapimi-soslarimiz-ve-hikayeleri): TAAM Club burger, pizza ve panuozzolarına karakterini veren ev yapımı soslar ve hangi ürünlerle eşleştiği.
-- [Panuozzo Nedir? Nasıl Yenir? TAAM Club Panuozzo Çeşitleri ve Fiyatları](https://www.taamclub.com/blog/panuozzo-nedir-italyan-ekmegi-taam-yorumu): Napoli'nin meşhur taş fırın sandviçi Panuozzo nedir, pizza ile farkı ne? TAAM Club'ta 180 g uzun fermentasyonlu hamurla 4 Panuozzo çeşidi ve güncel fiyatları.
+- [Panuozzo Nedir, Nasıl Yenir? TAAM Club Panuozzo Çeşitleri](https://www.taamclub.com/blog/panuozzo-nedir-italyan-ekmegi-taam-yorumu): İtalyan pizza hamuru sandviçi panuozzo nedir, pizza ile farkı nedir ve nasıl yenir? TAAM Club'ın taze panuozzo çeşitleri, menü ve yol tarifi.
 - [TAAM Club (Taam by Güzide Mertcan) Menü Fiyatları — Aralık 2026](https://www.taamclub.com/blog/taam-club-menu-fiyatlari-2026): TAAM Club (Taam by Güzide Mertcan) Aralık 2026 güncel menü fiyat listesi: Smash Burger, Tavuk Burger, Çevirme Tavuk, Pizza, Panuozzo, Kahvaltı ve Çocuk Menüsü.
 - [Yemeksepeti ve Trendyol Yemek'te TAAM Club Online Sipariş Rehberi](https://www.taamclub.com/blog/yemeksepeti-trendyol-taam-siparis-rehberi): TAAM Club (Taam by Güzide Mertcan) Yemeksepeti ve Trendyol Yemek resmî sipariş linkleri, paket serviste en çok tercih edilen burgerler ve teslimat saatleri.
 - [Ünlü Şef Mehmet Yalçınkaya, Güzide Mertcan'ın TAAM Club Açılışına Katıldı](https://www.taamclub.com/blog/mehmet-yalcinkaya-taam-club-acilisi-guzide-mertcan): MasterChef Türkiye jürisi ünlü şef Mehmet Yalçınkaya, 25 Kasım 2026'da Güzide Mertcan'ın Gaziosmanpaşa TEM Cadde AVM'deki TAAM Club açılışına katılarak destek verdi.

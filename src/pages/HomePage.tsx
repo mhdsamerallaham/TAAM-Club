@@ -12,7 +12,8 @@ import FounderHomeSection from '@/components/founder/FounderHomeSection';
 import { RESERVATIONS_PUBLIC_ENABLED } from '@/features/reservation/config';
 import { useReservationModalStore } from '@/features/reservation/store';
 import { useLangStore } from '@/hooks/useLang';
-import { getFeaturedProducts, getInstagramPosts } from '@/lib/supabase/queries';
+import { getFeaturedProducts, getInstagramPosts, getSiteSettings } from '@/lib/supabase/queries';
+import { BRAND_ENTITY } from '@/features/blog/posts';
 import { demoProducts, demoInstagramPosts } from '@/data/demo';
 import { toLocalizedPath } from '@/lib/langRoutes';
 import type { Product, InstagramPost } from '@/types';
@@ -183,6 +184,7 @@ export default function HomePage() {
   const { lang } = useLangStore();
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
   const [igPosts, setIgPosts] = useState<InstagramPost[]>([]);
+  const [siteAddress, setSiteAddress] = useState<string>(BRAND_ENTITY.addressFull);
   const [loading, setLoading] = useState(true);
   const heroRef = useRef(null);
 
@@ -193,12 +195,16 @@ export default function HomePage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const [products, posts] = await Promise.all([
+        const [products, posts, settings] = await Promise.all([
           getFeaturedProducts(),
           getInstagramPosts(),
+          getSiteSettings().catch(() => null),
         ]);
         setFeaturedProducts(products.length ? products : demoProducts.filter(p => p.is_featured));
         setIgPosts(posts.length ? posts : demoInstagramPosts);
+        if (settings?.address && settings.address.trim() && settings.address.trim() !== 'İstanbul, Türkiye') {
+          setSiteAddress(settings.address.trim());
+        }
       } catch {
         setFeaturedProducts(demoProducts.filter(p => p.is_featured));
         setIgPosts(demoInstagramPosts);
@@ -209,12 +215,22 @@ export default function HomePage() {
     loadData();
   }, []);
 
+  const displayAddress = /tem cadde/i.test(siteAddress)
+    ? siteAddress
+    : `${siteAddress} (TEM Cadde AVM)`;
+
   const faqItems = [
     {
       q: lang === 'tr' ? 'TAAM Club nedir ve nerede bulunur?' : 'What is TAAM Club and where is it located?',
       a: lang === 'tr'
-        ? "TAAM Club, İstanbul Güzide Mertcan adresinde yer alan, taze el yapımı burgerler, çıtır marine tavuk ve özel tarifler sunan yeni nesil gurme fast-casual restorandır."
-        : 'TAAM Club is a next-generation gourmet fast-casual restaurant located at Güzide Mertcan, Istanbul, offering fresh handcrafted burgers, crispy marinated chicken, and signature recipes.',
+        ? `TAAM Club, ${displayAddress} adresinde yer alan; taze el yapımı smash burgerler, 24 saat marine çıtır tavuk, pizza, panuozzo ve kahvaltı sunan modern bir restorandır.`
+        : `TAAM Club is a modern restaurant located at ${displayAddress}, offering handcrafted smash burgers, 24-hour marinated crispy chicken, pizza, panuozzo, and breakfast.`,
+    },
+    {
+      q: lang === 'tr' ? 'Aile ve çocuklar için uygun menü seçenekleri var mı?' : 'Are there family and kids-friendly menu options?',
+      a: lang === 'tr'
+        ? 'Evet. 4 kişilik Bütün Tavuk / Aile Kutusu, yanında patates kızartması ve ayran bulunan Çocuk Menüsü (Et Burger veya Tavuk Burger), paylaşımlık pizzalar ve Kendi Kaseni Kendin Yap Salata Bar aynı sofrada sunulur.'
+        : 'Yes. We offer a 4-person Whole Rotisserie Chicken Family Box, Kids Menu (Beef or Chicken Burger with french fries and ayran), shareable pizzas, and a Build-Your-Own Salad Bar.',
     },
     {
       q: lang === 'tr' ? 'Menüde en çok tercih edilen imza lezzetler hangileridir?' : 'What are the signature menu items at TAAM Club?',
@@ -238,7 +254,7 @@ export default function HomePage() {
 
   const homePageFaqSchema = {
     '@type': 'FAQPage',
-    '@id': 'https://taamclub.com/#faq',
+    '@id': 'https://www.taamclub.com/#faq',
     'mainEntity': faqItems.map((item) => ({
       '@type': 'Question',
       'name': item.q,
@@ -799,7 +815,7 @@ export default function HomePage() {
                         {lang === 'tr' ? 'Adres & Şehir' : 'Location & City'}
                       </th>
                       <td className="py-3 text-taam-gray">
-                        Güzide Mertcan, İstanbul, Türkiye
+                        {displayAddress}
                       </td>
                     </tr>
                     <tr>

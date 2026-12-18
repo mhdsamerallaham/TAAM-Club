@@ -53,20 +53,20 @@ export default function AboutPage() {
 
   const aboutSchema = {
     '@type': 'AboutPage',
-    '@id': 'https://taamclub.com/about#webpage',
-    'url': 'https://taamclub.com/about',
+    '@id': 'https://www.taamclub.com/about#webpage',
+    'url': 'https://www.taamclub.com/about',
     'name': lang === 'en' ? 'About TAAM Club' : 'TAAM Club Hakkında',
-    'description': lang === 'en' ? 'Learn about TAAM Club, our culinary vision, values, and gourmet burger craft in Istanbul.' : 'TAAM Club hikayesi, değerleri ve İstanbul gurme burger gastronomisi hakkında bilgi edinin.',
+    'description': lang === 'en' ? 'Learn about TAAM Club, our culinary vision, values, and gourmet burger craft in Istanbul.' : 'TAAM Club hikâyesi, değerleri ve İstanbul gurme burger gastronomisi hakkında bilgi edinin.',
     'mainEntity': {
-      '@id': 'https://taamclub.com/#organization',
+      '@id': 'https://www.taamclub.com/#organization',
     },
   };
 
   return (
     <>
       <SEOHead
-        title={lang === 'tr' ? 'MasterChef Güzide Restoranı Nerede? | TAAM by Güzide Mertcan' : 'About TAAM Club by Güzide Mertcan | Location, Story & Menu'}
-        description={lang === 'tr' ? "MasterChef Güzide Mertcan'ın restoranı TAAM Club (Taam by Güzide Mertcan), Gaziosmanpaşa TEM Cadde AVM'de. Her gün 10:00–22:00 açık; adres, ulaşım ve menü." : "TAAM Club by MasterChef Güzide Mertcan in Gaziosmanpasa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00. Story, address, directions, and full menu."}
+        title={lang === 'tr' ? 'TAAM Club Hakkında | TEM Cadde AVM Restoran' : 'About TAAM Club | Gourmet Restaurant Istanbul'}
+        description={lang === 'tr' ? "Gaziosmanpaşa TEM Cadde AVM'de aile yemeği, smash burger, pizza, çıtır tavuk ve kahvaltı. TAAM Club hikâyesi, menü ve yol tarifi." : "TAAM Club at TEM Cadde Mall, Gaziosmanpasa: handcrafted smash burgers, pizza, crispy chicken and breakfast. Explore menu and directions."}
         canonicalPath="/about"
         breadcrumbs={[
           { name: lang === 'tr' ? 'Ana Sayfa' : 'Home', item: '/' },

@@ -27,10 +27,10 @@ export const BRAND_ENTITY = {
   hoursDisplayTr: 'Her Gün (Pazartesi–Pazar): 10:00 – 22:00',
   hoursDisplayEn: 'Every Day (Monday–Sunday): 10:00 – 22:00',
   priceRange: '₺₺',
-  cuisine: ['Gurme Burger', 'Smash Burger', 'Çıtır Tavuk', 'Taş Fırın Pizza', 'Panuozzo', 'Kahvaltı'],
+  cuisine: ['Gurme Burger', 'Smash Burger', 'Çıtır Tavuk', 'Pizza', 'Panuozzo', 'Kahvaltı'],
   openingYear: '2024',
   founderNote:
-    'TAAM Club, TV8 MasterChef Türkiye 2019 sezonunu 3. olarak tamamlayan ve MasterChef All Star (2023) kadrosunda yer alan şef, restoran işletmecisi ve yazar Güzide Mertcan’a ait restorandır.',
+    'TAAM Club, TV8 MasterChef Türkiye 2019 sezonunu 3. olarak tamamlayan ve MasterChef All Star (2023) kadrosunda yer alan Güzide Mertcan’a ait restorandır.',
   googleMapsUrl: 'https://maps.app.goo.gl/NT6mi5H2JUG4ynMF8',
   googleMapsEmbedUrl:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96267.06245838925!2d28.86875567458753!3d41.06143545761176!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab12a1e97f799%3A0x9eb5562c9296d851!2sTAAM!5e0!3m2!1str!2str!4v1793618870913!5m2!1str!2str',
@@ -123,49 +123,70 @@ export const BLOG_POSTS: BlogPost[] = [
         a: 'Evet. Signature ve Classic Smash Burger çeşitlerinin tamamı S (80 g), M (160 g) ve L (240 g) seçenekleriyle, yanında patates kızartması dahil olarak sunulur.',
       },
     ],
-    relatedSlugs: ['taam-club-menu-fiyatlari-2026', 'gurme-burger-nedir-siradan-burgerden-farki', 'panuozzo-nedir-italyan-ekmegi-taam-yorumu'],
+    relatedSlugs: ['taam-club-menu-fiyatlari-2026', 'gurme-burger-nedir-siradan-burgerden-farki', 'smash-burger-nedir-taam-signature-smash', 'panuozzo-nedir-italyan-ekmegi-taam-yorumu'],
   },
   {
     slug: 'taam-club-citir-tavuk-yaklasimi',
-    title: "Çıtır Tavuk Nasıl Yapılır? TAAM Club'ın 24 Saat Marinasyon Yaklaşımı",
-    metaTitle: "Çıtır Tavuk Nasıl Yapılır? TAAM Club Yaklaşımı | TAAM Club",
+    title: "Çıtır Marine Tavuk: TAAM Club'ın 24 Saat Marinasyon Yaklaşımı",
+    metaTitle: "Çıtır Marine Tavuk | TAAM Club 24 Saat Marinasyon",
     metaDescription:
-      'Dışı altın sarısı çıtır, içi sulu tavuk parçaları ve kanatlar nasıl hazırlanır? TAAM Club mutfağının 24 saatlik marinasyon ve servis detayları.',
-    targetKeyword: 'çıtır tavuk nasıl yapılır taam',
-    searchIntent: 'Bilgilendirici + marka keşfi',
+      'Dışı altın sarısı çıtır, içi sulu 24 saat marine tavuk kanat, tavuk parçaları, dürüm ve tavuk burger çeşitleri. TAAM Club menü ve yol tarifi.',
+    targetKeyword: 'çıtır marine tavuk taam club',
+    searchIntent: 'Bilgilendirici + menü keşfi',
     category: 'Menü & Mutfak',
-    tags: ['Çıtır Tavuk', 'Tavuk Burger', 'Kanat', 'Marinasyon'],
+    tags: ['Çıtır Tavuk', 'Çıtır Marine Tavuk', 'Tavuk Burger', 'Kanat', 'Marinasyon'],
     author: 'TAAM Club Editör Ekibi',
     publishedAt: '2026-11-22',
-    updatedAt: '2026-12-01',
+    updatedAt: '2026-12-18',
     status: 'published',
-    image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=85',
+    image: '/images/menu/citir-tavuk-parcalari.webp',
     imageAlt: 'TAAM Club 24 saat marine edilmiş çıtır tavuk parçaları',
-    readTimeMinutes: 4,
+    readTimeMinutes: 5,
     directAnswer:
-      'İyi bir çıtır tavuğun sırrı uzun süreli marinasyon, doğru nem dengesi ve sipariş anında kontrollü ısıda kızartmadır. TAAM Club menüsündeki Crispy Chicken Pieces 24 saat özel marinasyonla hazırlanır ve 6, 10 veya 14 adet seçenekleriyle sunulur.',
+      'TAAM Club çıtır marine tavuk çeşitleri, 24 saat boyunca özel baharat karışımında soğuk marinasyon uygulanarak ve sipariş anında kontrollü ısıda pişirilerek hazırlanır. Çıtır Kanat, Çıtır Tavuk Parçaları, Çıtır Tavuk Dürüm ve 5 farklı çıtır tavuk burger çeşidi 6, 10 ve 14 adetlik paylaşım seçenekleriyle sunulur.',
     sections: [
       {
-        heading: 'Neden 24 Saat Marinasyon Önemlidir?',
+        heading: 'Neden 24 Saat Soğuk Marinasyon Fark Yaratır?',
         paragraphs: [
-          'Kısa sürede hazırlanan tavuk kaplamaları genellikle dışta baharatlı kalsa da iç dokuda yavanlaşabilir. 24 saatlik soğuk marinasyon, baharat aromalarının tavuk dokusuna dengeli biçimde işlemesini ve pişirme sırasında nemin korunmasını sağlar.',
-          'Bu teknik hem Crispy Chicken Pieces hem de Ranch Sauce, Spicy Jam, Classic ve Coleslaw Tavuk Burger çeşitlerinde aynı çıtırlık standardını korumaya yardımcı olur.',
+          'Kısa sürede hazırlanan tavuk kaplamaları dış yüzeyde baharatlı kalsa da iç dokuda kuruyabilir veya yavanlaşabilir. 24 saatlik soğuk marinasyon, baharat aromalarının tavuk dokusuna dengeli biçimde işlemesini ve pişirme sırasında doğal nemin korunmasını sağlar.',
+          'Bu hazırlık standardı, hem paylaşımlık çıtır tavuk kutularında hem de tavuk burger çeşitlerinde ilk ısırıktan son lokmaya kadar aynı çıtır-sulu dengeyi korur.',
         ],
       },
       {
-        heading: 'TAAM Club Menüsündeki Tavuk Seçenekleri',
+        heading: 'TAAM Club Menüsündeki Çıtır Tavuk & Tavuk Burger Seçenekleri',
         paragraphs: [
-          'Kızartma yerine ağır ateşte fırınlanmış lezzet arayan misafirler için menüde Rotisserie Tavuk bölümü de bulunur:',
+          'Tek kişilik öğünlerden aile ve arkadaş masalarının ortasına koyulacak paylaşımlık porsiyonlara kadar geniş bir tavuk menümüz bulunur:',
         ],
         bullets: [
-          'Crispy Wings (Çıtır Kanat): 6, 10 veya 14 adet; 1 garnitür ve soslar dahil.',
-          'Crispy Chicken Pieces: 24 saat marinasyonlu 6, 10 veya 14 adet çıtır tavuk parçaları.',
-          'Crispy Chicken Wrap: Lübnan ekmeği içinde çıtır tavuk, marul ve ranch sos.',
-          'Rotisserie Yarım Tavuk Tabağı ve Bütün Tavuk / Aile Kutusu: Ağır ateşte fırınlanmış piliç, Lübnan ekmeği ve garnitürlerle.',
+          'Çıtır Kanat (Crispy Wings): 6 adet (+1 sos), 10 adet (+2 sos) veya 14 adet (+3 sos) porsiyon seçenekleriyle.',
+          'Çıtır Tavuk Parçaları (Crispy Chicken Pieces): 24 saat marine edilmiş kemiksiz çıtır tavuk parçaları; 6, 10 veya 14 adet.',
+          'Çıtır Tavuk Dürüm (Crispy Chicken Wrap): Lübnan ekmeği içinde çıtır tavuk, taze marul ve ranch sos.',
+          'Çıtır Tavuk Burgerler: Ranch Soslu, Acı Reçelli (Spicy Jam), Classic, Coleslaw ve Şavarma Tavuk Burger.',
+          'Rotisserie Çevirme Tavuk: Kızartma yerine ağır ateşte pişen lezzet arayanlar için Yarım Tavuk, Bowl ve 4 kişilik Bütün Tavuk Aile Kutusu.',
+        ],
+      },
+      {
+        heading: 'El Yapımı Soslarla Kendi Dengeni Kur',
+        paragraphs: [
+          'Çıtır tavuğun gevrek dokusunu tamamlayan Ranch, Ballı Hardal, Barbekü, Harissa ve Trüflü Aioli gibi ev yapımı soslarımız her porsiyonun yanında seçiminize göre sunulur. Daha fazla bilgi için Çıtır Tavuk (/menu/citir-tavuk) ve Tavuk Burger (/menu/tavuk-burger) menü sayfalarımızı inceleyebilirsiniz.',
         ],
       },
     ],
-    relatedSlugs: ['taam-club-menusu-ilk-kez-gelenler-rehberi', 'el-yapimi-soslarimiz-ve-hikayeleri'],
+    faq: [
+      {
+        q: 'TAAM Club çıtır tavukları kaç saat marine ediliyor?',
+        a: 'Çıtır tavuk parçaları, kanatlar ve tavuk burger filetoları mutfağımızda 24 saat özel baharat karışımında marine edilir.',
+      },
+      {
+        q: 'Çıtır tavuk porsiyonları kaç adet olarak sunuluyor?',
+        a: 'Çıtır Kanat ve Çıtır Tavuk Parçaları 6, 10 ve 14 adetlik porsiyonlarla; porsiyona göre 1, 2 veya 3 adet el yapımı sos eşliğinde servis edilir.',
+      },
+      {
+        q: 'Kızartma dışında tavuk seçeneği var mı?',
+        a: 'Evet. Menüde ağır ateşte pişirilen Rotisserie Çevirme Tavuk (Yarım Tavuk, Bowl ve 4 kişilik Bütün Tavuk Aile Kutusu) seçenekleri de bulunur.',
+      },
+    ],
+    relatedSlugs: ['taam-club-menusu-ilk-kez-gelenler-rehberi', 'el-yapimi-soslarimiz-ve-hikayeleri', 'gaziosmanpasada-gurme-burger-nerede-yenir'],
   },
   {
     slug: 'gurme-burger-nedir-siradan-burgerden-farki',
@@ -201,7 +222,7 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
     ],
-    relatedSlugs: ['gaziosmanpasada-gurme-burger-nerede-yenir', 'el-yapimi-soslarimiz-ve-hikayeleri'],
+    relatedSlugs: ['gaziosmanpasada-gurme-burger-nerede-yenir', 'smash-burger-nedir-taam-signature-smash', 'el-yapimi-soslarimiz-ve-hikayeleri'],
   },
   {
     slug: 'taam-club-menusu-ilk-kez-gelenler-rehberi',
@@ -351,52 +372,62 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'panuozzo-nedir-italyan-ekmegi-taam-yorumu',
-    title: "Panuozzo Nedir? Nasıl Yenir? TAAM Club Panuozzo Çeşitleri ve Fiyatları",
-    metaTitle: 'Panuozzo Nedir? Nasıl Yenir? TAAM Club Fiyatları (2026)',
+    title: 'Panuozzo Nedir, Nasıl Yenir? TAAM Club Panuozzo Çeşitleri',
+    metaTitle: 'Panuozzo Nedir, Nasıl Yenir? | TAAM Club',
     metaDescription:
-      "Napoli'nin meşhur taş fırın sandviçi Panuozzo nedir, pizza ile farkı ne? TAAM Club'ta 180 g uzun fermentasyonlu hamurla 4 Panuozzo çeşidi ve güncel fiyatları.",
+      "İtalyan pizza hamuru sandviçi panuozzo nedir, pizza ile farkı nedir ve nasıl yenir? TAAM Club'ın taze panuozzo çeşitleri, menü ve yol tarifi.",
     targetKeyword: 'panuozzo nedir',
     searchIntent: 'Bilgilendirici + menü keşfi',
     category: 'Lezzet Rehberi',
-    tags: ['Panuozzo', 'Taş Fırın', 'İtalyan Mutfağı', 'TAAM Club', 'Fiyatlar'],
+    tags: ['Panuozzo', 'İtalyan Mutfağı', 'TAAM Club', 'Pizza Hamuru'],
     author: 'TAAM Club Editör Ekibi',
     publishedAt: '2026-11-30',
-    updatedAt: '2026-12-12',
+    updatedAt: '2026-12-18',
     status: 'published',
     image: '/images/menu/etli-panuozzo.webp',
     imageAlt: 'TAAM Club 180 gram uzun fermentasyonlu hamurla hazırlanan Etli Panuozzo',
     readTimeMinutes: 4,
     directAnswer:
-      'Panuozzo, İtalya’nın Napoli bölgesinden doğan, uzun süre fermente edilmiş pizza hamurunun taş fırında iki kez pişirilerek sıcak gurme sandviç formunda doldurulmasıyla hazırlanan bir fırın lezzetidir. TAAM Club’ta (Taam by Güzide Mertcan) tüm panuozzolar 180 g özel hamurla 640 TL – 940 TL arasında hazırlanır.',
+      'Panuozzo, İtalya’nın Napoli bölgesinden doğan ve geleneksel olarak odun fırınında pişirilen, uzun fermentasyonlu pizza hamurundan yapılan sıcak bir İtalyan sandviçidir. TAAM Club’ta (Taam by Güzide Mertcan) 180 g özel hamurla hazırlanan 4 farklı panuozzo çeşidi taze olarak sunulur.',
     sections: [
       {
-        heading: 'Panuozzo ile Pizza Arasındaki Fark Nedir?',
+        heading: 'Panuozzo Ne Demek? Pizza ile Farkı Nedir?',
         paragraphs: [
-          'Her iki lezzet de aynı yüksek kaliteli uzun fermentasyonlu pizza hamurundan hazırlanır. Ancak Panuozzo hamuru uzatılarak ekmek formunda taş fırında ilk pişirmesini tamamlar, ortadan ikiye kesilip gurme malzemelerle doldurulduktan sonra peynirin erimesi ve ekmeğin çıtırlaşması için kısa bir ikinci fırınlamadan geçer.',
-          'Bu iki aşamalı teknik sayesinde dışı çıtır çıtır, içi yumuşak ve elde rahatça yenebilen doyurucu bir sıcak sandviç elde edilir.',
+          'İtalyanca "pane" (ekmek) kökünden gelen panuozzo, Napoli yakınlarındaki Gragnano kasabasında pizza hamurunun uzun ekmek formunda pişirilmesiyle doğmuştur. Geleneksel olarak odun fırınında pişirilen bu hamur, ilk pişirme sonrası ortadan ikiye ayrılır, taze malzemelerle doldurulur ve kısa bir ikinci ısıtmayla dışı çıtır, içi sıcak ve yumuşak hale getirilir.',
+          'Pizzadan temel farkı, kapalı sıcak sandviç formunda olması ve elde pratik biçimde yenebilmesidir. Pizza sevenler TAAM Club Pizza Menüsü (/menu/pizza) sayfamızdaki çeşitleri de inceleyebilir.',
         ],
       },
       {
-        heading: 'TAAM Club Menüsündeki 4 Panuozzo Çeşidi ve Güncel Fiyatları',
+        heading: 'Panuozzo Nasıl Yenir?',
         paragraphs: [
-          'Klasik İtalyan dokusunu Kastamonu pastırması ve çıtır tavuk gibi imza lezzetlerle buluşturan dört farklı panuozzo seçeneğimiz bulunur:',
+          'Panuozzo sıcak servis edilir ve çıtır dış kabuğu iç malzemeleri bir arada tuttuğu için çatal-bıçak gerektirmeden iki elle sandviç gibi kolayca yenir. Paylaşmak isteyen misafirler için ortadan ikiye bölünerek masada paylaşılabilir.',
+        ],
+      },
+      {
+        heading: "TAAM'ın Panuozzosu: 4 Çeşit ve Güncel Menü Bilgisi",
+        paragraphs: [
+          'TAAM Club mutfağında 180 g uzun fermentasyonlu özel hamurla hazırlanan dört farklı panuozzo seçeneği bulunur:',
         ],
         bullets: [
           'Etli Panuozzo (940 TL): Kastamonu pastırma, Kars gravyer, mor soğan, harissa sos ve roka.',
           'Sosisli Panuozzo (670 TL): Cheddar sos, kornişon turşusu, dana helal sosis ve parmesan peyniri.',
           'Acılı Tavuklu Panuozzo (640 TL): Panelenmiş çıtır tavuk parçaları, sriracha sos, kırmızı soğan ve roka.',
-          'Caprese Classic Panuozzo (640 TL): Pembe domates, suda mozzarella, pesto sos, fesleğen ve domates sos (vejetaryen).',
+          'Caprese Classic Panuozzo (640 TL): Pembe domates, suda mozzarella, pesto sos, fesleğen ve domates sos.',
         ],
       },
     ],
     faq: [
       {
-        q: 'Panuozzo nasıl yenir?',
-        a: 'Panuozzo sıcak servis edilir ve çıtır taş fırın ekmeği dağılmadan iki elle sandviç gibi kolayca yenir.',
+        q: 'Panuozzo nedir ve anlamı nereden gelir?',
+        a: 'Panuozzo, İtalya’nın Napoli bölgesinden doğan, pizza hamurunun sandviç ekmeği formunda pişirilip sıcak malzemelerle doldurulmasıyla hazırlanan bir İtalyan sandviçidir; adı İtalyanca ekmek anlamına gelen "pane" kelimesinden türemiştir.',
       },
       {
-        q: 'İstanbul Gaziosmanpaşa’da Panuozzo nerede yenir?',
-        a: 'TAAM Club (TEM Cadde AVM, Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa) her gün 10:00 – 22:00 arasında taze taş fırın Panuozzo çeşitleri sunar.',
+        q: 'Panuozzo nasıl yenir?',
+        a: 'Sıcak servis edilen panuozzo, çıtır kabuğu dağılmadan iki elle sandviç gibi yenir; dilenirse ortadan ikiye kesilerek paylaşılabilir.',
+      },
+      {
+        q: 'TAAM Club’ta hangi panuozzo çeşitleri var?',
+        a: 'Etli Panuozzo, Sosisli Panuozzo, Acılı Tavuklu Panuozzo ve Caprese Classic Panuozzo çeşitleri 180 g uzun fermentasyonlu hamurla hazırlanır.',
       },
     ],
     relatedSlugs: ['taam-club-menu-fiyatlari-2026', 'taam-club-menusu-ilk-kez-gelenler-rehberi', 'el-yapimi-soslarimiz-ve-hikayeleri'],
@@ -678,6 +709,339 @@ export const BLOG_POSTS: BlogPost[] = [
       'taam-club-menu-fiyatlari-2026',
       'yemeksepeti-trendyol-taam-siparis-rehberi',
     ],
+  },
+  // ─── TASLAK YAZILAR (status: 'draft' — Sitemap, Prerender ve Canlı Listeye GİRMEZ) ───
+  {
+    slug: 'gaziosmanpasada-aile-yemegi-nerede-yenir',
+    title: "Gaziosmanpaşa'da Aile Yemeği Nerede Yenir? TEM Cadde AVM Rehberi",
+    metaTitle: "Gaziosmanpaşa'da Aile Yemeği Nerede Yenir? | TAAM Club",
+    metaDescription:
+      "Gaziosmanpaşa'da ailece yemek yenecek yerler: TAAM Club'ın çocuk menüsü, aile kutusu, burger, pizza ve kahvaltı seçenekleri.",
+    targetKeyword: "gaziosmanpaşa'da aile yemeği nerede yenir",
+    searchIntent: 'Yerel ticari / aile yemeği',
+    category: 'Gaziosmanpaşa',
+    tags: ['Gaziosmanpaşa', 'Aile Yemeği', 'Çocuk Menüsü', 'TEM Cadde AVM'],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-18',
+    updatedAt: '2026-12-18',
+    status: 'draft',
+    image: '/images/menu/butun-tavuk-aile-kutusu.webp',
+    imageAlt: 'TAAM Club Gaziosmanpaşa Bütün Tavuk Aile Kutusu ve aile sofrası',
+    readTimeMinutes: 5,
+    directAnswer:
+      "Gaziosmanpaşa'da her yaş grubunun aynı masada sevdiği yemeği bulabileceği bir aile restoranı arıyorsanız, TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan); Çocuk Menüsü, 4 kişilik Bütün Tavuk Aile Kutusu, smash burger, pizza, panuozzo ve salata bar seçenekleriyle öne çıkar.",
+    sections: [
+      {
+        heading: 'Aile Yemeğinde En Büyük İhtiyaç: Aynı Masada Çeşitlilik',
+        paragraphs: [
+          'Ailece dışarıda yemek yerken en sık yaşanan zorluk herkesin farklı bir şey istemesidir: çocuklar burger veya pizza isterken yetişkinler çevirme tavuk, salata ya da gurme bir ana yemek tercih edebilir. Tek bir ürün grubuna sıkışmayan menü yapısı, aile buluşmalarını çok daha konforlu hale getirir.',
+          'TAAM Club menüsünde 4 kişilik paylaşımlık Bütün Tavuk Aile Kutusu (980 TL), patates kızartması ve ayran dahil Çocuk Menüsü (Et Burger veya Tavuk Burger — 490 TL), S/M/L porsiyonlu smash burgerler, 180 g hamurlu pizzalar ve Kendi Kaseni Yap Salata Bar aynı anda sipariş edilebilir.',
+        ],
+      },
+      {
+        heading: 'Çocuklu Aileler İçin Olanaklar ve Oturma Alanı',
+        paragraphs: [
+          'Aile masaları ve çocuklu misafirler için güncel restoran olanakları: [DOLDUR: Bebek sandalyesi / oyun alanı / geniş grup masası ve oturma kapasitesi bilgisi].',
+          'TEM Cadde AVM içinde yer alan konumumuz sayesinde alışveriş öncesi veya sonrası ailece rahat bir yemek molası verebilirsiniz. Ulaşım detayları: [DOLDUR: TEM Cadde AVM kat/no, otopark ve toplu taşıma detayları].',
+        ],
+      },
+      {
+        heading: 'Aile Sofrası İçin Örnek Sipariş Kombinasyonları',
+        paragraphs: [
+          'Menümüzden farklı damak zevklerine göre birkaç örnek kombinasyon:',
+        ],
+        bullets: [
+          '4 Kişilik Paylaşımlık Sofra: Bütün Tavuk Aile Kutusu + Çıtır Kanat (10 adet) + Kendi Kaseni Yap Salata Bar.',
+          'Çocuklu Aile Seçimi: Çocuk Menüsü (Et veya Tavuk Burger) + Taam İmza Smash Burger + Margherita Pizza.',
+          'Tatlı Kapanışı: Cookie Dondurma veya paylaşım için Çikolatalı Pizza. Tüm çeşitler için Menü (/menu) ve Konum (/masterchef-guzide-restorani-nerede) sayfalarımıza göz atabilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'TAAM Club’ta Çocuk Menüsü var mı?',
+        a: 'Evet. Çocuk Menüsü Et Burger ve Çocuk Menüsü Tavuk Burger seçenekleri patates kızartması ve ayran dahil 490 TL olarak sunulur.',
+      },
+      {
+        q: 'Ailece paylaşılacak büyük porsiyon seçenekleri neler?',
+        a: '4 kişilik Bütün Tavuk Aile Kutusu (1 bütün rotisserie tavuk, 3 garnitür ve Lübnan ekmeği), 10 ve 14 adetlik Çıtır Kanat/Parça kutuları ve pizzalar paylaşım için uygundur.',
+      },
+      {
+        q: 'TAAM Club nerede ve rezervasyon gerekiyor mu?',
+        a: 'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa adresindeyiz. Rezervasyon durumu: [DOLDUR: Rezervasyon politikası].',
+      },
+    ],
+    relatedSlugs: ['taam-club-menusu-ailenin-her-ferdi-icin', 'gaziosmanpasada-gurme-burger-nerede-yenir', 'taam-club-menu-fiyatlari-2026'],
+  },
+  {
+    slug: 'taam-club-menusu-ailenin-her-ferdi-icin',
+    title: 'TAAM Club Menüsü: Ailenin Her Ferdi İçin Her Zevke Uygun Lezzetler',
+    metaTitle: 'Her Zevke Uygun Menü | TAAM Club Aile Rehberi',
+    metaDescription:
+      'Burger, çıtır tavuk, çevirme tavuk, pizza, panuozzo, salata bar ve çocuk menüsü: TAAM Club menüsünde ailenin her ferdi için seçenekler.',
+    targetKeyword: 'her zevke uygun menü taam club',
+    searchIntent: 'Menü çeşitliliği / aile keşfi',
+    category: 'Menü & Mutfak',
+    tags: ['Menü Çeşitleri', 'Aile Yemeği', 'Smash Burger', 'Salata Bar', 'Çocuk Menüsü'],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-18',
+    updatedAt: '2026-12-18',
+    status: 'draft',
+    image: '/images/menu/taam-imza-burger.webp',
+    imageAlt: 'TAAM Club menüsünden her zevke uygun gurme lezzetler',
+    readTimeMinutes: 5,
+    directAnswer:
+      'TAAM Club menüsü; %100 yerli dana smash burgerler, 24 saat marine çıtır tavuklar, rotisserie çevirme tavuk, pizza, panuozzo, kahvaltı tabakları, Kendi Kaseni Yap Salata Bar ve Çocuk Menüsü ile tek masada farklı damak zevklerini buluşturur.',
+    sections: [
+      {
+        heading: 'Et Sevenler İçin: S, M ve L Porsiyonlu Smash Burgerler',
+        paragraphs: [
+          'Kastamonu Ateşi, Trüflü Mantarlı, Füme Kaburgalı ve Taam İmza Burger gibi reçetelerimiz 80 g (S), 160 g (M) ve 240 g (L) köfte seçenekleriyle sunulur. İştahınıza göre porsiyon seçebilmeniz, hem gençler hem yetişkinler için esneklik sağlar (/menu/smash-burger).',
+        ],
+      },
+      {
+        heading: 'Tavuk ve Paylaşımlık Arayanlar İçin',
+        paragraphs: [
+          '24 saat marine edilmiş Çıtır Kanat ve Çıtır Tavuk Parçaları (6/10/14 adet) ile ağır ateşte pişen Rotisserie Çevirme Tavuk tabakları (/menu/citir-tavuk) masada paylaşım kültürünü seven aileler için birebirdir.',
+        ],
+      },
+      {
+        heading: 'Hafif Öğün, Hamur İşi ve Çocuk Seçenekleri',
+        paragraphs: [
+          'Daha hafif bir tabak isteyenler Kendi Kaseni Kendin Yap Salata Bar (/menu/salata-bar) ile kendi kaselerini oluşturabilir; pizza ve panuozzo sevenler 180 g uzun fermentasyonlu hamurla hazırlanan çeşitleri deneyebilir. Vejetaryen ve alerjen detayları: [DOLDUR: Vejetaryen ve alerjen bilgilendirmesi].',
+          'Evden veya ofisten sipariş vermek isteyenler için Online Sipariş (/online-siparis) sayfamızdan resmi platformlara ulaşabilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'TAAM Club menüsünde kaç ana kategori bulunuyor?',
+        a: 'Menümüzde Smash Burger, Tavuk Burger, Çıtır Tavuk, Çevirme Tavuk, Pizza, Panuozzo, Kahvaltı, Çocuk Menüsü, Salata Bar & Garnitürler, Tatlı ve İçecekler yer alır.',
+      },
+      {
+        q: 'Hafif veya salata ağırlıklı seçenekler var mı?',
+        a: 'Evet, Kendi Kaseni Kendin Yap Salata Bar ve günlük garnitürlerimizle hafif bir öğün oluşturabilirsiniz.',
+      },
+      {
+        q: 'Online sipariş verilebiliyor mu?',
+        a: 'Evet, Yemeksepeti ve Trendyol Yemek üzerinden paket servis siparişi verilebilir.',
+      },
+    ],
+    relatedSlugs: ['gaziosmanpasada-aile-yemegi-nerede-yenir', 'taam-club-menusu-ilk-kez-gelenler-rehberi', 'taam-club-menu-fiyatlari-2026'],
+  },
+  {
+    slug: 'smash-burger-nedir-taam-signature-smash',
+    title: 'Smash Burger Nedir? Ezilerek Pişirme Tekniği ve TAAM Signature Smash',
+    metaTitle: 'Smash Burger Nedir? TAAM Signature Smash Rehberi',
+    metaDescription:
+      'Smash burger nedir, yüksek ısıda ezilerek pişirme ve Maillard kabuk oluşumu neden önemlidir? TAAM Club Signature Smash çeşitleri.',
+    targetKeyword: 'smash burger nedir',
+    searchIntent: 'Teknik bilgilendirici + ürün keşfi',
+    category: 'Lezzet Rehberi',
+    tags: ['Smash Burger', 'Maillard Reaksiyonu', 'Gurme Burger', 'TAAM Club'],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-18',
+    updatedAt: '2026-12-18',
+    status: 'draft',
+    image: '/images/menu/kastamonu-atesi.webp',
+    imageAlt: 'TAAM Club yüksek ısıda mühürlenmiş imza smash burger',
+    readTimeMinutes: 5,
+    directAnswer:
+      'Smash burger, taze dana eti topunun çok yüksek ısıdaki döküm ızgaraya bırakılıp ilk saniyelerde bastırılarak inceltilmesiyle hazırlanan bir burger tekniğidir. Bu yöntem, etin yüzeyinde hızlı Maillard reaksiyonu yaratarak karamelize çıtır bir kabuk ve yoğun et aroması oluşturur.',
+    sections: [
+      {
+        heading: 'Ezilerek Pişirme ve Maillard Kabuk Oluşumu Nasıl Çalışır?',
+        paragraphs: [
+          'Klasik kalın köfteli burgerlerde ısının merkeze ulaşması daha uzun sürer ve yüzey alanı sınırlıdır. Smash tekniğinde ise köfte ızgarayla temas ettiği anda preslenir; yüzey alanı genişlediği için etin doğal yağları ve proteinleri yüksek ısıda hızla karamelize olur.',
+          'Kritik nokta, baskının yalnızca ilk saniyelerde (et henüz soğukken ve yağ erimeden) yapılmasıdır. Pişmenin ortasında bastırılan köfte suyunu kaybederken, doğru zamanda mühürlenen smash köfte kenarlarında dantel gibi çıtır kabuk, içinde ise sulu bir doku bırakır.',
+        ],
+      },
+      {
+        heading: 'TAAM Signature Smash Burgerler ve S / M / L Porsiyon Sistemi',
+        paragraphs: [
+          'TAAM Club mutfağında tüm smash burgerler sipariş anında pişirilir ve tek (S - 80 g), çift (M - 160 g) veya üçlü (L - 240 g) köfte seçeneğiyle patates kızartması eşliğinde servis edilir (/menu/smash-burger):',
+        ],
+        bullets: [
+          'Kastamonu Ateşi: Smash köfte, burger peyniri, çıtır çemensiz pastırma, roka ve ev yapımı ballı hardal mayo.',
+          'Trüflü Mantarlı: Kars kaşarı, trüf yağında sotelenmiş yabani mantar, trüflü aioli ve kornişon turşu.',
+          'Füme Kaburgalı: Smash köfte, kuru et, küflü peynir ve taze roka.',
+          'Taam İmza Burger: Karamelize soğan, mantar, cheddar peyniri, kornişon turşu ve ranch sos.',
+        ],
+      },
+      {
+        heading: 'Gaziosmanpaşa’da Smash Burger Deneyimi',
+        paragraphs: [
+          'Smash burger ile klasik gurme burger farklarını merak ediyorsanız Gurme Burger Nedir yazımıza, Gaziosmanpaşa’daki fiyat ve ulaşım detayları için Konum (/masterchef-guzide-restorani-nerede) ve Online Sipariş (/online-siparis) sayfalarımıza göz atabilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Smash burger neden klasik burgerden daha çıtır olur?',
+        a: 'Köfte çok yüksek ısıdaki döküm yüzeyde ilk saniyelerde bastırıldığı için geniş yüzeyde hızlı Maillard karamelizasyonu gerçekleşir ve kenarlarda çıtır kabuk oluşur.',
+      },
+      {
+        q: 'TAAM Club smash burgerlerde kaç gram et kullanılıyor?',
+        a: 'S (80 g tek köfte), M (160 g çift köfte) ve L (240 g üçlü köfte) olmak üzere üç farklı gramaj seçeneği sunulur.',
+      },
+      {
+        q: 'Smash burgerlerin yanında patates kızartması dahil mi?',
+        a: 'Evet, TAAM Club’taki tüm smash burgerler çıtır patates kızartması ile birlikte servis edilir.',
+      },
+    ],
+    relatedSlugs: ['gurme-burger-nedir-siradan-burgerden-farki', 'gaziosmanpasada-gurme-burger-nerede-yenir', 'el-yapimi-soslarimiz-ve-hikayeleri'],
+  },
+  {
+    slug: 'gaziosmanpasa-kahvalti-taam-club-kahvalti-menusu',
+    title: 'Gaziosmanpaşa Kahvaltı Rehberi: TAAM Club Kahvaltı Menüsü',
+    metaTitle: 'Gaziosmanpaşa Kahvaltı | TAAM Club Kahvaltı Menüsü',
+    metaDescription:
+      'Gaziosmanpaşa TEM Cadde AVM’de kahvaltı: Ekşi Mayalı, Kruvasanlı, Simitli Kahvaltı, Pişi, French Toast ve Pancake seçenekleri.',
+    targetKeyword: 'gaziosmanpaşa kahvaltı',
+    searchIntent: 'Yerel ticari / kahvaltı keşfi',
+    category: 'Gaziosmanpaşa',
+    tags: ['Gaziosmanpaşa', 'Kahvaltı', 'Kruvasan', 'Ekşi Mayalı', 'TEM Cadde AVM'],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-18',
+    updatedAt: '2026-12-18',
+    status: 'draft',
+    image: '/images/menu/eksi-mayali-kahvalti.webp',
+    imageAlt: 'TAAM Club Gaziosmanpaşa Ekşi Mayalı Kahvaltı Tabağı',
+    readTimeMinutes: 4,
+    directAnswer:
+      'Gaziosmanpaşa TEM Cadde AVM’de taze ve modern bir kahvaltı arıyorsanız TAAM Club kahvaltı menüsünde Ekşi Mayalı Kahvaltı, Kruvasanlı Kahvaltı, Simitli Kahvaltı, Yumurtalı Ekmek, Pişi, Tarçınlı French Toast ve Pancake seçenekleri yer alır.',
+    sections: [
+      {
+        heading: 'Tuzlu ve Tatlı Kahvaltı Tabakları Aynı Masada',
+        paragraphs: [
+          'Klasik serpme kalabalığı yerine taze, düzenli ve dengeli kahvaltı tabaklarını tercih edenler için TAAM Club kahvaltı menüsü farklı sabah alışkanlıklarına göre kurgulanmıştır (/menu/kahvalti):',
+        ],
+        bullets: [
+          'Ekşi Mayalı Kahvaltı (860 TL): Taze ekşi mayalı ekmek eşliğinde zengin kahvaltı tabağı ve 2 adet çay.',
+          'Kruvasanlı & Sosisli Kruvasanlı Kahvaltı: Sıcak tereyağlı kruvasanla modern sabah tabağı.',
+          'Simitli Kahvaltı & Yumurtalı Ekmek: Geleneksel İstanbul sabahını sevenler için.',
+          'Pişi, Tarçınlı French Toast & Pancake: Tatlı kahvaltı ve hafta sonu brunch keyfi için.',
+        ],
+      },
+      {
+        heading: 'Kahvaltı Saatleri, Oturma Alanı ve Ulaşım',
+        paragraphs: [
+          'Kahvaltı servisi saatleri ve hafta sonu yoğunluk bilgisi: [DOLDUR: Kahvaltı servis saat aralığı ve rezervasyon bilgisi].',
+          'TEM Cadde AVM konumu ve ulaşım detayları için Konum (/iletisim-ulasim) sayfamızı inceleyebilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'TAAM Club kahvaltı tabaklarına çay dahil mi?',
+        a: 'Seçili kahvaltı tabaklarımıza 2 adet taze demlenmiş çay dahildir.',
+      },
+      {
+        q: 'Tatlı kahvaltı seçenekleri neler?',
+        a: 'Menümüzde Tarçınlı French Toast, meyveli Amerikan Pancake ve sıcak Pişi seçenekleri bulunur.',
+      },
+      {
+        q: 'Gaziosmanpaşa TAAM Club saat kaçta açılıyor?',
+        a: 'Restoranımız her gün 10:00 – 22:00 saatleri arasında hizmet verir.',
+      },
+    ],
+    relatedSlugs: ['cookie-dondurma-amerikan-pancake-taam-tatli', 'gaziosmanpasada-aile-yemegi-nerede-yenir', 'taam-club-menu-fiyatlari-2026'],
+  },
+  {
+    slug: 'cookie-dondurma-amerikan-pancake-taam-tatli',
+    title: 'Cookie Dondurma ve Amerikan Pancake: TAAM Club Tatlı Molası',
+    metaTitle: 'Cookie Dondurma & Amerikan Pancake | TAAM Club',
+    metaDescription:
+      'Sıcak cookie dondurma, meyveli Amerikan pancake, Dubai Pizza ve Çikolatalı Pizza ile TAAM Club tatlı menüsü ve kahve eşleşmeleri.',
+    targetKeyword: 'cookie dondurma amerikan pancake taam',
+    searchIntent: 'Tatlı ve kafe keşfi',
+    category: 'Lezzet Rehberi',
+    tags: ['Cookie Dondurma', 'Amerikan Pancake', 'Tatlı', 'Dubai Pizza'],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-18',
+    updatedAt: '2026-12-18',
+    status: 'draft',
+    image: '/images/menu/cookie-dondurma.webp',
+    imageAlt: 'TAAM Club sıcak fırından Cookie Dondurma tatlısı',
+    readTimeMinutes: 4,
+    directAnswer:
+      'TAAM Club tatlı menüsü; sıcak fırından çıkan Cookie Dondurma, taze meyveli Amerikan Pancake, Antep fıstığı kremalı Dubai Pizza ve Çikolatalı Pizza seçenekleriyle hem yemek sonrası hem de gün içi tatlı-kahve molaları için hazırlanır.',
+    sections: [
+      {
+        heading: 'Sıcak-Soğuk Dengesi: Cookie Dondurma',
+        paragraphs: [
+          'Dışı hafif kıtır, içi akışkan sıcak kurabiyenin üzerinde eriyen dondurma, TAAM Club misafirlerinin yemek sonrası en sık tercih ettiği imza tatlılardan biridir. Sıcak kahveler ve espresso bazlı içeceklerle güçlü bir eşleşme sunar.',
+        ],
+      },
+      {
+        heading: 'Paylaşılabilir Tatlılar: Amerikan Pancake ve Tatlı Pizzalar',
+        paragraphs: [
+          'Sabah kahvaltısında ya da öğleden sonra tatlı molasında meyveli Amerikan Pancake tercih edebilir; arkadaş grubu veya ailece paylaşmak için Antep fıstığı kremalı ve çıtır kadayıflı Dubai Pizza ile muz-çilekli Çikolatalı Pizza (/menu/pizza) çeşitlerini deneyebilirsiniz.',
+          'Oturma alanı ve kafe deneyimi detayları: [DOLDUR: Kafe/dinlenme alanı, Wi-Fi ve priz bilgisi].',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'TAAM Club’ta hangi tatlılar var?',
+        a: 'Cookie Dondurma, Amerikan Pancake, Tarçınlı French Toast, Dubai Pizza ve Çikolatalı Pizza öne çıkan tatlı seçeneklerimizdir.',
+      },
+      {
+        q: 'Sadece tatlı ve kahve için gelinebilir mi?',
+        a: 'Evet, gün içinde tatlı ve sıcak/soğuk kahve çeşitlerimiz için TAAM Club’ı ziyaret edebilirsiniz.',
+      },
+    ],
+    relatedSlugs: ['gaziosmanpasa-kahvalti-taam-club-kahvalti-menusu', 'avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm', 'taam-club-menu-fiyatlari-2026'],
+  },
+  {
+    slug: 'avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm',
+    title: "TEM Cadde AVM'de Yemek ve Dinlenme Molası: TAAM Club Rehberi",
+    metaTitle: "TEM Cadde AVM'de Yemek ve Dinlenme Molası | TAAM Club",
+    metaDescription:
+      "Gaziosmanpaşa TEM Cadde AVM'de alışveriş sonrası yemek ve dinlenme molası: TAAM Club menüsü, kahve, tatlı ve ulaşım rehberi.",
+    targetKeyword: 'tem cadde avm yemek',
+    searchIntent: 'Yerel AVM / dinlenme alanı keşfi',
+    category: 'Gaziosmanpaşa',
+    tags: ['TEM Cadde AVM', 'Gaziosmanpaşa', 'Dinlenme Alanı', 'Yemek Molası'],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-18',
+    updatedAt: '2026-12-18',
+    status: 'draft',
+    image: '/images/menu/taam-imza-burger.webp',
+    imageAlt: 'TEM Cadde AVM TAAM Club yemek ve kahve molası',
+    readTimeMinutes: 4,
+    directAnswer:
+      "Gaziosmanpaşa Mevlana Mahallesi'ndeki TEM Cadde AVM içinde yer alan TAAM Club; alışveriş sırasında hızlı bir öğle yemeği, ailece akşam yemeği veya kahve-tatlı eşliğinde dinlenme molası vermek isteyenler için her gün 10:00 – 22:00 arasında hizmet verir.",
+    sections: [
+      {
+        heading: "TEM Cadde AVM'de Tek Çatı Altında Yemek ve Kafe Molası",
+        paragraphs: [
+          'AVM ziyaretlerinde bir kişi doyurucu bir smash burger veya pizza isterken başka biri hafif bir salata kasesi ya da sadece kahve ve tatlı tercih edebilir. TAAM Club’ın geniş menüsü (/menu), yemek ve dinlenme molasını aynı masada birleştirir.',
+        ],
+      },
+      {
+        heading: 'Oturma Alanı, Ulaşım ve Pratik Bilgiler',
+        paragraphs: [
+          'Mekân konumu ve oturma alanı detayları: [DOLDUR: TEM Cadde AVM kat/no, açık/kapalı oturma alanı, kapasite, Wi-Fi ve priz imkânı].',
+          'Ulaşım ve otopark bilgisi: [DOLDUR: Metro/otobüs hatları ve AVM otopark giriş bilgisi]. Yol tarifi için Konum (/iletisim-ulasim) ve MasterChef Güzide Restoranı Nerede (/masterchef-guzide-restorani-nerede) sayfalarımızı kullanabilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'TAAM Club TEM Cadde AVM’nin neresinde?',
+        a: 'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa / İstanbul adresinde yer alır. [DOLDUR: AVM kat/kapı detayı].',
+      },
+      {
+        q: 'Sadece kahve ve tatlı molası için uygun mu?',
+        a: 'Evet, sıcak/soğuk kahve çeşitleri, Cookie Dondurma ve Amerikan Pancake ile kısa bir dinlenme molası verebilirsiniz.',
+      },
+      {
+        q: 'Çalışma saatleri nedir?',
+        a: 'Haftanın her günü 10:00 – 22:00 saatleri arasında hizmet verir.',
+      },
+    ],
+    relatedSlugs: ['gaziosmanpasada-aile-yemegi-nerede-yenir', 'cookie-dondurma-amerikan-pancake-taam-tatli', 'gaziosmanpasada-yeme-icme-rehberi'],
   },
 ];
 

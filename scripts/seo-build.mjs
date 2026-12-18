@@ -80,20 +80,17 @@ function buildRestaurantEntity(brand) {
     logo: `${SITE_URL}/taam-logo.svg`,
     image: DEFAULT_IMAGE,
     description:
-      'MasterChef Türkiye 2019 3.\'sü Güzide Mertcan\'a ait TAAM Club (Taam by Güzide Mertcan); İstanbul Gaziosmanpaşa Mevlana Mahallesi TEM Cadde AVM\'de gurme smash burgerler, çıtır & çevirme tavuk, taş fırın pizza, panuozzo ve kahvaltı sunan modern restorandır.',
+      'MasterChef Türkiye 2019 3.\'sü Güzide Mertcan\'a ait TAAM Club (Taam by Güzide Mertcan); İstanbul Gaziosmanpaşa Mevlana Mahallesi TEM Cadde AVM\'de gurme smash burgerler, çıtır & çevirme tavuk, pizza, panuozzo ve kahvaltı sunan modern restorandır.',
     founder: {
       '@type': 'Person',
-      '@id': `${SITE_URL}/kurucu-hakkinda#person`,
+      '@id': `${SITE_URL}/guzide-mertcan-kimdir#person`,
       name: 'Güzide Mertcan',
-      url: `${SITE_URL}/kurucu-hakkinda`,
+      url: `${SITE_URL}/guzide-mertcan-kimdir`,
       image: `${SITE_URL}/images/founder/guzide-mertcan-2.jpg`,
-      jobTitle: 'Kurucu Şef, Restoran İşletmecisi ve Yazar',
+      jobTitle: 'TAAM Club Kurucusu, Restoran İşletmecisi ve Yazar',
       sameAs: [
         'https://www.instagram.com/guzidemertcan/?hl=tr',
         'https://www.youtube.com/@Guzide_Mertcan',
-        'https://eksisozluk.com/guzide-mertcan--6165025',
-        'https://www.cnnturk.com/magazin/masterchef-guzide-kimdir-guzide-mertcan-kac-yasinda-guzide-mertcan-restorani-nerede-1747391',
-        'https://www.milligazete.com.tr/guzide-mertcan-kimdir-kac-yasinda-nereli-guzide-mertcanin-yeni-meslegi-ne-masterchefte-kacinci-olmustu',
       ],
     },
     telephone: '+905393891537',
@@ -215,7 +212,7 @@ function buildStaticRoutes(brand, publishedPosts) {
         'TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa\'da gurme smash burgerler, çıtır tavuk ve el yapımı soslar sunar. Her gün 10:00–22:00.',
       h1: 'TAAM Club — İstanbul Gaziosmanpaşa Gurme Burger ve Çıtır Tavuk Restoranı',
       bodyHtml: `
-        <p>TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa'da gurme smash burgerler, çıtır tavuk çeşitleri, taş fırın panuozzo ve el yapımı soslar sunan modern bir restorandır. Her gün 10:00 – 22:00 saatleri arasında hizmet verir.</p>
+        <p>TAAM Club (by Güzide Mertcan), ${escapeHtml(brand.addressFull)} (TEM Cadde AVM) adresinde gurme smash burgerler, 24 saat marine çıtır tavuk çeşitleri, pizza, panuozzo ve kahvaltı sunan modern bir restorandır. Her gün 10:00 – 22:00 saatleri arasında hizmet verir.</p>
         <section>
           <h2>Öne Çıkan Sayfalar</h2>
           <ul>
@@ -225,14 +222,36 @@ function buildStaticRoutes(brand, publishedPosts) {
             <li><a href="/kurucu-hakkinda">Kurucu Hakkında: Güzide Mertcan</a></li>
             <li><a href="/guzide-mertcan-kimdir">Güzide Mertcan Kimdir?</a></li>
             <li><a href="/masterchef-guzide-restorani-nerede">MasterChef Güzide Mertcan'ın Restoranı Nerede?</a></li>
-            <li><a href="/guzide-mertcan">Güzide Mertcan ve TAAM Club</a></li>
-            <li><a href="/hakkimizda">TAAM Club Nedir? Hakkımızda</a></li>
+            <li><a href="/taam-club-nedir">TAAM Club Nedir?</a></li>
             <li><a href="/blog">TAAM Club Blog</a></li>
             <li><a href="/en">TAAM Club Istanbul (English)</a></li>
           </ul>
         </section>
       `,
-      extraSchema: [],
+      extraSchema: [
+        {
+          '@type': 'FAQPage',
+          '@id': `${SITE_URL}/#faq`,
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'TAAM Club nedir ve nerede bulunur?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `TAAM Club, ${brand.addressFull} (TEM Cadde AVM) adresinde yer alan; taze el yapımı smash burgerler, 24 saat marine çıtır tavuk, pizza, panuozzo ve kahvaltı sunan modern bir restorandır.`,
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Aile ve çocuklar için uygun menü seçenekleri var mı?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Evet. 4 kişilik Bütün Tavuk / Aile Kutusu, yanında patates kızartması ve ayran bulunan Çocuk Menüsü (Et Burger veya Tavuk Burger), paylaşımlık pizzalar ve Kendi Kaseni Kendin Yap Salata Bar aynı sofrada sunulur.',
+              },
+            },
+          ],
+        },
+      ],
     },
     {
       path: '/menu',
@@ -515,83 +534,81 @@ function buildStaticRoutes(brand, publishedPosts) {
       changefreq: 'monthly',
       ogType: 'profile',
       ogImage: `${SITE_URL}/images/founder/guzide-mertcan-2.jpg`,
-      title: 'Kurucu Hakkında: Güzide Mertcan | TAAM Club',
+      title: 'TAAM Club Kurucu Hikâyesi | Güzide Mertcan',
       description:
-        'TAAM Club kurucusu Güzide Mertcan: MasterChef 2019 3.\'lüğü, TEM Cadde AVM Gaziosmanpaşa restoran konsepti, Bal Kabaklı Cheesecake romanı ve resmi hesapları.',
-      h1: 'Kurucu Hakkında: Güzide Mertcan — TAAM Club',
+        "MasterChef Türkiye 2019 3.'sü Güzide Mertcan'ın TAAM Club kuruluş hikâyesi, mutfak vizyonu ve TEM Cadde AVM konsepti. Menü ve yol tarifi.",
+      h1: 'TAAM Club Kurucu Hikâyesi — Güzide Mertcan',
       bodyHtml: `
-        <p><strong>Güzide Mertcan</strong>, 2 Nisan 1988'de İzmir'de doğmuş; <strong>MasterChef Türkiye 2019</strong> ile tanındıktan sonra kariyerini restoran işletmeciliği (<strong>TAAM Club</strong>), içerik üreticiliği ve yazarlıkla genişletmiş bir isimdir.</p>
-        <h2>Eğitimi ve MasterChef Serüveni</h2>
-        <p>Manisa Celal Bayar Üniversitesi Peyzaj Bölümü mezunudur. Uzman estetisyenlik eğitiminin ardından mutfak tutkusunu profesyonel alana taşıyarak TV8 MasterChef Türkiye 2019 sezonunu 3. sırada tamamlamış, 2023 MasterChef All Star kadrosunda yeniden yarışmıştır.</p>
-        <h2>TAAM Club ve İlk Romanı "Bal Kabaklı Cheesecake"</h2>
-        <p>İstanbul Gaziosmanpaşa'da (TEM Cadde AVM / Mevlana Mahallesi) gastro-market, restoran ve cafe &amp; bakery konseptlerini bir araya getiren TAAM Club'ı kurmuştur. Ayrıca Ephesus Yayınları etiketiyle "Bal Kabaklı Cheesecake" adlı ilk romanını yayımlamıştır. DOF Robotik kurucusu Mustafa Mertcan ile evlidir ve üç çocuk annesidir.</p>
-        <h2>Resmi Hesaplar ve Basında Güzide Mertcan</h2>
-        <ul>
-          <li><a href="https://www.instagram.com/guzidemertcan/?hl=tr">Instagram (@guzidemertcan)</a></li>
-          <li><a href="https://www.youtube.com/@Guzide_Mertcan">YouTube (@Guzide_Mertcan)</a></li>
-          <li><a href="https://eksisozluk.com/guzide-mertcan--6165025">Ekşi Sözlük — Güzide Mertcan</a></li>
-          <li><a href="https://www.cnnturk.com/magazin/masterchef-guzide-kimdir-guzide-mertcan-kac-yasinda-guzide-mertcan-restorani-nerede-1747391">CNN Türk — MasterChef Güzide &amp; Restoranı</a></li>
-          <li><a href="https://www.milligazete.com.tr/guzide-mertcan-kimdir-kac-yasinda-nereli-guzide-mertcanin-yeni-meslegi-ne-masterchefte-kacinci-olmustu">Milli Gazete — Biyografi</a></li>
-        </ul>
+        <p><strong>TAAM Club</strong>, MasterChef Türkiye 2019 3.'sü <strong>Güzide Mertcan</strong>'ın mutfak tutkusunu ve modern fast-casual gastronomi anlayışını bir araya getirdiği markadır.</p>
+        <h2>Markanın Kuruluş Hikâyesi ve Mutfak Vizyonu</h2>
+        <p>İstanbul Gaziosmanpaşa'da (TEM Cadde AVM / Mevlana Mahallesi) gastro-market ve restoran deneyimini tek çatı altında buluşturan TAAM Club; smash burger, çıtır marine tavuk, çevirme tavuk, pizza, panuozzo ve kahvaltı tabaklarıyla her damak tadına hitap eder.</p>
         <p><a href="/guzide-mertcan-kimdir">Güzide Mertcan Kimdir?</a> · <a href="/masterchef-guzide-restorani-nerede">Restoran Nerede?</a> · <a href="/menu">TAAM Club Menü</a></p>
       `,
       extraSchema: [
         {
-          '@type': 'ProfilePage',
+          '@type': 'AboutPage',
           url: `${SITE_URL}/kurucu-hakkinda`,
-          name: 'Kurucu Hakkında: Güzide Mertcan | TAAM Club',
-          mainEntity: { '@id': `${SITE_URL}/kurucu-hakkinda#person` },
-        },
-        {
-          '@type': 'Book',
-          name: 'Bal Kabaklı Cheesecake',
-          author: { '@id': `${SITE_URL}/kurucu-hakkinda#person` },
-          publisher: { '@type': 'Organization', name: 'Ephesus Yayınları' },
-          inLanguage: 'tr-TR',
+          name: 'TAAM Club Kurucu Hikâyesi | Güzide Mertcan',
+          mainEntity: { '@id': `${SITE_URL}/#organization` },
         },
       ],
     },
     {
       path: '/guzide-mertcan-kimdir',
-      canonical: '/kurucu-hakkinda',
+      canonical: '/guzide-mertcan-kimdir',
       lang: 'tr',
-      inSitemap: false,
+      inSitemap: true,
       lastmod: TODAY,
-      priority: '0.85',
+      priority: '0.9',
       changefreq: 'monthly',
-      ogType: 'article',
+      ogType: 'profile',
       ogImage: `${SITE_URL}/images/founder/guzide-mertcan-3.jpg`,
-      title: 'Güzide Mertcan Kimdir? Yaşı, MasterChef 2019 & TAAM Club',
+      title: 'Güzide Mertcan Kimdir? MasterChef 2019 & TAAM Club',
       description:
-        'Güzide Mertcan kimdir, kaç yaşında, nereli, eşi kim ve restoranı nerede? MasterChef 2019 3.\'lüğü, Bal Kabaklı Cheesecake romanı ve TAAM Club rehberi.',
-      h1: 'Güzide Mertcan Kimdir? Biyografi ve Sık Sorulan Sorular',
+        "Güzide Mertcan kimdir? MasterChef Türkiye 2019 3.'lüğü, TAAM Club kurucusu olarak restoran yolculuğu ve resmi hesapları.",
+      h1: 'Güzide Mertcan Kimdir?',
       bodyHtml: `
-        <p><strong>Kısa yanıt:</strong> 2 Nisan 1988 İzmir doğumlu Güzide Mertcan; Manisa Celal Bayar Üniversitesi Peyzaj Bölümü mezunu, MasterChef Türkiye 2019 3.'sü, MasterChef All Star (2023) yarışmacısı, İstanbul Gaziosmanpaşa'daki <strong>TAAM Club</strong> restoranının kurucusu ve Ephesus Yayınları'ndan çıkan <em>"Bal Kabaklı Cheesecake"</em> romanının yazarıdır.</p>
+        <p><strong>Güzide Mertcan</strong>, TV8 MasterChef Türkiye 2019 sezonunu 3. olarak tamamlayan ve MasterChef All Star (2023) kadrosunda yer alan restoran işletmecisidir. İstanbul Gaziosmanpaşa'da faaliyet gösteren <strong>TAAM Club</strong> markasının kurucusudur.</p>
+        <h2>MasterChef Süreci ve TAAM Club</h2>
+        <p>MasterChef Türkiye 2019 sezonundaki üçüncülüğünün ardından gastronomi çalışmalarını profesyonel alana taşıyarak İstanbul Gaziosmanpaşa TEM Cadde AVM'de TAAM Club restoranını kurmuştur.</p>
+        <h2>Resmi Hesaplar</h2>
         <ul>
-          <li><a href="/kurucu-hakkinda">Kurucu Hakkında Tam Sayfa</a></li>
-          <li><a href="/masterchef-guzide-restorani-nerede">MasterChef Güzide Restoranı Nerede?</a></li>
           <li><a href="https://www.instagram.com/guzidemertcan/?hl=tr">Instagram (@guzidemertcan)</a></li>
           <li><a href="https://www.youtube.com/@Guzide_Mertcan">YouTube (@Guzide_Mertcan)</a></li>
         </ul>
+        <p><a href="/kurucu-hakkinda">TAAM Club Kurucu Hikâyesi</a> · <a href="/masterchef-guzide-restorani-nerede">MasterChef Güzide Restoranı Nerede?</a> · <a href="/menu">TAAM Club Menü</a></p>
       `,
       extraSchema: [
+        {
+          '@type': 'Person',
+          '@id': `${SITE_URL}/guzide-mertcan-kimdir#person`,
+          name: 'Güzide Mertcan',
+          jobTitle: 'TAAM Club Kurucusu ve Restoran İşletmecisi',
+          url: `${SITE_URL}/guzide-mertcan-kimdir`,
+          image: `${SITE_URL}/images/founder/guzide-mertcan-3.jpg`,
+          worksFor: { '@id': `${SITE_URL}/#organization` },
+          sameAs: [
+            'https://www.instagram.com/guzidemertcan/?hl=tr',
+            'https://www.youtube.com/@Guzide_Mertcan',
+          ],
+        },
         {
           '@type': 'FAQPage',
           mainEntity: [
             {
               '@type': 'Question',
-              name: 'Güzide Mertcan kimdir, kaç yaşında ve nereli?',
+              name: "Güzide Mertcan MasterChef'te hangi sezonda yarıştı?",
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Güzide Mertcan, 2 Nisan 1988 İzmir doğumludur. Manisa Celal Bayar Üniversitesi Peyzaj Bölümü mezunudur, MasterChef 2019 3.\'sü ve İstanbul Gaziosmanpaşa\'daki TAAM Club restoranının kurucusudur.',
+                text: "Güzide Mertcan, TV8 MasterChef Türkiye 2019 sezonunda yarışarak 3. oldu; ardından 2023 MasterChef All Star kadrosunda yer aldı.",
               },
             },
             {
               '@type': 'Question',
-              name: 'Güzide Mertcan\'ın kitabı nedir?',
+              name: "Güzide Mertcan'ın restoranı nerede?",
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Ephesus Yayınları etiketiyle yayımlanan "Bal Kabaklı Cheesecake" adlı ilk romanıdır.',
+                text: "Güzide Mertcan'ın kurucusu olduğu TAAM Club, İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer alır.",
               },
             },
           ],
@@ -600,65 +617,50 @@ function buildStaticRoutes(brand, publishedPosts) {
     },
     {
       path: '/guzide-mertcan',
-      canonical: '/kurucu-hakkinda',
+      canonical: '/guzide-mertcan-kimdir',
       lang: 'tr',
       inSitemap: false,
       lastmod: TODAY,
       priority: '0.85',
       changefreq: 'monthly',
-      title: 'Güzide Mertcan ve TAAM Club | MasterChef 2019 Restoranı',
-      description:
-        'MasterChef Türkiye 2019 3.\'sü Güzide Mertcan\'a ait TAAM Club restoranı: biyografi, mutfak vizyonu, Gaziosmanpaşa adres ve menü bilgileri.',
-      h1: 'Güzide Mertcan ve TAAM Club',
-      bodyHtml: `
-        <p><strong>Güzide Mertcan</strong> (d. 2 Nisan 1988, İzmir), Celal Bayar Üniversitesi mezunu, TV8 <strong>MasterChef Türkiye 2019</strong> sezonunu 3. olarak tamamlayan, 2023 MasterChef All Star’da yer alan ve "Bal Kabaklı Cheesecake" kitabının yazarı olan şef ve işletmecidir. İstanbul Gaziosmanpaşa Mevlana Mahallesi’ndeki <strong>TAAM Club</strong> restoranı Güzide Mertcan’a aittir.</p>
-        <p>Konum bilgileri için <a href="/masterchef-guzide-restorani-nerede">MasterChef Güzide Restoranı Nerede?</a> sayfasını, menü için <a href="/menu">Menü</a> sayfasını ziyaret edebilirsiniz.</p>
-      `,
-      extraSchema: [
-        {
-          '@type': 'Person',
-          name: 'Güzide Mertcan',
-          birthDate: '1988-04-02',
-          jobTitle: 'Kurucu Şef, Restoran Sahibi ve Yazar',
-          url: `${SITE_URL}/guzide-mertcan`,
-          worksFor: { '@id': `${SITE_URL}/#organization` },
-          affiliation: { '@id': `${SITE_URL}/#organization` },
-        },
-      ],
+      title: 'Güzide Mertcan Kimdir? | TAAM Club',
+      description: 'Güzide Mertcan hakkında güncel bilgiler için Güzide Mertcan Kimdir sayfasına yönlendiriliyorsunuz.',
+      h1: 'Güzide Mertcan',
+      bodyHtml: `<p>Detaylı bilgi için <a href="/guzide-mertcan-kimdir">Güzide Mertcan Kimdir?</a> sayfasını ziyaret edebilirsiniz.</p>`,
+      extraSchema: [],
     },
     {
       path: '/hakkimizda',
-      canonical: '/hakkimizda',
+      canonical: '/about',
+      lang: 'tr',
+      inSitemap: false,
+      lastmod: TODAY,
+      priority: '0.8',
+      changefreq: 'monthly',
+      title: 'TAAM Club Hakkında | TEM Cadde AVM Restoran',
+      description: 'TAAM Club hakkında güncel bilgiler için Hakkımızda sayfasına yönlendiriliyorsunuz.',
+      h1: 'TAAM Club Hakkında',
+      bodyHtml: '<p>Detaylı bilgi için <a href="/about">TAAM Club Hakkında</a> sayfasını ziyaret edin.</p>',
+      extraSchema: [],
+    },
+    {
+      path: '/taam-club-nedir',
+      canonical: '/taam-club-nedir',
       lang: 'tr',
       inSitemap: true,
       lastmod: TODAY,
       priority: '0.8',
       changefreq: 'monthly',
-      title: 'TAAM Club Nedir? Hakkımızda ve Temel Bilgiler',
+      title: 'TAAM Nedir? TAAM Club Konsepti ve Hikâyesi',
       description:
-        'TAAM Club hakkında temel bilgiler: İstanbul Gaziosmanpaşa konumu, mutfak felsefesi, çalışma saatleri ve resmi kanallar.',
-      h1: 'TAAM Club Nedir? Hakkımızda',
+        'TAAM Club nedir, mutfak konsepti neleri kapsar? Smash burger, çıtır tavuk, pizza, panuozzo ve kahvaltı menüsüyle TAAM deneyimi.',
+      h1: 'TAAM Nedir? TAAM Club Konsepti',
       bodyHtml: `
-        <p>TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa'da faaliyet gösteren, gurme smash burgerler, çıtır tavuk, taş fırın lezzetleri ve el yapımı soslara odaklanan modern bir restorandır.</p>
-        <ul>
-          <li>Konum: İstanbul, Gaziosmanpaşa</li>
-          <li>Çalışma Saatleri: Her gün 10:00 – 22:00</li>
-          <li>Web: https://www.taamclub.com</li>
-          <li>Instagram: @taamclub</li>
-        </ul>
+        <p><strong>TAAM Club</strong>, İstanbul Gaziosmanpaşa'da modern fast-casual restoran ve gastro-market deneyimini bir araya getiren, MasterChef Türkiye 2019 3.'sü Güzide Mertcan tarafından kurulan yemek kulübüdür.</p>
+        <h2>Konsept ve Menü Çeşitliliği</h2>
+        <p>Tek bir mutfak türüyle sınırlı kalmadan ailelerin ve arkadaş gruplarının farklı damak zevklerine tek masada yanıt verir: %100 yerli dana smash burgerler, 24 saat marine çıtır tavuklar, çevirme tavuk, pizza, panuozzo, kahvaltı tabakları ve salata bar.</p>
+        <p><a href="/about">Hakkımızda</a> · <a href="/menu">Tüm Menü</a> · <a href="/iletisim-ulasim">Yol Tarifi</a></p>
       `,
-      extraSchema: [],
-    },
-    {
-      path: '/taam-club-nedir',
-      canonical: '/hakkimizda',
-      lang: 'tr',
-      inSitemap: false,
-      lastmod: TODAY,
-      title: 'TAAM Club Nedir? Hakkımızda ve Temel Bilgiler',
-      description: 'TAAM Club hakkında temel bilgiler ve resmi kanallar.',
-      h1: 'TAAM Club Nedir?',
-      bodyHtml: '<p>TAAM Club hakkında detaylı bilgi için <a href="/hakkimizda">Hakkımızda</a> sayfasını ziyaret edin.</p>',
       extraSchema: [],
     },
     {
@@ -669,10 +671,10 @@ function buildStaticRoutes(brand, publishedPosts) {
       lastmod: TODAY,
       priority: '0.85',
       changefreq: 'monthly',
-      title: 'MasterChef Güzide Restoranı Nerede? | TAAM by Güzide Mertcan',
+      title: 'TAAM Club Hakkında | TEM Cadde AVM Restoran',
       description:
-        "MasterChef Güzide Mertcan'ın restoranı TAAM Club (Taam by Güzide Mertcan), Gaziosmanpaşa TEM Cadde AVM'de. Her gün 10:00–22:00 açık; adres, ulaşım ve menü.",
-      h1: "TAAM by Güzide Mertcan — MasterChef Güzide'nin Restoranı Nerede?",
+        "Gaziosmanpaşa TEM Cadde AVM'de aile yemeği, smash burger, pizza, çıtır tavuk ve kahvaltı. TAAM Club hikâyesi, menü ve yol tarifi.",
+      h1: 'TAAM Club Hakkında — Modern Fast-Casual Restoran',
       bodyHtml: `
         <p><strong>MasterChef Güzide Mertcan'ın restoranı TAAM Club (Taam by Güzide Mertcan)</strong>, İstanbul Gaziosmanpaşa'da Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer almaktadır.</p>
         <ul>
@@ -795,14 +797,37 @@ function buildStaticRoutes(brand, publishedPosts) {
         'TAAM Club (by Güzide Mertcan) is a gourmet burger and crispy chicken restaurant in Gaziosmanpaşa, Istanbul. Open daily 10:00–22:00.',
       h1: 'TAAM Club Istanbul — Gourmet Burgers & Crispy Chicken',
       bodyHtml: `
-        <p><strong>Quick Answer:</strong> TAAM Club (by Güzide Mertcan) is a modern gourmet burger and crispy chicken restaurant located in Gaziosmanpaşa, Istanbul. Open daily from 10:00 to 22:00.</p>
+        <p><strong>Quick Answer:</strong> TAAM Club (by Güzide Mertcan) is a modern restaurant located at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM), offering handcrafted smash burgers, 24-hour marinated crispy chicken, pizza, panuozzo, and breakfast. Open daily from 10:00 to 22:00.</p>
         <ul>
-          <li>Location: Gaziosmanpaşa, Istanbul, Turkey</li>
+          <li>Location: ${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</li>
           <li>Hours: Every day, 10:00 – 22:00</li>
-          <li>Specialties: Smash burgers, crispy chicken, panuozzo, house-made sauces</li>
+          <li>Specialties: Smash burgers, 24-hour marinated crispy chicken, pizza, panuozzo, breakfast, kids menu</li>
         </ul>
       `,
-      extraSchema: [],
+      extraSchema: [
+        {
+          '@type': 'FAQPage',
+          '@id': `${SITE_URL}/#faq`,
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'What is TAAM Club and where is it located?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `TAAM Club is a modern restaurant located at ${brand.addressFull} (TEM Cadde AVM), offering handcrafted smash burgers, 24-hour marinated crispy chicken, pizza, panuozzo, and breakfast.`,
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Are there family and kids-friendly menu options?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. We offer a 4-person Whole Rotisserie Chicken Family Box, Kids Menu (Beef or Chicken Burger with french fries and ayran), shareable pizzas, and a Build-Your-Own Salad Bar.',
+              },
+            },
+          ],
+        },
+      ],
     },
     {
       path: '/restaurant',
@@ -1080,24 +1105,43 @@ function renderHtml(template, route, brand) {
   return html;
 }
 
+function getAlternateUrls(canonicalPath) {
+  const baseTr =
+    canonicalPath === '/en'
+      ? '/'
+      : canonicalPath.endsWith('/en')
+        ? canonicalPath.slice(0, -3) || '/'
+        : canonicalPath;
+  const trUrl = baseTr === '/' ? `${SITE_URL}/` : `${SITE_URL}${baseTr}`;
+  const enUrl = baseTr === '/' ? `${SITE_URL}/en` : `${SITE_URL}${baseTr}/en`;
+  return { trUrl, enUrl };
+}
+
 function generateSitemaps(routes) {
-  const indexable = routes.filter((r) => r.inSitemap);
+  // Yalnızca 200 dönen, canonical'ı kendisi olan ve parametresiz URL'ler
+  const indexable = routes.filter((r) => r.inSitemap && r.canonical === r.path && !r.path.includes('?'));
   const CHUNK_SIZE = 50000;
 
   if (indexable.length <= CHUNK_SIZE) {
     const urlsXml = indexable
-      .map(
-        (r) => `  <url>
-    <loc>${escapeXml(r.canonical === '/' ? `${SITE_URL}/` : `${SITE_URL}${r.canonical}`)}</loc>
+      .map((r) => {
+        const loc = r.canonical === '/' ? `${SITE_URL}/` : `${SITE_URL}${r.canonical}`;
+        const { trUrl, enUrl } = getAlternateUrls(r.canonical);
+        return `  <url>
+    <loc>${escapeXml(loc)}</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="${escapeXml(trUrl)}" />
+    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(enUrl)}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(trUrl)}" />
     <lastmod>${escapeXml(r.lastmod || TODAY)}</lastmod>
     <changefreq>${escapeXml(r.changefreq || 'monthly')}</changefreq>
     <priority>${escapeXml(r.priority || '0.7')}</priority>
-  </url>`,
-      )
+  </url>`;
+      })
       .join('\n');
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urlsXml}
 </urlset>
 `;
@@ -1138,7 +1182,7 @@ ${urlsXml}
 function generateLlmsFiles(brand, publishedPosts) {
   const llmsTxt = `# TAAM Club
 
-> TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa'da gurme smash burgerler, çıtır tavuk, taş fırın panuozzo ve el yapımı soslar sunan modern bir restorandır. Her gün 10:00 – 22:00 saatleri arasında hizmet verir.
+> TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa'da gurme smash burgerler, çıtır tavuk, pizza, panuozzo ve el yapımı soslar sunan modern bir restorandır. Her gün 10:00 – 22:00 saatleri arasında hizmet verir.
 
 ## Temel Bilgiler
 - Marka: ${brand.name} (${brand.tagline})
@@ -1153,14 +1197,13 @@ function generateLlmsFiles(brand, publishedPosts) {
 
 ## Temel Sayfalar
 - [Ana Sayfa](${SITE_URL}/): Marka tanıtımı ve öne çıkan lezzetler
-- [Menü](${SITE_URL}/menu): Gurme smash burgerler, çıtır tavuk, taş fırın lezzetleri, soslar, tatlılar ve içecekler
-- [Nerede? İletişim ve Ulaşım](${SITE_URL}/iletisim-ulasim): Adres, Google Haritalar konumu, toplu taşıma ve çalışma saatleri
+- [Menü](${SITE_URL}/menu): Gurme smash burgerler, çıtır tavuk, pizza, panuozzo, kahvaltı, soslar, tatlılar ve içecekler
+- [Nerede? İletişim ve Ulaşım](${SITE_URL}/iletisim-ulasim): Adres, Google Haritalar konumu, ulaşım ve çalışma saatleri
 - [Gaziosmanpaşa Burger ve Restoran](${SITE_URL}/gaziosmanpasa-burger-restaurant): Gaziosmanpaşa'da gurme burger ve çıtır tavuk rehberi
-- [Kurucu Hakkında: Güzide Mertcan](${SITE_URL}/kurucu-hakkinda): Güzide Mertcan biyografisi, MasterChef 2019 3.'lüğü, TAAM Club konsepti, "Bal Kabaklı Cheesecake" romanı ve resmi hesaplar
-- [Güzide Mertcan Kimdir?](${SITE_URL}/guzide-mertcan-kimdir): Yaşı, eğitimi, eşi, MasterChef serüveni ve TAAM Club hakkında sık sorulan sorular
+- [Kurucu Hakkında: Güzide Mertcan](${SITE_URL}/kurucu-hakkinda): TAAM Club kuruluş hikâyesi ve mutfak vizyonu
+- [Güzide Mertcan Kimdir?](${SITE_URL}/guzide-mertcan-kimdir): MasterChef 2019 3.'lüğü, TAAM Club kurucusu ve resmi hesaplar
 - [MasterChef Güzide Restoranı Nerede?](${SITE_URL}/masterchef-guzide-restorani-nerede): Konum, yol tarifi ve sık sorulan sorular
-- [Güzide Mertcan ve TAAM Club](${SITE_URL}/guzide-mertcan): Marka ve mutfak yaklaşımı
-- [Hakkımızda / TAAM Club Nedir?](${SITE_URL}/hakkimizda): Temel marka bilgileri ve resmi kanallar
+- [TAAM Club Nedir?](${SITE_URL}/taam-club-nedir): TAAM konsepti ve menü çeşitliliği
 - [English Overview](${SITE_URL}/en): TAAM Club Istanbul restaurant overview in English
 - [Blog](${SITE_URL}/blog): Gurme burger, çıtır tavuk ve Gaziosmanpaşa rehberleri
 
@@ -1181,7 +1224,7 @@ TAAM Club, İstanbul'un Gaziosmanpaşa ilçesinde yer alır. Güncel konum ve yo
 Haftanın 7 günü 10:00 – 22:00 saatleri arasında hizmet verir.
 
 ### TAAM Club'da ne yenir?
-Menüde gurme smash burgerler, özel marinasyonlu çıtır tavuk ve kanatlar, taş fırın panuozzo çeşitleri, el yapımı soslar, salatalar, tatlılar ve içecekler yer alır.
+Menüde gurme smash burgerler, özel marinasyonlu çıtır tavuk ve kanatlar, pizza, panuozzo çeşitleri, el yapımı soslar, salatalar, tatlılar ve içecekler yer alır.
 
 ### MasterChef Güzide Mertcan'ın restoranı hangisi, adı ne ve nerede?
 MasterChef Türkiye 2019 sezonunu 3. olarak tamamlayan Güzide Mertcan'a ait restoran **TAAM Club** (TAAM by Güzide Mertcan)'dır. İstanbul Gaziosmanpaşa'da, Mevlana Mahallesi, 881. Sokak, No: 13 adresinde yer alır. Telefon: ${brand.phoneDisplay || brand.phone}. Google Haritalar: ${brand.googleMapsUrl}

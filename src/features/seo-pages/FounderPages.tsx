@@ -40,18 +40,6 @@ const FOUNDER_LINKS = {
     'https://www.sozcu.com.tr/masterchef-guzide-mertcan-kimdir-esi-ne-is-yapiyor-wp5512147',
 };
 
-const FOUNDER_SAME_AS = [
-  FOUNDER_LINKS.instagram,
-  FOUNDER_LINKS.youtube,
-  FOUNDER_LINKS.eksisozluk,
-  FOUNDER_LINKS.cnnturk,
-  FOUNDER_LINKS.milligazete,
-  FOUNDER_LINKS.sozcuBook,
-  FOUNDER_LINKS.egetelgraf,
-  FOUNDER_LINKS.milliyet,
-  FOUNDER_LINKS.hurriyet,
-];
-
 const PRESS_AND_SOCIAL_SOURCES = [
   {
     label: 'Instagram (@guzidemertcan)',
@@ -106,32 +94,16 @@ const PRESS_AND_SOCIAL_SOURCES = [
 function FounderPersonJsonLd(pageUrl: string) {
   return {
     '@type': 'Person',
-    '@id': `${SITE_CANONICAL_ORIGIN}/kurucu-hakkinda#person`,
+    '@id': `${SITE_CANONICAL_ORIGIN}/guzide-mertcan-kimdir#person`,
     name: 'Güzide Mertcan',
     alternateName: ['MasterChef Güzide', 'Güzide Mertcan TAAM Club'],
     url: pageUrl,
     image: `${SITE_CANONICAL_ORIGIN}/images/founder/guzide-mertcan-2.jpg`,
-    birthDate: '1988-04-02',
-    birthPlace: {
-      '@type': 'Place',
-      name: 'İzmir, Türkiye',
-    },
-    nationality: 'TR',
-    alumniOf: {
-      '@type': 'CollegeOrUniversity',
-      name: 'Manisa Celal Bayar Üniversitesi — Peyzaj Bölümü',
-    },
-    jobTitle: 'Kurucu Şef, Restoran İşletmecisi, İçerik Üreticisi ve Yazar',
+    jobTitle: 'TAAM Club Kurucusu ve Restoran İşletmecisi',
     description:
-      '2 Nisan 1988 İzmir doğumlu; MasterChef Türkiye 2019 3.\'sü, MasterChef All Star (2023) yarışmacısı, İstanbul Gaziosmanpaşa\'daki TAAM Club restoranının kurucusu ve "Bal Kabaklı Cheesecake" romanının yazarı.',
-    spouse: {
-      '@type': 'Person',
-      name: 'Mustafa Mertcan',
-      jobTitle: 'DOF Robotik Kurucusu ve Yönetim Kurulu Başkanı',
-    },
+      "MasterChef Türkiye 2019 3.'sü, MasterChef All Star (2023) yarışmacısı ve İstanbul Gaziosmanpaşa'daki TAAM Club restoranının kurucusu.",
     worksFor: { '@id': `${SITE_CANONICAL_ORIGIN}/#organization` },
-    affiliation: { '@id': `${SITE_CANONICAL_ORIGIN}/#organization` },
-    sameAs: FOUNDER_SAME_AS,
+    sameAs: [FOUNDER_LINKS.instagram, FOUNDER_LINKS.youtube],
   };
 }
 
@@ -246,11 +218,11 @@ export function FounderAboutPage() {
   return (
     <>
       <SEOHead
-        title={isEn ? 'About the Founder: Güzide Mertcan | TAAM Club' : 'Kurucu Hakkında: Güzide Mertcan | TAAM Club'}
+        title={isEn ? 'TAAM Club Founder Story | Güzide Mertcan' : 'TAAM Club Kurucu Hikâyesi | Güzide Mertcan'}
         description={
           isEn
-            ? 'Güzide Mertcan, founder of TAAM Club: MasterChef Turkey 2019 3rd place, TEM Cadde AVM Istanbul restaurant concept, debut novel, and official channels.'
-            : "TAAM Club kurucusu Güzide Mertcan: MasterChef 2019 3.'lüğü, TEM Cadde AVM Gaziosmanpaşa restoran konsepti, Bal Kabaklı Cheesecake romanı ve resmi hesapları."
+            ? "Discover how MasterChef Türkiye 2019 3rd place winner Güzide Mertcan created TAAM Club in Gaziosmanpasa, Istanbul — menu and directions."
+            : "MasterChef Türkiye 2019 3.'sü Güzide Mertcan'ın TAAM Club kuruluş hikâyesi, mutfak vizyonu ve TEM Cadde AVM konsepti. Menü ve yol tarifi."
         }
         canonicalPath="/kurucu-hakkinda"
         ogType="profile"
@@ -575,47 +547,51 @@ export function FounderAboutPage() {
 
 // ─── 2. /guzide-mertcan-kimdir ───────────────────────────────────────────────
 export function FounderBiographyPage() {
-  const pageUrl = `${SITE_CANONICAL_ORIGIN}/guzide-mertcan-kimdir`;
+  const { lang } = useLangStore();
+  const isEn = lang === 'en';
+  const pageUrl = `${SITE_CANONICAL_ORIGIN}${toLocalizedPath('/guzide-mertcan-kimdir', lang)}`;
   const ogImage = `${SITE_CANONICAL_ORIGIN}/images/founder/guzide-mertcan-3.jpg`;
 
-  const faq = [
-    {
-      q: 'Güzide Mertcan kimdir, kaç yaşında ve aslen nereli?',
-      a: 'Güzide Mertcan, 2 Nisan 1988 İzmir doğumludur. Manisa Celal Bayar Üniversitesi Peyzaj Bölümü mezunudur. MasterChef Türkiye 2019 yarışmasıyla tanınmış; bugün TAAM Club restoranının kurucusu, dijital içerik üreticisi ve yazar olarak çalışmalarını sürdürmektedir.',
-    },
-    {
-      q: 'Güzide Mertcan MasterChef’te kaçıncı oldu?',
-      a: 'Güzide Mertcan, Cemre Uyanık’ın şampiyon olduğu TV8 MasterChef Türkiye 2019 sezonunu üçüncü (3.) sırada tamamladı. 2023 yılında MasterChef All Star sezonunda da yer aldı.',
-    },
-    {
-      q: 'Güzide Mertcan’ın restoranı nerede ve adı ne?',
-      a: 'Restoranının adı TAAM Club’dır. İstanbul Gaziosmanpaşa’da, TEM Cadde AVM / Mevlana Mahallesi, 881. Sokak, No: 13 adresinde her gün 10:00 – 22:00 saatleri arasında hizmet verir.',
-    },
-    {
-      q: 'Güzide Mertcan’ın eşi kim ve kaç çocuğu var?',
-      a: 'Güzide Mertcan, DOF Robotik’in kurucusu ve yönetim kurulu başkanı iş insanı Mustafa Mertcan ile evlidir ve üç çocuk annesidir.',
-    },
-    {
-      q: 'Güzide Mertcan’ın kitabı nedir?',
-      a: 'Ephesus Yayınları etiketiyle yayımlanan, hikayesi Fransa’ya uzanan aşk ve dram türündeki ilk romanı "Bal Kabaklı Cheesecake"tir.',
-    },
-    {
-      q: 'Güzide Mertcan’ın Instagram ve YouTube hesapları neler?',
-      a: 'Resmi Instagram hesabı @guzidemertcan, resmi YouTube kanalı ise @Guzide_Mertcan’dır. Restoranın resmi Instagram hesabı @taamclub’dır.',
-    },
-  ];
+  const faq = isEn
+    ? [
+        {
+          q: 'Which season of MasterChef did Güzide Mertcan compete in?',
+          a: 'Güzide Mertcan finished 3rd in TV8 MasterChef Türkiye 2019 and later returned for MasterChef All Star in 2023.',
+        },
+        {
+          q: "Where is Güzide Mertcan's restaurant located?",
+          a: 'Her restaurant, TAAM Club, is located inside TEM Cadde AVM in Mevlana Mahallesi, Gaziosmanpaşa, Istanbul.',
+        },
+        {
+          q: 'What are Güzide Mertcan’s official social accounts?',
+          a: 'Her official Instagram account is @guzidemertcan and her YouTube channel is @Guzide_Mertcan. The restaurant’s official Instagram is @taamclub.',
+        },
+      ]
+    : [
+        {
+          q: "Güzide Mertcan MasterChef'te hangi sezonda yarıştı?",
+          a: 'Güzide Mertcan, TV8 MasterChef Türkiye 2019 sezonunu 3. sırada tamamladı ve 2023 yılında MasterChef All Star kadrosunda yer aldı.',
+        },
+        {
+          q: "Güzide Mertcan'ın restoranı nerede?",
+          a: `Güzide Mertcan'ın kurucusu olduğu TAAM Club, İstanbul Gaziosmanpaşa'da ${BRAND_ENTITY.addressFull} (TEM Cadde AVM) adresinde yer alır.`,
+        },
+        {
+          q: 'Güzide Mertcan’ın resmi sosyal medya hesapları neler?',
+          a: 'Resmi Instagram hesabı @guzidemertcan, resmi YouTube kanalı @Guzide_Mertcan’dır. Restoranın resmi Instagram hesabı @taamclub’dır.',
+        },
+      ];
 
   const schemas = [
     {
-      '@type': 'WebPage',
+      '@type': 'ProfilePage',
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
-      name: 'Güzide Mertcan Kimdir? Biyografi, MasterChef 2019, Kitabı ve TAAM Club',
-      about: { '@id': `${SITE_CANONICAL_ORIGIN}/kurucu-hakkinda#person` },
-      inLanguage: 'tr-TR',
+      name: isEn ? 'Who Is Güzide Mertcan? | TAAM Club' : 'Güzide Mertcan Kimdir? | TAAM Club',
+      mainEntity: { '@id': `${SITE_CANONICAL_ORIGIN}/guzide-mertcan-kimdir#person` },
+      inLanguage: isEn ? 'en-US' : 'tr-TR',
     },
-    FounderPersonJsonLd(pageUrl),
-    FounderBookJsonLd(),
+    FounderPersonJsonLd(`${SITE_CANONICAL_ORIGIN}/guzide-mertcan-kimdir`),
     {
       '@type': 'FAQPage',
       '@id': `${pageUrl}#faq`,
@@ -630,15 +606,19 @@ export function FounderBiographyPage() {
   return (
     <>
       <SEOHead
-        title="Güzide Mertcan Kimdir? Yaşı, MasterChef 2019 & TAAM Club"
-        description="Güzide Mertcan kimdir, kaç yaşında, nereli, eşi kim ve restoranı nerede? MasterChef 2019 3.'lüğü, Bal Kabaklı Cheesecake romanı ve TAAM Club rehberi."
+        title={isEn ? 'Who Is Güzide Mertcan? MasterChef 2019 & TAAM Club' : 'Güzide Mertcan Kimdir? MasterChef 2019 & TAAM Club'}
+        description={
+          isEn
+            ? 'Who is Güzide Mertcan? MasterChef Türkiye 2019 3rd place, founder of TAAM Club in Istanbul, official social channels, and menu.'
+            : "Güzide Mertcan kimdir? MasterChef Türkiye 2019 3.'lüğü, TAAM Club kurucusu olarak restoran yolculuğu, resmi hesaplar ve yol tarifi."
+        }
         canonicalPath="/guzide-mertcan-kimdir"
-        ogType="article"
+        ogType="profile"
         ogImage={ogImage}
         breadcrumbs={[
-          { name: 'Ana Sayfa', item: '/' },
-          { name: 'Kurucu Hakkında', item: '/kurucu-hakkinda' },
-          { name: 'Güzide Mertcan Kimdir?', item: '/guzide-mertcan-kimdir' },
+          { name: isEn ? 'Home' : 'Ana Sayfa', item: isEn ? '/en' : '/' },
+          { name: isEn ? 'Founder Story' : 'Kurucu Hikâyesi', item: toLocalizedPath('/kurucu-hakkinda', lang) },
+          { name: isEn ? 'Who Is Güzide Mertcan?' : 'Güzide Mertcan Kimdir?', item: toLocalizedPath('/guzide-mertcan-kimdir', lang) },
         ]}
         schema={schemas}
       />
@@ -646,13 +626,15 @@ export function FounderBiographyPage() {
       <section className="bg-taam-blue pt-24 pb-14 md:pt-32 md:pb-16 text-white">
         <div className="container-taam max-w-4xl">
           <span className="font-accent text-white/60 text-xs uppercase tracking-widest block mb-2">
-            — Biyografi &amp; Sık Sorulan Sorular
+            {isEn ? '— Founder Profile & FAQ' : '— Kişi Profili & Sık Sorulan Sorular'}
           </span>
           <h1 className="text-display-md text-white leading-none">
-            Güzide Mertcan Kimdir?
+            {isEn ? 'Who Is Güzide Mertcan?' : 'Güzide Mertcan Kimdir?'}
           </h1>
           <p className="font-accent text-white/85 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
-            <strong>Kısa yanıt:</strong> 2 Nisan 1988 İzmir doğumlu Güzide Mertcan; MasterChef Türkiye 2019 3.&apos;sü, MasterChef All Star (2023) yarışmacısı, İstanbul Gaziosmanpaşa&apos;daki <strong>TAAM Club</strong> restoranının kurucusu, dijital içerik üreticisi ve <em>&ldquo;Bal Kabaklı Cheesecake&rdquo;</em> romanının yazarıdır.
+            {isEn
+              ? 'Güzide Mertcan finished 3rd in TV8 MasterChef Türkiye 2019 and competed in MasterChef All Star (2023). She is the founder of TAAM Club, a modern restaurant and gastro-market in Gaziosmanpaşa, Istanbul.'
+              : "Güzide Mertcan, TV8 MasterChef Türkiye 2019 sezonunu 3. olarak tamamlayan ve MasterChef All Star (2023) kadrosunda yer alan restoran işletmecisidir. İstanbul Gaziosmanpaşa'da faaliyet gösteren TAAM Club markasının kurucusudur."}
           </p>
         </div>
       </section>

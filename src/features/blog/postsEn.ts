@@ -213,41 +213,51 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
     ],
   },
   'panuozzo-nedir-italyan-ekmegi-taam-yorumu': {
-    title: 'What Is Panuozzo? How to Eat It & TAAM Club’s 4 Varieties (2026 Prices)',
-    metaTitle: 'What Is Panuozzo? TAAM Club Varieties & 2026 Prices',
+    title: 'What Is Panuozzo & How to Eat It? | TAAM Club',
+    metaTitle: 'What Is Panuozzo & How to Eat It? | TAAM Club',
     metaDescription:
-      'Discover Naples’ famous stone-oven sandwich Panuozzo, how it differs from pizza, and explore TAAM Club’s 4 varieties made with 180 g dough.',
+      "What is Italian pizza-dough sandwich panuozzo and how do you eat it? Discover TAAM Club's fresh panuozzo menu in Istanbul.",
     category: 'Flavor Guide',
     author: 'TAAM Club Editorial Team',
     directAnswer:
-      'Panuozzo is a traditional Neapolitan hot sandwich crafted from long-fermented pizza dough baked twice in a stone oven. At TAAM Club (by Güzide Mertcan), all panuozzos use 180 g artisan dough and range from 640 TL to 940 TL.',
+      'Panuozzo is a warm Italian sandwich originating in the Naples region—traditionally baked in wood-fired ovens—made from slow-fermented pizza dough filled with fresh ingredients. At TAAM Club (by Güzide Mertcan), four panuozzo varieties are prepared with 180 g house dough.',
     sections: [
       {
-        heading: 'What Is the Difference Between Panuozzo and Pizza?',
+        heading: 'What Does Panuozzo Mean & How Does It Differ from Pizza?',
         paragraphs: [
-          'Both start with the same long-fermented dough. For Panuozzo, the dough is shaped into an elongated bread, baked in the stone oven, sliced open, filled with gourmet ingredients, and returned briefly to the oven so the cheese melts and the crust turns crisp.',
-          'The result is a crisp-on-the-outside, pillowy-on-the-inside hot Italian sandwich that’s easy to enjoy by hand.',
+          'Derived from the Italian word "pane" (bread), panuozzo began in Gragnano near Naples by baking slow-fermented pizza dough into an elongated roll—traditionally in a wood-fired oven—then slicing it open, filling it with savory ingredients, and briefly heating it again.',
+          'Unlike open-faced pizza, panuozzo encloses the filling inside a crisp, warm crust. Pizza lovers can also explore our Pizza Menu (/menu/pizza/en).',
         ],
       },
       {
-        heading: '4 Panuozzo Varieties & 2026 Prices at TAAM Club',
-        paragraphs: ['Blending classic Italian craft with Turkish gourmet ingredients:'],
+        heading: 'How to Eat Panuozzo',
+        paragraphs: [
+          'Panuozzo is served warm and eaten by hand like a sandwich—no fork or knife required. It can also be split in half to share at the table.',
+        ],
+      },
+      {
+        heading: '4 Panuozzo Varieties & Prices at TAAM Club',
+        paragraphs: ['Prepared fresh with 180 g slow-fermented dough:'],
         bullets: [
           'Meat Panuozzo (940 TL): Kastamonu pastrami, Kars gruyere, red onion, harissa sauce, and arugula.',
           'Sausage Panuozzo (670 TL): Cheddar sauce, gherkin pickles, halal beef sausage, and parmesan.',
           'Spicy Chicken Panuozzo (640 TL): Breaded crispy chicken, sriracha sauce, red onion, and arugula.',
-          'Caprese Classic Panuozzo (640 TL): Pink tomato, fresh mozzarella, pesto, basil, and tomato sauce (vegetarian).',
+          'Caprese Classic Panuozzo (640 TL): Pink tomato, fresh mozzarella, pesto, basil, and tomato sauce.',
         ],
       },
     ],
     faq: [
       {
+        q: 'What is panuozzo and what does the name mean?',
+        a: 'Panuozzo is a warm Neapolitan sandwich made from pizza dough; the name comes from the Italian word "pane" (bread).',
+      },
+      {
         q: 'How do you eat a Panuozzo?',
-        a: 'Panuozzo is served piping hot and eaten by hand like a crisp stone-oven sandwich without falling apart.',
+        a: 'Panuozzo is served hot and eaten by hand like a crisp Italian sandwich without falling apart.',
       },
       {
         q: 'Where can I eat Panuozzo in Gaziosmanpaşa, Istanbul?',
-        a: 'TAAM Club (TEM Cadde AVM, Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa) bakes fresh Panuozzo daily from 10:00 to 22:00.',
+        a: 'TAAM Club at TEM Cadde AVM (Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa) prepares fresh Panuozzo daily from 10:00 to 22:00.',
       },
     ],
   },
@@ -437,6 +447,116 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         q: 'Which shopping center is TAAM Club located in?',
         a: 'TAAM Club is located inside TEM Cadde AVM in Mevlana Mahallesi, Gaziosmanpaşa, Istanbul.',
+      },
+    ],
+  },
+  // ─── EN TRANSLATIONS FOR 6 DRAFT POSTS ─────────────────────────────────────
+  'gaziosmanpasada-aile-yemegi-nerede-yenir': {
+    title: 'Where to Have a Family Dinner in Gaziosmanpasa? TEM Cadde Guide',
+    metaTitle: 'Family Dinner in Gaziosmanpasa | TAAM Club',
+    metaDescription:
+      'Looking for a family-friendly restaurant in Gaziosmanpasa? Explore TAAM Club Kids Menu, Whole Chicken Family Box, smash burgers & pizza.',
+    category: 'Gaziosmanpasa',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'For a family meal in Gaziosmanpasa where everyone finds a favorite at one table, TAAM Club at TEM Cadde AVM offers Kids Menus, a 4-person Whole Rotisserie Chicken Family Box, smash burgers, pizza, panuozzo, and a build-your-own salad bar.',
+    sections: [
+      {
+        heading: 'One Table, Options for Every Age',
+        paragraphs: [
+          'TAAM Club brings together our 4-person Whole Chicken Family Box (980 TL), Kids Menu Beef or Chicken Burger with fries and ayran (490 TL), S/M/L smash burgers, 180 g dough pizzas, and fresh salads.',
+          'Family amenities and seating details: [DOLDUR: High chairs, play area, group seating capacity, and TEM Cadde AVM floor/parking details].',
+        ],
+      },
+    ],
+  },
+  'taam-club-menusu-ailenin-her-ferdi-icin': {
+    title: 'TAAM Club Menu: Something for Every Member of the Family',
+    metaTitle: 'Menu for Every Taste | TAAM Club Family Guide',
+    metaDescription:
+      'Smash burgers, 24-hour marinated crispy chicken, rotisserie, pizza, panuozzo, salad bar, and kids meals under one roof at TAAM Club.',
+    category: 'Menu & Kitchen',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'TAAM Club offers handcrafted smash burgers, 24-hour marinated crispy chicken, rotisserie chicken, pizza, panuozzo, breakfast plates, a build-your-own salad bar, and kids meals so every guest can order what they love.',
+    sections: [
+      {
+        heading: 'Burgers, Chicken, Pizza & Lighter Bowls Together',
+        paragraphs: [
+          'From S (80 g), M (160 g), and L (240 g) smash burgers to shareable crispy wings, gourmet pizzas, and fresh salad bowls, the menu is designed for mixed groups and families. Allergen & vegetarian details: [DOLDUR: Vegetarian and allergen info].',
+        ],
+      },
+    ],
+  },
+  'smash-burger-nedir-taam-signature-smash': {
+    title: 'What Is a Smash Burger? Seared Crust Technique & TAAM Signatures',
+    metaTitle: 'What Is a Smash Burger? | TAAM Signature Smash',
+    metaDescription:
+      'Learn how high-heat smashing creates a caramelized Maillard crust and explore TAAM Club S/M/L Signature Smash Burgers in Istanbul.',
+    category: 'Flavor Guide',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'A smash burger is made by pressing a fresh beef ball onto a very hot griddle during the first seconds of cooking, triggering rapid Maillard browning for crispy, caramelized edges and a juicy center.',
+    sections: [
+      {
+        heading: 'Why High-Heat Pressing Matters',
+        paragraphs: [
+          'Pressing early—before fat melts—maximizes griddle contact and crust formation without drying out the patty. At TAAM Club, every smash burger is seared to order in S (80 g), M (160 g), or L (240 g) portions and served with crispy fries.',
+        ],
+      },
+    ],
+  },
+  'gaziosmanpasa-kahvalti-taam-club-kahvalti-menusu': {
+    title: 'Breakfast in Gaziosmanpasa: TAAM Club Breakfast Menu Guide',
+    metaTitle: 'Breakfast in Gaziosmanpasa | TAAM Club Menu',
+    metaDescription:
+      'Explore TAAM Club breakfast plates at TEM Cadde AVM: Sourdough, Croissant, and Simit plates, French Toast, Pisi, and Pancakes.',
+    category: 'Gaziosmanpasa',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'TAAM Club at TEM Cadde AVM serves freshly prepared Sourdough, Croissant, and Simit Breakfast plates alongside Cinnamon French Toast, warm Pisi, and American Pancakes.',
+    sections: [
+      {
+        heading: 'Savory & Sweet Morning Favorites',
+        paragraphs: [
+          'Enjoy balanced plates with fresh tea included on select options. Service hours and reservation details: [DOLDUR: Breakfast hours & reservation policy].',
+        ],
+      },
+    ],
+  },
+  'cookie-dondurma-amerikan-pancake-taam-tatli': {
+    title: 'Warm Cookie Ice Cream & American Pancakes: TAAM Club Desserts',
+    metaTitle: 'Cookie Ice Cream & American Pancakes | TAAM Club',
+    metaDescription:
+      'Discover TAAM Club desserts in Istanbul: warm Cookie Ice Cream, fruit American Pancakes, Dubai Pizza, and Chocolate Pizza.',
+    category: 'Flavor Guide',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'TAAM Club serves warm Cookie Ice Cream, fresh fruit American Pancakes, Dubai Pizza with pistachio cream, and Chocolate Pizza—ideal after dinner or for an afternoon coffee break.',
+    sections: [
+      {
+        heading: 'Warm-and-Cold Comfort Desserts',
+        paragraphs: [
+          'Pair our warm cookie topped with ice cream or shareable sweet pizzas with hot or iced coffee. Lounge details: [DOLDUR: Cafe seating, Wi-Fi, and power outlets info].',
+        ],
+      },
+    ],
+  },
+  'avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm': {
+    title: 'Dining & Coffee Break at TEM Cadde AVM: TAAM Club Guide',
+    metaTitle: 'Dining & Break at TEM Cadde AVM | TAAM Club',
+    metaDescription:
+      'Take a dining or coffee break at TEM Cadde AVM in Gaziosmanpasa: TAAM Club full menu, desserts, and directions.',
+    category: 'Gaziosmanpasa',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'Located inside TEM Cadde AVM in Gaziosmanpasa, TAAM Club is open daily from 10:00 to 22:00 for a full meal, family dinner, or relaxed coffee and dessert break.',
+    sections: [
+      {
+        heading: 'Location, Seating & Access',
+        paragraphs: [
+          'Floor, seating, and transit details: [DOLDUR: TEM Cadde AVM floor/no, indoor-outdoor seating, Wi-Fi, outlets, metro/bus & parking details].',
+        ],
       },
     ],
   },
