@@ -212,7 +212,7 @@ function buildStaticRoutes(brand, publishedPosts) {
         'TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa\'da gurme smash burgerler, çıtır tavuk ve el yapımı soslar sunar. Her gün 10:00–22:00.',
       h1: 'TAAM Club — İstanbul Gaziosmanpaşa Gurme Burger ve Çıtır Tavuk Restoranı',
       bodyHtml: `
-        <p>TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa'da gurme smash burgerler, çıtır tavuk çeşitleri, taş fırın panuozzo ve el yapımı soslar sunan modern bir restorandır. Her gün 10:00 – 22:00 saatleri arasında hizmet verir.</p>
+        <p>TAAM Club (by Güzide Mertcan), ${escapeHtml(brand.addressFull)} (TEM Cadde AVM) adresinde gurme smash burgerler, 24 saat marine çıtır tavuk çeşitleri, pizza, panuozzo ve kahvaltı sunan modern bir restorandır. Her gün 10:00 – 22:00 saatleri arasında hizmet verir.</p>
         <section>
           <h2>Öne Çıkan Sayfalar</h2>
           <ul>
@@ -222,14 +222,36 @@ function buildStaticRoutes(brand, publishedPosts) {
             <li><a href="/kurucu-hakkinda">Kurucu Hakkında: Güzide Mertcan</a></li>
             <li><a href="/guzide-mertcan-kimdir">Güzide Mertcan Kimdir?</a></li>
             <li><a href="/masterchef-guzide-restorani-nerede">MasterChef Güzide Mertcan'ın Restoranı Nerede?</a></li>
-            <li><a href="/guzide-mertcan">Güzide Mertcan ve TAAM Club</a></li>
-            <li><a href="/hakkimizda">TAAM Club Nedir? Hakkımızda</a></li>
+            <li><a href="/taam-club-nedir">TAAM Club Nedir?</a></li>
             <li><a href="/blog">TAAM Club Blog</a></li>
             <li><a href="/en">TAAM Club Istanbul (English)</a></li>
           </ul>
         </section>
       `,
-      extraSchema: [],
+      extraSchema: [
+        {
+          '@type': 'FAQPage',
+          '@id': `${SITE_URL}/#faq`,
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'TAAM Club nedir ve nerede bulunur?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `TAAM Club, ${brand.addressFull} (TEM Cadde AVM) adresinde yer alan; taze el yapımı smash burgerler, 24 saat marine çıtır tavuk, pizza, panuozzo ve kahvaltı sunan modern bir restorandır.`,
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Aile ve çocuklar için uygun menü seçenekleri var mı?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Evet. 4 kişilik Bütün Tavuk / Aile Kutusu, yanında patates kızartması ve ayran bulunan Çocuk Menüsü (Et Burger veya Tavuk Burger), paylaşımlık pizzalar ve Kendi Kaseni Kendin Yap Salata Bar aynı sofrada sunulur.',
+              },
+            },
+          ],
+        },
+      ],
     },
     {
       path: '/menu',
@@ -775,14 +797,37 @@ function buildStaticRoutes(brand, publishedPosts) {
         'TAAM Club (by Güzide Mertcan) is a gourmet burger and crispy chicken restaurant in Gaziosmanpaşa, Istanbul. Open daily 10:00–22:00.',
       h1: 'TAAM Club Istanbul — Gourmet Burgers & Crispy Chicken',
       bodyHtml: `
-        <p><strong>Quick Answer:</strong> TAAM Club (by Güzide Mertcan) is a modern gourmet burger and crispy chicken restaurant located in Gaziosmanpaşa, Istanbul. Open daily from 10:00 to 22:00.</p>
+        <p><strong>Quick Answer:</strong> TAAM Club (by Güzide Mertcan) is a modern restaurant located at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM), offering handcrafted smash burgers, 24-hour marinated crispy chicken, pizza, panuozzo, and breakfast. Open daily from 10:00 to 22:00.</p>
         <ul>
-          <li>Location: Gaziosmanpaşa, Istanbul, Turkey</li>
+          <li>Location: ${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</li>
           <li>Hours: Every day, 10:00 – 22:00</li>
-          <li>Specialties: Smash burgers, crispy chicken, panuozzo, house-made sauces</li>
+          <li>Specialties: Smash burgers, 24-hour marinated crispy chicken, pizza, panuozzo, breakfast, kids menu</li>
         </ul>
       `,
-      extraSchema: [],
+      extraSchema: [
+        {
+          '@type': 'FAQPage',
+          '@id': `${SITE_URL}/#faq`,
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'What is TAAM Club and where is it located?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `TAAM Club is a modern restaurant located at ${brand.addressFull} (TEM Cadde AVM), offering handcrafted smash burgers, 24-hour marinated crispy chicken, pizza, panuozzo, and breakfast.`,
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Are there family and kids-friendly menu options?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. We offer a 4-person Whole Rotisserie Chicken Family Box, Kids Menu (Beef or Chicken Burger with french fries and ayran), shareable pizzas, and a Build-Your-Own Salad Bar.',
+              },
+            },
+          ],
+        },
+      ],
     },
     {
       path: '/restaurant',
