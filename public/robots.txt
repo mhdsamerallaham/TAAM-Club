@@ -3,16 +3,15 @@
 
 User-agent: *
 Allow: /
-Allow: /kurucu-hakkinda
-Allow: /guzide-mertcan-kimdir
-Allow: /guzide-mertcan
-Allow: /masterchef-guzide-restorani-nerede
-Allow: /images/
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /api
 Disallow: /api/*
 Disallow: /rezervasyon-sorgula
+Disallow: /personel-portali
+Disallow: /personel-portali/*
+Disallow: /qr-olusturucu
+Disallow: /qr-olusturucu/*
 
 # Search Engines
 User-agent: Googlebot
@@ -20,120 +19,65 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /api
+Disallow: /api/*
 Disallow: /rezervasyon-sorgula
+Disallow: /personel-portali
+Disallow: /personel-portali/*
+Disallow: /qr-olusturucu
+Disallow: /qr-olusturucu/*
 
 User-agent: Bingbot
 Allow: /
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /api
+Disallow: /api/*
 Disallow: /rezervasyon-sorgula
+Disallow: /personel-portali
+Disallow: /personel-portali/*
+Disallow: /qr-olusturucu
+Disallow: /qr-olusturucu/*
 
-User-agent: Applebot
-Allow: /
-Disallow: /admin
-Disallow: /admin/*
-Disallow: /api
-Disallow: /rezervasyon-sorgula
-
-# AI Search & LLM Crawlers (Generative Engine Optimization)
+# AI Search & LLM Crawlers
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin
-Disallow: /admin/*
 Disallow: /api
 Disallow: /rezervasyon-sorgula
+Disallow: /personel-portali
+Disallow: /qr-olusturucu
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin
-Disallow: /admin/*
 Disallow: /api
 Disallow: /rezervasyon-sorgula
+Disallow: /personel-portali
+Disallow: /qr-olusturucu
 
 User-agent: GPTBot
 Allow: /
 Disallow: /admin
-Disallow: /admin/*
 Disallow: /api
 Disallow: /rezervasyon-sorgula
+Disallow: /personel-portali
+Disallow: /qr-olusturucu
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin
-Disallow: /admin/*
 Disallow: /api
 Disallow: /rezervasyon-sorgula
-
-User-agent: Claude-SearchBot
-Allow: /
-Disallow: /admin
-Disallow: /admin/*
-Disallow: /api
-Disallow: /rezervasyon-sorgula
-
-User-agent: Claude-User
-Allow: /
-Disallow: /admin
-Disallow: /admin/*
-Disallow: /api
-Disallow: /rezervasyon-sorgula
+Disallow: /personel-portali
+Disallow: /qr-olusturucu
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin
-Disallow: /admin/*
 Disallow: /api
 Disallow: /rezervasyon-sorgula
+Disallow: /personel-portali
+Disallow: /qr-olusturucu
 
-User-agent: Perplexity-User
-Allow: /
-Disallow: /admin
-Disallow: /admin/*
-Disallow: /api
-Disallow: /rezervasyon-sorgula
-
-User-agent: Google-Extended
-Allow: /
-Disallow: /admin
-Disallow: /admin/*
-Disallow: /api
-Disallow: /rezervasyon-sorgula
-
-User-agent: Applebot-Extended
-Allow: /
-Disallow: /admin
-Disallow: /admin/*
-Disallow: /api
-Disallow: /rezervasyon-sorgula
-
-User-agent: Meta-ExternalAgent
-Allow: /
-Disallow: /admin
-Disallow: /admin/*
-Disallow: /api
-Disallow: /rezervasyon-sorgula
-
-User-agent: Amazonbot
-Allow: /
-Disallow: /admin
-Disallow: /admin/*
-Disallow: /api
-Disallow: /rezervasyon-sorgula
-
-User-agent: DuckAssistBot
-Allow: /
-Disallow: /admin
-Disallow: /admin/*
-Disallow: /api
-Disallow: /rezervasyon-sorgula
-
-User-agent: CCBot
-Allow: /
-Disallow: /admin
-Disallow: /admin/*
-Disallow: /api
-Disallow: /rezervasyon-sorgula
-
-# Sitemap & AI Summary
+# Sitemap
 Sitemap: https://www.taamclub.com/sitemap.xml
