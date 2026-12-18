@@ -52,17 +52,17 @@ export default function ContactPage() {
     '@id': 'https://taamclub.com/contact#webpage',
     'url': 'https://taamclub.com/contact',
     'name': lang === 'en' ? 'Contact TAAM Club' : 'TAAM Club İletişim',
-    'description': lang === 'en' ? 'Contact details, address, opening hours, and location for TAAM Club Istanbul.' : 'TAAM Club İstanbul iletişim bilgileri, adres, çalışma saatleri ve konum detayları.',
+    'description': lang === 'en' ? 'Contact details, map directions, and menu links for TAAM Club Istanbul.' : 'TAAM Club İstanbul iletişim, yol tarifi ve menü bağlantıları.',
     'mainEntity': {
-      '@id': 'https://taamclub.com/#organization',
+      '@id': 'https://www.taamclub.com/#organization',
     },
   };
 
   return (
     <>
       <SEOHead
-        title={lang === 'tr' ? 'TAAM Club Nerede? Adres, Yol Tarifi, Saatler & Telefon' : 'TAAM Club Contact & Directions | Address, Hours & Phone'}
-        description={lang === 'tr' ? "TAAM Club (Taam by Güzide Mertcan) Gaziosmanpaşa TEM Cadde AVM adres, harita, otopark, 10:00–22:00 çalışma saatleri ve 0539 389 15 37 telefon bilgileri." : "TAAM Club by Güzide Mertcan in Gaziosmanpasa (TEM Cadde AVM), Istanbul. Address, map directions, parking, daily 10:00–22:00 hours, and phone 0539 389 15 37."}
+        title={lang === 'tr' ? 'TAAM Club İletişim ve Yol Tarifi | TEM Cadde AVM' : 'TAAM Club Contact & Directions | Istanbul'}
+        description={lang === 'tr' ? "TAAM Club Gaziosmanpaşa TEM Cadde AVM iletişim kanalları, harita üzerinden yol tarifi ve güncel menü bağlantıları." : "Reach TAAM Club at TEM Cadde Mall in Gaziosmanpasa, Istanbul. Find map directions, contact channels, and full menu."}
         canonicalPath="/contact"
         breadcrumbs={[
           { name: lang === 'tr' ? 'Ana Sayfa' : 'Home', item: '/' },

@@ -2,11 +2,18 @@ export interface MenuCategorySeoConfig {
   slug: string;
   categoryId: string;
   title: string;
+  titleEn?: string;
   description: string;
+  descriptionEn?: string;
   h1: string;
+  h1En?: string;
   subtitle: string;
+  subtitleEn?: string;
   intro: string;
+  introEn?: string;
   shortLabel: string;
+  shortLabelEn?: string;
+  relatedBlogSlugs?: string[];
   faqs: Array<{ q: string; a: string }>;
 }
 
@@ -15,13 +22,22 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     slug: 'smash-burger',
     categoryId: 'cat-signature-burgers',
     shortLabel: 'Smash Burger',
-    title: 'TAAM Club Smash Burger Menü ve Fiyatları | Gaziosmanpaşa',
+    shortLabelEn: 'Smash Burgers',
+    title: 'TAAM Club Smash Burger Menü ve Fiyatları | İstanbul',
+    titleEn: 'TAAM Club Smash Burger Menu & Prices | Istanbul',
     description:
-      'TAAM Club (Taam by Güzide Mertcan) smash burger çeşitleri ve güncel fiyatları: Kastamonu Ateşi, Trüflü Mantarlı, Füme Kaburgalı, Taam İmza Burger. 80g, 160g, 240g.',
+      'TAAM Club smash burger çeşitleri ve fiyatları: Kastamonu Ateşi, Trüflü Mantarlı, Füme Kaburgalı ve Taam İmza Burger. Menü ve yol tarifi.',
+    descriptionEn:
+      'Explore TAAM Club smash burgers in Gaziosmanpasa, Istanbul: S (80g), M (160g), and L (240g) prime beef patties with fries. View menu.',
     h1: 'TAAM Club Smash Burger Çeşitleri ve Fiyatları',
+    h1En: 'TAAM Club Smash Burgers & Prices',
     subtitle: 'S (80 g), M (160 g) ve L (240 g) seçenekleriyle yüksek ısıda mühürlenmiş %100 yerli dana smash burgerler.',
+    subtitleEn: '100% domestic beef smash burgers seared at high heat in S (80g), M (160g), and L (240g) portions.',
     intro:
-      'TAAM Club (Taam by Güzide Mertcan) mutfağında her smash burger, sipariş anında yüksek ısıdaki ızgarada mühürlenerek dışı karamelize, içi sulu kalacak şekilde hazırlanır. Tüm smash burgerlerimiz patates kızartması ile servis edilir; Kastamonu pastırmalı, trüflü mantarlı, füme kaburgalı ve Meksika acılı imza seçenekleriyle İstanbul Gaziosmanpaşa TEM Cadde AVM’de sizi bekliyor.',
+      'TAAM Club (Taam by Güzide Mertcan) mutfağında her smash burger, sipariş anında yüksek ısıdaki ızgarada mühürlenerek dışı karamelize, içi sulu kalacak şekilde hazırlanır. Tek köfte (S - 80 g), çift köfte (M - 160 g) veya üçlü köfte (L - 240 g) porsiyon seçenekleri sayesinde ister hafif bir öğle yemeği ister arkadaş grubu ya da aile sofrasında doyurucu bir akşam yemeği tercih edebilirsiniz. Tüm smash burger çeşitlerimiz patates kızartması ile birlikte servis edilir. Kastamonu çemensiz pastırmalı Kastamonu Ateşi, Kars kaşarlı ve trüf aiolili Trüflü Mantarlı, kuru etli Füme Kaburgalı, karamelize soğanlı Taam İmza Burger ve jalapenolu Meksika Acılı gibi farklı damak zevklerine hitap eden reçetelerle menümüz her yaş grubundan misafir için zengin seçenekler sunar.',
+    introEn:
+      'Every smash burger at TAAM Club is seared to order on a high-heat griddle for caramelized edges and a juicy center. Available in S (80g), M (160g), and L (240g) portions and served with crispy fries, our smash burger lineup suits solo lunches, friend gatherings, and family dinners alike—from truffle mushroom and smoked rib to spicy Mexican and classic signatures.',
+    relatedBlogSlugs: ['gaziosmanpasada-gurme-burger-nerede-yenir', 'gurme-burger-nedir-siradan-burgerden-farki'],
     faqs: [
       {
         q: 'TAAM Club smash burger fiyatları ne kadar?',
@@ -37,13 +53,22 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     slug: 'tavuk-burger',
     categoryId: 'cat-chicken-burgers',
     shortLabel: 'Tavuk Burger',
-    title: 'TAAM Club Tavuk Burger Menü ve Fiyatları | Gaziosmanpaşa',
+    shortLabelEn: 'Chicken Burgers',
+    title: 'TAAM Club Tavuk Burger Menü ve Fiyatları',
+    titleEn: 'TAAM Club Crispy Chicken Burgers | Menu & Prices',
     description:
-      '24 saat marine edilmiş çıtır tavuk burgerler: Ranch Soslu, Acı Reçelli, Classic, Coleslaw ve Şavarma Burger güncel fiyatları TAAM Club menüsünde.',
+      '24 saat marine edilmiş çıtır tavuk burgerler: Ranch Soslu, Acı Reçelli, Classic, Coleslaw ve Şavarma Burger. Güncel menü ve yol tarifi.',
+    descriptionEn:
+      '24-hour marinated crispy chicken burgers at TAAM Club: Ranch, Spicy Jam, Classic, Coleslaw, and Shawarma Chicken Burgers. View menu.',
     h1: 'TAAM Club Tavuk Burger Çeşitleri ve Fiyatları',
+    h1En: 'TAAM Club Chicken Burgers & Prices',
     subtitle: '24 saat özel marinasyonlu çıtır tavuk but fileto ve ev yapımı imza soslarla hazırlanan gurme tavuk burgerler.',
+    subtitleEn: '24-hour marinated crispy chicken thigh fillets paired with house-made signature sauces.',
     intro:
-      'TAAM Club tavuk burgerleri 24 saat boyunca özel baharat ve marinasyon karışımında dinlendirilen tavuk but filetosundan hazırlanır. Ranch soslu, ev yapımı acı reçelli, taze coleslaw salatalı, klasik TAAM soslu ve Orta Doğu esintili Şavarma Burger seçeneklerimizle her damak tadına hitap ediyoruz.',
+      'TAAM Club tavuk burgerleri 24 saat boyunca özel baharat ve marinasyon karışımında dinlendirilen tavuk but filetosundan hazırlanır; dışı çıtır, içi sulu dokusunu her ısırıkta korur. Klasik tatları sevenler için Classic ve Ranch Soslu Tavuk Burger, ferah denge arayanlar için taze Coleslaw Tavuk Burger, acı-tatlı kontrastı sevenler için ev yapımı acı reçelli Spicy Jam ve baharatlı aroma arayanlar için Şavarma Tavuk Burger seçeneklerimiz mevcuttur. Kırmızı et tercih etmeyen misafirler, arkadaş grupları ve aile sofraları için burger menüsünün en çok tercih edilen alternatiflerindendir.',
+    introEn:
+      'Our chicken burgers start with chicken thigh fillets marinated for 24 hours in our house spice blend for a crisp exterior and tender interior. Whether you prefer classic ranch, tangy coleslaw, sweet-heat spicy jam, or shawarma-spiced notes, there is a balanced option for every guest at the table.',
+    relatedBlogSlugs: ['taam-club-citir-tavuk-yaklasimi', 'el-yapimi-soslarimiz-ve-hikayeleri'],
     faqs: [
       {
         q: 'TAAM Club tavuk burger fiyatları ne kadar?',
@@ -59,13 +84,22 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     slug: 'citir-tavuk',
     categoryId: 'cat-crispy-chicken',
     shortLabel: 'Çıtır Tavuk',
-    title: 'TAAM Club Çıtır Tavuk & Kanat Fiyatları | Gaziosmanpaşa',
+    shortLabelEn: 'Crispy Chicken',
+    title: 'TAAM Club Çıtır Tavuk & Kanat Menü ve Fiyatları',
+    titleEn: 'TAAM Club Crispy Chicken & Wings | Menu & Prices',
     description:
-      '24 saat marine edilmiş çıtır tavuk kanat, çıtır tavuk parçaları ve çıtır tavuk dürüm (wrap) güncel porsiyon ve fiyatları TAAM Club’ta.',
+      '24 saat marine edilmiş çıtır tavuk kanat, tavuk parçaları ve çıtır tavuk dürüm porsiyonları. Paylaşımlık seçenekler, menü ve yol tarifi.',
+    descriptionEn:
+      '24-hour marinated crispy wings, chicken tenders, and wraps in 6, 10, and 14-piece sharing portions with house sauces at TAAM Club.',
     h1: 'TAAM Club Çıtır Tavuk & Kanat Çeşitleri ve Fiyatları',
+    h1En: 'TAAM Club Crispy Chicken & Wings',
     subtitle: 'Dışı altın sarısı çıtır kaplamalı, içi sulu 6, 10 ve 14 adetlik paylaşım seçenekleriyle.',
+    subtitleEn: 'Golden crispy coating and juicy meat in 6, 10, and 14-piece sharing boxes.',
     intro:
-      'Özel 24 saat marinasyon tekniğimizle hazırlanan Çıtır Kanat, Çıtır Tavuk Parçaları ve Lübnan ekmeğinde Çıtır Tavuk Dürüm, tercih edeceğiniz el yapımı TAAM soslarıyla (Ranch, Ballı Hardal, Barbekü, Harissa, Trüflü Sos) birlikte servis edilir.',
+      'Özel 24 saat marinasyon tekniğimizle hazırlanan Çıtır Kanat, Çıtır Tavuk Parçaları ve Lübnan ekmeğinde Çıtır Tavuk Dürüm; tek kişilik öğünlerden kalabalık arkadaş ve aile masalarının ortasına koyulacak paylaşımlık kutulara kadar 6, 10 ve 14 adetlik porsiyonlarla sunulur. Her kutu, tercih edeceğiniz el yapımı TAAM soslarıyla (Ranch, Ballı Hardal, Barbekü, Harissa, Trüflü Sos) birlikte servis edilir. Dışı gevrek, içi sulu yapısıyla çocuklardan yetişkinlere masadaki herkesin kolayca paylaşabileceği bir lezzettir.',
+    introEn:
+      'Marinated for 24 hours, our Crispy Wings, Crispy Chicken Tenders, and Crispy Chicken Wraps come in 6, 10, and 14-piece sizes—ideal for sharing across family tables or friend groups with our house-made dipping sauces.',
+    relatedBlogSlugs: ['taam-club-citir-tavuk-yaklasimi', 'el-yapimi-soslarimiz-ve-hikayeleri'],
     faqs: [
       {
         q: 'Çıtır Kanat ve Çıtır Tavuk Parçaları kaç adet olarak servis edilir?',
@@ -95,13 +129,22 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     slug: 'pizza',
     categoryId: 'cat-pizza',
     shortLabel: 'Pizzalar',
-    title: 'TAAM Club Pizza Menü ve Fiyatları | Taş Fırın Gurme Pizzalar',
+    shortLabelEn: 'Pizzas',
+    title: 'TAAM Club Pizza Menü ve Fiyatları | Gaziosmanpaşa',
+    titleEn: 'TAAM Club Gourmet Pizza Menu & Prices | Istanbul',
     description:
-      'Uzun fermentasyonlu 180g hamurla Kastamonu Pastırmalı, Sucuklu, Trüflü Mantarlı, Dört Peynirli, Dubai Pizza ve Çikolatalı Pizza fiyatları.',
+      'Uzun fermentasyonlu 180g hamurla Kastamonu Pastırmalı, Sucuklu, Trüflü Mantarlı, Dört Peynirli ve tatlı pizza çeşitleri. Menü ve yol tarifi.',
+    descriptionEn:
+      'Slow-fermented 180g dough gourmet pizzas at TAAM Club: Margherita, Truffle Mushroom, Four Cheese, Pastrami, and sweet Dubai & Chocolate pizzas.',
     h1: 'TAAM Club Gurme Pizza Çeşitleri ve Fiyatları',
-    subtitle: 'Uzun fermentasyonlu 180 g özel hamur, yerel gurme peynirler ve taş fırın lezzeti.',
+    h1En: 'TAAM Club Gourmet Pizzas & Prices',
+    subtitle: 'Uzun fermentasyonlu 180 g özel hamur ve seçkin yerel malzemelerle hazırlanan gurme pizzalar.',
+    subtitleEn: 'Slow-fermented 180g dough topped with curated local cheeses and signature ingredients.',
     intro:
-      'Uzun fermentasyonlu hafif hamurumuzla hazırlanan pizzalarımız; Margherita’dan Kastamonu Pastırmalı ve Sucuklu pizzaya, Trüflü Mantarlı ve Dört Peynirli seçeneklerden viral Dubai Pizza ve Çikolatalı Pizza’ya kadar geniş bir yelpaze sunar.',
+      'Uzun fermentasyonlu hafif 180 g hamurumuzla hazırlanan TAAM Club pizzaları; ailece veya arkadaş grubuyla paylaşmaya uygun geniş bir çeşitlilik sunar. Klasik Margherita ve Dört Peynirli seçeneklerden Kastamonu Pastırmalı, Sucuklu ve Trüflü Mantarlı gurme tariflere; yemek sonrası tatlı paylaşımı için ise Antep fıstığı kremalı Dubai Pizza ve meyveli Çikolatalı Pizza çeşitlerine kadar her zevke uygun bir dilim bulabilirsiniz.',
+    introEn:
+      'Prepared with slow-fermented 180g dough, TAAM Club pizzas bring families and groups together around a wide menu—from classic Margherita and Four Cheese to Truffle Mushroom, Kastamonu Pastrami, and shareable dessert pizzas like Dubai Pizza and Chocolate Pizza.',
+    relatedBlogSlugs: ['panuozzo-nedir-italyan-ekmegi-taam-yorumu', 'taam-club-menu-fiyatlari-2026'],
     faqs: [
       {
         q: 'TAAM Club pizza fiyatları ne kadar?',
@@ -117,17 +160,26 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     slug: 'panuozzo',
     categoryId: 'cat-panuozzo',
     shortLabel: 'Panuozzo',
-    title: 'TAAM Club Panuozzo Çeşitleri ve Fiyatları | İstanbul Gaziosmanpaşa',
+    shortLabelEn: 'Panuozzo',
+    title: 'TAAM Club Panuozzo Çeşitleri ve Fiyatları',
+    titleEn: 'TAAM Club Panuozzo Sandwiches & Prices | Istanbul',
     description:
-      'İtalyan sokak lezzeti Panuozzo TAAM Club’ta! 180 g taş fırın hamuruyla Sosisli, Acılı Tavuklu, Caprese Classic ve Etli Panuozzo fiyatları.',
+      'İtalyan sokak lezzeti Panuozzo TAAM Club’ta! 180 g özel hamurla Sosisli, Acılı Tavuklu, Caprese Classic ve Etli Panuozzo menüsü.',
+    descriptionEn:
+      'Discover Italian-style Panuozzo sandwiches at TAAM Club Istanbul: 180g fresh pizza-dough bread filled with gourmet meats, chicken, or Caprese.',
     h1: 'TAAM Club Panuozzo Çeşitleri ve Fiyatları',
-    subtitle: 'Taş fırından çıkan 180 g uzun fermentasyonlu sıcak pizza ekmeği arasında gurme İtalyan sandviç deneyimi.',
+    h1En: 'TAAM Club Panuozzo Selection & Prices',
+    subtitle: '180 g uzun fermentasyonlu sıcak pizza ekmeği arasında gurme İtalyan sandviç deneyimi.',
+    subtitleEn: 'Warm 180g slow-fermented pizza-dough bread filled with fresh gourmet ingredients.',
     intro:
-      'İtalya’nın Napoli bölgesinden doğan Panuozzo, pizza hamurunun sandviç formunda taş fırında pişirilip sıcak gurme malzemelerle doldurulmasıyla hazırlanır. TAAM Club’ta (Taam by Güzide Mertcan) 180 g özel hamurla hazırlanan Sosisli, Acılı Tavuklu, Caprese Classic ve Kastamonu pastırmalı Etli Panuozzo çeşitlerini taze taze deneyimleyebilirsiniz.',
+      'İtalya’nın Napoli bölgesinden doğan ve geleneksel olarak odun fırınında pişirilen Panuozzo, pizza hamurunun sandviç formunda hazırlanıp sıcak gurme malzemelerle doldurulmasıyla ortaya çıkar. TAAM Club’ta (Taam by Güzide Mertcan) 180 g uzun fermentasyonlu özel hamurla hazırlanan Sosisli, Acılı Tavuklu, Caprese Classic ve Kastamonu pastırmalı Etli Panuozzo çeşitlerini taze taze deneyimleyebilirsiniz. Hem pratik bir öğle yemeği hem de masada paylaşılarak denenebilecek doyurucu bir alternatiftir.',
+    introEn:
+      'Originating in the Naples region of Italy where it is traditionally baked in wood-fired ovens, panuozzo turns pizza dough into a warm, crisp sandwich. At TAAM Club, our 180g slow-fermented dough is filled to order with Spicy Chicken, Caprese Classic, Sausage, or Kastamonu Pastrami.',
+    relatedBlogSlugs: ['panuozzo-nedir-italyan-ekmegi-taam-yorumu', 'taam-club-menusu-ilk-kez-gelenler-rehberi'],
     faqs: [
       {
         q: 'Panuozzo nedir ve kaç gram hamurla hazırlanır?',
-        a: 'Panuozzo, uzun fermentasyonlu 180 g pizza hamurunun taş fırında iki kez pişirilerek çıtır ekmek formuna getirilmesi ve gurme iç malzemelerle doldurulmasıyla hazırlanan İtalyan sandviçidir.',
+        a: 'Panuozzo, İtalya kökenli, uzun fermentasyonlu 180 g pizza hamurunun çıtır sandviç ekmeği formunda pişirilip sıcak gurme iç malzemelerle doldurulmasıyla hazırlanan bir sandviçtir.',
       },
       {
         q: 'TAAM Club Panuozzo fiyatları ne kadar?',
@@ -139,13 +191,22 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     slug: 'kahvalti',
     categoryId: 'cat-breakfast',
     shortLabel: 'Kahvaltı',
-    title: 'TAAM Club Kahvaltı Tabakları ve Fiyatları | Gaziosmanpaşa',
+    shortLabelEn: 'Breakfast',
+    title: 'TAAM Club Kahvaltı Tabakları ve Fiyatları',
+    titleEn: 'TAAM Club Breakfast Plates & Prices | Istanbul',
     description:
-      'Gaziosmanpaşa’da kahvaltı: Ekşi Mayalı, Kruvasanlı, Simitli, Sosisli Kruvasanlı Kahvaltı, French Toast, Yumurtalı Ekmek, Pişi ve Pancake fiyatları.',
+      'Ekşi Mayalı, Kruvasanlı, Simitli Kahvaltı, French Toast, Yumurtalı Ekmek, Pişi ve Pancake çeşitleri. Güncel menü ve yol tarifi.',
+    descriptionEn:
+      'Start your day at TAAM Club with Sourdough, Croissant, and Simit Breakfast plates, French Toast, Pisi, and Pancakes. View menu.',
     h1: 'TAAM Club Kahvaltı Tabakları ve Fiyatları',
-    subtitle: 'Her gün 10:00’dan itibaren sıcak kruvasanlar, ekşi mayalı tabaklar, dev pişi ve taze çay eşliğinde güne başlangıç.',
+    h1En: 'TAAM Club Breakfast Plates & Prices',
+    subtitle: 'Sıcak kruvasanlar, ekşi mayalı tabaklar, pişi, pancake ve taze çay eşliğinde güne başlangıç.',
+    subtitleEn: 'Warm croissants, sourdough plates, pisi, pancakes, and fresh tea.',
     intro:
-      'TAAM Club (Taam by Güzide Mertcan) kahvaltı menüsü; Ekşi Mayalı Kahvaltı, Kruvasanlı ve Sosisli Kruvasanlı Kahvaltı, Simitli Kahvaltı, Yumurtalı Ekmek, Tarçınlı French Toast, Pişi ve meyveli Pancake seçenekleriyle Gaziosmanpaşa TEM Cadde AVM’de hafta içi ve hafta sonu taze kahvaltı keyfi sunar.',
+      'TAAM Club (Taam by Güzide Mertcan) kahvaltı menüsü; hafta içi sakin bir sabah kahvaltısından hafta sonu aile ve arkadaş buluşmalarına kadar farklı tercihlere göre düzenlenmiştir. Ekşi Mayalı Kahvaltı, Kruvasanlı ve Sosisli Kruvasanlı Kahvaltı, Simitli Kahvaltı ve Yumurtalı Ekmek gibi tuzlu tabakların yanı sıra; Tarçınlı French Toast, sıcak Pişi ve meyveli Pancake gibi tatlı kahvaltı alternatifleri de tek masada buluşur. Seçili kahvaltı tabaklarına 2 adet taze demlenmiş çay dahildir.',
+    introEn:
+      'TAAM Club’s breakfast menu brings both savory and sweet morning favorites to one table—from Sourdough, Croissant, and Simit plates to Cinnamon French Toast, warm Pisi, and fruit Pancakes, with tea included on select plates.',
+    relatedBlogSlugs: ['taam-club-menu-fiyatlari-2026', 'taam-club-menusu-ilk-kez-gelenler-rehberi'],
     faqs: [
       {
         q: 'TAAM Club kahvaltı saat kaçta başlıyor?',
@@ -179,13 +240,22 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     slug: 'salata-bar',
     categoryId: 'cat-salad-sides',
     shortLabel: 'Salata Bar & Garnitürler',
-    title: 'TAAM Club Salata Bar & Garnitür Fiyatları | Kendi Kaseni Yap',
+    shortLabelEn: 'Salad Bar & Sides',
+    title: 'TAAM Club Salata Bar & Garnitür Menü ve Fiyatları',
+    titleEn: 'TAAM Club Salad Bar & Sides | Menu & Prices',
     description:
-      'Kendi Kaseni Kendin Yap Salata Bar, Mac & Cheese, Coleslaw, Fırınlanmış Patates, Domatesli Bulgur Pilavı ve günlük mezelerin güncel fiyatları.',
+      'Kendi Kaseni Kendin Yap Salata Bar, Mac & Cheese, Coleslaw, Fırınlanmış Patates ve günlük mezeler. Güncel menü ve yol tarifi.',
+    descriptionEn:
+      'Build-your-own Salad Bar, Mac & Cheese, Coleslaw, baked potatoes, and daily mezes at TAAM Club Istanbul. View menu.',
     h1: 'TAAM Club Salata Bar & Gurme Garnitürler',
+    h1En: 'TAAM Club Salad Bar & Gourmet Sides',
     subtitle: 'Taze yeşillikler ve günlük hazırlanan mezelerle kendi salata kaseni kendin oluştur.',
+    subtitleEn: 'Fresh greens and daily sides to build your own balanced salad bowl.',
     intro:
-      'Hafif ve besleyici bir öğün arayanlar için Kendi Kaseni Kendin Yap Salata Bar’ımız ile taze yeşilliklerden gurme malzemelere dilediğiniz kombini oluşturabilirsiniz. Ayrıca Mac & Cheese, Coleslaw, Patates Püresi, Domatesli Bulgur Pilavı, Tereyağlı Nohutlu Pilav ve el yapımı soslarımız her ana yemeğe eşlik eder.',
+      'Hafif ve dengeli bir öğün arayan misafirler için Kendi Kaseni Kendin Yap Salata Bar’ımız, taze yeşillikler ve günlük hazırlanan malzemelerle kişisel kombinasyonlar oluşturmaya olanak tanır. Aile veya arkadaş masasında bir kişi burger ya da pizza tercih ederken diğer misafirler salata kasesi veya sıcak garnitürlerle kendi öğününü seçebilir. Mac & Cheese, Coleslaw, Patates Püresi, Domatesli Bulgur Pilavı, Tereyağlı Nohutlu Pilav ve el yapımı soslarımız da hem tek başına hem ana yemeklerin yanında paylaşım için idealdir.',
+    introEn:
+      'For guests looking for a lighter meal alongside burgers or pizzas at the same table, our Build-Your-Own Salad Bar pairs fresh greens with daily toppings, complemented by shareable sides like Mac & Cheese, Coleslaw, and daily pilafs.',
+    relatedBlogSlugs: ['el-yapimi-soslarimiz-ve-hikayeleri', 'taam-club-menusu-ilk-kez-gelenler-rehberi'],
     faqs: [
       {
         q: 'Kendi Kaseni Kendin Yap Salata Bar fiyatı ne kadar?',

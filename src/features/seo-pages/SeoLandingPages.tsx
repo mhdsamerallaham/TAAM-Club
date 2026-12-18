@@ -4,6 +4,8 @@ import SEOHead from '@/components/seo/SEOHead';
 import { BRAND_ENTITY, SITE_CANONICAL_ORIGIN } from '@/features/blog/posts';
 import { RESERVATIONS_PUBLIC_ENABLED } from '@/features/reservation/config';
 import { useReservationModalStore } from '@/features/reservation/store';
+import { useLangStore } from '@/hooks/useLang';
+import { toLocalizedPath } from '@/lib/langRoutes';
 
 function ReservationCtaButton({ label = 'Rezervasyon Yap' }: { label?: string }) {
   const openModal = useReservationModalStore((s) => s.openModal);
@@ -216,10 +218,12 @@ export function LocationGuidePage() {
 
 // ─── 2. /gaziosmanpasa-burger-restaurant (Hedef: "taam gaziosmanpaşa") ───────
 export function GaziosmanpasaPage() {
+  const { lang } = useLangStore();
+  const isEn = lang === 'en';
   const faq = [
     {
       q: "TAAM Club Gaziosmanpaşa'da hangi yemekler var?",
-      a: 'Menüde S/M/L gramaj seçenekli gurme smash burgerler, 24 saat marine çıtır tavuk ve kanatlar, rotisserie tavuk, 180 g hamurlu taş fırın pizzalar, panuozzo, kahvaltı tabakları ve tatlılar bulunur.',
+      a: 'Menüde S/M/L gramaj seçenekli gurme smash burgerler, 24 saat marine çıtır tavuk ve kanatlar, rotisserie tavuk, 180 g hamurlu pizzalar, panuozzo, kahvaltı tabakları ve tatlılar bulunur.',
     },
     {
       q: 'Aile ve çocuklar için uygun seçenekler mevcut mu?',
@@ -230,12 +234,16 @@ export function GaziosmanpasaPage() {
   return (
     <>
       <SEOHead
-        title="TAAM Gaziosmanpaşa | Gurme Burger ve Çıtır Tavuk Restoranı"
-        description="Gaziosmanpaşa'da gurme smash burger, çıtır tavuk, taş fırın pizza ve kahvaltı deneyimi: TAAM Club menü, konum ve çalışma saatleri."
+        title={isEn ? 'Smash Burger in Gaziosmanpasa | TAAM Club' : 'Gaziosmanpaşa Smash Burger | TAAM Club Menü'}
+        description={
+          isEn
+            ? 'Handcrafted smash burgers, crispy chicken, pizza and family dining at TEM Cadde Mall, Gaziosmanpasa. Explore menu and directions.'
+            : "Gaziosmanpaşa TEM Cadde AVM'de %100 yerli dana smash burger, çıtır tavuk ve aile sofraları. Güncel menü ve yol tarifi."
+        }
         canonicalPath="/gaziosmanpasa-burger-restaurant"
         breadcrumbs={[
-          { name: 'Ana Sayfa', item: '/' },
-          { name: 'TAAM Gaziosmanpaşa', item: '/gaziosmanpasa-burger-restaurant' },
+          { name: isEn ? 'Home' : 'Ana Sayfa', item: isEn ? '/en' : '/' },
+          { name: isEn ? 'TAAM Gaziosmanpasa' : 'TAAM Gaziosmanpaşa', item: toLocalizedPath('/gaziosmanpasa-burger-restaurant', lang) },
         ]}
         schema={buildFaqSchema('/gaziosmanpasa-burger-restaurant', faq)}
       />
@@ -246,10 +254,12 @@ export function GaziosmanpasaPage() {
             — Gaziosmanpaşa, İstanbul
           </span>
           <h1 className="text-display-md text-white leading-none">
-            TAAM Gaziosmanpaşa: Gurme Burger ve Çıtır Tavuk Restoranı
+            {isEn ? 'TAAM Gaziosmanpasa: Smash Burgers & Crispy Chicken' : 'TAAM Gaziosmanpaşa: Gurme Burger ve Çıtır Tavuk Restoranı'}
           </h1>
           <p className="font-accent text-white/85 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
-            TAAM Club, Gaziosmanpaşa’da taze çekilmiş etle hazırlanan smash burgerleri, 24 saat marine edilen çıtır tavuk çeşitleri, taş fırın pizzaları ve gün boyu süren kahvaltı-kahve menüsüyle hizmet verir.
+            {isEn
+              ? 'TAAM Club serves handcrafted smash burgers, 24-hour marinated crispy chicken, gourmet pizzas, panuozzo, and all-day breakfast at TEM Cadde Mall.'
+              : 'TAAM Club, Gaziosmanpaşa’da taze çekilmiş etle hazırlanan smash burgerleri, 24 saat marine edilen çıtır tavuk çeşitleri, gurme pizzaları ve kahvaltı menüsüyle hizmet verir.'}
           </p>
         </div>
       </div>
@@ -535,52 +545,52 @@ export function GuzideMertcanPage() {
 
 // ─── 5. /hakkimizda (GEO Entity / Marka Gerçekleri Sayfası) ─────────────────
 export function BrandFactsPage() {
+  const { lang } = useLangStore();
+  const isEn = lang === 'en';
   const faq = [
     {
       q: 'TAAM Club nedir?',
-      a: 'TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa’da hizmet veren; gurme smash burger, 24 saat marine çıtır tavuk, rotisserie tavuk, 180 g hamurlu taş fırın pizza, panuozzo, kahvaltı ve tatlı sunan bir fast-casual restorandır.',
+      a: 'TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa’da hizmet veren; gurme smash burger, 24 saat marine çıtır tavuk, rotisserie tavuk, 180 g hamurlu pizza, panuozzo, kahvaltı ve tatlı sunan modern bir fast-casual restorandır.',
     },
     {
       q: 'TAAM Club nerede bulunur?',
       a: `İstanbul, Gaziosmanpaşa'da yer alır. Açık adres: ${BRAND_ENTITY.addressFull}`,
     },
     {
-      q: 'TAAM Club çalışma saatleri nedir?',
-      a: 'Haftanın her günü (Pazartesi–Pazar) 10:00 – 22:00 saatleri arasında açıktır.',
-    },
-    {
-      q: "TAAM Club'ta rezervasyon gerekli mi?",
-      a: 'Hafta içi gündüz saatlerinde doğrudan ziyaret edebilirsiniz; yoğun akşam saatleri ve hafta sonları için önceden rezervasyon önerilir.',
-    },
-    {
       q: 'TAAM Club menüsünde neler var?',
-      a: '16 kategori ve 99 ürün bulunur: Signature & Classic Smash Burgerler (S/M/L), Tavuk Burgerler, Çıtır Kanat & Parçalar, Rotisserie Tavuk, 9 çeşit Taş Fırın Pizza (Dubai Pizza dahil), 4 çeşit Panuozzo, Çocuk Menüsü, Salata Bar & Garnitürler, 3 çeşit Kahvaltı Tabağı, Dondurma, Tatlı & Pancake, Sıcak/Soğuk Kahveler, Çaylar ve Meşrubatlar.',
+      a: 'Signature & Classic Smash Burgerler (S/M/L), Tavuk Burgerler, Çıtır Kanat & Parçalar, Rotisserie Tavuk, Pizzalar (Dubai Pizza dahil), Panuozzo, Çocuk Menüsü, Salata Bar & Garnitürler, Kahvaltı Tabakları, Tatlı & Pancake ve içecekler yer alır.',
     },
   ];
 
   return (
     <>
       <SEOHead
-        title="TAAM Club Nedir? Hakkımızda ve Marka Gerçekleri | TAAM Club"
-        description="TAAM Club (by Güzide Mertcan) hakkında tüm temel bilgiler: konsept, Gaziosmanpaşa adres, çalışma saatleri (10:00–22:00), menü ve sık sorulan sorular."
-        canonicalPath="/hakkimizda"
+        title={isEn ? 'What Is TAAM Club? Concept & Menu Overview' : 'TAAM Nedir? TAAM Club Konsepti ve Hikâyesi'}
+        description={
+          isEn
+            ? 'What is TAAM Club? Discover the dining concept by Güzide Mertcan in Gaziosmanpasa, Istanbul — smash burgers, chicken, pizza, panuozzo & breakfast.'
+            : 'TAAM Club nedir, mutfak konsepti neleri kapsar? Smash burger, çıtır tavuk, pizza, panuozzo ve kahvaltı çeşitleriyle TAAM deneyimi.'
+        }
+        canonicalPath="/taam-club-nedir"
         breadcrumbs={[
-          { name: 'Ana Sayfa', item: '/' },
-          { name: 'Hakkımızda', item: '/hakkimizda' },
+          { name: isEn ? 'Home' : 'Ana Sayfa', item: isEn ? '/en' : '/' },
+          { name: isEn ? 'What Is TAAM?' : 'TAAM Nedir?', item: toLocalizedPath('/taam-club-nedir', lang) },
         ]}
-        schema={buildFaqSchema('/hakkimizda', faq)}
+        schema={buildFaqSchema('/taam-club-nedir', faq)}
       />
 
       <div className="bg-taam-blue pt-24 pb-14 md:pt-32 md:pb-16 text-white">
         <div className="container-taam max-w-4xl">
           <span className="font-accent text-white/60 text-xs uppercase tracking-widest block mb-2">
-            — Marka Gerçekleri &amp; Kurumsal Bilgi
+            {isEn ? '— Concept & Story' : '— Konsept & Marka Hikâyesi'}
           </span>
           <h1 className="text-display-md text-white leading-none">
-            TAAM Club Hakkında
+            {isEn ? 'What Is TAAM Club?' : 'TAAM Nedir? TAAM Club Konsepti'}
           </h1>
           <p className="font-accent text-white/85 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
-            TAAM Club (by Güzide Mertcan), İstanbul’un Gaziosmanpaşa ilçesinde yer alan; taze smash burger, 24 saat marine çıtır tavuk, rotisserie piliç, taş fırın pizza, panuozzo ve gün boyu kahvaltı sunan modern bir restorandır.
+            {isEn
+              ? 'TAAM Club is a modern fast-casual restaurant founded by Güzide Mertcan in Gaziosmanpaşa, Istanbul, bringing smash burgers, crispy chicken, pizza, panuozzo, and breakfast together under one roof.'
+              : 'TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa’da farklı damak zevklerini tek sofrada buluşturan; smash burger, 24 saat marine çıtır tavuk, rotisserie piliç, pizza, panuozzo ve kahvaltı sunan yemek kulübüdür.'}
           </p>
         </div>
       </div>

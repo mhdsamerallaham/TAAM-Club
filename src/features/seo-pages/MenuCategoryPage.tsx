@@ -40,15 +40,22 @@ export default function MenuCategoryPage() {
     return <NotFoundPage />;
   }
 
+  const pageTitle = isEn && config.titleEn ? config.titleEn : config.title;
+  const pageDesc = isEn && config.descriptionEn ? config.descriptionEn : config.description;
+  const pageH1 = isEn && config.h1En ? config.h1En : config.h1;
+  const pageSubtitle = isEn && config.subtitleEn ? config.subtitleEn : config.subtitle;
+  const pageIntro = isEn && config.introEn ? config.introEn : config.intro;
+  const pageShortLabel = isEn && config.shortLabelEn ? config.shortLabelEn : config.shortLabel;
+
   const menuSectionSchema = {
     '@type': 'MenuSection',
     '@id': `https://www.taamclub.com/menu/${config.slug}#section`,
-    name: config.h1,
-    description: config.description,
+    name: pageH1,
+    description: pageDesc,
     hasMenuItem: products.map((p) => ({
       '@type': 'MenuItem',
-      name: p.name_tr,
-      description: p.description_tr ?? '',
+      name: isEn && p.name_en ? p.name_en : p.name_tr,
+      description: (isEn && p.description_en ? p.description_en : p.description_tr) ?? '',
       offers: {
         '@type': 'Offer',
         price: p.price,
@@ -61,14 +68,14 @@ export default function MenuCategoryPage() {
   return (
     <>
       <SEOHead
-        title={config.title}
-        description={config.description}
+        title={pageTitle}
+        description={pageDesc}
         canonicalPath={`/menu/${config.slug}`}
         ogType="restaurant.menu"
         breadcrumbs={[
-          { name: 'Ana Sayfa', item: '/' },
-          { name: 'Menü', item: '/menu' },
-          { name: config.shortLabel, item: `/menu/${config.slug}` },
+          { name: isEn ? 'Home' : 'Ana Sayfa', item: isEn ? '/en' : '/' },
+          { name: isEn ? 'Menu' : 'Menü', item: isEn ? '/menu/en' : '/menu' },
+          { name: pageShortLabel, item: toLocalizedPath(`/menu/${config.slug}`, lang) },
         ]}
         schema={menuSectionSchema}
       />
@@ -82,9 +89,9 @@ export default function MenuCategoryPage() {
           >
             <ArrowLeft size={14} /> {isEn ? 'Full TAAM Club Menu' : 'Tüm TAAM Club Menüsü'}
           </Link>
-          <h1 className="text-display-md text-white leading-tight max-w-3xl">{config.h1}</h1>
+          <h1 className="text-display-md text-white leading-tight max-w-3xl">{pageH1}</h1>
           <p className="font-accent text-white/75 text-base md:text-lg mt-4 max-w-2xl leading-relaxed">
-            {config.subtitle}
+            {pageSubtitle}
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
             <a
@@ -106,12 +113,30 @@ export default function MenuCategoryPage() {
       {/* Category Intro & Products */}
       <div className="bg-white section-padding">
         <div className="container-taam max-w-4xl">
-          <p className="font-accent text-taam-gray text-base leading-relaxed mb-10 bg-taam-off-white border border-taam-tile rounded-2xl p-6">
-            {config.intro}
-          </p>
+          <div className="mb-10 bg-taam-off-white border border-taam-tile rounded-2xl p-6 space-y-4">
+            <p className="font-accent text-taam-gray text-base leading-relaxed">{pageIntro}</p>
+            {config.relatedBlogSlugs && config.relatedBlogSlugs.length > 0 && (
+              <div className="pt-3 border-t border-taam-tile flex flex-wrap items-center gap-3 text-xs font-accent">
+                <span className="font-bold text-taam-charcoal uppercase tracking-wider">
+                  {isEn ? 'Related Articles:' : 'İlgili Rehberler:'}
+                </span>
+                {config.relatedBlogSlugs.map((bSlug) => (
+                  <Link
+                    key={bSlug}
+                    to={toLocalizedPath(`/blog/${bSlug}`, lang)}
+                    className="text-taam-blue font-semibold underline underline-offset-4 hover:text-taam-red"
+                  >
+                    {bSlug.replace(/-/g, ' ')}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
 
           <h2 className="font-display text-taam-charcoal text-2xl md:text-3xl mb-6">
-            Güncel {config.shortLabel} Menüsü ve Fiyat Listesi ({products.length} Ürün)
+            {isEn
+              ? `${pageShortLabel} Menu & Prices (${products.length} Items)`
+              : `Güncel ${pageShortLabel} Menüsü ve Fiyat Listesi (${products.length} Ürün)`}
           </h2>
 
           <div className="divide-y divide-taam-tile border border-taam-tile rounded-2xl overflow-hidden bg-white">
