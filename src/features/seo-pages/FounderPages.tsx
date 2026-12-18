@@ -40,18 +40,6 @@ const FOUNDER_LINKS = {
     'https://www.sozcu.com.tr/masterchef-guzide-mertcan-kimdir-esi-ne-is-yapiyor-wp5512147',
 };
 
-const FOUNDER_SAME_AS = [
-  FOUNDER_LINKS.instagram,
-  FOUNDER_LINKS.youtube,
-  FOUNDER_LINKS.eksisozluk,
-  FOUNDER_LINKS.cnnturk,
-  FOUNDER_LINKS.milligazete,
-  FOUNDER_LINKS.sozcuBook,
-  FOUNDER_LINKS.egetelgraf,
-  FOUNDER_LINKS.milliyet,
-  FOUNDER_LINKS.hurriyet,
-];
-
 const PRESS_AND_SOCIAL_SOURCES = [
   {
     label: 'Instagram (@guzidemertcan)',
