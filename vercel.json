@@ -126,12 +126,17 @@
     },
     {
       "source": "/guzide-mertcan",
-      "destination": "/kurucu-hakkinda",
+      "destination": "/guzide-mertcan-kimdir",
       "permanent": true
     },
     {
-      "source": "/guzide-mertcan-kimdir",
-      "destination": "/kurucu-hakkinda",
+      "source": "/hakkimizda",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/nerede",
+      "destination": "/iletisim-ulasim",
       "permanent": true
     },
     {

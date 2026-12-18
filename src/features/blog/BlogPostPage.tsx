@@ -13,31 +13,49 @@ export default function BlogPostPage() {
   const isEn = lang === 'en';
   const post = slug ? getLocalizedBlogPostBySlug(slug, lang) : undefined;
 
-  if (!post) {
+  if (!post || post.status !== 'published') {
     return <NotFoundPage />;
   }
 
   const allPosts = getLocalizedBlogPosts(lang);
   const related = allPosts.filter((p) => post.relatedSlugs.includes(p.slug)).slice(0, 3);
+  const postCanonicalPath = toLocalizedPath(`/blog/${post.slug}`, lang);
 
-  const articleSchema: Record<string, unknown> = {
-    '@type': 'BlogPosting',
-    '@id': `${SITE_CANONICAL_ORIGIN}/blog/${post.slug}#article`,
-    headline: post.title,
-    description: post.metaDescription,
-    image: post.image,
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
-    author: {
-      '@type': 'Organization',
-      name: post.author,
-      url: SITE_CANONICAL_ORIGIN,
+  const schemas: Record<string, unknown>[] = [
+    {
+      '@type': 'Article',
+      '@id': `${SITE_CANONICAL_ORIGIN}${postCanonicalPath}#article`,
+      headline: post.title,
+      description: post.metaDescription,
+      image: post.image.startsWith('http') ? post.image : `${SITE_CANONICAL_ORIGIN}${post.image}`,
+      datePublished: post.publishedAt,
+      dateModified: post.updatedAt,
+      inLanguage: isEn ? 'en-US' : 'tr-TR',
+      author: {
+        '@type': 'Organization',
+        name: post.author,
+        url: SITE_CANONICAL_ORIGIN,
+      },
+      publisher: {
+        '@id': `${SITE_CANONICAL_ORIGIN}/#organization`,
+      },
+      mainEntityOfPage: `${SITE_CANONICAL_ORIGIN}${postCanonicalPath}`,
     },
-    publisher: {
-      '@id': `${SITE_CANONICAL_ORIGIN}/#organization`,
-    },
-    mainEntityOfPage: `${SITE_CANONICAL_ORIGIN}/blog/${post.slug}`,
-  };
+  ];
+
+  if (post.faq && post.faq.length > 0) {
+    schemas.push({
+      '@type': 'FAQPage',
+      mainEntity: post.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.a,
+        },
+      })),
+    });
+  }
 
   return (
     <>
@@ -48,11 +66,11 @@ export default function BlogPostPage() {
         ogImage={post.image}
         ogType="article"
         breadcrumbs={[
-          { name: 'Ana Sayfa', item: '/' },
-          { name: 'Blog', item: '/blog' },
-          { name: post.title, item: `/blog/${post.slug}` },
+          { name: isEn ? 'Home' : 'Ana Sayfa', item: isEn ? '/en' : '/' },
+          { name: 'Blog', item: isEn ? '/blog/en' : '/blog' },
+          { name: post.title, item: postCanonicalPath },
         ]}
-        schema={articleSchema}
+        schema={schemas}
       />
 
       <div className="bg-taam-blue pt-24 pb-12 md:pt-32 md:pb-16 text-white">
@@ -140,13 +158,54 @@ export default function BlogPostPage() {
               </section>
             )}
 
+            {/* Panuozzo EN: Visiting Istanbul? Box */}
+            {isEn && post.slug === 'panuozzo-nedir-italyan-ekmegi-taam-yorumu' && (
+              <section className="p-5 rounded-2xl bg-taam-blue/5 border border-taam-blue/15 space-y-2">
+                <h2 className="font-display text-xl text-taam-blue">Visiting Istanbul?</h2>
+                <p className="font-accent text-sm text-taam-charcoal leading-relaxed">
+                  Try fresh panuozzo and gourmet pizza at TAAM Club (Taam by Güzide Mertcan) in Gaziosmanpaşa, Istanbul:
+                  Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM). Open daily 10:00 – 22:00.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <a
+                    href="https://maps.app.goo.gl/NT6mi5H2JUG4ynMF8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold text-taam-blue underline underline-offset-4 hover:text-taam-red"
+                  >
+                    Open in Google Maps →
+                  </a>
+                  <Link
+                    to={toLocalizedPath('/menu/pizza', lang)}
+                    className="text-xs font-bold text-taam-blue underline underline-offset-4 hover:text-taam-red"
+                  >
+                    Explore Pizza Menu →
+                  </Link>
+                  <Link
+                    to={toLocalizedPath('/menu/panuozzo', lang)}
+                    className="text-xs font-bold text-taam-blue underline underline-offset-4 hover:text-taam-red"
+                  >
+                    Explore Panuozzo Menu →
+                  </Link>
+                </div>
+              </section>
+            )}
+
             {/* İç Link CTA */}
             <div className="pt-6 border-t border-taam-tile flex flex-wrap gap-3">
               <Link to={toLocalizedPath('/menu', lang)} className="btn-taam btn-taam-red text-sm px-6 py-3">
                 {isEn ? 'View TAAM Club Menu' : 'TAAM Club Menüsünü Gör'}
               </Link>
+              {post.slug === 'panuozzo-nedir-italyan-ekmegi-taam-yorumu' && (
+                <Link to={toLocalizedPath('/menu/pizza', lang)} className="btn-taam btn-taam-outline text-sm px-6 py-3">
+                  {isEn ? 'Pizza Menu' : 'Pizza Menüsü'}
+                </Link>
+              )}
               <Link to={toLocalizedPath('/iletisim-ulasim', lang)} className="btn-taam btn-taam-outline text-sm px-6 py-3">
                 {isEn ? 'Address & Directions' : 'Adres & Yol Tarifi'}
+              </Link>
+              <Link to={toLocalizedPath('/online-siparis', lang)} className="btn-taam btn-taam-outline text-sm px-6 py-3">
+                {isEn ? 'Online Order' : 'Online Sipariş'}
               </Link>
             </div>
           </div>

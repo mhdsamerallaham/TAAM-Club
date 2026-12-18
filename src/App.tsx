@@ -149,6 +149,7 @@ export default function App() {
               <Route path="/kurucu-hakkinda" element={<FounderAboutPage />} />
               <Route path="/kurucu-hakkinda/en" element={<FounderAboutPage />} />
               <Route path="/guzide-mertcan-kimdir" element={<FounderBiographyPage />} />
+              <Route path="/guzide-mertcan-kimdir/en" element={<FounderBiographyPage />} />
 
               <Route path="/hakkimizda" element={<BrandFactsPage />} />
               <Route path="/hakkimizda/en" element={<BrandFactsPage />} />
