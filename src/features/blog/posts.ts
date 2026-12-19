@@ -725,8 +725,8 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-19',
     updatedAt: '2026-12-19',
     status: 'published',
-    image: '/images/menu/butun-tavuk-aile-kutusu.webp',
-    imageAlt: 'TAAM Club Gaziosmanpaşa Bütün Tavuk Aile Kutusu ve aile sofrası',
+    image: '/images/blog/tem-cadde-avm-gaziosmanpasa.webp',
+    imageAlt: 'Gaziosmanpaşa TEM Cadde AVM havadan görünüm — TAAM Club aile restoranı',
     readTimeMinutes: 5,
     directAnswer:
       "Gaziosmanpaşa'da her yaş grubunun aynı masada sevdiği yemeği bulabileceği bir aile restoranı arıyorsanız, TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan); Çocuk Menüsü, 4 kişilik Bütün Tavuk Aile Kutusu, smash burger, pizza, panuozzo ve salata bar seçenekleriyle öne çıkar.",
