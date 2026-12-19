@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import type { ApiReq, ApiRes } from './http.js';
 import { signHmac, verifyHmac, generateSecureToken } from './crypto.js';
 
@@ -88,8 +89,8 @@ export function readSignedCookie(req: ApiReq, name: string): string | null {
 
 /**
  * Verifies CSRF protection for state-changing cookie requests:
- *  1. Same-origin check via Origin / Host header
- *  2. Double-submit CSRF token match (X-CSRF-Token header === taam_staff_csrf cookie)
+ *  1. Mandatory Same-Origin check via Origin & Host headers (missing Origin is rejected)
+ *  2. Double-submit CSRF token match with constant-time comparison
  */
 export function verifyCsrf(req: ApiReq): boolean {
   const method = (req.method || 'GET').toUpperCase();
@@ -99,15 +100,17 @@ export function verifyCsrf(req: ApiReq): boolean {
 
   const origin = req.headers.origin;
   const host = req.headers.host;
-  if (origin && host) {
-    try {
-      const originHost = new URL(origin).host;
-      if (originHost !== host) {
-        return false;
-      }
-    } catch {
+  if (!origin || !host) {
+    return false;
+  }
+
+  try {
+    const originHost = new URL(origin).host;
+    if (originHost !== host) {
       return false;
     }
+  } catch {
+    return false;
   }
 
   const cookies = parseCookies(req);
@@ -116,5 +119,10 @@ export function verifyCsrf(req: ApiReq): boolean {
   if (!cookieToken || typeof headerToken !== 'string' || !headerToken) {
     return false;
   }
-  return cookieToken === headerToken;
+  const bufCookie = Buffer.from(cookieToken, 'utf8');
+  const bufHeader = Buffer.from(headerToken, 'utf8');
+  if (bufCookie.length !== bufHeader.length) {
+    return false;
+  }
+  return crypto.timingSafeEqual(bufCookie, bufHeader);
 }

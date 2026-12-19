@@ -55,3 +55,42 @@
   - `https://taamclub.com` mülkü doğrulandı.
   - `https://taamclub.com/sitemap.xml` site haritası gönderildi.
 
+---
+
+## 5. Güvenlik Sertleştirmesi #2 & Supabase Auth Dashboard Kontrol Listesi
+
+### 5.1 Supabase Auth Dashboard Ayarları (Manuel Doğrulama)
+- [ ] **Public Signup Kapalı:** Supabase Dashboard → **Authentication → Providers → Email** → *"Allow new users to sign up"* **KAPALI (Disabled)**.
+- [ ] **Email Confirmation Açık:** Aynı ekranda *"Confirm email"* **AÇIK (Enabled)**.
+- [ ] **Admin Hesabı için MFA (2FA):** Supabase Dashboard → **Authentication → Multi-Factor Authentication (MFA)** → **TOTP (App Authenticator)** **AÇIK**; tüm admin hesaplarında 2FA kuruldu.
+- [ ] **Auth CAPTCHA (Bot Koruması):** Supabase Dashboard → **Authentication → Attack Protection** → **CAPTCHA Protection** (Cloudflare Turnstile veya hCaptcha) **AÇIK**; rezervasyon API'si için Vercel ortam değişkenine `TURNSTILE_SECRET_KEY` tanımlandı.
+- [ ] **Kısa JWT Ömrü:** Supabase Dashboard → **Project Settings → JWT Settings** (veya Authentication → Sessions) → *JWT expiry limit* kısa tutuldu (önerilen: **900–3600 saniye**, varsayılan 3600s aşılmamalı).
+
+### 5.2 Admin `app_metadata.role` Geçişi & `012_security_hardening_2.sql` (SIRALI!)
+`012_security_hardening_2.sql` e-posta tabanlı admin fallback'ini (`info@taamclub.com`) kaldırır. Bu nedenle migration'ı çalıştırmadan **ÖNCE** aşağıdaki SQL ile mevcut admin kullanıcısına `app_metadata.role = 'admin'` atanmalıdır:
+
+```sql
+-- ADIM 1 (ÖNCE BUNU ÇALIŞTIRIN): Mevcut admin kullanıcısına app_metadata rolü ata
+UPDATE auth.users
+SET raw_app_meta_data = COALESCE(raw_app_meta_data, '{}'::jsonb) || '{"role": "admin"}'::jsonb
+WHERE lower(email) = 'info@taamclub.com';
+
+-- Doğrulama:
+SELECT id, email, raw_app_meta_data->>'role' AS app_role
+FROM auth.users
+WHERE lower(email) = 'info@taamclub.com';
+```
+
+- [ ] **ADIM 1 tamamlandı:** `app_role = 'admin'` doğrulandı; admin panelinde oturumu kapatıp yeniden giriş yapılarak yeni JWT alındı.
+- [ ] **ADIM 2 tamamlandı:** `supabase/migrations/012_security_hardening_2.sql` Supabase SQL Editor'de çalıştırıldı.
+- [ ] **ADIM 3 tamamlandı:** `scripts/verify-sql-security.sql` Supabase SQL Editor'de çalıştırıldı:
+  - Sorgu 1 (anon'a açık yetkisiz `SECURITY DEFINER`): **0 satır**
+  - Sorgu 2 (`staff_*`/`gbp_*` yetki sızıntısı): **0 satır**
+  - Sorgu 3 (`is_taam_admin`): `has_email_fallback = false`, `checks_app_metadata = true`.
+
+### 5.3 CSP `script-src` Sertleştirmesi
+- `index.html` içindeki tek satır içi `<script>` (QR manifest yükleyici) `public/qr-manifest-init.js` dosyasına taşındı.
+- `vercel.json` içindeki `Content-Security-Policy` başlığında `script-src 'self' 'unsafe-inline'` → **`script-src 'self'`** olarak sıkılaştırıldı (`<script type="application/ld+json">` yürütülebilir JS olmadığı için `script-src 'self'` ile tam uyumludur).
+- Not: `style-src` içinde Tailwind/Framer Motion inline stilleri için `'unsafe-inline'` şimdilik korunmaktadır.
+
+
