@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { getStaffSupabase } from './supabase.js';
 import { generateOtp6, hashOtp, hashPassword, isStrongPassword } from './crypto.js';
 import { defaultResetCodeSender, type ResetCodeSender } from './mailer.js';
@@ -6,6 +7,13 @@ import { writeAuditLog } from './audit.js';
 export const OTP_TTL_MINUTES = 10;
 export const OTP_MAX_ATTEMPTS = 5;
 export const OTP_LOCK_MINUTES = 15;
+
+export function timingSafeEqualHash(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, 'utf8');
+  const bufB = Buffer.from(b, 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
 
 export interface RequestResetResult {
   sent: boolean;
@@ -136,17 +144,25 @@ export async function verifyOtpAndResetPassword(params: {
   }
 
   const candidateHash = hashOtp(employee.id, params.otpCode);
-  if (candidateHash !== otpRow.code_hash) {
-    const nextAttempts = Number(otpRow.attempts || 0) + 1;
-    const lockedUntil =
-      nextAttempts >= OTP_MAX_ATTEMPTS
-        ? new Date(Date.now() + OTP_LOCK_MINUTES * 60_000).toISOString()
-        : null;
+  if (!timingSafeEqualHash(candidateHash, String(otpRow.code_hash || ''))) {
+    // Atomik artırma ve kilit kontrolü (yarış koşuluna karşı tek SQL UPDATE ... RETURNING)
+    const { data: failData, error: failErr } = await db.rpc('staff_record_otp_failure', {
+      p_reset_id: otpRow.id,
+      p_max_attempts: OTP_MAX_ATTEMPTS,
+      p_lock_minutes: OTP_LOCK_MINUTES,
+    });
 
-    await db
-      .from('staff_password_resets')
-      .update({ attempts: nextAttempts, locked_until: lockedUntil })
-      .eq('id', otpRow.id);
+    if (failErr) {
+      console.error('[staff-otp] Atomik deneme sayacı RPC hatası:', failErr.message);
+    }
+
+    const row = Array.isArray(failData) ? failData[0] : null;
+    if (row && row.is_locked) {
+      return {
+        ok: false,
+        error: 'Çok fazla hatalı deneme yapıldı. Lütfen daha sonra yeni kod isteyin veya yöneticinizden sıfırlama talep edin.',
+      };
+    }
 
     return { ok: false, error: 'Doğrulama kodu geçersiz veya süresi dolmuş.' };
   }
