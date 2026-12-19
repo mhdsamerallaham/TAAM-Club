@@ -905,8 +905,8 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-19',
     updatedAt: '2026-12-19',
     status: 'published',
-    image: '/images/menu/eksi-mayali-kahvalti.webp',
-    imageAlt: 'TAAM Club Gaziosmanpaşa Ekşi Mayalı Kahvaltı Tabağı',
+    image: '/images/blog/taam-kahvalti-menusu.webp',
+    imageAlt: 'TAAM Club Gaziosmanpaşa kahvaltı menüsü: Pişi, Simitli, Kruvasanlı, Sosisli Kruvasanlı, French Toast, Pancake ve Yumurtalı Ekmek tabakları',
     readTimeMinutes: 4,
     directAnswer:
       'Gaziosmanpaşa TEM Cadde AVM’de taze ve modern bir kahvaltı arıyorsanız TAAM Club kahvaltı menüsünde Ekşi Mayalı Kahvaltı, Kruvasanlı Kahvaltı, Simitli Kahvaltı, Yumurtalı Ekmek, Pişi, Tarçınlı French Toast ve Pancake seçenekleri yer alır.',
