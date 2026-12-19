@@ -33,13 +33,167 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
+async function verifyTurnstileIfConfigured(token: string, ip: string): Promise<{ ok: boolean; error?: string }> {
+  const secret = (process.env.TURNSTILE_SECRET_KEY || '').trim();
+  if (!secret) {
+    return { ok: true };
+  }
+  if (!token) {
+    return { ok: false, error: 'Güvenlik doğrulaması (CAPTCHA) gerekli.' };
+  }
+  try {
+    const form = new URLSearchParams();
+    form.set('secret', secret);
+    form.set('response', token);
+    if (ip && ip !== 'unknown') {
+      form.set('remoteip', ip);
+    }
+    const resp = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: form.toString(),
+    });
+    if (!resp.ok) {
+      return { ok: false, error: 'Güvenlik doğrulama servisi yanıt vermedi. Lütfen tekrar deneyin.' };
+    }
+    const json = (await resp.json()) as { success?: boolean };
+    if (!json.success) {
+      return { ok: false, error: 'Güvenlik doğrulaması başarısız oldu. Lütfen tekrar deneyin.' };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, error: 'Güvenlik doğrulama servisine ulaşılamadı.' };
+  }
+}
+
+async function handlePublicReservationCreate(req: ApiReq, res: ApiRes) {
+  const ip = getClientIp(req);
+  const rl = await checkRateLimit(`reservation:create:${ip}`, 10, 60);
+  if (!rl.allowed) {
+    return sendJson(res, rl.unavailable ? 503 : 429, {
+      ok: false,
+      code: rl.unavailable ? 'SERVICE_UNAVAILABLE' : 'RATE_LIMITED',
+      message: rl.unavailable
+        ? 'Güvenlik servisi geçici olarak kullanılamıyor. Lütfen birkaç saniye sonra tekrar deneyin.'
+        : 'Çok fazla rezervasyon denemesi yaptınız. Lütfen 1 dakika sonra tekrar deneyin.',
+    });
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    body = await readJsonBody(req);
+  } catch {
+    return sendJson(res, 400, { ok: false, code: 'INVALID_BODY', message: 'Geçersiz istek gövdesi.' });
+  }
+
+  // Honeypot spam kontrolü
+  if (cleanStr(body.honeypot, 100)) {
+    return sendJson(res, 400, {
+      ok: false,
+      code: 'SPAM_DETECTED',
+      message: 'İşlem doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin.',
+    });
+  }
+
+  // Sunucu tarafı Cloudflare Turnstile CAPTCHA kontrolü (TURNSTILE_SECRET_KEY tanımlıysa zorunlu)
+  const captcha = await verifyTurnstileIfConfigured(cleanStr(body.turnstile_token, 2048), ip);
+  if (!captcha.ok) {
+    return sendJson(res, 403, {
+      ok: false,
+      code: 'CAPTCHA_FAILED',
+      message: captcha.error || 'Güvenlik doğrulaması başarısız.',
+    });
+  }
+
+  const fullName = cleanStr(body.full_name, 100);
+  const phone = cleanStr(body.phone, 30);
+  const email = cleanStr(body.email, 160);
+  const guestCount = Number(body.guest_count);
+  const reservationDate = cleanStr(body.reservation_date, 20);
+  const reservationTime = cleanStr(body.reservation_time, 10);
+  const note = cleanStr(body.note, 500);
+  const tags = Array.isArray(body.tags)
+    ? body.tags.map((t) => cleanStr(t, 40)).filter(Boolean).slice(0, 10)
+    : [];
+  const source = cleanStr(body.source, 30) || 'web';
+  const idempotencyKey = cleanStr(body.idempotency_key, 120) || null;
+
+  if (!Number.isInteger(guestCount) || guestCount < 1 || !reservationDate || !reservationTime) {
+    return sendJson(res, 400, {
+      ok: false,
+      code: 'INVALID_INPUT',
+      message: 'Lütfen tarih, saat ve kişi sayısı bilgilerini eksiksiz girin.',
+    });
+  }
+
+  try {
+    const sb = getStaffSupabase();
+    const { data, error } = await sb.rpc('create_reservation_safe', {
+      p_full_name: fullName,
+      p_phone: phone,
+      p_email: email,
+      p_guest_count: guestCount,
+      p_reservation_date: reservationDate,
+      p_reservation_time: reservationTime,
+      p_note: note,
+      p_tags: tags,
+      p_source: source,
+      p_idempotency_key: idempotencyKey,
+    });
+
+    if (error || !data) {
+      console.error('[reservation-api] RPC hatası:', error?.message || 'empty');
+      return sendJson(res, 500, {
+        ok: false,
+        code: 'SERVER_ERROR',
+        message: 'Sunucu hatası oluştu. Lütfen birkaç saniye sonra tekrar deneyin.',
+      });
+    }
+
+    // Savunma derinliği: yalnızca müşteriye güvenli alanları geçir
+    const payload = data as Record<string, unknown>;
+    if (payload.ok && payload.reservation && typeof payload.reservation === 'object') {
+      const r = payload.reservation as Record<string, unknown>;
+      return sendJson(res, 200, {
+        ok: true,
+        same_day_warning: Boolean(payload.same_day_warning),
+        idempotent: Boolean(payload.idempotent),
+        reservation: {
+          id: r.id,
+          reservation_code: r.reservation_code,
+          full_name: r.full_name,
+          phone: r.phone,
+          guest_count: r.guest_count,
+          reservation_date: r.reservation_date,
+          reservation_time: r.reservation_time,
+          note: r.note,
+          tags: r.tags,
+          status: r.status,
+          created_at: r.created_at,
+        },
+      });
+    }
+
+    return sendJson(res, 200, payload);
+  } catch (err) {
+    console.error('[reservation-api] Beklenmeyen hata:', err instanceof Error ? err.message : err);
+    return sendJson(res, 500, {
+      ok: false,
+      code: 'SERVER_ERROR',
+      message: 'Sunucu hatası oluştu. Lütfen birkaç saniye sonra tekrar deneyin.',
+    });
+  }
+}
+
 async function handlePublicApply(req: ApiReq, res: ApiRes) {
   const ip = getClientIp(req);
   const rl = await checkRateLimit(`franchise:apply:${ip}`, 5, 600);
   if (!rl.allowed) {
-    return sendJson(res, 429, {
+    return sendJson(res, rl.unavailable ? 503 : 429, {
       ok: false,
-      error: 'Çok fazla başvuru denemesi yaptınız. Lütfen birkaç dakika sonra tekrar deneyin.',
+      error: rl.unavailable
+        ? 'Güvenlik servisi geçici olarak kullanılamıyor. Lütfen birkaç dakika sonra tekrar deneyin.'
+        : 'Çok fazla başvuru denemesi yaptınız. Lütfen birkaç dakika sonra tekrar deneyin.',
     });
   }
 
@@ -216,6 +370,10 @@ export default async function handler(req: ApiReq, res: ApiRes) {
   applySecurityHeaders(res);
 
   if (req.method === 'POST') {
+    const action = getQueryParam(req, 'action');
+    if (action === 'reservation-create') {
+      return handlePublicReservationCreate(req, res);
+    }
     return handlePublicApply(req, res);
   }
 

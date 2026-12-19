@@ -21,8 +21,12 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
 
   try {
     const db = getStaffSupabase();
-    const [cleanupRes, autoCheckout, leaveReconcile] = await Promise.all([
+    const [cleanupRes, reservationLookupCleanupRes, autoCheckout, leaveReconcile] = await Promise.all([
       db.rpc('staff_cleanup_expired'),
+      Promise.resolve(db.rpc('reservation_cleanup_lookup_attempts', { p_hours: 24 })).catch(() => ({
+        data: null,
+        error: null,
+      })),
       autoCloseStaleClockIns(),
       reconcileStaffLeaveDays({
         lookbackDays: 35,
@@ -37,6 +41,9 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
     sendJson(res, 200, {
       ok: true,
       result: Array.isArray(cleanupRes.data) ? cleanupRes.data[0] : cleanupRes.data,
+      deletedReservationLookupAttempts: reservationLookupCleanupRes?.error
+        ? null
+        : (reservationLookupCleanupRes?.data ?? 0),
       autoCheckout,
       leaveReconcile,
     });

@@ -202,6 +202,44 @@ export async function createReservation(
     };
   }
 
+  // Öncelik: sunucu tarafı API ucu (IP rate limit + Turnstile CAPTCHA + create_reservation_safe)
+  if (typeof fetch !== 'undefined') {
+    try {
+      const resp = await fetch('/api/franchise?action=reservation-create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: input.full_name.trim(),
+          phone: input.phone.trim(),
+          email: input.email?.trim() || '',
+          guest_count: input.guest_count,
+          reservation_date: input.reservation_date,
+          reservation_time: input.reservation_time,
+          note: input.note?.trim() || '',
+          tags: input.tags || [],
+          source: input.source || 'web',
+          idempotency_key: input.idempotency_key,
+          honeypot: input.honeypot || '',
+        }),
+      });
+
+      // Yerel Vite dev sunucusunda /api bulunmuyorsa (404) doğrudan RPC / yerel yedeğe düş
+      if (resp.status !== 404) {
+        const payload = (await resp.json().catch(() => null)) as CreateReservationResult | null;
+        if (payload && typeof payload.ok === 'boolean') {
+          return payload;
+        }
+        return {
+          ok: false,
+          code: 'SERVER_ERROR',
+          message: 'Sunucu hatası oluştu. Lütfen birkaç saniye sonra tekrar deneyin.',
+        };
+      }
+    } catch {
+      // Ağ hatası veya yerel dev API yok; aşağıda Supabase/yerel kontrolüne düş
+    }
+  }
+
   if (isSupabaseConfigured) {
     try {
       const { data, error } = await supabase.rpc('create_reservation_safe', {
