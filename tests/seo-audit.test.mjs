@@ -32,12 +32,16 @@ function collectHtmlFiles(dir, acc = []) {
   return acc;
 }
 
-test('Blog drafts: 6 draft posts are excluded from published list, direct slug lookup, sitemap & prerender', () => {
+test('Blog posts: all 18 published posts exist without [DOLDUR] and any draft posts stay hidden', () => {
   const { BLOG_POSTS, getPublishedBlogPosts, getBlogPostBySlug } = loadTs('src/features/blog/posts.ts');
-  const drafts = BLOG_POSTS.filter((p) => p.status === 'draft');
-  assert.equal(drafts.length, 6, 'Expected exactly 6 draft posts');
-
   const published = getPublishedBlogPosts();
+  const drafts = BLOG_POSTS.filter((p) => p.status === 'draft');
+  assert.ok(published.length >= 18, `Expected at least 18 published posts, got ${published.length}`);
+
+  for (const p of published) {
+    assert.ok(fs.existsSync(path.join(DIST, 'blog', p.slug, 'index.html')), `Missing prerendered blog: ${p.slug}`);
+    assert.ok(!JSON.stringify(p).includes('[DOLDUR'), `Published post contains [DOLDUR]: ${p.slug}`);
+  }
   for (const d of drafts) {
     assert.ok(!published.some((p) => p.slug === d.slug), `Draft leaked into published list: ${d.slug}`);
     assert.equal(getBlogPostBySlug(d.slug), undefined, `Draft accessible via getBlogPostBySlug: ${d.slug}`);
@@ -59,8 +63,6 @@ test('sitemap.xml: has xhtml:link hreflang (tr/en/x-default), no query params, n
     'https://www.taamclub.com/hakkimizda',
     'https://www.taamclub.com/nerede',
     'https://www.taamclub.com/guzide-mertcan',
-    'https://www.taamclub.com/blog/gaziosmanpasada-aile-yemegi-nerede-yenir',
-    'https://www.taamclub.com/blog/smash-burger-nedir-taam-signature-smash',
   ];
   for (const url of forbidden) {
     assert.ok(!locs.includes(url), `Forbidden/redirect/draft URL in sitemap: ${url}`);
@@ -68,6 +70,10 @@ test('sitemap.xml: has xhtml:link hreflang (tr/en/x-default), no query params, n
 
   assert.ok(locs.includes('https://www.taamclub.com/guzide-mertcan-kimdir'), 'Missing /guzide-mertcan-kimdir in sitemap');
   assert.ok(locs.includes('https://www.taamclub.com/taam-club-nedir'), 'Missing /taam-club-nedir in sitemap');
+  assert.ok(
+    locs.includes('https://www.taamclub.com/blog/gaziosmanpasada-aile-yemegi-nerede-yenir'),
+    'Missing newly published family dinner blog in sitemap',
+  );
 
   const trCount = (xml.match(/hreflang="tr"/g) || []).length;
   const enCount = (xml.match(/hreflang="en"/g) || []).length;
