@@ -787,8 +787,8 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-19',
     updatedAt: '2026-12-19',
     status: 'published',
-    image: '/images/menu/taam-imza-burger.webp',
-    imageAlt: 'TAAM Club menüsünden her zevke uygun gurme lezzetler',
+    image: '/images/blog/taam-aile-sofrasi-menu.webp',
+    imageAlt: 'TAAM Club aile sofrasında smash burger, çıtır tavuk, çevirme tavuk, pizza, panuozzo, salata kasesi ve cookie dondurma',
     readTimeMinutes: 5,
     directAnswer:
       'TAAM Club menüsü; %100 yerli dana smash burgerler, 24 saat marine çıtır tavuklar, rotisserie çevirme tavuk, pizza, panuozzo, kahvaltı tabakları, Kendi Kaseni Yap Salata Bar ve Çocuk Menüsü ile tek masada farklı damak zevklerini buluşturur.',
