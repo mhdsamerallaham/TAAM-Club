@@ -216,13 +216,18 @@ function buildStaticRoutes(brand, publishedPosts) {
         <section>
           <h2>Öne Çıkan Sayfalar</h2>
           <ul>
-            <li><a href="/menu">TAAM Club Menü</a></li>
-            <li><a href="/iletisim-ulasim">TAAM Club Nerede? Adres, Harita ve Ulaşım</a></li>
+            <li><a href="/menu">TAAM Club Menü ve Fiyatları</a></li>
+            <li><a href="/online-siparis">Online Sipariş (Yemeksepeti &amp; Trendyol Yemek)</a></li>
+            <li><a href="/about">TAAM Club Hakkında</a></li>
+            <li><a href="/contact">İletişim ve Yol Tarifi</a></li>
+            <li><a href="/iletisim-ulasim">TAAM Club Nerede? Adres ve Ulaşım Rehberi</a></li>
             <li><a href="/gaziosmanpasa-burger-restaurant">Gaziosmanpaşa Gurme Burger ve Restoran Rehberi</a></li>
-            <li><a href="/kurucu-hakkinda">Kurucu Hakkında: Güzide Mertcan</a></li>
+            <li><a href="/kurucu-hakkinda">TAAM Club Kurucu Hikâyesi: Güzide Mertcan</a></li>
             <li><a href="/guzide-mertcan-kimdir">Güzide Mertcan Kimdir?</a></li>
             <li><a href="/masterchef-guzide-restorani-nerede">MasterChef Güzide Mertcan'ın Restoranı Nerede?</a></li>
             <li><a href="/taam-club-nedir">TAAM Club Nedir?</a></li>
+            <li><a href="/franchise">Franchise Başvurusu</a></li>
+            <li><a href="/careers">Kariyer ve İş Başvurusu</a></li>
             <li><a href="/blog">TAAM Club Blog</a></li>
             <li><a href="/en">TAAM Club Istanbul (English)</a></li>
           </ul>
@@ -695,12 +700,12 @@ function buildStaticRoutes(brand, publishedPosts) {
       lastmod: TODAY,
       priority: '0.7',
       changefreq: 'monthly',
-      title: 'About TAAM Club by Güzide Mertcan | Location, Story & Menu',
+      title: 'About TAAM Club | Gourmet Restaurant Istanbul',
       description:
-        'TAAM Club by MasterChef Güzide Mertcan in Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00. Story, address, directions, and menu.',
+        'TAAM Club at TEM Cadde Mall, Gaziosmanpasa: handcrafted smash burgers, pizza, crispy chicken and breakfast. Explore menu and directions.',
       h1: 'About TAAM Club by Güzide Mertcan',
       bodyHtml:
-        '<p>TAAM Club by MasterChef Güzide Mertcan is located at Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00. Phone: +90 539 389 15 37.</p><p><a href="/menu/en">View Full Menu</a> · <a href="/contact/en">Directions &amp; Contact</a></p>',
+        '<p>TAAM Club (Taam by Güzide Mertcan) is located at Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00. We serve handcrafted smash burgers, 24-hour marinated crispy chicken, rotisserie chicken, pizza, panuozzo, breakfast plates, kids menus, and a build-your-own salad bar.</p><p><a href="/menu/en">View Full Menu</a> · <a href="/online-siparis/en">Online Order</a> · <a href="/contact/en">Directions &amp; Contact</a> · <a href="/franchise/en">Franchise</a> · <a href="/careers/en">Careers</a></p>',
       extraSchema: [],
     },
     {
@@ -716,7 +721,7 @@ function buildStaticRoutes(brand, publishedPosts) {
         'Full menu and current prices for TAAM Club by Güzide Mertcan in Istanbul: Smash Burgers, Crispy & Rotisserie Chicken, Pizza, Panuozzo, Breakfast & Salad Bar.',
       h1: 'TAAM Club Menu & Prices (Istanbul)',
       bodyHtml:
-        '<p>Explore TAAM Club by Güzide Mertcan menu in Gaziosmanpaşa, Istanbul (TEM Cadde AVM): Smash Burgers, Crispy Chicken, Rotisserie Chicken, Stone-Oven Pizza, Panuozzo, Breakfast, and Salad Bar.</p><p><a href="/menu">Turkish Full Menu &amp; Price List</a> · <a href="/contact/en">Address &amp; Hours</a></p>',
+        '<p>Explore TAAM Club by Güzide Mertcan menu in Gaziosmanpaşa, Istanbul (TEM Cadde AVM): Smash Burgers (S/M/L), 24-hour marinated Crispy Chicken, Rotisserie Chicken, Pizza, Panuozzo, Breakfast Plates, Kids Menu, and Build-Your-Own Salad Bar.</p><p><a href="/menu">Turkish Full Menu &amp; Price List</a> · <a href="/online-siparis/en">Online Order</a> · <a href="/contact/en">Address &amp; Hours</a></p>',
       extraSchema: [],
     },
     {
@@ -727,12 +732,12 @@ function buildStaticRoutes(brand, publishedPosts) {
       lastmod: TODAY,
       priority: '0.7',
       changefreq: 'monthly',
-      title: 'TAAM Club Contact & Directions | Address, Hours & Phone',
+      title: 'TAAM Club Contact & Directions | Istanbul',
       description:
-        'TAAM Club by Güzide Mertcan in Gaziosmanpaşa (TEM Cadde AVM), Istanbul. Address, Google Maps directions, parking, daily 10:00–22:00 hours, phone +90 539 389 15 37.',
+        'Reach TAAM Club at TEM Cadde Mall in Gaziosmanpasa, Istanbul. Find map directions, contact channels, and full menu.',
       h1: 'Contact TAAM Club Istanbul',
       bodyHtml:
-        '<p>Address: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Hours: Daily 10:00–22:00. Phone: <a href="tel:+905393891537">+90 539 389 15 37</a>. Email: info@taamclub.com.</p>',
+        '<p>Address: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Hours: Daily 10:00–22:00. Phone: <a href="tel:+905393891537">+90 539 389 15 37</a>. Email: info@taamclub.com.</p><p><a href="/en">English Home</a> · <a href="/menu/en">Menu</a> · <a href="/about/en">About TAAM Club</a></p>',
       extraSchema: [],
     },
     {
@@ -744,12 +749,12 @@ function buildStaticRoutes(brand, publishedPosts) {
       priority: '0.75',
       changefreq: 'monthly',
       ogImage: `${SITE_URL}/images/og-franchise.jpg`,
-      title: 'TAAM Club Franchise Application | Restaurant & Food Partnership',
+      title: 'TAAM Club Franchise Application | Restaurant Partnership',
       description:
-        'Apply for a TAAM Club (by Güzide Mertcan) restaurant franchise. Fast 30-second pre-application for food & hospitality investors. Terms shared after preliminary review.',
+        'Apply for a TAAM Club (by Güzide Mertcan) restaurant franchise. Fast pre-application for food & hospitality investors.',
       h1: 'TAAM Club Franchise & Partnership',
       bodyHtml:
-        '<p>TAAM Club (by Güzide Mertcan) welcomes franchise and restaurant partnership applications across Istanbul and Turkey. Investment and franchise terms are shared after preliminary evaluation. Contact: <a href="mailto:info@taamclub.com">info@taamclub.com</a>.</p>',
+        '<p>TAAM Club (by Güzide Mertcan) welcomes franchise and restaurant partnership applications across Istanbul and Turkey. Investment and franchise terms are shared after preliminary evaluation. Contact: <a href="mailto:info@taamclub.com">info@taamclub.com</a>.</p><p><a href="/en">English Home</a> · <a href="/about/en">About Us</a> · <a href="/contact/en">Contact</a></p>',
       extraSchema: [],
     },
     {
@@ -762,10 +767,10 @@ function buildStaticRoutes(brand, publishedPosts) {
       changefreq: 'weekly',
       title: 'TAAM Club Online Order | Yemeksepeti & Trendyol Yemek',
       description:
-        'Order TAAM Club (by Güzide Mertcan) online via Yemeksepeti and Trendyol Yemek. Daily 10:00–22:00 delivery & takeaway in Istanbul.',
+        'Order TAAM Club (by Güzide Mertcan) online via Yemeksepeti and Trendyol Yemek. Daily delivery & takeaway in Istanbul.',
       h1: 'TAAM Club Online Order',
       bodyHtml:
-        '<p>Order TAAM Club online via <a href="https://yemek.go.link/gM56E">Yemeksepeti</a> or <a href="https://tgoyemek.com/restoranlar/495028#smash-burger">Trendyol Yemek</a>. Open daily 10:00–22:00.</p>',
+        '<p>Order TAAM Club online via <a href="https://yemek.go.link/gM56E">Yemeksepeti</a> or <a href="https://tgoyemek.com/restoranlar/495028#smash-burger">Trendyol Yemek</a>. Open daily 10:00–22:00.</p><p><a href="/menu/en">Explore Menu</a> · <a href="/contact/en">Location &amp; Contact</a></p>',
       extraSchema: [],
     },
     {
@@ -778,10 +783,10 @@ function buildStaticRoutes(brand, publishedPosts) {
       changefreq: 'monthly',
       title: 'Careers & Job Opportunities | TAAM Club Istanbul',
       description:
-        'Join the TAAM Club team in Gaziosmanpaşa, Istanbul. Open kitchen, stone-oven pizza, barista, and service positions.',
+        'Join the TAAM Club team in Gaziosmanpaşa, Istanbul. Open kitchen, pizza, barista, and service positions.',
       h1: 'Careers at TAAM Club',
       bodyHtml:
-        '<p>Join the TAAM Club team in Istanbul. Send your application through our careers page or email info@taamclub.com.</p>',
+        '<p>Join the TAAM Club team in Gaziosmanpaşa, Istanbul. We welcome kitchen, pizza, barista, and hospitality applicants via our careers form or info@taamclub.com.</p><p><a href="/en">English Home</a> · <a href="/about/en">About TAAM Club</a> · <a href="/contact/en">Contact</a></p>',
       extraSchema: [],
     },
     {
@@ -794,7 +799,7 @@ function buildStaticRoutes(brand, publishedPosts) {
       changefreq: 'monthly',
       title: 'TAAM Club Istanbul | Gourmet Burgers & Crispy Chicken',
       description:
-        'TAAM Club (by Güzide Mertcan) is a gourmet burger and crispy chicken restaurant in Gaziosmanpaşa, Istanbul. Open daily 10:00–22:00.',
+        'TAAM Club (by Güzide Mertcan) is a gourmet burger and crispy chicken restaurant in Gaziosmanpaşa, Istanbul. Explore menu and directions.',
       h1: 'TAAM Club Istanbul — Gourmet Burgers & Crispy Chicken',
       bodyHtml: `
         <p><strong>Quick Answer:</strong> TAAM Club (by Güzide Mertcan) is a modern restaurant located at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM), offering handcrafted smash burgers, 24-hour marinated crispy chicken, pizza, panuozzo, and breakfast. Open daily from 10:00 to 22:00.</p>
@@ -803,6 +808,17 @@ function buildStaticRoutes(brand, publishedPosts) {
           <li>Hours: Every day, 10:00 – 22:00</li>
           <li>Specialties: Smash burgers, 24-hour marinated crispy chicken, pizza, panuozzo, breakfast, kids menu</li>
         </ul>
+        <section>
+          <h2>Explore TAAM Club in English</h2>
+          <ul>
+            <li><a href="/menu/en">Full Menu &amp; Prices</a></li>
+            <li><a href="/online-siparis/en">Online Order (Yemeksepeti &amp; Trendyol)</a></li>
+            <li><a href="/about/en">About TAAM Club</a></li>
+            <li><a href="/contact/en">Contact &amp; Directions</a></li>
+            <li><a href="/franchise/en">Franchise Application</a></li>
+            <li><a href="/careers/en">Careers at TAAM Club</a></li>
+          </ul>
+        </section>
       `,
       extraSchema: [
         {

@@ -465,7 +465,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
         heading: 'One Table, Options for Every Age',
         paragraphs: [
           'TAAM Club brings together our 4-person Whole Chicken Family Box (980 TL), Kids Menu Beef or Chicken Burger with fries and ayran (490 TL), S/M/L smash burgers, 180 g dough pizzas, and fresh salads.',
-          'Family amenities and seating details: [DOLDUR: High chairs, play area, group seating capacity, and TEM Cadde AVM floor/parking details].',
+          'TAAM Club is located inside TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul) and is open daily from 10:00 to 22:00. Visit our Contact & Directions (/contact/en) page or call +90 539 389 15 37.',
         ],
       },
     ],
@@ -483,7 +483,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'Burgers, Chicken, Pizza & Lighter Bowls Together',
         paragraphs: [
-          'From S (80 g), M (160 g), and L (240 g) smash burgers to shareable crispy wings, gourmet pizzas, and fresh salad bowls, the menu is designed for mixed groups and families. Allergen & vegetarian details: [DOLDUR: Vegetarian and allergen info].',
+          'From S (80 g), M (160 g), and L (240 g) smash burgers to shareable crispy wings, gourmet pizzas, and fresh salad bowls, the menu is designed for mixed groups and families—including meatless options like Margherita Pizza, Four Cheese Pizza, Veggie Pizza, and Caprese Classic Panuozzo.',
         ],
       },
     ],
@@ -519,7 +519,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'Savory & Sweet Morning Favorites',
         paragraphs: [
-          'Enjoy balanced plates with fresh tea included on select options. Service hours and reservation details: [DOLDUR: Breakfast hours & reservation policy].',
+          'Enjoy balanced plates with fresh tea included on select options. TAAM Club opens daily at 10:00 inside TEM Cadde AVM in Gaziosmanpaşa, Istanbul.',
         ],
       },
     ],
@@ -537,7 +537,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'Warm-and-Cold Comfort Desserts',
         paragraphs: [
-          'Pair our warm cookie topped with ice cream or shareable sweet pizzas with hot or iced coffee. Lounge details: [DOLDUR: Cafe seating, Wi-Fi, and power outlets info].',
+          'Pair our warm cookie topped with ice cream or shareable sweet pizzas with hot or iced coffee daily from 10:00 to 22:00 at TAAM Club.',
         ],
       },
     ],
@@ -555,7 +555,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'Location, Seating & Access',
         paragraphs: [
-          'Floor, seating, and transit details: [DOLDUR: TEM Cadde AVM floor/no, indoor-outdoor seating, Wi-Fi, outlets, metro/bus & parking details].',
+          'Visit us at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul, open every day 10:00–22:00. Check map directions on our Contact (/contact/en) page.',
         ],
       },
     ],
