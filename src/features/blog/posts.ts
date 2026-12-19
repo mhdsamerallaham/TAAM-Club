@@ -1007,8 +1007,8 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-19',
     updatedAt: '2026-12-19',
     status: 'published',
-    image: '/images/menu/taam-imza-burger.webp',
-    imageAlt: 'TEM Cadde AVM TAAM Club yemek ve kahve molası',
+    image: '/images/blog/taam-club-tem-cadde-giris.webp',
+    imageAlt: 'TEM Cadde AVM TAAM Club dış cephe ve restoran girişi',
     readTimeMinutes: 4,
     directAnswer:
       "Gaziosmanpaşa Mevlana Mahallesi'ndeki TEM Cadde AVM içinde yer alan TAAM Club; alışveriş sırasında hızlı bir öğle yemeği, ailece akşam yemeği veya kahve-tatlı eşliğinde dinlenme molası vermek isteyenler için her gün 10:00 – 22:00 arasında hizmet verir.",
