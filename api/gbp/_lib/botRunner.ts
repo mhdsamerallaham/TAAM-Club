@@ -21,6 +21,50 @@ import type {
   ReplyGenerator,
 } from './types.js';
 
+export const MIN_AUTO_SEND_STARS = 4;
+
+/**
+ * 3 yıldız ve altındaki, şüpheli/hukuki riskli veya doğrulamadan geçmeyen
+ * yorumlar ASLA otomatik yayınlanmaz — her zaman 'needs_review' (onay bekliyor) olur.
+ */
+export function resolveReplyPublishDecision(params: {
+  starRating: number;
+  suspicious: { flagged: boolean; reason?: string };
+  validation: { valid: boolean; reasons: string[] };
+  dryRun: boolean;
+  autoSendMinStars: number;
+}): { action: 'auto_send' | 'draft' | 'needs_review'; reason: string | null } {
+  if (params.suspicious.flagged) {
+    return {
+      action: 'needs_review',
+      reason:
+        params.suspicious.reason === 'prompt_injection_detected'
+          ? 'Yorumda yönlendirme/prompt injection şüphesi tespit edildi; yönetici onayı gerekli.'
+          : 'Yorumda hakaret/hukuki risk tespit edildi; yönetici onayı gerekli.',
+    };
+  }
+  if (!params.validation.valid) {
+    return {
+      action: 'needs_review',
+      reason: `Çıktı doğrulaması geçmedi: ${params.validation.reasons.join(' ')}`,
+    };
+  }
+  if (params.starRating <= 3) {
+    return {
+      action: 'needs_review',
+      reason: '3 yıldız ve altı yorumlar güvenlik politikası gereği yönetici onayı olmadan yayınlanmaz.',
+    };
+  }
+  if (params.dryRun) {
+    return { action: 'draft', reason: null };
+  }
+  const effectiveMinStars = Math.max(MIN_AUTO_SEND_STARS, params.autoSendMinStars);
+  if (params.starRating >= effectiveMinStars) {
+    return { action: 'auto_send', reason: null };
+  }
+  return { action: 'draft', reason: null };
+}
+
 export function selectCandidateReviews(
   allReviews: GbpReview[],
   options: {
@@ -319,22 +363,23 @@ export async function runGbpBot(params: {
       let policyViolation: string | null = null;
       let errorMessage: string | null = null;
 
-      if (suspicious.flagged) {
+      const decision = resolveReplyPublishDecision({
+        starRating: review.starRating,
+        suspicious,
+        validation,
+        dryRun: settings.dry_run,
+        autoSendMinStars: settings.auto_send_min_stars,
+      });
+
+      if (decision.action === 'needs_review') {
         status = 'needs_review';
-        errorMessage =
-          suspicious.reason === 'prompt_injection_detected'
-            ? 'Yorumda yönlendirme/prompt injection şüphesi tespit edildi; yönetici incelemesi gerekli.'
-            : 'Yorumda hakaret/hukuki risk tespit edildi; yönetici incelemesi gerekli.';
+        errorMessage = decision.reason;
         needsReviewCount += 1;
-      } else if (!validation.valid) {
-        status = 'needs_review';
-        errorMessage = `Çıktı doğrulaması geçmedi: ${validation.reasons.join(' ')}`;
-        needsReviewCount += 1;
-      } else if (settings.dry_run) {
+      } else if (decision.action === 'draft') {
         status = 'draft';
-        mode = 'dry_run';
+        mode = settings.dry_run ? 'dry_run' : 'auto';
         draftCount += 1;
-      } else if (review.starRating >= settings.auto_send_min_stars) {
+      } else {
         // Gönderimden önce çift kontrol: yorum hâlâ cevapsız mı?
         if (review.hasReply) {
           await db.rpc('gbp_release_daily_slot', { p_day: todayIstanbul });
@@ -349,10 +394,6 @@ export async function runGbpBot(params: {
         googleReplyState = replyRes.replyState;
         policyViolation = replyRes.policyViolation ?? null;
         sentCount += 1;
-      } else {
-        status = 'draft';
-        mode = 'auto';
-        draftCount += 1;
       }
 
       recentReplies.unshift(gen.reply);

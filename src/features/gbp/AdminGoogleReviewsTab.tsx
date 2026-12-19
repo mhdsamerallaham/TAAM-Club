@@ -125,7 +125,7 @@ const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
   sent: { label: 'Gönderildi', cls: 'bg-emerald-100 text-emerald-800' },
   approved: { label: 'Onaylandı (Dry-Run)', cls: 'bg-blue-100 text-blue-800' },
   draft: { label: 'Taslak', cls: 'bg-amber-100 text-amber-800' },
-  needs_review: { label: 'İnceleme Gerekli', cls: 'bg-rose-100 text-rose-800' },
+  needs_review: { label: 'Onay Bekliyor', cls: 'bg-rose-100 text-rose-800' },
   rejected: { label: 'Reddedildi', cls: 'bg-gray-200 text-gray-700' },
   error: { label: 'Hata', cls: 'bg-red-100 text-red-800' },
 };
