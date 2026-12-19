@@ -12,6 +12,7 @@ Disallow: /personel-portali
 Disallow: /personel-portali/*
 Disallow: /qr-olusturucu
 Disallow: /qr-olusturucu/*
+Disallow: /qr-manifest.webmanifest
 
 # Search Engines
 User-agent: Googlebot
@@ -25,6 +26,7 @@ Disallow: /personel-portali
 Disallow: /personel-portali/*
 Disallow: /qr-olusturucu
 Disallow: /qr-olusturucu/*
+Disallow: /qr-manifest.webmanifest
 
 User-agent: Bingbot
 Allow: /
@@ -37,6 +39,7 @@ Disallow: /personel-portali
 Disallow: /personel-portali/*
 Disallow: /qr-olusturucu
 Disallow: /qr-olusturucu/*
+Disallow: /qr-manifest.webmanifest
 
 # AI Search & LLM Crawlers
 User-agent: OAI-SearchBot

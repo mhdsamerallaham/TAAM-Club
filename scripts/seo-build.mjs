@@ -23,7 +23,7 @@ const SITE_URL = 'https://www.taamclub.com';
 const DEFAULT_IMAGE = `${SITE_URL}/images/menu/kastamonu-atesi.webp`;
 const TODAY = new Date().toISOString().slice(0, 10);
 
-function loadTsModule(relPath) {
+function loadTsModule(relPath, customResolver = {}) {
   const fullPath = path.join(ROOT, relPath);
   const source = fs.readFileSync(fullPath, 'utf8');
   const transpiled = ts.transpileModule(source, {
@@ -34,13 +34,21 @@ function loadTsModule(relPath) {
   }).outputText;
 
   const mod = { exports: {} };
-  const fn = new Function('exports', 'module', transpiled);
-  fn(mod.exports, mod);
+  const localRequire = (spec) => {
+    if (customResolver[spec]) return customResolver[spec];
+    throw new Error(`Unsupported require in seo-build.mjs: ${spec}`);
+  };
+  const fn = new Function('exports', 'module', 'require', transpiled);
+  fn(mod.exports, mod, localRequire);
   return mod.exports;
 }
 
 function loadBlogData() {
-  return loadTsModule('src/features/blog/posts.ts');
+  const postsMod = loadTsModule('src/features/blog/posts.ts');
+  const postsEnMod = loadTsModule('src/features/blog/postsEn.ts', {
+    './posts': postsMod,
+  });
+  return { ...postsMod, ...postsEnMod };
 }
 
 function loadDemoCatalog() {
@@ -146,7 +154,7 @@ function buildWebSiteEntity() {
   };
 }
 
-function buildStaticRoutes(brand, publishedPosts) {
+function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
   const { demoCategories = [], demoProducts = [] } = loadDemoCatalog();
   const { MENU_CATEGORY_SEO_PAGES = [] } = loadCategorySeoData();
 
@@ -290,9 +298,9 @@ function buildStaticRoutes(brand, publishedPosts) {
         },
       ],
     },
-    ...MENU_CATEGORY_SEO_PAGES.map((cat) => {
+    ...MENU_CATEGORY_SEO_PAGES.flatMap((cat) => {
       const items = demoProducts.filter((p) => p.category_id === cat.categoryId && p.is_active);
-      return {
+      const trRoute = {
         path: `/menu/${cat.slug}`,
         canonical: `/menu/${cat.slug}`,
         lang: 'tr',
@@ -336,6 +344,57 @@ function buildStaticRoutes(brand, publishedPosts) {
           },
         ],
       };
+
+      const enTitle = cat.titleEn || `${cat.shortLabelEn || cat.shortLabel} Menu | TAAM Club Istanbul`;
+      const enDesc = cat.descriptionEn || cat.description;
+      const enH1 = cat.h1En || `TAAM Club ${cat.shortLabelEn || cat.shortLabel} Menu & Prices`;
+      const enIntro = cat.introEn || cat.intro;
+      const enRoute = {
+        path: `/menu/${cat.slug}/en`,
+        canonical: `/menu/${cat.slug}/en`,
+        lang: 'en',
+        inSitemap: true,
+        lastmod: TODAY,
+        priority: '0.8',
+        changefreq: 'weekly',
+        title: enTitle,
+        description: enDesc,
+        h1: enH1,
+        bodyHtml: `
+          <p>${escapeHtml(enIntro)}</p>
+          <h2>${escapeHtml(cat.shortLabelEn || cat.shortLabel)} Menu &amp; Prices</h2>
+          <ul>
+            ${items
+              .map(
+                (p) =>
+                  `<li><strong>${escapeHtml(p.name_en || p.name_tr)}</strong> — ${renderProductPrice(p)}${p.description_en || p.description_tr ? `<br/><span>${escapeHtml(p.description_en || p.description_tr)}</span>` : ''}</li>`,
+              )
+              .join('\n')}
+          </ul>
+          <p><a href="/menu/en">Full TAAM Club Menu</a> · <a href="/iletisim-ulasim/en">Location &amp; Directions</a> · <a href="/online-siparis/en">Online Order</a></p>
+        `,
+        extraSchema: [
+          {
+            '@type': 'MenuSection',
+            name: enH1,
+            url: `${SITE_URL}/menu/${cat.slug}/en`,
+            inLanguage: 'en-US',
+            hasMenuItem: items.map((p) => ({
+              '@type': 'MenuItem',
+              name: p.name_en || p.name_tr,
+              description: p.description_en || p.description_tr || '',
+              offers: {
+                '@type': 'Offer',
+                price: p.price,
+                priceCurrency: 'TRY',
+                availability: 'https://schema.org/InStock',
+              },
+            })),
+          },
+        ],
+      };
+
+      return [trRoute, enRoute];
     }),
     {
       path: '/online-siparis',
@@ -976,6 +1035,147 @@ function buildStaticRoutes(brand, publishedPosts) {
         },
       ],
     },
+    {
+      path: '/iletisim-ulasim/en',
+      canonical: '/iletisim-ulasim/en',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.75',
+      changefreq: 'monthly',
+      title: 'TAAM Club Location, Address & Directions | Gaziosmanpasa',
+      description:
+        'How to get to TAAM Club in TEM Cadde AVM, Gaziosmanpasa, Istanbul. Address, opening hours, Google Maps directions, and contact details.',
+      h1: 'TAAM Club Location, Address & Directions',
+      bodyHtml: `
+        <p><strong>Address:</strong> ${escapeHtml(brand.addressFull)} (TEM Cadde AVM).</p>
+        <p><strong>Opening Hours:</strong> Open daily 10:00 – 22:00 · <strong>Phone:</strong> <a href="tel:+905393891537">0539 389 15 37</a> · <strong>Email:</strong> ${escapeHtml(brand.email)}</p>
+        <p><a href="${escapeHtml(brand.googleMapsUrl)}">Open in Google Maps</a> · <a href="/menu/en">View Menu</a> · <a href="/contact/en">Contact</a></p>
+      `,
+      extraSchema: [],
+    },
+    {
+      path: '/gaziosmanpasa-burger-restaurant/en',
+      canonical: '/gaziosmanpasa-burger-restaurant/en',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.75',
+      changefreq: 'monthly',
+      title: 'Gourmet Burgers & Crispy Chicken in Gaziosmanpasa | TAAM Club',
+      description:
+        'Looking for gourmet smash burgers and 24-hour marinated crispy chicken in Gaziosmanpasa, Istanbul? Explore TAAM Club menu and directions.',
+      h1: 'Gourmet Burgers & Crispy Chicken in Gaziosmanpasa',
+      bodyHtml: `
+        <p>TAAM Club (TAAM by Güzide Mertcan) serves seared-to-order smash burgers, 24-hour marinated crispy chicken, panuozzo, pizza, and breakfast plates at TEM Cadde AVM in Gaziosmanpaşa, Istanbul.</p>
+        <p><a href="/menu/smash-burger/en">Smash Burgers</a> · <a href="/menu/citir-tavuk/en">Crispy Chicken</a> · <a href="/iletisim-ulasim/en">Directions</a></p>
+      `,
+      extraSchema: [],
+    },
+    {
+      path: '/masterchef-guzide-restorani-nerede/en',
+      canonical: '/masterchef-guzide-restorani-nerede/en',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.75',
+      changefreq: 'monthly',
+      title: 'Where Is Güzide Mertcan’s Restaurant? | TAAM Club Istanbul',
+      description:
+        'TAAM Club by Güzide Mertcan is located at TEM Cadde AVM, Gaziosmanpasa, Istanbul. Find directions, opening hours, and menu highlights.',
+      h1: 'Where Is Güzide Mertcan’s Restaurant (TAAM Club)?',
+      bodyHtml: `
+        <p>TAAM Club, founded by Güzide Mertcan (MasterChef Turkey 2019 3rd place), is located at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM, Gaziosmanpaşa, Istanbul).</p>
+        <p><a href="${escapeHtml(brand.googleMapsUrl)}">Google Maps Directions</a> · <a href="/guzide-mertcan-kimdir/en">About Güzide Mertcan</a> · <a href="/menu/en">Menu</a></p>
+      `,
+      extraSchema: [],
+    },
+    {
+      path: '/kurucu-hakkinda/en',
+      canonical: '/kurucu-hakkinda/en',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.75',
+      changefreq: 'monthly',
+      title: 'Founder Story: Güzide Mertcan & TAAM Club | Istanbul',
+      description:
+        'The founding story and kitchen vision behind TAAM Club (TAAM by Güzide Mertcan) in Gaziosmanpasa, Istanbul.',
+      h1: 'Founder Story: Güzide Mertcan & TAAM Club',
+      bodyHtml: `
+        <p>Founded by Güzide Mertcan, TAAM Club brings together disciplined kitchen standards, house-made sauces, smash burgers, crispy chicken, panuozzo, and family-friendly hospitality in Gaziosmanpaşa, Istanbul.</p>
+        <p><a href="/guzide-mertcan-kimdir/en">Who Is Güzide Mertcan?</a> · <a href="/about/en">About TAAM Club</a> · <a href="/menu/en">Menu</a></p>
+      `,
+      extraSchema: [],
+    },
+    {
+      path: '/guzide-mertcan-kimdir/en',
+      canonical: '/guzide-mertcan-kimdir/en',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.75',
+      changefreq: 'monthly',
+      title: 'Who Is Güzide Mertcan? | Founder of TAAM Club Istanbul',
+      description:
+        'Güzide Mertcan finished 3rd in MasterChef Turkey 2019 and founded TAAM Club in Gaziosmanpasa, Istanbul. Official links and restaurant info.',
+      h1: 'Who Is Güzide Mertcan?',
+      bodyHtml: `
+        <p>Güzide Mertcan placed 3rd in MasterChef Turkey 2019, returned for MasterChef All Star 2023, and is the founder of TAAM Club (TAAM by Güzide Mertcan) in Gaziosmanpaşa, Istanbul.</p>
+        <p><a href="/kurucu-hakkinda/en">Brand &amp; Founder Story</a> · <a href="/masterchef-guzide-restorani-nerede/en">Restaurant Location</a> · <a href="/menu/en">Menu</a></p>
+      `,
+      extraSchema: [],
+    },
+    {
+      path: '/taam-club-nedir/en',
+      canonical: '/taam-club-nedir/en',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.75',
+      changefreq: 'monthly',
+      title: 'What Is TAAM Club? Concept & Menu | Istanbul',
+      description:
+        'Discover TAAM Club (TAAM by Güzide Mertcan) in Gaziosmanpasa, Istanbul: concept, menu variety, and family dining experience.',
+      h1: 'What Is TAAM Club?',
+      bodyHtml: `
+        <p>TAAM Club is a modern restaurant in Gaziosmanpaşa, Istanbul founded by Güzide Mertcan, offering smash burgers, crispy chicken, pizza, panuozzo, breakfast plates, salads, and desserts under one roof.</p>
+        <p><a href="/about/en">About Us</a> · <a href="/menu/en">Menu</a> · <a href="/iletisim-ulasim/en">Location &amp; Directions</a></p>
+      `,
+      extraSchema: [],
+    },
+    {
+      path: '/blog/en',
+      canonical: '/blog/en',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: publishedPosts[0]?.updatedAt || TODAY,
+      priority: '0.75',
+      changefreq: 'weekly',
+      title: 'TAAM Club Blog | Gourmet Burgers, Crispy Chicken & Guides',
+      description:
+        'Stories, culinary guides, and food culture from TAAM Club in Gaziosmanpasa, Istanbul: smash burgers, panuozzo, crispy chicken, and events.',
+      h1: 'TAAM Club Blog',
+      bodyHtml: `
+        <p>Culinary guides and stories from TAAM Club in Gaziosmanpaşa, Istanbul.</p>
+        <ul>
+          ${(publishedPostsEn.length > 0 ? publishedPostsEn : publishedPosts)
+            .map(
+              (p) =>
+                `<li><a href="/blog/${escapeHtml(p.slug)}/en">${escapeHtml(p.title)}</a> — ${escapeHtml(p.metaDescription)}</li>`,
+            )
+            .join('\n')}
+        </ul>
+      `,
+      extraSchema: [
+        {
+          '@type': 'Blog',
+          name: 'TAAM Club Blog',
+          url: `${SITE_URL}/blog/en`,
+          inLanguage: 'en-US',
+        },
+      ],
+    },
   ];
 
   // Add every published blog post
@@ -1051,6 +1251,82 @@ function buildStaticRoutes(brand, publishedPosts) {
         </article>
       `,
       extraSchema,
+    });
+  }
+
+  // Add English prerendered version for every published blog post
+  for (const postEn of publishedPostsEn) {
+    const sectionsHtmlEn = postEn.sections
+      .map(
+        (sec) => `
+          <section>
+            <h2>${escapeHtml(sec.heading)}</h2>
+            ${sec.paragraphs.map((para) => `<p>${escapeHtml(para)}</p>`).join('\n')}
+            ${sec.bullets ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+          </section>
+        `,
+      )
+      .join('\n');
+
+    const faqHtmlEn =
+      postEn.faq && postEn.faq.length > 0
+        ? `<section><h2>Frequently Asked Questions</h2>${postEn.faq
+            .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`)
+            .join('')}</section>`
+        : '';
+
+    const extraSchemaEn = [
+      {
+        '@type': 'BlogPosting',
+        headline: postEn.title,
+        description: postEn.metaDescription,
+        image: postEn.image,
+        datePublished: postEn.publishedAt,
+        dateModified: postEn.updatedAt,
+        author: { '@type': 'Organization', name: postEn.author },
+        publisher: {
+          '@type': 'Organization',
+          name: 'TAAM Club',
+          logo: { '@type': 'ImageObject', url: `${SITE_URL}/taam-logo.svg` },
+        },
+        mainEntityOfPage: `${SITE_URL}/blog/${postEn.slug}/en`,
+        inLanguage: 'en-US',
+      },
+    ];
+
+    if (postEn.faq && postEn.faq.length > 0) {
+      extraSchemaEn.push({
+        '@type': 'FAQPage',
+        mainEntity: postEn.faq.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      });
+    }
+
+    routes.push({
+      path: `/blog/${postEn.slug}/en`,
+      canonical: `/blog/${postEn.slug}/en`,
+      lang: 'en',
+      inSitemap: true,
+      lastmod: postEn.updatedAt || postEn.publishedAt,
+      priority: '0.65',
+      changefreq: 'monthly',
+      ogType: 'article',
+      ogImage: postEn.image,
+      title: postEn.metaTitle || `${postEn.title} | TAAM Club Blog`,
+      description: postEn.metaDescription,
+      h1: postEn.title,
+      bodyHtml: `
+        <article>
+          <p><strong>Summary:</strong> ${escapeHtml(postEn.directAnswer)}</p>
+          ${sectionsHtmlEn}
+          ${faqHtmlEn}
+          <p><a href="/blog/en">All Blog Posts</a> · <a href="/menu/en">TAAM Club Menu</a> · <a href="/iletisim-ulasim/en">Location &amp; Directions</a></p>
+        </article>
+      `,
+      extraSchema: extraSchemaEn,
     });
   }
 
@@ -1275,9 +1551,10 @@ function main() {
   }
 
   const template = fs.readFileSync(indexHtmlPath, 'utf8');
-  const { BRAND_ENTITY, BLOG_POSTS } = loadBlogData();
+  const { BRAND_ENTITY, BLOG_POSTS, getLocalizedBlogPosts } = loadBlogData();
   const publishedPosts = (BLOG_POSTS || []).filter((p) => p.status === 'published');
-  const routes = buildStaticRoutes(BRAND_ENTITY, publishedPosts);
+  const publishedPostsEn = typeof getLocalizedBlogPosts === 'function' ? getLocalizedBlogPosts('en') : [];
+  const routes = buildStaticRoutes(BRAND_ENTITY, publishedPosts, publishedPostsEn);
 
   let prerenderCount = 0;
   for (const route of routes) {
