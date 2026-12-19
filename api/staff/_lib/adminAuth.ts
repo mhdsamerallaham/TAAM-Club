@@ -7,14 +7,15 @@ export interface VerifiedAdmin {
   email: string;
 }
 
-const ADMIN_TOKEN_CACHE_TTL_MS = 60_000;
+export const ADMIN_TOKEN_CACHE_TTL_MS = 15_000;
 const verifiedAdminCache = new Map<string, { admin: VerifiedAdmin; expiresAt: number }>();
 
 /**
  * Mevcut Supabase admin oturumunu (Authorization: Bearer <access_token>) doğrular.
- * Yeni ayrı admin auth yazmaz; `is_taam_admin()` ile birebir aynı yetki kuralını uygular.
+ * Yeni ayrı admin auth yazmaz; `is_taam_admin()` ile birebir aynı yetki kuralını uygular:
+ * Yalnızca `app_metadata.role === 'admin'` kabul edilir (e-posta tabanlı fallback yoktur).
  * Yerel test fallback'leri (JWT üretmeyen hesaplar) bu uç noktalarda KABUL EDİLMEZ.
- * Aynı geçerli JWT için 60 sn bellek önbelleği (SHA-256 hash anahtarlı) kullanır.
+ * Aynı geçerli JWT için 15 sn bellek önbelleği (SHA-256 hash anahtarlı) kullanır.
  */
 export async function verifyAdminRequest(req: ApiReq): Promise<VerifiedAdmin | null> {
   const authHeader = req.headers.authorization;
@@ -43,7 +44,7 @@ export async function verifyAdminRequest(req: ApiReq): Promise<VerifiedAdmin | n
 
     const email = (data.user.email || '').toLowerCase();
     const role = (data.user.app_metadata?.role as string | undefined) || '';
-    const isAdmin = role === 'admin' || email === 'info@taamclub.com';
+    const isAdmin = role === 'admin';
 
     if (!isAdmin) {
       return null;
