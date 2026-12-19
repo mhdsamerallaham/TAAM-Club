@@ -961,8 +961,8 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-19',
     updatedAt: '2026-12-19',
     status: 'published',
-    image: '/images/menu/cookie-dondurma.webp',
-    imageAlt: 'TAAM Club sıcak fırından Cookie Dondurma tatlısı',
+    image: '/images/blog/taam-deniz-tuzlu-karamelli-cookie.webp',
+    imageAlt: 'TAAM Club fırından taptaze deniz tuzlu ve karamelli cookie tatlısı',
     readTimeMinutes: 4,
     directAnswer:
       'TAAM Club tatlı menüsü; sıcak fırından çıkan Cookie Dondurma, taze meyveli Amerikan Pancake, Antep fıstığı kremalı Dubai Pizza ve Çikolatalı Pizza seçenekleriyle hem yemek sonrası hem de gün içi tatlı-kahve molaları için hazırlanır.',
