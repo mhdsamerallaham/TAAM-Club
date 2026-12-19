@@ -137,7 +137,11 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
     if (action === 'login') {
       const rl = await checkRateLimit(`kiosk-login:${ip}`, 8, 900);
       if (!rl.allowed) {
-        sendJson(res, 429, { error: 'Çok fazla başarısız kiosk giriş denemesi. 15 dakika sonra tekrar deneyin.' });
+        sendJson(res, rl.unavailable ? 503 : 429, {
+          error: rl.unavailable
+            ? 'Güvenlik servisi geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.'
+            : 'Çok fazla başarısız kiosk giriş denemesi. 15 dakika sonra tekrar deneyin.',
+        });
         return;
       }
 
@@ -208,7 +212,11 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       // Rate limit: dakikada en fazla 25 QR token
       const rl = await checkRateLimit(`kiosk-token:${kiosk.id}`, 25, 60);
       if (!rl.allowed) {
-        sendJson(res, 429, { error: 'Çok hızlı QR üretimi. Lütfen birkaç saniye bekleyin.' });
+        sendJson(res, rl.unavailable ? 503 : 429, {
+          error: rl.unavailable
+            ? 'Güvenlik servisi geçici olarak kullanılamıyor. Lütfen birkaç saniye sonra tekrar deneyin.'
+            : 'Çok hızlı QR üretimi. Lütfen birkaç saniye bekleyin.',
+        });
         return;
       }
 

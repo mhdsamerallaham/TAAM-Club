@@ -103,7 +103,11 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
     if (action === 'register') {
       const rl = await checkRateLimit(`register:${ip}`, 10, 3600);
       if (!rl.allowed) {
-        sendJson(res, 429, { error: 'Çok fazla kayıt denemesi. Lütfen daha sonra tekrar deneyin.' });
+        sendJson(res, rl.unavailable ? 503 : 429, {
+          error: rl.unavailable
+            ? 'Güvenlik servisi geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.'
+            : 'Çok fazla kayıt denemesi. Lütfen daha sonra tekrar deneyin.',
+        });
         return;
       }
 
@@ -213,7 +217,11 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
     if (action === 'login') {
       const rlIp = await checkRateLimit(`login-ip:${ip}`, 20, 900);
       if (!rlIp.allowed) {
-        sendJson(res, 429, { error: 'Çok fazla giriş denemesi. Lütfen 15 dakika sonra tekrar deneyin.' });
+        sendJson(res, rlIp.unavailable ? 503 : 429, {
+          error: rlIp.unavailable
+            ? 'Güvenlik servisi geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.'
+            : 'Çok fazla giriş denemesi. Lütfen 15 dakika sonra tekrar deneyin.',
+        });
         return;
       }
 
@@ -231,7 +239,11 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
 
       const rlPhone = await checkRateLimit(`login-phone:${sha256Hex(phone)}`, 10, 900);
       if (!rlPhone.allowed) {
-        sendJson(res, 429, { error: 'Çok fazla hatalı deneme. Lütfen daha sonra tekrar deneyin.' });
+        sendJson(res, rlPhone.unavailable ? 503 : 429, {
+          error: rlPhone.unavailable
+            ? 'Güvenlik servisi geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.'
+            : 'Çok fazla hatalı deneme. Lütfen daha sonra tekrar deneyin.',
+        });
         return;
       }
 
@@ -306,7 +318,11 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
     if (action === 'forgot-password') {
       const rlIp = await checkRateLimit(`otp-req-ip:${ip}`, 8, 900);
       if (!rlIp.allowed) {
-        sendJson(res, 429, { error: 'Çok fazla kod talebi. Lütfen 15 dakika sonra tekrar deneyin.' });
+        sendJson(res, rlIp.unavailable ? 503 : 429, {
+          error: rlIp.unavailable
+            ? 'Güvenlik servisi geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.'
+            : 'Çok fazla kod talebi. Lütfen 15 dakika sonra tekrar deneyin.',
+        });
         return;
       }
 
@@ -318,7 +334,11 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
 
       const rlPhone = await checkRateLimit(`otp-req-phone:${sha256Hex(phone)}`, 4, 900);
       if (!rlPhone.allowed) {
-        sendJson(res, 429, { error: 'Bu numara için çok fazla kod istendi. Lütfen biraz bekleyin.' });
+        sendJson(res, rlPhone.unavailable ? 503 : 429, {
+          error: rlPhone.unavailable
+            ? 'Güvenlik servisi geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.'
+            : 'Bu numara için çok fazla kod istendi. Lütfen biraz bekleyin.',
+        });
         return;
       }
 
@@ -344,7 +364,11 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
     if (action === 'reset-password') {
       const rlIp = await checkRateLimit(`otp-ver-ip:${ip}`, 15, 900);
       if (!rlIp.allowed) {
-        sendJson(res, 429, { error: 'Çok fazla deneme. Lütfen daha sonra tekrar deneyin.' });
+        sendJson(res, rlIp.unavailable ? 503 : 429, {
+          error: rlIp.unavailable
+            ? 'Güvenlik servisi geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.'
+            : 'Çok fazla deneme. Lütfen daha sonra tekrar deneyin.',
+        });
         return;
       }
 
@@ -354,6 +378,16 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
 
       if (!phone) {
         sendJson(res, 400, { error: 'Doğrulama kodu geçersiz veya süresi dolmuş.' });
+        return;
+      }
+
+      const rlPhone = await checkRateLimit(`otp-ver-phone:${sha256Hex(phone)}`, 8, 900);
+      if (!rlPhone.allowed) {
+        sendJson(res, rlPhone.unavailable ? 503 : 429, {
+          error: rlPhone.unavailable
+            ? 'Güvenlik servisi geçici olarak kullanılamıyor. Lütfen biraz sonra tekrar deneyin.'
+            : 'Bu telefon numarası için çok fazla doğrulama denemesi yapıldı. Lütfen 15 dakika sonra tekrar deneyin.',
+        });
         return;
       }
 
