@@ -53,6 +53,7 @@ export interface BlogPost {
   status: 'published' | 'draft';
   image: string;
   imageAlt: string;
+  gallery?: { src: string; alt: string; caption?: string }[];
   readTimeMinutes: number;
   directAnswer: string;
   sections: {
@@ -65,6 +66,123 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: 'zeytinyagi-akademisi-taam-club-zeytinyagi-tadim-workshopu',
+    title: "TAAM Club'da Zeytinyağı Tadım Workshop'u: Zeytinyağı Akademisi® ile Duyusal Analiz Deneyimi",
+    metaTitle: "Zeytinyağı Tadım Workshop'u | TAAM Club & Zeytinyağı Akademisi",
+    metaDescription:
+      "18 Aralık 2026'da TAAM Club Gaziosmanpaşa'da Zeytinyağı Akademisi® ile düzenlenen Zeytinyağı Tadım Workshop'u: duyusal analiz, meyvemsilik, acılık, yakıcılık ve kareler.",
+    targetKeyword: 'zeytinyağı tadım workshopu taam club',
+    searchIntent: 'Etkinlik & gastronomi atölyesi rehberi',
+    category: 'Rezervasyon & Deneyim',
+    tags: [
+      'Zeytinyağı Tadım Workshopu',
+      'Zeytinyağı Akademisi',
+      'TAAM Club Etkinlik',
+      'Duyusal Analiz',
+      'Gaziosmanpaşa Gastronomi',
+      'Erken Hasat Zeytinyağı',
+    ],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-19',
+    updatedAt: '2026-12-19',
+    status: 'published',
+    image: '/images/blog/zeytinyagi-workshop-hero.webp',
+    imageAlt: '18 Aralık 2026 TAAM Club Gaziosmanpaşa Zeytinyağı Akademisi Zeytinyağı Tadım Workshopu',
+    gallery: [
+      {
+        src: '/images/blog/zeytinyagi-workshop-sunum.webp',
+        alt: 'Zeytinyağı Akademisi eğitmen sunumu ve duyusal analiz anlatımı',
+        caption: 'Zeytinyağı Akademisi® eğitmeni ile kaliteli zeytinyağı kriterleri sunumu',
+      },
+      {
+        src: '/images/blog/zeytinyagi-workshop-duyusal-analiz.webp',
+        alt: 'Profesyonel mavi zeytinyağı tadım bardağı ve Duyusal Analiz Tekniği rehberi',
+        caption: 'Profesyonel mavi tadım bardağı ve Duyusal Analiz Tekniği uygulaması',
+      },
+      {
+        src: '/images/blog/zeytinyagi-workshop-siseler.webp',
+        alt: 'Workshop kapsamında tadımı yapılan erken hasat soğuk sıkım zeytinyağı şişeleri',
+        caption: 'Tadım seansında incelenen natürel sızma zeytinyağı örnekleri',
+      },
+      {
+        src: '/images/blog/zeytinyagi-workshop-salon.webp',
+        alt: 'TAAM Club salonunda Zeytinyağı Tadım Workshopu katılımcıları',
+        caption: 'TAAM Club TEM Cadde AVM salonunda interaktif tadım atmosferi',
+      },
+      {
+        src: '/images/blog/zeytinyagi-workshop-katilimcilar.webp',
+        alt: 'Gaziosmanpaşa TAAM Club gastronomi atölyesi katılımcı masaları',
+        caption: 'Gastronomi meraklılarıyla soru-cevap ve birebir tadım deneyimi',
+      },
+      {
+        src: '/images/blog/zeytinyagi-workshop-tadim.webp',
+        alt: 'Zeytinyağı Akademisi tadım bardakları ve sıcak sunum ortamı',
+        caption: 'Sıcak ve samimi ortamda çok verimli geçen tadım buluşması',
+      },
+    ],
+    readTimeMinutes: 5,
+    directAnswer:
+      "18 Aralık 2026 Cuma günü İstanbul Gaziosmanpaşa TEM Cadde AVM'deki TAAM Club'da, Zeytinyağı Akademisi® iş birliğiyle gerçekleştirilen Zeytinyağı Tadım Workshop'u yoğun ilgiyle, son derece keyifli ve öğretici bir atmosferde tamamlandı. Katılımcılar profesyonel tadım teknikleriyle gerçek natürel sızma zeytinyağını ayırt etmenin tüm püf noktalarını uygulamalı olarak deneyimledi.",
+    sections: [
+      {
+        heading: "18 Aralık'ta TAAM Club'da Çok Keyifli ve Verimli Bir Gastronomi Buluşması",
+        paragraphs: [
+          "TAAM Club (Taam by Güzide Mertcan), yalnızca lezzetli yemeklerin paylaşıldığı bir restoran değil; aynı zamanda gastronomi kültürünü büyüten, bilinçli tüketimi destekleyen bir buluşma noktası olmayı hedefliyor. Bu vizyonla 18 Aralık 2026 Cuma günü Zeytinyağı Akademisi® ile ortaklaşa düzenlediğimiz Zeytinyağı Tadım Workshop'u, gastronomi tutkunları, şef adayları, üreticiler ve bilinçli tüketicilerin katılımıyla harika bir enerjiyle gerçekleşti.",
+          "Sıcak sohbetler, bol soru-cevap ve birebir uygulamalı tadım seanslarıyla geçen atölye, katılımcılardan tam not aldı. Etkinlik boyunca herkes günlük mutfağında hemen kullanabileceği pratik ve çok faydalı bilgilerle ayrıldı.",
+        ],
+      },
+      {
+        heading: 'Duyusal Analiz Tekniği: Kaliteli Zeytinyağı Nasıl Anlaşılır?',
+        paragraphs: [
+          'Workshop’un en ilgi gören bölümü, uluslararası standartlara uygun profesyonel mavi tadım bardakları ve "Duyusal Analiz Tekniği" rehberiyle yapılan uygulamalı tadım oldu. Katılımcılar, zeytinyağının renginin kalite göstergesi olmadığını öğrenerek koku ve tat duyularına odaklandı.',
+          'Atölyede uygulamalı olarak işlenen temel başlıklar şunlardı:',
+        ],
+        bullets: [
+          'Meyvemsilik (Taze zeytin, çağla, domates yaprağı ve taze biçilmiş çimen aromalarının koklayarak algılanması).',
+          'Acılık ve Yakıcılık: Polifenol açısından zengin, kaliteli erken hasat soğuk sıkım natürel sızma zeytinyağının olumlu duyusal imzaları.',
+          'Olumsuz Duyusal Kusurların Tanınması: Kızışma, küf, bayatlama ve yanlış saklama kaynaklı kusurların tadımda nasıl ayırt edileceği.',
+          'Doğru Tadım Adımları: Bardağı avuç içinde ideal sıcaklığa (yaklaşık 28 °C) getirme, koklama ve küçük yudumla hava çekerek (strippaggio) genizde aromaları hissetme.',
+        ],
+      },
+      {
+        heading: 'Mutfakta Zeytinyağı Seçimi, Yemek Eşleştirmeleri ve Saklama Koşulları',
+        paragraphs: [
+          'Eğitimin ikinci bölümünde katılımcıların en çok merak ettiği günlük mutfak soruları yanıtlandı: Hangi yemekle hangi yoğunlukta zeytinyağı eşleştirilmeli, salatalar ve soğuk mezeler için erken hasat mı olgun hasat mı seçilmeli, sıcak yemeklerde ve kızartmalarda natürel sızma zeytinyağı nasıl kullanılmalı?',
+          'Ayrıca zeytinyağının en büyük düşmanları olan ışık, ısı ve oksijene karşı koyu renkli cam şişede veya uygun tenekede, serin ve karanlık ortamda saklama kuralları detaylandırıldı. Katılımcılar, etiket okuma alışkanlığından hasat yılı kontrolüne kadar alışverişte dikkat edilmesi gereken tüm kriterleri netleştirdi.',
+        ],
+      },
+      {
+        heading: "TAAM Club'da Yeni Gastronomi Atölyeleri ve Etkinlikler",
+        paragraphs: [
+          "Zeytinyağı Akademisi® ile gerçekleştirdiğimiz bu ilk tadım workshop'unun gördüğü yüksek ilgi ve çok olumlu geri bildirimler, TAAM Club'da gastronomi odaklı atölyelerin devamı için bize büyük motivasyon verdi. Yaklaşan yeni workshop ve tadım etkinliklerimizden haberdar olmak için @taamclub Instagram hesabımızı takip edebilir, restoranımızı İstanbul Gaziosmanpaşa TEM Cadde AVM'de (Mevlana Mah. 881. Sk. No: 13) her gün 10:00 – 22:00 saatleri arasında ziyaret edebilirsiniz.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "TAAM Club Zeytinyağı Tadım Workshop'u ne zaman ve nerede yapıldı?",
+        a: "Zeytinyağı Akademisi® iş birliğiyle düzenlenen Zeytinyağı Tadım Workshop'u 18 Aralık 2026 Cuma günü İstanbul Gaziosmanpaşa TEM Cadde AVM'deki TAAM Club'da gerçekleştirildi.",
+      },
+      {
+        q: "Zeytinyağı tadım workshop'unda hangi konular işlendi?",
+        a: 'Profesyonel duyusal analiz tekniği, meyvemsilik-acılık-yakıcılık kriterleri, olumlu ve olumsuz kusurların ayırt edilmesi, kaliteli zeytinyağı seçimi, yemek eşleştirmeleri ve doğru saklama koşulları uygulamalı olarak işlendi.',
+      },
+      {
+        q: 'Kaliteli natürel sızma zeytinyağının en önemli 3 duyusal özelliği nedir?',
+        a: 'Duyusal analizde kaliteli zeytinyağının üç temel olumlu özelliği meyvemsilik, dengeli acılık ve boğazda hissedilen taze yakıcılıktır.',
+      },
+      {
+        q: "TAAM Club'da yeni atölye ve tadım etkinlikleri düzenlenecek mi?",
+        a: 'Evet. Yeni gastronomi atölyeleri ve etkinlik duyuruları TAAM Club web sitesi ve @taamclub Instagram hesabından paylaşılmaktadır.',
+      },
+    ],
+    relatedSlugs: [
+      'taam-club-menusu-ailenin-her-ferdi-icin',
+      'gaziosmanpasada-aile-yemegi-nerede-yenir',
+      'mehmet-yalcinkaya-taam-club-acilisi-guzide-mertcan',
+    ],
+  },
   {
     slug: 'gaziosmanpasada-gurme-burger-nerede-yenir',
     title: "Gaziosmanpaşa'da Gurme Burger Nerede Yenir? (2026 Fiyat & Menü Rehberi)",

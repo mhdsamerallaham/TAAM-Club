@@ -13,6 +13,53 @@ interface BlogPostTranslation {
 }
 
 const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
+  'zeytinyagi-akademisi-taam-club-zeytinyagi-tadim-workshopu': {
+    title: 'Olive Oil Tasting Workshop at TAAM Club with Zeytinyağı Akademisi®',
+    metaTitle: 'Olive Oil Tasting Workshop | TAAM Club Istanbul',
+    metaDescription:
+      'Recap of the December 18, 2026 Olive Oil Tasting Workshop hosted at TAAM Club Gaziosmanpasa with Zeytinyağı Akademisi®: sensory analysis, fruitiness & photos.',
+    category: 'Events & Experience',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'On Friday, December 18, 2026, TAAM Club at TEM Cadde AVM in Gaziosmanpaşa, Istanbul partnered with Zeytinyağı Akademisi® to host an engaging and highly informative Olive Oil Tasting Workshop. Guests learned professional sensory analysis techniques hands-on, exploring fruitiness, bitterness, pungency, food pairings, and proper storage.',
+    sections: [
+      {
+        heading: 'An Engaging & Informative Culinary Gathering at TAAM Club',
+        paragraphs: [
+          'TAAM Club (Taam by Güzide Mertcan) is designed not only as a restaurant for handcrafted burgers, chicken, pizza, and breakfast, but also as a culinary hub celebrating conscious food culture. Held on December 18, 2026 with Zeytinyağı Akademisi®, the Olive Oil Tasting Workshop brought together food enthusiasts, chefs, producers, and curious home cooks in a warm, interactive atmosphere.',
+          'Filled with lively Q&A and guided tastings, the session left every attendee with practical, immediately useful knowledge for selecting and enjoying extra virgin olive oil every day.',
+        ],
+      },
+      {
+        heading: 'Sensory Analysis Technique: Recognizing Quality Extra Virgin Olive Oil',
+        paragraphs: [
+          'Using professional blue tasting glasses and sensory analysis charts, attendees discovered why color is not an indicator of quality and practiced evaluating aroma and palate impressions step by step:',
+        ],
+        bullets: [
+          'Fruitiness: Detecting fresh olive, green almond, tomato leaf, and freshly cut grass aromas.',
+          'Bitterness & Pungency: Understanding positive sensory markers rich in natural polyphenols.',
+          'Identifying Defects: Recognizing fermentation, rancidity, and improper storage flaws.',
+          'Food Pairings & Storage: Matching early-harvest and mature oils with dishes, reading harvest labels, and protecting oil from light, heat, and oxygen.',
+        ],
+      },
+      {
+        heading: 'Upcoming Workshops & Visiting TAAM Club',
+        paragraphs: [
+          'Following the wonderful feedback from this workshop, TAAM Club looks forward to hosting future gastronomy events in Gaziosmanpaşa. Follow @taamclub on Instagram for upcoming workshop dates or visit us daily from 10:00 to 22:00 at TEM Cadde AVM.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'When and where was the TAAM Club Olive Oil Tasting Workshop held?',
+        a: 'It took place on Friday, December 18, 2026 at TAAM Club inside TEM Cadde AVM in Gaziosmanpaşa, Istanbul, in partnership with Zeytinyağı Akademisi®.',
+      },
+      {
+        q: 'What are the three key positive sensory traits of quality extra virgin olive oil?',
+        a: 'Fruitiness, balanced bitterness, and fresh peppery pungency are the three main positive attributes assessed in professional sensory analysis.',
+      },
+    ],
+  },
   'gaziosmanpasada-gurme-burger-nerede-yenir': {
     title: 'Where to Eat Gourmet Burgers in Gaziosmanpaşa? (2026 Menu & Price Guide)',
     metaTitle: 'Where to Eat Gourmet Burgers in Gaziosmanpaşa? | TAAM Club',

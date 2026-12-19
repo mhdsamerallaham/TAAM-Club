@@ -267,9 +267,18 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.taamclub.com/blog" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.taamclub.com/blog/en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.taamclub.com/blog" />
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.taamclub.com/blog/zeytinyagi-akademisi-taam-club-zeytinyagi-tadim-workshopu</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.taamclub.com/blog/zeytinyagi-akademisi-taam-club-zeytinyagi-tadim-workshopu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.taamclub.com/blog/zeytinyagi-akademisi-taam-club-zeytinyagi-tadim-workshopu/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.taamclub.com/blog/zeytinyagi-akademisi-taam-club-zeytinyagi-tadim-workshopu" />
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.taamclub.com/blog/gaziosmanpasada-gurme-burger-nerede-yenir</loc>

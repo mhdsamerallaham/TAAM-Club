@@ -143,6 +143,35 @@ export default function BlogPostPage() {
               </section>
             ))}
 
+            {/* Etkinlik Fotoğraf Galerisi */}
+            {post.gallery && post.gallery.length > 0 && (
+              <section className="pt-6 border-t border-taam-tile space-y-4">
+                <h2 className="font-display text-2xl text-taam-charcoal">
+                  {isEn ? 'Event Photo Gallery' : 'Etkinlikten Kareler'}
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {post.gallery.map((item) => (
+                    <figure
+                      key={item.src}
+                      className="rounded-xl overflow-hidden border border-taam-tile bg-taam-off-white"
+                    >
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        loading="lazy"
+                        className="w-full h-56 object-cover"
+                      />
+                      {item.caption && (
+                        <figcaption className="px-3.5 py-2.5 font-accent text-xs text-taam-gray">
+                          {item.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* SSS */}
             {post.faq && post.faq.length > 0 && (
               <section className="pt-6 border-t border-taam-tile space-y-4">
