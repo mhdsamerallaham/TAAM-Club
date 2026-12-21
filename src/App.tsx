@@ -46,6 +46,12 @@ const StaffPortalPage = lazy(() => import('@/features/staff/StaffPortalPage'));
 const KioskPage = lazy(() => import('@/features/staff/KioskPage'));
 const MenuCategoryPage = lazy(() => import('@/features/seo-pages/MenuCategoryPage'));
 const OnlineOrderPage = lazy(() => import('@/features/seo-pages/OnlineOrderPage'));
+const MealCardsHubPage = lazy(() =>
+  import('@/features/seo-pages/MealCardPages').then((m) => ({ default: m.MealCardsHubPage })),
+);
+const MealCardDetailPage = lazy(() =>
+  import('@/features/seo-pages/MealCardPages').then((m) => ({ default: m.MealCardDetailPage })),
+);
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 // Initialize i18n
@@ -115,6 +121,11 @@ export default function App() {
               <Route path="/online-siparis/en" element={<OnlineOrderPage />} />
               <Route path="/siparis" element={<OnlineOrderPage />} />
               <Route path="/siparis/en" element={<OnlineOrderPage />} />
+
+              <Route path="/yemek-kartlari" element={<MealCardsHubPage />} />
+              <Route path="/yemek-kartlari/en" element={<MealCardsHubPage />} />
+              <Route path="/yemek-kartlari/:cardSlug" element={<MealCardDetailPage />} />
+              <Route path="/yemek-kartlari/:cardSlug/en" element={<MealCardDetailPage />} />
 
               <Route path="/about" element={<AboutPage />} />
               <Route path="/about/en" element={<AboutPage />} />

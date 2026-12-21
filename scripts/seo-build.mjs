@@ -59,6 +59,10 @@ function loadCategorySeoData() {
   return loadTsModule('src/features/seo-pages/menuCategoriesData.ts');
 }
 
+function loadMealCardSeoData() {
+  return loadTsModule('src/features/seo-pages/mealCardsData.ts');
+}
+
 function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -139,6 +143,8 @@ function buildRestaurantEntity(brand) {
       },
     },
     sameAs: [brand.instagramUrl, brand.googleMapsUrl],
+    paymentAccepted:
+      'Cash, Credit Card, Setcard, Multinet, Ticket Restaurant, Edenred, MetropolCard, Pluxee, Sodexo, TokenFlex',
   };
 }
 
@@ -157,6 +163,7 @@ function buildWebSiteEntity() {
 function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
   const { demoCategories = [], demoProducts = [] } = loadDemoCatalog();
   const { MENU_CATEGORY_SEO_PAGES = [] } = loadCategorySeoData();
+  const { MEAL_CARD_PAGES = [], MEAL_CARDS_IMAGE = '/images/yemek-kartlari-taam.jpg' } = loadMealCardSeoData();
 
   const renderProductPrice = (p) => {
     if (Array.isArray(p.variants) && p.variants.length > 0) {
@@ -226,6 +233,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
           <ul>
             <li><a href="/menu">TAAM Club Menü ve Fiyatları</a></li>
             <li><a href="/rezervasyon">Yemek Rezervasyonu &amp; Online Masa Ayırtma</a></li>
+            <li><a href="/yemek-kartlari">Geçerli Yemek Kartları (Setcard, Multinet, Ticket, Metropol, Pluxee)</a></li>
             <li><a href="/online-siparis">Online Sipariş (Yemeksepeti &amp; Trendyol Yemek)</a></li>
             <li><a href="/about">TAAM Club Hakkında</a></li>
             <li><a href="/contact">İletişim ve Yol Tarifi</a></li>
@@ -485,6 +493,136 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
       `,
       extraSchema: [],
     },
+    {
+      path: '/yemek-kartlari',
+      canonical: '/yemek-kartlari',
+      lang: 'tr',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.9',
+      changefreq: 'monthly',
+      ogImage: `${SITE_URL}${MEAL_CARDS_IMAGE}`,
+      title: 'Gaziosmanpaşa Yemek Kartı Geçen Restoran | Setcard, Multinet, Ticket, Metropol, Pluxee',
+      description:
+        'Gaziosmanpaşa TEM Cadde AVM TAAM Club’ta Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex her gün 08:00–23:00 geçerlidir.',
+      h1: 'TAAM Club’ta Geçerli Yemek Kartları (Gaziosmanpaşa)',
+      bodyHtml: `
+        <p><strong>TAAM Club (Taam by Güzide Mertcan)</strong>, İstanbul Gaziosmanpaşa Mevlana Mahallesi 881. Sokak No: 13 (TEM Cadde AVM) adresinde haftanın her günü <strong>08:00 – 23:00</strong> saatleri arasında tüm başlıca yemek kartlarını kabul eder: <strong>Setcard, Multinet (MultiPay), Ticket Restaurant (Edenred / MyEdenred), MetropolCard (MetropolPay), Pluxee (eski adıyla Sodexo) ve TokenFlex</strong>.</p>
+        <h2>Yemek Kartına Göre Gaziosmanpaşa Rehberleri</h2>
+        <ul>
+          ${MEAL_CARD_PAGES.map(
+            (c) =>
+              `<li><a href="/yemek-kartlari/${escapeHtml(c.slug)}">${escapeHtml(c.h1Tr)}</a> — ${escapeHtml(c.directAnswerTr)}</li>`,
+          ).join('\n')}
+        </ul>
+        <p><a href="/menu">Güncel Menü ve Fiyatlar</a> · <a href="/rezervasyon">Online Rezervasyon</a> · <a href="/iletisim-ulasim">Adres ve Yol Tarifi</a></p>
+      `,
+      extraSchema: [],
+    },
+    {
+      path: '/yemek-kartlari/en',
+      canonical: '/yemek-kartlari/en',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.75',
+      changefreq: 'monthly',
+      ogImage: `${SITE_URL}${MEAL_CARDS_IMAGE}`,
+      title: 'Accepted Meal Cards in Gaziosmanpasa | TAAM Club Istanbul',
+      description:
+        'TAAM Club at TEM Cadde AVM, Gaziosmanpasa accepts Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo), and TokenFlex daily 08:00–23:00.',
+      h1: 'Accepted Meal Cards at TAAM Club Gaziosmanpasa',
+      bodyHtml: `
+        <p>TAAM Club at TEM Cadde AVM, Gaziosmanpaşa accepts Setcard, Multinet (MultiPay), Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo), and TokenFlex every day from 08:00 to 23:00.</p>
+        <ul>
+          ${MEAL_CARD_PAGES.map(
+            (c) =>
+              `<li><a href="/yemek-kartlari/${escapeHtml(c.slug)}/en">${escapeHtml(c.h1En)}</a> — ${escapeHtml(c.directAnswerEn)}</li>`,
+          ).join('\n')}
+        </ul>
+        <p><a href="/menu/en">Menu</a> · <a href="/rezervasyon/en">Reservation</a> · <a href="/iletisim-ulasim/en">Directions</a></p>
+      `,
+      extraSchema: [],
+    },
+    ...MEAL_CARD_PAGES.flatMap((card) => {
+      const renderSections = (secs) =>
+        secs
+          .map(
+            (s) =>
+              `<section><h2>${escapeHtml(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}${s.bullets ? `<ul>${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}</section>`,
+          )
+          .join('\n');
+      const renderFaqs = (faqs, heading) =>
+        `<section><h2>${escapeHtml(heading)}</h2>${faqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}</section>`;
+
+      const otherLinksTr = MEAL_CARD_PAGES.filter((o) => o.slug !== card.slug)
+        .map((o) => `<a href="/yemek-kartlari/${escapeHtml(o.slug)}">${escapeHtml(o.brandName)} Gaziosmanpaşa</a>`)
+        .join(' · ');
+      const otherLinksEn = MEAL_CARD_PAGES.filter((o) => o.slug !== card.slug)
+        .map((o) => `<a href="/yemek-kartlari/${escapeHtml(o.slug)}/en">${escapeHtml(o.brandName)} Gaziosmanpasa</a>`)
+        .join(' · ');
+
+      return [
+        {
+          path: `/yemek-kartlari/${card.slug}`,
+          canonical: `/yemek-kartlari/${card.slug}`,
+          lang: 'tr',
+          inSitemap: true,
+          lastmod: TODAY,
+          priority: '0.88',
+          changefreq: 'monthly',
+          ogImage: `${SITE_URL}${MEAL_CARDS_IMAGE}`,
+          title: card.titleTr,
+          description: card.descriptionTr,
+          h1: card.h1Tr,
+          bodyHtml: `
+            <p><strong>Özet:</strong> ${escapeHtml(card.directAnswerTr)}</p>
+            ${renderSections(card.sectionsTr)}
+            ${renderFaqs(card.faqsTr, `${card.brandName} Hakkında Sıkça Sorulan Sorular`)}
+            <p><a href="/yemek-kartlari">Tüm Yemek Kartları</a> · ${otherLinksTr} · <a href="/rezervasyon">Online Rezervasyon</a> · <a href="/menu">Menü</a></p>
+          `,
+          extraSchema: [
+            {
+              '@type': 'FAQPage',
+              mainEntity: card.faqsTr.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: { '@type': 'Answer', text: f.a },
+              })),
+            },
+          ],
+        },
+        {
+          path: `/yemek-kartlari/${card.slug}/en`,
+          canonical: `/yemek-kartlari/${card.slug}/en`,
+          lang: 'en',
+          inSitemap: true,
+          lastmod: TODAY,
+          priority: '0.7',
+          changefreq: 'monthly',
+          ogImage: `${SITE_URL}${MEAL_CARDS_IMAGE}`,
+          title: card.titleEn,
+          description: card.descriptionEn,
+          h1: card.h1En,
+          bodyHtml: `
+            <p><strong>Summary:</strong> ${escapeHtml(card.directAnswerEn)}</p>
+            ${renderSections(card.sectionsEn)}
+            ${renderFaqs(card.faqsEn, `${card.brandName} FAQs`)}
+            <p><a href="/yemek-kartlari/en">All Meal Cards</a> · ${otherLinksEn} · <a href="/rezervasyon/en">Reservation</a> · <a href="/menu/en">Menu</a></p>
+          `,
+          extraSchema: [
+            {
+              '@type': 'FAQPage',
+              mainEntity: card.faqsEn.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: { '@type': 'Answer', text: f.a },
+              })),
+            },
+          ],
+        },
+      ];
+    }),
     {
       path: '/online-siparis',
       canonical: '/online-siparis',

@@ -129,6 +129,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         'https://www.instagram.com/taamclub/',
         'https://maps.app.goo.gl/NT6mi5H2JUG4ynMF8',
       ],
+      'paymentAccepted': 'Cash, Credit Card, Setcard, Multinet, Ticket Restaurant, Edenred, MetropolCard, Pluxee, Sodexo, TokenFlex',
     },
   ];
 
