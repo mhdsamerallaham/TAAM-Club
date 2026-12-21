@@ -62,6 +62,8 @@ export default function MenuCategoryPage() {
         .map((s) => norm(s)),
     );
 
+    const shortTr = norm(config.shortLabel);
+    const shortEn = norm(config.shortLabelEn);
     const matchedIds = new Set<string>([config.categoryId]);
     for (const c of remoteCategories ?? []) {
       if (
@@ -69,9 +71,8 @@ export default function MenuCategoryPage() {
         targetSlugs.has(norm(c.slug)) ||
         targetNames.has(norm(c.name_tr)) ||
         targetNames.has(norm(c.name_en)) ||
-        (demoCat &&
-          (norm(c.name_tr).includes(norm(config.shortLabel)) ||
-            norm(c.name_en).includes(norm(config.shortLabelEn))))
+        (shortTr.length >= 3 && norm(c.name_tr).includes(shortTr)) ||
+        (shortEn.length >= 3 && norm(c.name_en).includes(shortEn))
       ) {
         matchedIds.add(c.id);
       }
