@@ -497,7 +497,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       },
     ],
   },
-  // ─── EN TRANSLATIONS FOR 6 DRAFT POSTS ─────────────────────────────────────
+  // ─── EN TRANSLATIONS FOR 6 PUBLISHED GUIDE POSTS ──────────────────────────
   'gaziosmanpasada-aile-yemegi-nerede-yenir': {
     title: 'Where to Have a Family Dinner in Gaziosmanpasa? TEM Cadde Guide',
     metaTitle: 'Family Dinner in Gaziosmanpasa | TAAM Club',
@@ -511,9 +511,41 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'One Table, Options for Every Age',
         paragraphs: [
-          'TAAM Club brings together our 4-person Whole Chicken Family Box (980 TL), Kids Menu Beef or Chicken Burger with fries and ayran (490 TL), S/M/L smash burgers, 180 g dough pizzas, and fresh salads.',
-          'TAAM Club is located inside TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul) and is open daily from 10:00 to 22:00. Visit our Contact & Directions (/contact/en) page or call +90 539 389 15 37.',
+          'When dining out with family, the hardest part is matching everyone’s cravings at the same time: kids often want a burger or pizza, while adults may prefer rotisserie chicken, a gourmet smash burger, or a fresh salad bowl. A menu built around variety makes family dinners effortless.',
+          'At TAAM Club, our 4-person Whole Rotisserie Chicken Family Box (980 TL), Kids Menu Beef or Chicken Burger with crispy fries and ayran (490 TL), S/M/L smash burgers, 180 g dough pizzas, and Build-Your-Own Salad Bar can all be ordered together from the same kitchen.',
         ],
+      },
+      {
+        heading: 'Shareable Plates & Kids Favorites',
+        paragraphs: [
+          'For larger tables, shareable platters anchor the meal. The Whole Chicken Family Box includes a slow-roasted rotisserie chicken, three side garnishes, and Lebanese flatbread. You can pair it with 6, 10, or 14-piece 24-hour marinated crispy wings or chicken tenders.',
+          'Guests preferring meatless dishes can choose Margherita Pizza, Four Cheese Pizza, Veggie Pizza, or Caprese Classic Panuozzo, while dessert lovers can finish the evening with warm Cookie Ice Cream or shareable Chocolate and Dubai Pizza.',
+        ],
+        bullets: [
+          'Kids Menu (490 TL): Beef or Chicken Burger served with fries and ayran.',
+          'Whole Chicken Family Box (980 TL): Serves 4 with rotisserie chicken, 3 sides, and flatbread.',
+          'S/M/L Smash Burgers: 80 g, 160 g, and 240 g domestic beef patties seared to order with fries.',
+        ],
+      },
+      {
+        heading: 'TEM Cadde AVM Location & Opening Hours',
+        paragraphs: [
+          'TAAM Club is located inside TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul) and is open every day from 10:00 to 22:00. Whether you are stopping by after shopping or planning a weekend family dinner, check our Contact & Directions (/iletisim-ulasim/en) page or call +90 539 389 15 37.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Does TAAM Club have a Kids Menu?',
+        a: 'Yes. Both Kids Beef Burger and Kids Chicken Burger menus are served with crispy fries and ayran for 490 TL.',
+      },
+      {
+        q: 'What are the best shareable options for families?',
+        a: 'The 4-person Whole Chicken Family Box, 10- and 14-piece Crispy Wing/Tender boxes, and 180 g dough pizzas are popular for sharing.',
+      },
+      {
+        q: 'What are TAAM Club opening hours?',
+        a: 'TAAM Club is open daily from 10:00 to 22:00 at TEM Cadde AVM in Gaziosmanpaşa, Istanbul.',
       },
     ],
   },
@@ -528,10 +560,37 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       'TAAM Club offers handcrafted smash burgers, 24-hour marinated crispy chicken, rotisserie chicken, pizza, panuozzo, breakfast plates, a build-your-own salad bar, and kids meals so every guest can order what they love.',
     sections: [
       {
-        heading: 'Burgers, Chicken, Pizza & Lighter Bowls Together',
+        heading: 'For Burger Lovers: S, M & L Smash Burgers',
         paragraphs: [
-          'From S (80 g), M (160 g), and L (240 g) smash burgers to shareable crispy wings, gourmet pizzas, and fresh salad bowls, the menu is designed for mixed groups and families—including meatless options like Margherita Pizza, Four Cheese Pizza, Veggie Pizza, and Caprese Classic Panuozzo.',
+          'Signatures such as Kastamonu Ateşi, Truffle Mushroom, Smoked Rib, Spicy Mexican, and Taam Signature Burger are prepared in S (80 g), M (160 g), and L (240 g) patty weights and served with fries (/menu/smash-burger/en). Choosing your exact portion lets every guest tailor their meal.',
         ],
+      },
+      {
+        heading: 'Crispy Chicken & Slow-Roasted Rotisserie',
+        paragraphs: [
+          'For poultry lovers, TAAM Club prepares chicken thighs marinated for 24 hours in our house spice blend for Crispy Chicken Burgers, wings, and tenders (6, 10, or 14 pieces), alongside slow-roasted rotisserie chicken plates and the 4-person Family Box (/menu/citir-tavuk/en).',
+        ],
+      },
+      {
+        heading: 'Pizza, Panuozzo, Breakfast & Salad Bar',
+        paragraphs: [
+          'Long-fermented 180 g dough pizzas (/menu/pizza/en) and freshly baked Panuozzo sandwiches (/menu/panuozzo/en) include meatless favorites like Margherita, Four Cheese, Veggie Pizza, and Caprese Classic Panuozzo. Guests seeking lighter meals can customize fresh bowls at the Build-Your-Own Salad Bar (/menu/salata-bar/en).',
+          'Starting at 10:00 daily, our breakfast menu (/menu/kahvalti/en) features Sourdough, Croissant, and Simit plates alongside French Toast and American Pancakes. Delivery is also available via our Online Order (/online-siparis/en) page.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'How many main categories are on the TAAM Club menu?',
+        a: 'The menu covers Smash Burgers, Chicken Burgers, Crispy Chicken, Rotisserie Chicken, Pizza, Panuozzo, Breakfast, Kids Menu, Salad Bar & Sides, Desserts, and Beverages.',
+      },
+      {
+        q: 'Are there lighter or meatless options?',
+        a: 'Yes. The Build-Your-Own Salad Bar, Margherita Pizza, Four Cheese Pizza, Veggie Pizza, and Caprese Classic Panuozzo are available.',
+      },
+      {
+        q: 'Can I order TAAM Club online?',
+        a: 'Yes, online delivery is available via Yemeksepeti and Trendyol Yemek.',
       },
     ],
   },
@@ -546,10 +605,43 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       'A smash burger is made by pressing a fresh beef ball onto a very hot griddle during the first seconds of cooking, triggering rapid Maillard browning for crispy, caramelized edges and a juicy center.',
     sections: [
       {
-        heading: 'Why High-Heat Pressing Matters',
+        heading: 'Why High-Heat Pressing Creates the Maillard Crust',
         paragraphs: [
-          'Pressing early—before fat melts—maximizes griddle contact and crust formation without drying out the patty. At TAAM Club, every smash burger is seared to order in S (80 g), M (160 g), or L (240 g) portions and served with crispy fries.',
+          'Unlike thick classic patties where heat travels slowly toward the center, smashing flattens cold beef directly against a scorching cast-iron surface during the first few seconds. That maximum surface contact triggers an intense Maillard reaction, producing lacy, caramelized edges packed with savory flavor.',
+          'Timing is everything: pressing only while the meat is still cold preserves juiciness inside while locking in a crisp crust outside. Pressing mid-cook would squeeze out juices, which is why our kitchen sears every patty to order.',
         ],
+      },
+      {
+        heading: 'TAAM Signature Smash Burgers & S / M / L Portions',
+        paragraphs: [
+          'Every TAAM Club smash burger is cooked to order in S (80 g single), M (160 g double), or L (240 g triple) portions and served with crispy fries (/menu/smash-burger/en):',
+        ],
+        bullets: [
+          'Kastamonu Ateşi: Smash beef patty, cheese, crispy pastrami, arugula, and house honey mustard mayo.',
+          'Truffle Mushroom: Aged Kars kashar cheese, truffle-sautéed wild mushrooms, truffle aioli, and pickles.',
+          'Smoked Rib: Smash patty layered with smoked dried beef, blue cheese, and fresh arugula.',
+          'Taam Signature Burger: Caramelized onions, mushrooms, cheddar, pickles, and house ranch sauce.',
+        ],
+      },
+      {
+        heading: 'Try Smash Burgers in Gaziosmanpasa, Istanbul',
+        paragraphs: [
+          'Visit TAAM Club daily from 10:00 to 22:00 at TEM Cadde AVM in Gaziosmanpaşa (/iletisim-ulasim/en) or order delivery via Yemeksepeti and Trendyol Yemek (/online-siparis/en).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Why is a smash burger crispier than a regular burger?',
+        a: 'Pressing the beef onto a high-heat griddle during the first seconds maximizes surface contact and Maillard caramelization along the edges.',
+      },
+      {
+        q: 'What patty sizes are available at TAAM Club?',
+        a: 'Smash burgers are available in S (80 g), M (160 g), and L (240 g) portions.',
+      },
+      {
+        q: 'Do TAAM Club smash burgers come with fries?',
+        a: 'Yes, all smash burgers are served with crispy French fries.',
       },
     ],
   },
@@ -564,10 +656,36 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       'TAAM Club at TEM Cadde AVM serves freshly prepared Sourdough, Croissant, and Simit Breakfast plates alongside Cinnamon French Toast, warm Pisi, and American Pancakes.',
     sections: [
       {
-        heading: 'Savory & Sweet Morning Favorites',
+        heading: 'Savory & Sweet Morning Favorites at One Table',
         paragraphs: [
-          'Enjoy balanced plates with fresh tea included on select options. TAAM Club opens daily at 10:00 inside TEM Cadde AVM in Gaziosmanpaşa, Istanbul.',
+          'Instead of overcrowded spreads with wasted small dishes, TAAM Club designs fresh, balanced breakfast plates tailored to individual preferences (/menu/kahvalti/en). Whether you love classic Turkish breakfast flavors or modern cafe brunch plates, everything is prepared to order:',
         ],
+        bullets: [
+          'Sourdough Breakfast Plate (860 TL): Fresh sourdough bread, curated breakfast accompaniments, and 2 cups of brewed tea.',
+          'Croissant & Sausage Croissant Breakfast: Warm flaky butter croissant paired with savory breakfast sides.',
+          'Simit Breakfast & Eggy Bread: Comforting Istanbul morning classics.',
+          'Warm Pisi, Cinnamon French Toast & American Pancakes: Ideal for sweet breakfast fans and weekend brunches.',
+        ],
+      },
+      {
+        heading: 'Opening Hours & Directions at TEM Cadde AVM',
+        paragraphs: [
+          'TAAM Club opens every day at 10:00 inside TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul) and stays open until 22:00. Pair your plate with freshly brewed Turkish tea or espresso-based coffees, and view full directions on our Location (/iletisim-ulasim/en) page.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Is tea included with TAAM Club breakfast plates?',
+        a: 'Yes, select breakfast plates include 2 cups of freshly brewed tea.',
+      },
+      {
+        q: 'What sweet breakfast items are on the menu?',
+        a: 'Cinnamon French Toast, fruit American Pancakes, and warm Pisi are available.',
+      },
+      {
+        q: 'What time does TAAM Club open for breakfast?',
+        a: 'TAAM Club opens daily at 10:00 at TEM Cadde AVM in Gaziosmanpaşa.',
       },
     ],
   },
@@ -582,10 +700,27 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       'TAAM Club serves warm Cookie Ice Cream, fresh fruit American Pancakes, Dubai Pizza with pistachio cream, and Chocolate Pizza—ideal after dinner or for an afternoon coffee break.',
     sections: [
       {
-        heading: 'Warm-and-Cold Comfort Desserts',
+        heading: 'Warm-and-Cold Balance: Cookie Ice Cream',
         paragraphs: [
-          'Pair our warm cookie topped with ice cream or shareable sweet pizzas with hot or iced coffee daily from 10:00 to 22:00 at TAAM Club.',
+          'Baked until lightly crisp on the edges and soft at the center, our warm cookie topped with melting ice cream is one of the most popular after-dinner treats at TAAM Club. The contrast of warm dough and cold ice cream pairs naturally with filter coffee, americano, or latte.',
         ],
+      },
+      {
+        heading: 'American Pancakes & Shareable Sweet Pizzas',
+        paragraphs: [
+          'For brunch or an afternoon treat, fluffy American Pancakes with fresh fruit and Cinnamon French Toast offer a comforting option for both kids and adults. Groups looking to share can order Dubai Pizza with pistachio cream and crispy kadayif, or Chocolate Pizza topped with banana and strawberries (/menu/pizza/en).',
+          'Stop by any day between 10:00 and 22:00 at TEM Cadde AVM in Gaziosmanpaşa for a coffee and dessert break, or browse the full Menu (/menu/en).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Which desserts are served at TAAM Club?',
+        a: 'Cookie Ice Cream, American Pancakes, Cinnamon French Toast, Dubai Pizza, and Chocolate Pizza are our signature desserts.',
+      },
+      {
+        q: 'Can we visit just for coffee and dessert?',
+        a: 'Yes, TAAM Club welcomes guests all day from 10:00 to 22:00 for hot/iced coffee and desserts.',
       },
     ],
   },
@@ -600,10 +735,42 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       'Located inside TEM Cadde AVM in Gaziosmanpasa, TAAM Club is open daily from 10:00 to 22:00 for a full meal, family dinner, or relaxed coffee and dessert break.',
     sections: [
       {
-        heading: 'Location, Seating & Access',
+        heading: 'Full Dining & Cafe Break Under One Roof',
         paragraphs: [
-          'Visit us at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul, open every day 10:00–22:00. Check map directions on our Contact (/contact/en) page.',
+          'During a shopping trip, one person may want a hearty smash burger or pizza while another prefers a light salad bowl or simply coffee and dessert. TAAM Club combines chef-crafted meals and cafe treats in a single relaxed setting at TEM Cadde AVM (/menu/en).',
         ],
+      },
+      {
+        heading: 'What to Enjoy Any Time of Day',
+        paragraphs: [
+          'Depending on when you visit, TAAM Club adapts to every part of your day:',
+        ],
+        bullets: [
+          'Morning (10:00–12:30): Sourdough, Croissant, and Simit breakfast plates with fresh tea (/menu/kahvalti/en).',
+          'Lunch: S/M/L Smash Burgers (/menu/smash-burger/en), 24-hour marinated Crispy Chicken Burgers (/menu/tavuk-burger/en), or a custom salad bowl (/menu/salata-bar/en).',
+          'Afternoon Break: Espresso drinks, iced coffee, Cookie Ice Cream, and American Pancakes.',
+          'Evening Family Dinner: 4-person Whole Chicken Family Box, 180 g dough pizzas, Panuozzo, and Kids Menu.',
+        ],
+      },
+      {
+        heading: 'Location, Hours & Directions',
+        paragraphs: [
+          'Visit us at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul, open every day 10:00–22:00. Check Google Maps directions on our Location (/iletisim-ulasim/en) page or order delivery via Online Order (/online-siparis/en).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Where is TAAM Club located in TEM Cadde AVM?',
+        a: 'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul. Phone: +90 539 389 15 37.',
+      },
+      {
+        q: 'Can I stop by just for coffee and dessert?',
+        a: 'Yes, hot and iced coffees, Cookie Ice Cream, and American Pancakes are served all day.',
+      },
+      {
+        q: 'What are TAAM Club opening hours?',
+        a: 'Open daily from 10:00 to 22:00.',
       },
     ],
   },

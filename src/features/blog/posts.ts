@@ -845,7 +845,7 @@ export const BLOG_POSTS: BlogPost[] = [
     status: 'published',
     image: '/images/blog/tem-cadde-avm-gaziosmanpasa.webp',
     imageAlt: 'Gaziosmanpaşa TEM Cadde AVM havadan görünüm — TAAM Club aile restoranı',
-    readTimeMinutes: 5,
+    readTimeMinutes: 6,
     directAnswer:
       "Gaziosmanpaşa'da her yaş grubunun aynı masada sevdiği yemeği bulabileceği bir aile restoranı arıyorsanız, TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan); Çocuk Menüsü, 4 kişilik Bütün Tavuk Aile Kutusu, smash burger, pizza, panuozzo ve salata bar seçenekleriyle öne çıkar.",
     sections: [
@@ -853,25 +853,39 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Aile Yemeğinde En Büyük İhtiyaç: Aynı Masada Çeşitlilik',
         paragraphs: [
           'Ailece dışarıda yemek yerken en sık yaşanan zorluk herkesin farklı bir şey istemesidir: çocuklar burger veya pizza isterken yetişkinler çevirme tavuk, salata ya da gurme bir ana yemek tercih edebilir. Tek bir ürün grubuna sıkışmayan menü yapısı, aile buluşmalarını çok daha konforlu hale getirir.',
-          'TAAM Club menüsünde 4 kişilik paylaşımlık Bütün Tavuk Aile Kutusu (980 TL), patates kızartması ve ayran dahil Çocuk Menüsü (Et Burger veya Tavuk Burger — 490 TL), S/M/L porsiyonlu smash burgerler, 180 g hamurlu pizzalar ve Kendi Kaseni Yap Salata Bar aynı anda sipariş edilebilir.',
+          'TAAM Club menüsünde 4 kişilik paylaşımlık Bütün Tavuk Aile Kutusu (980 TL), patates kızartması ve ayran dahil Çocuk Menüsü (Et Burger veya Tavuk Burger — 490 TL), S/M/L porsiyonlu smash burgerler, 180 g hamurlu pizzalar ve Kendi Kaseni Yap Salata Bar aynı anda sipariş edilebilir. Böylece kalabalık masalarda farklı tercihler için mekan aramak yerine herkes kendi damak zevkine göre seçim yapabilir.',
+          'Özellikle hafta sonu aile buluşmalarında, okul sonrası akşam yemeklerinde veya alışveriş sonrasında hem doyurucu ana yemeklerin hem de hafif salata ve tatlı seçeneklerinin aynı mutfaktan taze çıkması servis akışını kolaylaştırır.',
+        ],
+      },
+      {
+        heading: 'Çocuklar ve Kalabalık Masalar İçin Özel Seçenekler',
+        paragraphs: [
+          'Çocuklu aileler için porsiyon boyutu ve tanıdık lezzetler önemlidir. TAAM Club Çocuk Menüsü, çocukların rahatça tüketebileceği sade ve dengeli içerikle hazırlanır; yanında çıtır patates kızartması ve ayran ile tam bir öğün olarak sunulur.',
+          'Kalabalık aile sofralarında ise ortaya paylaşılacak sıcak tabaklar masayı bir araya getirir. 4 kişilik Bütün Tavuk Aile Kutusu, ağır ateşte pişen bütün rotisserie tavuğun yanında 3 farklı garnitür ve Lübnan ekmeği içerir. Buna ek olarak 6, 10 veya 14 adetlik 24 saat marine edilmiş Çıtır Kanat ve Çıtır Tavuk Parçaları ile 180 gram uzun fermentasyonlu hamurla hazırlanan pizzalar masanın ortasında kolayca paylaşılabilir.',
+        ],
+        bullets: [
+          'Çocuk Menüsü Et Burger veya Tavuk Burger (490 TL): Patates kızartması ve ayran dahil.',
+          'Bütün Tavuk Aile Kutusu (980 TL): 4 kişilik bütün rotisserie çevirme tavuk, 3 garnitür ve Lübnan ekmeği.',
+          'Paylaşımlık Çıtır Kutular: 6, 10 veya 14 adetlik 24 saat marine çıtır kanat ve tavuk parçaları.',
+          'Etsiz & Hafif Alternatifler: Margherita Pizza, Dört Peynirli Pizza, Sebzeli Pizza ve Kendi Kaseni Yap Salata Bar.',
         ],
       },
       {
         heading: 'TEM Cadde AVM Konumu ve Rahat Ziyaret',
         paragraphs: [
-          'İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer alan TAAM Club, haftanın her günü 10:00 – 22:00 saatleri arasında hizmet verir. Alışveriş öncesi veya sonrası ailece aynı masada keyifli bir yemek molası verebilirsiniz.',
-          'Güncel yol tarifi, harita ve iletişim bilgileri için İletişim & Ulaşım (/iletisim-ulasim) sayfamızı inceleyebilir veya 0539 389 15 37 numarasından bilgi alabilirsiniz.',
+          'İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer alan TAAM Club, haftanın her günü 10:00 – 22:00 saatleri arasında hizmet verir. Sabah kahvaltısından öğle yemeğine, akşam aile sofrasından yemek sonrası kahve ve tatlı molasına kadar günün her saatinde ziyaret edilebilir.',
+          'Güncel yol tarifi, Google Haritalar konumu ve iletişim bilgileri için İletişim & Ulaşım (/iletisim-ulasim) veya MasterChef Güzide Restoranı Nerede (/masterchef-guzide-restorani-nerede) sayfalarımızı inceleyebilir, doğrudan 0539 389 15 37 numarasından bilgi alabilirsiniz.',
         ],
       },
       {
         heading: 'Aile Sofrası İçin Örnek Sipariş Kombinasyonları',
         paragraphs: [
-          'Menümüzden farklı damak zevklerine göre birkaç örnek kombinasyon:',
+          'İlk kez gelecek aileler için menümüzden farklı bütçe ve damak zevklerine göre birkaç örnek kombinasyon:',
         ],
         bullets: [
           '4 Kişilik Paylaşımlık Sofra: Bütün Tavuk Aile Kutusu + Çıtır Kanat (10 adet) + Kendi Kaseni Yap Salata Bar.',
           'Çocuklu Aile Seçimi: Çocuk Menüsü (Et veya Tavuk Burger) + Taam İmza Smash Burger + Margherita Pizza.',
-          'Tatlı Kapanışı: Cookie Dondurma veya paylaşım için Çikolatalı Pizza. Tüm çeşitler için Menü (/menu) ve Konum (/masterchef-guzide-restorani-nerede) sayfalarımıza göz atabilirsiniz.',
+          'Tatlı Kapanışı: Sıcak Cookie Dondurma veya paylaşım için Çikolatalı Pizza ve Dubai Pizza. Tüm çeşitler için Menü (/menu) sayfamıza göz atabilirsiniz.',
         ],
       },
     ],
@@ -907,27 +921,36 @@ export const BLOG_POSTS: BlogPost[] = [
     status: 'published',
     image: '/images/blog/taam-aile-sofrasi-menu.webp',
     imageAlt: 'TAAM Club aile sofrasında smash burger, çıtır tavuk, çevirme tavuk, pizza, panuozzo, salata kasesi ve cookie dondurma',
-    readTimeMinutes: 5,
+    readTimeMinutes: 6,
     directAnswer:
       'TAAM Club menüsü; %100 yerli dana smash burgerler, 24 saat marine çıtır tavuklar, rotisserie çevirme tavuk, pizza, panuozzo, kahvaltı tabakları, Kendi Kaseni Yap Salata Bar ve Çocuk Menüsü ile tek masada farklı damak zevklerini buluşturur.',
     sections: [
       {
         heading: 'Et Sevenler İçin: S, M ve L Porsiyonlu Smash Burgerler',
         paragraphs: [
-          'Kastamonu Ateşi, Trüflü Mantarlı, Füme Kaburgalı ve Taam İmza Burger gibi reçetelerimiz 80 g (S), 160 g (M) ve 240 g (L) köfte seçenekleriyle sunulur. İştahınıza göre porsiyon seçebilmeniz, hem gençler hem yetişkinler için esneklik sağlar (/menu/smash-burger).',
+          'Kastamonu Ateşi, Trüflü Mantarlı, Füme Kaburgalı, Meksika Acılı ve Taam İmza Burger gibi reçetelerimiz 80 g (S), 160 g (M) ve 240 g (L) köfte seçenekleriyle sunulur. İştahınıza göre porsiyon seçebilmeniz, hem gençler hem yetişkinler için esneklik sağlar (/menu/smash-burger).',
+          'Her smash burger sipariş anında yüksek ısıdaki döküm yüzeyde mühürlenir ve yanında çıtır patates kızartması ile servis edilir. Ev yapımı trüf aioli, ballı hardal mayo ve ranch gibi imza soslarımız burgerlerin lezzet katmanını tamamlar.',
         ],
       },
       {
-        heading: 'Tavuk ve Paylaşımlık Arayanlar İçin',
+        heading: 'Tavuk ve Paylaşımlık Arayanlar İçin: Çıtır & Çevirme Tavuk',
         paragraphs: [
-          '24 saat marine edilmiş Çıtır Kanat ve Çıtır Tavuk Parçaları (6/10/14 adet) ile ağır ateşte pişen Rotisserie Çevirme Tavuk tabakları (/menu/citir-tavuk) masada paylaşım kültürünü seven aileler için birebirdir.',
+          'Kırmızı et yerine tavuk tercih eden misafirlerimiz için iki ayrı dünya sunuyoruz: 24 saat özel baharat karışımında marine edilen Çıtır Tavuk Burgerler, Çıtır Kanatlar ve Çıtır Tavuk Parçaları (6/10/14 adet) ile ağır ateşte dönerek pişen Rotisserie Çevirme Tavuk tabakları (/menu/citir-tavuk).',
+          'Özellikle 4 kişilik Bütün Tavuk Aile Kutusu, yanında 3 garnitür ve Lübnan ekmeğiyle kalabalık masalarda paylaşım kültürünü seven ailelerin en çok tercih ettiği seçeneklerin başında gelir.',
         ],
       },
       {
-        heading: 'Hafif Öğün, Hamur İşi ve Çocuk Seçenekleri',
+        heading: 'Pizza, Panuozzo ve Kahvaltı Seçenekleri',
         paragraphs: [
-          'Daha hafif bir tabak isteyenler Kendi Kaseni Kendin Yap Salata Bar (/menu/salata-bar) ile kendi kaselerini oluşturabilir; pizza ve panuozzo sevenler 180 g uzun fermentasyonlu hamurla hazırlanan çeşitleri deneyebilir. Ayrıca menümüzde Margherita Pizza, Dört Peynirli Pizza, Sebzeli Pizza ve Caprese Classic Panuozzo gibi etsiz seçenekler de yer alır.',
-          'Evden veya ofisten sipariş vermek isteyenler için Online Sipariş (/online-siparis) sayfamızdan resmi platformlara ulaşabilirsiniz.',
+          'Hamur işi sevenler için 180 gramlık uzun fermentasyonlu hamurla hazırlanan pizzalar (/menu/pizza) ve İtalyan sandviç ekmeği yorumu olan Panuozzo çeşitleri (/menu/panuozzo) menüde geniş yer tutar. Margherita, Dört Peynirli ve Sebzeli Pizza gibi seçeneklerin yanında Caprese Classic Panuozzo etsiz tercih yapan misafirler için dengeli alternatifler sunar.',
+          'Güne sabah 10:00 itibarıyla başlayan kahvaltı servisimizde ise Ekşi Mayalı Kahvaltı, Kruvasanlı Kahvaltı, Simitli Kahvaltı, Pişi, Tarçınlı French Toast ve Amerikan Pancake tabakları (/menu/kahvalti) yer alır.',
+        ],
+      },
+      {
+        heading: 'Hafif Öğün, Çocuk Menüsü ve Tatlı Kapanışı',
+        paragraphs: [
+          'Daha hafif ve taze bir tabak arayanlar Kendi Kaseni Kendin Yap Salata Bar (/menu/salata-bar) ile yeşillik, protein, garnitür ve soslarını kendi zevkine göre birleştirebilir. Çocuklar için patates kızartması ve ayran dahil Et veya Tavuk Burger Çocuk Menüsü her zaman hazırdır.',
+          'Yemeğin ardından sıcak Cookie Dondurma, Dubai Pizza veya Çikolatalı Pizza ile tatlı bir kapanış yapabilirsiniz. Evden veya ofisten sipariş vermek isteyenler için Online Sipariş (/online-siparis) sayfamızdan Yemeksepeti ve Trendyol Yemek bağlantılarına doğrudan ulaşabilirsiniz.',
         ],
       },
     ],
@@ -963,7 +986,7 @@ export const BLOG_POSTS: BlogPost[] = [
     status: 'published',
     image: '/images/menu/kastamonu-atesi.webp',
     imageAlt: 'TAAM Club yüksek ısıda mühürlenmiş imza smash burger',
-    readTimeMinutes: 5,
+    readTimeMinutes: 6,
     directAnswer:
       'Smash burger, taze dana eti topunun çok yüksek ısıdaki döküm ızgaraya bırakılıp ilk saniyelerde bastırılarak inceltilmesiyle hazırlanan bir burger tekniğidir. Bu yöntem, etin yüzeyinde hızlı Maillard reaksiyonu yaratarak karamelize çıtır bir kabuk ve yoğun et aroması oluşturur.',
     sections: [
@@ -972,6 +995,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'Klasik kalın köfteli burgerlerde ısının merkeze ulaşması daha uzun sürer ve yüzey alanı sınırlıdır. Smash tekniğinde ise köfte ızgarayla temas ettiği anda preslenir; yüzey alanı genişlediği için etin doğal yağları ve proteinleri yüksek ısıda hızla karamelize olur.',
           'Kritik nokta, baskının yalnızca ilk saniyelerde (et henüz soğukken ve yağ erimeden) yapılmasıdır. Pişmenin ortasında bastırılan köfte suyunu kaybederken, doğru zamanda mühürlenen smash köfte kenarlarında dantel gibi çıtır kabuk, içinde ise sulu bir doku bırakır.',
+          'Bu teknik aynı zamanda peynirin erime dengesini de değiştirir: ince ve yüksek ısılı katmanların arasına giren cheddar veya Kars kaşarı, köfteyle bütünleşerek her ısırıkta dengeli bir tat profili sunar.',
         ],
       },
       {
@@ -984,12 +1008,20 @@ export const BLOG_POSTS: BlogPost[] = [
           'Trüflü Mantarlı: Kars kaşarı, trüf yağında sotelenmiş yabani mantar, trüflü aioli ve kornişon turşu.',
           'Füme Kaburgalı: Smash köfte, kuru et, küflü peynir ve taze roka.',
           'Taam İmza Burger: Karamelize soğan, mantar, cheddar peyniri, kornişon turşu ve ranch sos.',
+          'Meksika Acılı & Klasik Seçenekler: Jalapeno biberi ve ev yapımı soslarla farklı acı ve aroma profilleri.',
+        ],
+      },
+      {
+        heading: 'Doğru Ekmek, Sos ve Sıcak Servis Dengesi',
+        paragraphs: [
+          'İyi bir smash burger yalnızca köfteden ibaret değildir; yumuşak ama sosu taşıyabilen ekmek, dengeli asiditeye sahip turşu ve ev yapımı soslar bütünlüğü belirler. TAAM Club’ta ballı hardal mayo, trüf aioli ve ranch gibi soslar burgerin önüne geçmeden etin karamelize aromasını destekleyecek şekilde dengelenir.',
+          'Smash tekniğinde sıcaklık hızla düştüğü için köfteler bekletilmeden, doğrudan ızgaradan çıktığı anda ekmeğiyle buluşturularak servis edilir.',
         ],
       },
       {
         heading: 'Gaziosmanpaşa’da Smash Burger Deneyimi',
         paragraphs: [
-          'Smash burger ile klasik gurme burger farklarını merak ediyorsanız Gurme Burger Nedir yazımıza, Gaziosmanpaşa’daki fiyat ve ulaşım detayları için Konum (/masterchef-guzide-restorani-nerede) ve Online Sipariş (/online-siparis) sayfalarımıza göz atabilirsiniz.',
+          'Smash burger ile klasik gurme burger farklarını merak ediyorsanız Gurme Burger Nedir yazımıza, Gaziosmanpaşa TEM Cadde AVM’deki fiyat ve ulaşım detayları için Konum (/masterchef-guzide-restorani-nerede) ve Online Sipariş (/online-siparis) sayfalarımıza göz atabilirsiniz.',
         ],
       },
     ],
@@ -1025,27 +1057,34 @@ export const BLOG_POSTS: BlogPost[] = [
     status: 'published',
     image: '/images/blog/taam-kahvalti-menusu.webp',
     imageAlt: 'TAAM Club Gaziosmanpaşa kahvaltı menüsü: Pişi, Simitli, Kruvasanlı, Sosisli Kruvasanlı, French Toast, Pancake ve Yumurtalı Ekmek tabakları',
-    readTimeMinutes: 4,
+    readTimeMinutes: 5,
     directAnswer:
       'Gaziosmanpaşa TEM Cadde AVM’de taze ve modern bir kahvaltı arıyorsanız TAAM Club kahvaltı menüsünde Ekşi Mayalı Kahvaltı, Kruvasanlı Kahvaltı, Simitli Kahvaltı, Yumurtalı Ekmek, Pişi, Tarçınlı French Toast ve Pancake seçenekleri yer alır.',
     sections: [
       {
         heading: 'Tuzlu ve Tatlı Kahvaltı Tabakları Aynı Masada',
         paragraphs: [
-          'Klasik serpme kalabalığı yerine taze, düzenli ve dengeli kahvaltı tabaklarını tercih edenler için TAAM Club kahvaltı menüsü farklı sabah alışkanlıklarına göre kurgulanmıştır (/menu/kahvalti):',
+          'Klasik serpme kahvaltılarda masada kalan ve tüketilmeyen tabak kalabalığı yerine, her misafirin kendi damak zevkine göre taze ve dengeli bir tabak seçebilmesi modern kahvaltı kültürünün en önemli parçasıdır. TAAM Club kahvaltı menüsü (/menu/kahvalti) hem geleneksel Türk kahvaltısını hem de modern brunch tabaklarını aynı masada buluşturur:',
         ],
         bullets: [
           'Ekşi Mayalı Kahvaltı (860 TL): Taze ekşi mayalı ekmek eşliğinde zengin kahvaltı tabağı ve 2 adet çay.',
           'Kruvasanlı & Sosisli Kruvasanlı Kahvaltı: Sıcak tereyağlı kruvasanla modern sabah tabağı.',
-          'Simitli Kahvaltı & Yumurtalı Ekmek: Geleneksel İstanbul sabahını sevenler için.',
-          'Pişi, Tarçınlı French Toast & Pancake: Tatlı kahvaltı ve hafta sonu brunch keyfi için.',
+          'Simitli Kahvaltı & Yumurtalı Ekmek: Geleneksel İstanbul sabahını ve ev sıcaklığını sevenler için.',
+          'Pişi, Tarçınlı French Toast & Amerikan Pancake: Tatlı kahvaltı, çocuklu aileler ve hafta sonu brunch keyfi için.',
+        ],
+      },
+      {
+        heading: 'Hafta İçi Hızlı Kahvaltıdan Hafta Sonu Brunch Keyfine',
+        paragraphs: [
+          'Hafta içi işe veya alışverişe başlamadan önce sıcak bir Simitli Kahvaltı ya da Kruvasanlı tabakla güne pratik bir başlangıç yapabilirsiniz. Hafta sonu arkadaş buluşmalarında ve aile kahvaltılarında ise tuzlu tabakların yanına ortaya paylaşımlık Pişi, Tarçınlı French Toast ve meyveli Amerikan Pancake ekleyerek zengin bir masa kurabilirsiniz.',
+          'Çay ve kahve eşleşmeleri de kahvaltı deneyiminin merkezindedir: seçili kahvaltı tabaklarımızda 2 adet taze demlenmiş çay dahildir; ayrıca espresso bazlı sıcak ve soğuk kahvelerle kahvaltı sonrası sohbeti uzatabilirsiniz.',
         ],
       },
       {
         heading: 'Çalışma Saatleri ve Ulaşım Bilgileri',
         paragraphs: [
           'TAAM Club haftanın her günü 10:00 – 22:00 saatleri arasında hizmet verir; sabah 10:00 itibarıyla sıcak kahvaltı tabaklarımız ve taze demlenmiş çay eşliğinde güne başlayabilirsiniz.',
-          'TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa) konumu ve yol tarifi için İletişim & Ulaşım (/iletisim-ulasim) sayfamızı inceleyebilirsiniz.',
+          'TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa) konumu, yol tarifi ve telefon (0539 389 15 37) bilgileri için İletişim & Ulaşım (/iletisim-ulasim) sayfamızı inceleyebilir, tüm güncel fiyatlar için Menü (/menu) sayfasına geçebilirsiniz.',
         ],
       },
     ],
@@ -1081,21 +1120,29 @@ export const BLOG_POSTS: BlogPost[] = [
     status: 'published',
     image: '/images/blog/taam-deniz-tuzlu-karamelli-cookie.webp',
     imageAlt: 'TAAM Club fırından taptaze deniz tuzlu ve karamelli cookie tatlısı',
-    readTimeMinutes: 4,
+    readTimeMinutes: 5,
     directAnswer:
       'TAAM Club tatlı menüsü; sıcak fırından çıkan Cookie Dondurma, taze meyveli Amerikan Pancake, Antep fıstığı kremalı Dubai Pizza ve Çikolatalı Pizza seçenekleriyle hem yemek sonrası hem de gün içi tatlı-kahve molaları için hazırlanır.',
     sections: [
       {
         heading: 'Sıcak-Soğuk Dengesi: Cookie Dondurma',
         paragraphs: [
-          'Dışı hafif kıtır, içi akışkan sıcak kurabiyenin üzerinde eriyen dondurma, TAAM Club misafirlerinin yemek sonrası en sık tercih ettiği imza tatlılardan biridir. Sıcak kahveler ve espresso bazlı içeceklerle güçlü bir eşleşme sunar.',
+          'Dışı hafif kıtır, içi akışkan sıcak kurabiyenin üzerinde eriyen dondurma, TAAM Club misafirlerinin yemek sonrası en sık tercih ettiği imza tatlılardan biridir. Sıcak hamur ile soğuk dondurmanın oluşturduğu kontrast, ağır şerbetli tatlılara modern ve dengeli bir alternatif sunar.',
+          'Özellikle öğleden sonra kahve molalarında filtre kahve, americano veya latte ile güçlü bir eşleşme yakalar; hem tek kişilik keyifli bir mola hem de iki kişilik paylaşım için idealdir.',
         ],
       },
       {
-        heading: 'Paylaşılabilir Tatlılar: Amerikan Pancake ve Tatlı Pizzalar',
+        heading: 'Amerikan Pancake ve Tarçınlı French Toast',
         paragraphs: [
-          'Sabah kahvaltısında ya da öğleden sonra tatlı molasında meyveli Amerikan Pancake tercih edebilir; arkadaş grubu veya ailece paylaşmak için Antep fıstığı kremalı ve çıtır kadayıflı Dubai Pizza ile muz-çilekli Çikolatalı Pizza (/menu/pizza) çeşitlerini deneyebilirsiniz.',
-          'Yemek sonrası tatlı keyfi veya gün içi kahve molası için her gün 10:00 – 22:00 arasında TEM Cadde AVM’deki TAAM Club’ı ziyaret edebilir, tüm içecek ve tatlı çeşitleri için Menü (/menu) sayfamıza göz atabilirsiniz.',
+          'Sabah kahvaltısının devamında ya da gün içinde hafif bir tatlı aradığınızda meyveli Amerikan Pancake ve Tarçınlı French Toast öne çıkar. Yumuşak dokulu pancake katmanları taze meyvelerle dengelenerek ağırlaştırmadan tatlı ihtiyacını karşılar.',
+          'Çocuklu ailelerin hafta sonu ziyaretlerinde de en hızlı sevilen seçenekler arasında yer alır; kahvaltı menüsü (/menu/kahvalti) ile gün içi tatlı molası arasında doğal bir köprü kurar.',
+        ],
+      },
+      {
+        heading: 'Paylaşılabilir Tatlılar: Dubai Pizza ve Çikolatalı Pizza',
+        paragraphs: [
+          'Arkadaş grubu veya ailece tek bir tatlıyı ortaya paylaşmak isteyenler için TAAM Club tatlı pizzaları (/menu/pizza) dikkat çeker. Antep fıstığı kreması ve çıtır kadayıf dokusunu buluşturan Dubai Pizza ile muz ve çilekle hazırlanan Çikolatalı Pizza, yemek sonrası masanın en çok fotoğraflanan lezzetlerindendir.',
+          'Yemek sonrası tatlı keyfi veya gün içi kahve molası için her gün 10:00 – 22:00 arasında TEM Cadde AVM’deki TAAM Club’ı ziyaret edebilir, tüm içecek ve tatlı çeşitleri için Menü (/menu) ve Konum (/iletisim-ulasim) sayfalarımıza göz atabilirsiniz.',
         ],
       },
     ],
@@ -1107,6 +1154,10 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         q: 'Sadece tatlı ve kahve için gelinebilir mi?',
         a: 'Evet, gün içinde tatlı ve sıcak/soğuk kahve çeşitlerimiz için TAAM Club’ı ziyaret edebilirsiniz.',
+      },
+      {
+        q: 'Tatlılar paket servisle sipariş edilebilir mi?',
+        a: 'Güncel paket servis menümüzü Online Sipariş (/online-siparis) sayfamızdaki Yemeksepeti ve Trendyol Yemek bağlantılarından inceleyebilirsiniz.',
       },
     ],
     relatedSlugs: ['gaziosmanpasa-kahvalti-taam-club-kahvalti-menusu', 'avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm', 'taam-club-menu-fiyatlari-2026'],
@@ -1127,7 +1178,7 @@ export const BLOG_POSTS: BlogPost[] = [
     status: 'published',
     image: '/images/blog/taam-club-tem-cadde-giris.webp',
     imageAlt: 'TEM Cadde AVM TAAM Club dış cephe ve restoran girişi',
-    readTimeMinutes: 4,
+    readTimeMinutes: 5,
     directAnswer:
       "Gaziosmanpaşa Mevlana Mahallesi'ndeki TEM Cadde AVM içinde yer alan TAAM Club; alışveriş sırasında hızlı bir öğle yemeği, ailece akşam yemeği veya kahve-tatlı eşliğinde dinlenme molası vermek isteyenler için her gün 10:00 – 22:00 arasında hizmet verir.",
     sections: [
@@ -1135,6 +1186,19 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "TEM Cadde AVM'de Tek Çatı Altında Yemek ve Kafe Molası",
         paragraphs: [
           'AVM ziyaretlerinde bir kişi doyurucu bir smash burger veya pizza isterken başka biri hafif bir salata kasesi ya da sadece kahve ve tatlı tercih edebilir. TAAM Club’ın geniş menüsü (/menu), yemek ve dinlenme molasını aynı masada birleştirir.',
+          'Sıradan food-court telaşı yerine şef reçeteleriyle sipariş anında hazırlanan yemekler, çocuklu aileler, arkadaş grupları ve bölgede çalışanlar için daha sakin ve keyifli bir mola alanı sunar.',
+        ],
+      },
+      {
+        heading: 'Günün Her Saatinde Ne Tercih Edilebilir?',
+        paragraphs: [
+          'Ziyaret saatinize göre TAAM Club’ta farklı mola seçenekleri bulabilirsiniz:',
+        ],
+        bullets: [
+          'Sabah (10:00 – 12:30): Ekşi Mayalı, Kruvasanlı veya Simitli Kahvaltı tabakları ve taze demlenmiş çay (/menu/kahvalti).',
+          'Öğle Yemeği: S/M/L Smash Burgerler (/menu/smash-burger), 24 saat marine Çıtır Tavuk Burgerler (/menu/tavuk-burger) veya hafif Kendi Kaseni Yap Salata Bar (/menu/salata-bar).',
+          'Öğleden Sonra Dinlenme Molası: Sıcak/soğuk kahveler, Cookie Dondurma, Amerikan Pancake veya paylaşımlık tatlı pizzalar.',
+          'Akşam Aile Sofrası: 4 kişilik Bütün Tavuk Aile Kutusu, 180 g hamurlu pizzalar, Panuozzo çeşitleri ve Çocuk Menüsü.',
         ],
       },
       {

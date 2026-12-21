@@ -240,6 +240,18 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
             <li><a href="/en">TAAM Club Istanbul (English)</a></li>
           </ul>
         </section>
+        <section>
+          <h2>Güncel Blog Yazıları ve Lezzet Rehberleri</h2>
+          <ul>
+            ${publishedPosts
+              .slice(0, 8)
+              .map(
+                (p) =>
+                  `<li><a href="/blog/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a> — ${escapeHtml(p.metaDescription)}</li>`,
+              )
+              .join('\n')}
+          </ul>
+        </section>
       `,
       extraSchema: [
         {
@@ -720,10 +732,24 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'TAAM Club nedir, mutfak konsepti neleri kapsar? Smash burger, çıtır tavuk, pizza, panuozzo ve kahvaltı menüsüyle TAAM deneyimi.',
       h1: 'TAAM Nedir? TAAM Club Konsepti',
       bodyHtml: `
-        <p><strong>TAAM Club</strong>, İstanbul Gaziosmanpaşa'da modern fast-casual restoran ve gastro-market deneyimini bir araya getiren, MasterChef Türkiye 2019 3.'sü Güzide Mertcan tarafından kurulan yemek kulübüdür.</p>
-        <h2>Konsept ve Menü Çeşitliliği</h2>
-        <p>Tek bir mutfak türüyle sınırlı kalmadan ailelerin ve arkadaş gruplarının farklı damak zevklerine tek masada yanıt verir: %100 yerli dana smash burgerler, 24 saat marine çıtır tavuklar, çevirme tavuk, pizza, panuozzo, kahvaltı tabakları ve salata bar.</p>
-        <p><a href="/about">Hakkımızda</a> · <a href="/menu">Tüm Menü</a> · <a href="/iletisim-ulasim">Yol Tarifi</a></p>
+        <p><strong>TAAM Club (TAAM by Güzide Mertcan)</strong>, İstanbul Gaziosmanpaşa'da modern fast-casual restoran ve gastro-market deneyimini bir araya getiren, MasterChef Türkiye 2019 3.'sü ve MasterChef All Star 2023 yarışmacısı Güzide Mertcan tarafından kurulan yemek kulübüdür.</p>
+        <h2>Konsept ve Mutfak Yaklaşımı</h2>
+        <p>TAAM Club, tek bir ürün grubuna sıkışmadan ailelerin, arkadaş gruplarının ve bölge sakinlerinin farklı damak zevklerine aynı masada yanıt vermek üzere kurgulanmıştır. Açık mutfak disipliniyle çalışan mutfakta her smash burger sipariş anında yüksek ısıda mühürlenir, çıtır tavuklar 24 saat özel marinasyonda dinlendirilir ve pizzalar 180 gram uzun fermentasyonlu hamurla hazırlanır.</p>
+        <h2>TAAM Club Menüsünde Neler Var?</h2>
+        <ul>
+          <li><strong>Smash Burgerler:</strong> S (80 g), M (160 g) ve L (240 g) %100 yerli dana köfte seçenekleriyle Kastamonu Ateşi, Trüflü Mantarlı, Füme Kaburgalı ve Taam İmza Burger (<a href="/menu/smash-burger">Smash Burger Menüsü</a>).</li>
+          <li><strong>Çıtır &amp; Çevirme Tavuk:</strong> 24 saat marine çıtır tavuk burgerler, 6/10/14 adetlik çıtır kanat ve parçalar ile 4 kişilik Bütün Tavuk Aile Kutusu (<a href="/menu/citir-tavuk">Çıtır Tavuk</a>).</li>
+          <li><strong>Pizza &amp; Panuozzo:</strong> Margherita, Dört Peynirli, Sebzeli ve imza pizzalar ile İtalyan ekmeği yorumu Panuozzo çeşitleri (<a href="/menu/pizza">Pizza Menüsü</a>).</li>
+          <li><strong>Kahvaltı, Salata Bar, Çocuk Menüsü ve Tatlılar:</strong> Ekşi Mayalı, Kruvasanlı ve Simitli kahvaltılar, Kendi Kaseni Yap Salata Bar, Çocuk Menüsü (490 TL), Cookie Dondurma ve Amerikan Pancake.</li>
+        </ul>
+        <h2>Konum, Çalışma Saatleri ve İletişim</h2>
+        <p>TAAM Club, <strong>${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</strong> adresinde haftanın 7 günü <strong>10:00 – 22:00</strong> saatleri arasında hizmet verir. Bilgi için <a href="tel:+905393891537">0539 389 15 37</a> numarasından ulaşabilir veya <a href="/online-siparis">Online Sipariş</a> sayfamızdan Yemeksepeti ve Trendyol Yemek üzerinden sipariş verebilirsiniz.</p>
+        <h2>Sık Sorulan Sorular</h2>
+        <h3>TAAM Club kimin restoranı?</h3>
+        <p>TAAM Club, MasterChef Türkiye 2019 3.'sü Güzide Mertcan tarafından kurulan restorandır (<a href="/guzide-mertcan-kimdir">Güzide Mertcan Kimdir?</a>).</p>
+        <h3>TAAM Club sadece burgerci mi?</h3>
+        <p>Hayır. Smash burgerlerin yanında çıtır tavuk, çevirme tavuk, pizza, panuozzo, kahvaltı, salata bar, çocuk menüsü, tatlılar ve kahve çeşitleri de sunulur.</p>
+        <p><a href="/about">Hakkımızda</a> · <a href="/menu">Tüm Menü ve Fiyatlar</a> · <a href="/iletisim-ulasim">Yol Tarifi</a> · <a href="/blog">Blog Rehberleri</a></p>
       `,
       extraSchema: [],
     },
@@ -1048,9 +1074,18 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'How to get to TAAM Club in TEM Cadde AVM, Gaziosmanpasa, Istanbul. Address, opening hours, Google Maps directions, and contact details.',
       h1: 'TAAM Club Location, Address & Directions',
       bodyHtml: `
-        <p><strong>Address:</strong> ${escapeHtml(brand.addressFull)} (TEM Cadde AVM).</p>
-        <p><strong>Opening Hours:</strong> Open daily 10:00 – 22:00 · <strong>Phone:</strong> <a href="tel:+905393891537">0539 389 15 37</a> · <strong>Email:</strong> ${escapeHtml(brand.email)}</p>
-        <p><a href="${escapeHtml(brand.googleMapsUrl)}">Open in Google Maps</a> · <a href="/menu/en">View Menu</a> · <a href="/contact/en">Contact</a></p>
+        <p><strong>TAAM Club (TAAM by Güzide Mertcan)</strong> is located inside TEM Cadde AVM in Gaziosmanpaşa on the European side of Istanbul. Open every day from 10:00 to 22:00, our restaurant welcomes families, friend groups, and local visitors for breakfast, lunch, dinner, and coffee breaks.</p>
+        <h2>Address &amp; Official Contact Information</h2>
+        <ul>
+          <li><strong>Full Address:</strong> ${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</li>
+          <li><strong>Opening Hours:</strong> Monday – Sunday, 10:00 – 22:00</li>
+          <li><strong>Phone &amp; WhatsApp:</strong> <a href="tel:+905393891537">+90 539 389 15 37</a></li>
+          <li><strong>Email:</strong> ${escapeHtml(brand.email)}</li>
+          <li><strong>Google Maps:</strong> <a href="${escapeHtml(brand.googleMapsUrl)}">Open Directions in Google Maps</a></li>
+        </ul>
+        <h2>What to Expect When You Visit</h2>
+        <p>Whether you are visiting TEM Cadde AVM for shopping or planning a family dinner in Gaziosmanpaşa, our menu offers S/M/L smash burgers, 24-hour marinated crispy chicken, 4-person Whole Rotisserie Chicken Family Box, 180 g dough pizzas, Panuozzo, breakfast plates, a Build-Your-Own Salad Bar, Kids Menus, and warm desserts.</p>
+        <p><a href="/menu/en">View Full Menu</a> · <a href="/online-siparis/en">Online Delivery</a> · <a href="/contact/en">Contact Page</a> · <a href="/masterchef-guzide-restorani-nerede/en">Restaurant Guide</a></p>
       `,
       extraSchema: [],
     },
@@ -1067,8 +1102,14 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'Looking for gourmet smash burgers and 24-hour marinated crispy chicken in Gaziosmanpasa, Istanbul? Explore TAAM Club menu and directions.',
       h1: 'Gourmet Burgers & Crispy Chicken in Gaziosmanpasa',
       bodyHtml: `
-        <p>TAAM Club (TAAM by Güzide Mertcan) serves seared-to-order smash burgers, 24-hour marinated crispy chicken, panuozzo, pizza, and breakfast plates at TEM Cadde AVM in Gaziosmanpaşa, Istanbul.</p>
-        <p><a href="/menu/smash-burger/en">Smash Burgers</a> · <a href="/menu/citir-tavuk/en">Crispy Chicken</a> · <a href="/iletisim-ulasim/en">Directions</a></p>
+        <p><strong>TAAM Club (TAAM by Güzide Mertcan)</strong> is a chef-founded gourmet burger and crispy chicken restaurant located at TEM Cadde AVM in Gaziosmanpaşa, Istanbul. Founded by Güzide Mertcan (MasterChef Turkey 2019 3rd place), TAAM Club prepares every burger and chicken dish fresh to order.</p>
+        <h2>Signature Smash Burgers (S / M / L Portions)</h2>
+        <p>Each smash burger is pressed onto a high-heat cast-iron griddle during the first seconds of cooking for caramelized edges and a juicy center, served with crispy fries. Guests can choose S (80 g), M (160 g), or L (240 g) domestic beef patties across recipes including Kastamonu Ateşi, Truffle Mushroom, Smoked Rib, Spicy Mexican, and Taam Signature Burger.</p>
+        <h2>24-Hour Marinated Crispy Chicken &amp; More</h2>
+        <p>Alongside smash burgers, our kitchen serves 24-hour marinated Crispy Chicken Burgers, 6/10/14-piece Crispy Wings and Tenders, slow-roasted Rotisserie Chicken, 180 g dough pizzas, Panuozzo sandwiches, breakfast plates, Kids Menus (490 TL), and a Build-Your-Own Salad Bar.</p>
+        <h2>Visit or Order Online</h2>
+        <p>Open daily 10:00 – 22:00 at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM). Phone: <a href="tel:+905393891537">+90 539 389 15 37</a>.</p>
+        <p><a href="/menu/smash-burger/en">Smash Burgers</a> · <a href="/menu/citir-tavuk/en">Crispy Chicken</a> · <a href="/menu/en">Full Menu</a> · <a href="/iletisim-ulasim/en">Directions</a> · <a href="/online-siparis/en">Online Order</a></p>
       `,
       extraSchema: [],
     },
@@ -1085,8 +1126,17 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'TAAM Club by Güzide Mertcan is located at TEM Cadde AVM, Gaziosmanpasa, Istanbul. Find directions, opening hours, and menu highlights.',
       h1: 'Where Is Güzide Mertcan’s Restaurant (TAAM Club)?',
       bodyHtml: `
-        <p>TAAM Club, founded by Güzide Mertcan (MasterChef Turkey 2019 3rd place), is located at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM, Gaziosmanpaşa, Istanbul).</p>
-        <p><a href="${escapeHtml(brand.googleMapsUrl)}">Google Maps Directions</a> · <a href="/guzide-mertcan-kimdir/en">About Güzide Mertcan</a> · <a href="/menu/en">Menu</a></p>
+        <p><strong>TAAM Club (TAAM by Güzide Mertcan)</strong>, the restaurant founded by Güzide Mertcan (MasterChef Turkey 2019 3rd place and MasterChef All Star 2023), is located at <strong>${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</strong> in Gaziosmanpaşa, Istanbul.</p>
+        <h2>Location &amp; Opening Hours</h2>
+        <ul>
+          <li><strong>Restaurant Name:</strong> TAAM Club (TAAM by Güzide Mertcan)</li>
+          <li><strong>Address:</strong> ${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</li>
+          <li><strong>Opening Hours:</strong> Open every day 10:00 – 22:00</li>
+          <li><strong>Phone:</strong> <a href="tel:+905393891537">+90 539 389 15 37</a></li>
+        </ul>
+        <h2>Signature Dishes on the Menu</h2>
+        <p>Guests visit TAAM Club for S/M/L smash burgers seared to order, 24-hour marinated crispy chicken burgers and wings, 4-person Whole Rotisserie Chicken Family Box, 180 g dough pizzas, Italian-style Panuozzo, breakfast plates, Build-Your-Own Salad Bar, Kids Menus, and warm Cookie Ice Cream.</p>
+        <p><a href="${escapeHtml(brand.googleMapsUrl)}">Google Maps Directions</a> · <a href="/guzide-mertcan-kimdir/en">Who Is Güzide Mertcan?</a> · <a href="/menu/en">Explore Menu</a> · <a href="/online-siparis/en">Online Order</a></p>
       `,
       extraSchema: [],
     },
@@ -1103,8 +1153,12 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'The founding story and kitchen vision behind TAAM Club (TAAM by Güzide Mertcan) in Gaziosmanpasa, Istanbul.',
       h1: 'Founder Story: Güzide Mertcan & TAAM Club',
       bodyHtml: `
-        <p>Founded by Güzide Mertcan, TAAM Club brings together disciplined kitchen standards, house-made sauces, smash burgers, crispy chicken, panuozzo, and family-friendly hospitality in Gaziosmanpaşa, Istanbul.</p>
-        <p><a href="/guzide-mertcan-kimdir/en">Who Is Güzide Mertcan?</a> · <a href="/about/en">About TAAM Club</a> · <a href="/menu/en">Menu</a></p>
+        <p><strong>TAAM Club (TAAM by Güzide Mertcan)</strong> was founded in Gaziosmanpaşa, Istanbul by Güzide Mertcan with a clear culinary philosophy: combine chef-level kitchen discipline with approachable, family-friendly hospitality under one roof.</p>
+        <h2>Kitchen Philosophy &amp; Craftsmanship</h2>
+        <p>From 100% domestic beef smash burgers seared to order and 24-hour house-marinated crispy chicken to 180 g long-fermented pizza dough and house-made sauces (truffle aioli, honey mustard mayo, ranch), every recipe is standardized for consistent daily quality.</p>
+        <h2>A Modern Gathering Place at TEM Cadde AVM</h2>
+        <p>Rather than focusing on a single dish, TAAM Club welcomes mixed tables—kids, families, and friend groups—with smash burgers, crispy and rotisserie chicken, pizza, panuozzo, breakfast plates, salad bowls, and desserts daily from 10:00 to 22:00 at ${escapeHtml(brand.addressFull)}.</p>
+        <p><a href="/guzide-mertcan-kimdir/en">Who Is Güzide Mertcan?</a> · <a href="/about/en">About TAAM Club</a> · <a href="/menu/en">Menu</a> · <a href="/iletisim-ulasim/en">Directions</a></p>
       `,
       extraSchema: [],
     },
@@ -1121,8 +1175,17 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'Güzide Mertcan finished 3rd in MasterChef Turkey 2019 and founded TAAM Club in Gaziosmanpasa, Istanbul. Official links and restaurant info.',
       h1: 'Who Is Güzide Mertcan?',
       bodyHtml: `
-        <p>Güzide Mertcan placed 3rd in MasterChef Turkey 2019, returned for MasterChef All Star 2023, and is the founder of TAAM Club (TAAM by Güzide Mertcan) in Gaziosmanpaşa, Istanbul.</p>
-        <p><a href="/kurucu-hakkinda/en">Brand &amp; Founder Story</a> · <a href="/masterchef-guzide-restorani-nerede/en">Restaurant Location</a> · <a href="/menu/en">Menu</a></p>
+        <p><strong>Güzide Mertcan</strong> is a Turkish culinary entrepreneur and the founder of <strong>TAAM Club (TAAM by Güzide Mertcan)</strong> in Gaziosmanpaşa, Istanbul. She gained wide recognition by finishing <strong>3rd in MasterChef Turkey 2019</strong> and later returning as a contestant on <strong>MasterChef All Star 2023</strong>.</p>
+        <h2>MasterChef Journey &amp; Culinary Focus</h2>
+        <p>Known for disciplined kitchen work, balanced plating, and attention to ingredient quality throughout MasterChef Turkey 2019 and All Star 2023, Güzide Mertcan translated her culinary approach into a permanent restaurant concept in Istanbul.</p>
+        <h2>Founder of TAAM Club (TEM Cadde AVM)</h2>
+        <p>At TAAM Club (${escapeHtml(brand.addressFull)}, open daily 10:00 – 22:00), the menu brings together S/M/L smash burgers, 24-hour marinated crispy chicken, rotisserie chicken, 180 g dough pizzas, Panuozzo, breakfast plates, a Build-Your-Own Salad Bar, Kids Menus, and warm desserts.</p>
+        <h2>Frequently Asked Questions</h2>
+        <h3>Which season of MasterChef did Güzide Mertcan compete in?</h3>
+        <p>She placed 3rd in MasterChef Turkey 2019 and also competed in MasterChef All Star 2023.</p>
+        <h3>Where is Güzide Mertcan’s restaurant located?</h3>
+        <p>TAAM Club is located at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM), Gaziosmanpaşa, Istanbul.</p>
+        <p><a href="/kurucu-hakkinda/en">Brand &amp; Founder Story</a> · <a href="/masterchef-guzide-restorani-nerede/en">Restaurant Location</a> · <a href="/menu/en">View Menu</a></p>
       `,
       extraSchema: [],
     },
@@ -1139,8 +1202,17 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'Discover TAAM Club (TAAM by Güzide Mertcan) in Gaziosmanpasa, Istanbul: concept, menu variety, and family dining experience.',
       h1: 'What Is TAAM Club?',
       bodyHtml: `
-        <p>TAAM Club is a modern restaurant in Gaziosmanpaşa, Istanbul founded by Güzide Mertcan, offering smash burgers, crispy chicken, pizza, panuozzo, breakfast plates, salads, and desserts under one roof.</p>
-        <p><a href="/about/en">About Us</a> · <a href="/menu/en">Menu</a> · <a href="/iletisim-ulasim/en">Location &amp; Directions</a></p>
+        <p><strong>TAAM Club (TAAM by Güzide Mertcan)</strong> is a modern fast-casual restaurant and culinary club in Gaziosmanpaşa, Istanbul, founded by Güzide Mertcan (MasterChef Turkey 2019 3rd place). Located inside TEM Cadde AVM, TAAM Club combines an open-kitchen dining experience with a diverse menu designed for every age.</p>
+        <h2>One Menu for Every Taste at the Table</h2>
+        <ul>
+          <li><strong>Smash Burgers:</strong> S (80 g), M (160 g), and L (240 g) domestic beef patties seared to order and served with fries (<a href="/menu/smash-burger/en">Smash Burgers</a>).</li>
+          <li><strong>Crispy &amp; Rotisserie Chicken:</strong> 24-hour marinated crispy chicken burgers, 6/10/14-piece wings and tenders, and the 4-person Whole Chicken Family Box (<a href="/menu/citir-tavuk/en">Crispy Chicken</a>).</li>
+          <li><strong>Pizza &amp; Panuozzo:</strong> 180 g long-fermented dough pizzas and freshly baked Panuozzo sandwiches, including meatless options (<a href="/menu/pizza/en">Pizza Menu</a>).</li>
+          <li><strong>Breakfast, Salad Bar, Kids Menu &amp; Desserts:</strong> Sourdough, Croissant, and Simit breakfast plates, Build-Your-Own Salad Bar, Kids Menu (490 TL), warm Cookie Ice Cream, and American Pancakes.</li>
+        </ul>
+        <h2>Location &amp; Hours</h2>
+        <p>Open daily 10:00 – 22:00 at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM). Phone: <a href="tel:+905393891537">+90 539 389 15 37</a>.</p>
+        <p><a href="/about/en">About Us</a> · <a href="/menu/en">Full Menu</a> · <a href="/iletisim-ulasim/en">Location &amp; Directions</a> · <a href="/blog/en">Blog</a></p>
       `,
       extraSchema: [],
     },
