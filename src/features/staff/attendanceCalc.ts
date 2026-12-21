@@ -14,13 +14,13 @@ export const ISTANBUL_TZ = 'Europe/Istanbul';
 
 export const DEFAULT_SLOT_CONFIG: StaffSlotConfig = {
   effective_from: '2020-01-01',
-  entry_slots: ['10:00', '12:00', '14:00'],
+  entry_slots: ['08:00'],
   slot_window_minutes: 60,
   daily_standard_hours: 8,
   late_tolerance_minutes: 0,
   late_start_mode: 'actual',
   early_before_first_slot_to_first: true,
-  leave_cutoff_time: '16:00',
+  leave_cutoff_time: '23:00',
   after_cutoff_checkin_mode: 'accept_flagged',
   closed_weekdays: [],
   weekly_target_hours: 45,
@@ -122,10 +122,6 @@ export function parseHHMMToMinutes(timeStr: string | null | undefined): number |
   return parts[0] * 60 + parts[1];
 }
 
-function istanbulDateTimeToUtcIso(dateStr: string, hhmm: string): string {
-  return new Date(`${dateStr}T${hhmm.slice(0, 5)}:00+03:00`).toISOString();
-}
-
 /**
  * Verilen takvim gününde geçerli olan yapılandırma sürümünü seçer (`effective_from <= dateStr`).
  * Sonradan eklenen yeni sürümler geçmiş ayların hesabını değiştirmez.
@@ -141,73 +137,27 @@ export function resolveEffectiveSlotConfig(
 }
 
 /**
- * SAF FONKSİYON: Çalışan ID'si veya geçmiş kayıt almaz.
- * Gerçek giriş anı `t` için `t >= (S - slot_window_minutes)` olan EN BÜYÜK sabit giriş
- * saatini (S) seçer; hiçbiri uymazsa ilk giriş saatini (10:00) seçer.
- *
- * Sınır kuralı (yarı açık):
- * - t = S (örn. 10:00:00) -> geç kalma 0 dk (zamanında)
- * - t = 11:00:00 -> 12:00 girişi, zamanında
- * - t = 10:59:59 -> 10:00 girişi, 59 dk geç
- *
- * Yuvarlama kuralı:
- * - Geç kalma tam dakika olarak aşağı yuvarlanır: floor(max(0, t - S) / 60 sn).
- * - geç_kaldı = geç_kalma_dk > late_tolerance_minutes.
+ * SAF FONKSİYON: Serbest giriş (vardiyasız / sadece saat hesaplama) modeli.
+ * - Personel ne zaman giriş yaparsa yapsın gerçek giriş anından itibaren sayım başlar.
+ * - Geç kalma hesaplanmaz (`isOnTime = true`, `isLate = false`, `lateMinutes = 0`).
+ * - Günlük 8 saat (daily_standard_hours) standarttır: üstü fazla mesai, erken çıkış eksik süre olarak mesaiden düşülür.
  */
 export function assignEntrySlot(
   entryUtc: Date | string,
-  config: StaffSlotConfig = DEFAULT_SLOT_CONFIG,
+  _config: StaffSlotConfig = DEFAULT_SLOT_CONFIG,
 ): SlotAssignmentResult {
   const parts = toIstanbulParts(entryUtc);
   const entryDate = typeof entryUtc === 'string' ? new Date(entryUtc) : entryUtc;
-  const entryMs = entryDate.getTime();
+  const countStartUtc = entryDate.toISOString();
 
-  const sortedSlots = [...(config.entry_slots?.length ? config.entry_slots : DEFAULT_SLOT_CONFIG.entry_slots)]
-    .map((s) => ({
-      label: s.slice(0, 5),
-      min: parseHHMMToMinutes(s) ?? 600,
-    }))
-    .sort((a, b) => a.min - b.min);
-
-  const windowSec = Math.max(1, config.slot_window_minutes ?? 60) * 60;
-  let chosen = sortedSlots[0];
-
-  for (const s of sortedSlots) {
-    const slotSec = s.min * 60;
-    if (parts.secondsOfDay >= slotSec - windowSec) {
-      chosen = s;
-    }
-  }
-
-  const chosenSec = chosen.min * 60;
-  const rawLateSec = Math.max(0, parts.secondsOfDay - chosenSec);
-  const lateMinutes = Math.floor(rawLateSec / 60);
-  const tolerance = Math.max(0, config.late_tolerance_minutes ?? 0);
-  const isLate = lateMinutes > tolerance;
-  const isOnTime = !isLate;
-
-  const slotStartUtc = istanbulDateTimeToUtcIso(parts.dateStr, chosen.label);
-  const slotStartMs = new Date(slotStartUtc).getTime();
-
-  // Sayım başlangıcı ASLA slot başlangıcından (S) önce olamaz (erken gelen S'den sayılır)
-  let countStartMs: number;
-  if (entryMs <= slotStartMs) {
-    countStartMs = slotStartMs;
-  } else if (config.late_start_mode === 'slot') {
-    countStartMs = slotStartMs;
-  } else {
-    countStartMs = entryMs;
-  }
-
-  const countStartUtc = new Date(countStartMs).toISOString();
   return {
-    slot: chosen.label,
-    slotMinutesOfDay: chosen.min,
-    isOnTime,
-    isLate,
-    lateMinutes,
+    slot: parts.timeStr,
+    slotMinutesOfDay: parts.minutesOfDay,
+    isOnTime: true,
+    isLate: false,
+    lateMinutes: 0,
     countStartUtc,
-    countStartTime: formatIstanbulTime(countStartUtc),
+    countStartTime: parts.timeStr,
   };
 }
 
@@ -306,7 +256,7 @@ function computeWorkedDayRow(
 ): DailyAttendanceRow {
   const firstSession = daySessions[0];
   const slotInfo = assignEntrySlot(firstSession.inLog.at_utc, config);
-  const afterCutoff = isAfterLeaveCutoff(firstSession.inLog.at_utc, config);
+  const afterCutoff = false;
 
   let workedMinutes = 0;
   let isMissingOut = false;
@@ -578,7 +528,7 @@ export function calculateMonthlyAttendance(
       const targetMinutes = Math.round((cfg.weekly_target_hours ?? 45) * 60);
 
       let workedMinutes = 0;
-      let overtimeMinutes = 0;
+      let grossOvertimeMinutes = 0;
       let missingMinutes = 0;
       let lateDays = 0;
       let totalLateMinutes = 0;
@@ -587,7 +537,7 @@ export function calculateMonthlyAttendance(
 
       for (const r of ws) {
         workedMinutes += r.workedMinutes;
-        overtimeMinutes += r.overtimeMinutes;
+        grossOvertimeMinutes += r.overtimeMinutes;
         missingMinutes += r.missingMinutes;
         if (r.lateMinutes > 0 && !r.isOnTime) {
           lateDays += 1;
@@ -597,6 +547,8 @@ export function calculateMonthlyAttendance(
         if (r.isMissingOut) missingOutCount += 1;
       }
 
+      // Erken çıkış eksik süreleri (missingMinutes) fazla mesaiden düşülür
+      const overtimeMinutes = Math.max(0, grossOvertimeMinutes - missingMinutes);
       const regularMinutes = Math.max(0, workedMinutes - overtimeMinutes);
 
       return {
@@ -615,7 +567,7 @@ export function calculateMonthlyAttendance(
     });
 
   let totalWorkedMinutes = 0;
-  let overtimeMinutes = 0;
+  let grossOvertimeMinutes = 0;
   let missingMinutes = 0;
   let lateDays = 0;
   let totalLateMinutes = 0;
@@ -625,7 +577,7 @@ export function calculateMonthlyAttendance(
 
   for (const r of dailyRows) {
     totalWorkedMinutes += r.workedMinutes;
-    overtimeMinutes += r.overtimeMinutes;
+    grossOvertimeMinutes += r.overtimeMinutes;
     missingMinutes += r.missingMinutes;
     if (r.lateMinutes > 0 && !r.isOnTime) {
       lateDays += 1;
@@ -638,6 +590,8 @@ export function calculateMonthlyAttendance(
     }
   }
 
+  // Erken çıkış eksik süreleri (missingMinutes) toplam fazla mesaiden düşülür
+  const overtimeMinutes = Math.max(0, grossOvertimeMinutes - missingMinutes);
   const regularMinutes = Math.max(0, totalWorkedMinutes - overtimeMinutes);
   const currentWeek =
     weeklySummaries.find((w) => w.weekStartDate === currentWeekMonday) ??

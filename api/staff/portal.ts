@@ -32,7 +32,6 @@ import {
   calculateMonthlyAttendance,
   computeOfficialSlotEndUtc,
   formatIstanbulTime,
-  isAfterLeaveCutoff,
   resolveEffectiveSlotConfig,
   shouldAutoCheckout,
   toIstanbulParts,
@@ -328,24 +327,7 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       }
 
       const tokenHash = sha256Hex(qrParsed.token);
-      const effectiveAction = qrParsed.actionType ?? expectedAction;
-      const now = new Date();
-      const todayIstanbul = toIstanbulParts(now).dateStr;
       const [configs, settings] = await Promise.all([getStaffSlotConfigs(), getStaffSettingsMap()]);
-      const todayConfig = resolveEffectiveSlotConfig(todayIstanbul, configs);
-
-      // Kesim saati (16:00) sonrası giriş politikası: reject ise engelle, accept_flagged ise kabul et
-      if (
-        effectiveAction === 'in' &&
-        isAfterLeaveCutoff(now, todayConfig) &&
-        todayConfig.after_cutoff_checkin_mode === 'reject'
-      ) {
-        sendJson(res, 400, {
-          error: 'Giriş saati geçti, yöneticinize başvurun.',
-          code: 'AFTER_CUTOFF_REJECTED',
-        });
-        return;
-      }
 
       if (settings.geofence_enabled === 'true') {
         const lat = Number(body.lat);
@@ -406,10 +388,8 @@ export default async function handler(req: ApiReq, res: ApiRes): Promise<void> {
       if (result.action_type === 'in') {
         const recordedDay = toIstanbulParts(result.recorded_at_utc).dateStr;
         const cfg = resolveEffectiveSlotConfig(recordedDay, configs);
-        const slotInfo = assignEntrySlot(result.recorded_at_utc, cfg);
-        slotMessage = slotInfo.isOnTime
-          ? `${slotInfo.slot} girişi sayıldı, zamanında`
-          : `${slotInfo.slot} girişi sayıldı, ${slotInfo.lateMinutes} dk geç`;
+        const stdHours = cfg.daily_standard_hours ?? 8;
+        slotMessage = `Giriş kaydedildi (${timeStr}) — ${stdHours} saatlik mesai sayımı başladı.`;
 
         // Bugün için önceden aktif izinli kaydı varsa silmeden revoked yap
         await revokeActiveLeaveDay(auth.employee.id, recordedDay, 'qr_giriş_geldi').catch(() => null);
