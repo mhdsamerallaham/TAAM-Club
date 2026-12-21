@@ -3,9 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Flame, Leaf, MapPin, Phone, Sparkles, Star } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
 import NotFoundPage from '@/pages/NotFoundPage';
-import { demoProducts } from '@/data/demo';
-import { getAllProducts } from '@/lib/supabase/queries';
-import type { Product } from '@/types';
+import { demoCategories, demoProducts } from '@/data/demo';
+import { getAllProducts, getCategories } from '@/lib/supabase/queries';
+import type { Category, Product } from '@/types';
 import { MENU_CATEGORY_SEO_BY_SLUG, MENU_CATEGORY_SEO_PAGES } from './menuCategoriesData';
 import { useLangStore } from '@/hooks/useLang';
 import { toLocalizedPath } from '@/lib/langRoutes';
@@ -16,13 +16,15 @@ export default function MenuCategoryPage() {
   const isEn = lang === 'en';
   const config = categorySlug ? MENU_CATEGORY_SEO_BY_SLUG.get(categorySlug) : undefined;
   const [remoteProducts, setRemoteProducts] = useState<Product[] | null>(null);
+  const [remoteCategories, setRemoteCategories] = useState<Category[] | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    getAllProducts()
-      .then((all) => {
+    Promise.all([getAllProducts(), getCategories()])
+      .then(([all, cats]) => {
         if (cancelled) return;
         setRemoteProducts(all);
+        setRemoteCategories(cats);
       })
       .catch(() => {
         // Keep demoProducts fallback
@@ -32,9 +34,63 @@ export default function MenuCategoryPage() {
     };
   }, []);
 
-  const products = config
-    ? (remoteProducts ?? demoProducts).filter((p) => p.category_id === config.categoryId && p.is_active)
-    : [];
+  const products = (() => {
+    if (!config) return [];
+    const fallbackItems = demoProducts.filter(
+      (p) => p.category_id === config.categoryId && p.is_active,
+    );
+    if (!remoteProducts) return fallbackItems;
+
+    const demoCat = demoCategories.find((c) => c.id === config.categoryId);
+    const norm = (s: string | undefined | null) =>
+      (s || '')
+        .toLowerCase()
+        .replace(/ı/g, 'i')
+        .replace(/ğ/g, 'g')
+        .replace(/ü/g, 'u')
+        .replace(/ş/g, 's')
+        .replace(/ö/g, 'o')
+        .replace(/ç/g, 'c')
+        .trim();
+
+    const targetSlugs = new Set(
+      [config.slug, demoCat?.slug].filter(Boolean).map((s) => norm(s)),
+    );
+    const targetNames = new Set(
+      [demoCat?.name_tr, demoCat?.name_en, config.shortLabel, config.shortLabelEn]
+        .filter(Boolean)
+        .map((s) => norm(s)),
+    );
+
+    const matchedIds = new Set<string>([config.categoryId]);
+    for (const c of remoteCategories ?? []) {
+      if (
+        c.id === config.categoryId ||
+        targetSlugs.has(norm(c.slug)) ||
+        targetNames.has(norm(c.name_tr)) ||
+        targetNames.has(norm(c.name_en)) ||
+        (demoCat &&
+          (norm(c.name_tr).includes(norm(config.shortLabel)) ||
+            norm(c.name_en).includes(norm(config.shortLabelEn))))
+      ) {
+        matchedIds.add(c.id);
+      }
+    }
+
+    const remoteMatched = remoteProducts.filter((p) => {
+      if (!p.is_active) return false;
+      if (p.category_id && matchedIds.has(p.category_id)) return true;
+      if (p.category) {
+        if (targetSlugs.has(norm(p.category.slug))) return true;
+        if (targetNames.has(norm(p.category.name_tr)) || targetNames.has(norm(p.category.name_en))) {
+          return true;
+        }
+      }
+      return false;
+    });
+
+    return remoteMatched.length > 0 ? remoteMatched : fallbackItems;
+  })();
 
   if (!config) {
     return <NotFoundPage />;
