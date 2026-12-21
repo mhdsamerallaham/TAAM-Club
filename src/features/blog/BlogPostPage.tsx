@@ -193,7 +193,7 @@ export default function BlogPostPage() {
                 <h2 className="font-display text-xl text-taam-blue">Visiting Istanbul?</h2>
                 <p className="font-accent text-sm text-taam-charcoal leading-relaxed">
                   Try fresh panuozzo and gourmet pizza at TAAM Club (Taam by Güzide Mertcan) in Gaziosmanpaşa, Istanbul:
-                  Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM). Open daily 10:00 – 22:00.
+                  Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM). Open daily 08:00 – 23:00.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <a

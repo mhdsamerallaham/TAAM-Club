@@ -166,15 +166,15 @@ export default function AboutPage() {
               </h2>
               <p className="font-accent text-taam-gray text-sm leading-relaxed mb-4">
                 {lang === 'tr'
-                  ? "TAAM Club (Taam by Güzide Mertcan), İstanbul Gaziosmanpaşa'da Mevlana Mahallesi 881. Sokak No: 13 (TEM Cadde AVM) adresinde yer almaktadır. Haftanın her günü 10:00 – 22:00 saatleri arasında smash burger, çıtır & çevirme tavuk, taş fırın pizza, panuozzo ve kahvaltı tabaklarıyla hizmet verir."
-                  : 'TAAM Club by Güzide Mertcan is located at Mevlana Mahallesi 881. Sokak No: 13, Gaziosmanpasa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00.'}
+                  ? "TAAM Club (Taam by Güzide Mertcan), İstanbul Gaziosmanpaşa'da Mevlana Mahallesi 881. Sokak No: 13 (TEM Cadde AVM) adresinde yer almaktadır. Haftanın her günü 08:00 – 23:00 saatleri arasında smash burger, çıtır & çevirme tavuk, taş fırın pizza, panuozzo ve kahvaltı tabaklarıyla hizmet verir."
+                  : 'TAAM Club by Güzide Mertcan is located at Mevlana Mahallesi 881. Sokak No: 13, Gaziosmanpasa, Istanbul (TEM Cadde AVM). Open daily 08:00 – 23:00.'}
               </p>
               <div className="flex flex-wrap gap-4 text-xs font-accent text-taam-charcoal">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin size={14} className="text-taam-red" /> Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa (TEM Cadde AVM)
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock size={14} className="text-taam-red" /> Her Gün 10:00 – 22:00
+                  <Clock size={14} className="text-taam-red" /> Her Gün 08:00 – 23:00
                 </span>
                 <a href="tel:+905393891537" className="inline-flex items-center gap-1.5 text-taam-blue font-semibold hover:underline">
                   <Phone size={14} className="text-taam-red" /> 0539 389 15 37

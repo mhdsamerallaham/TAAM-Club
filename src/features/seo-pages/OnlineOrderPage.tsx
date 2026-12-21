@@ -77,7 +77,7 @@ export default function OnlineOrderPage() {
         },
         {
           q: 'What are the online ordering hours?',
-          a: 'We are open every day from 10:00 to 22:00. Delivery orders are accepted during our operating hours depending on platform availability.',
+          a: 'We are open every day from 08:00 to 23:00. Delivery orders are accepted during our operating hours depending on platform availability.',
         },
         {
           q: 'Can I order takeaway directly from the store?',
@@ -91,7 +91,7 @@ export default function OnlineOrderPage() {
         },
         {
           q: 'Online sipariş ve paket servis saatleri nedir?',
-          a: 'Restoranımız haftanın her günü 10:00 – 22:00 saatleri arasında açıktır. Platform yoğunluğuna bağlı olarak paket servis siparişleri çalışma saatlerimiz içinde alınır.',
+          a: 'Restoranımız haftanın her günü 08:00 – 23:00 saatleri arasında açıktır. Platform yoğunluğuna bağlı olarak paket servis siparişleri çalışma saatlerimiz içinde alınır.',
         },
         {
           q: 'Gel-al (takeaway) siparişi verebilir miyim?',
@@ -105,7 +105,7 @@ export default function OnlineOrderPage() {
         title={isEn ? 'TAAM Club Online Order | Yemeksepeti & Trendyol Yemek' : 'TAAM Club Online Sipariş | Yemeksepeti & Trendyol Yemek'}
         description={
           isEn
-            ? 'Order TAAM Club (by Güzide Mertcan) online via Yemeksepeti and Trendyol Yemek. Daily 10:00–22:00 delivery & takeaway in Istanbul.'
+            ? 'Order TAAM Club (by Güzide Mertcan) online via Yemeksepeti and Trendyol Yemek. Daily 08:00 – 23:00 delivery & takeaway in Istanbul.'
             : 'TAAM Club (Taam by Güzide Mertcan) online sipariş verin: Yemeksepeti ve Trendyol Yemek resmî mağaza linkleri, paket servis saatleri ve güncel menü.'
         }
         canonicalPath="/online-siparis"
@@ -178,7 +178,7 @@ export default function OnlineOrderPage() {
               </div>
               <div className="flex items-start gap-2.5">
                 <Clock size={16} className="text-taam-red flex-shrink-0 mt-0.5" />
-                <span>{isEn ? 'Every Day 10:00 – 22:00' : 'Her Gün 10:00 – 22:00'}</span>
+                <span>{isEn ? 'Every Day 08:00 – 23:00' : 'Her Gün 08:00 – 23:00'}</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Phone size={16} className="text-taam-red flex-shrink-0 mt-0.5" />

@@ -256,7 +256,7 @@ export default function ContactPage() {
                       {lang === 'tr' ? 'Çalışma Saatleri (Her Gün)' : 'Opening Hours (Every Day)'}
                     </th>
                     <td className="py-3 text-taam-gray">
-                      {lang === 'tr' ? 'Pazartesi – Pazar: 10:00 – 22:00' : 'Monday – Sunday: 10:00 – 22:00'}
+                      {lang === 'tr' ? 'Pazartesi – Pazar: 08:00 – 23:00' : 'Monday – Sunday: 08:00 – 23:00'}
                     </td>
                   </tr>
                   <tr>

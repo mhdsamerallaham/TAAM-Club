@@ -122,8 +122,8 @@ function buildRestaurantEntity(brand) {
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        opens: '10:00',
-        closes: '22:00',
+        opens: '08:00',
+        closes: '23:00',
       },
     ],
     potentialAction: {
@@ -217,10 +217,10 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
       changefreq: 'weekly',
       title: 'TAAM Club | İstanbul Gaziosmanpaşa Gurme Burger ve Çıtır Tavuk',
       description:
-        'TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa\'da gurme smash burgerler, çıtır tavuk ve el yapımı soslar sunar. Her gün 10:00–22:00.',
+        'TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa\'da gurme smash burgerler, çıtır tavuk ve el yapımı soslar sunar. Her gün 08:00 – 23:00.',
       h1: 'TAAM Club — İstanbul Gaziosmanpaşa Gurme Burger ve Çıtır Tavuk Restoranı',
       bodyHtml: `
-        <p>TAAM Club (by Güzide Mertcan), ${escapeHtml(brand.addressFull)} (TEM Cadde AVM) adresinde gurme smash burgerler, 24 saat marine çıtır tavuk çeşitleri, pizza, panuozzo ve kahvaltı sunan modern bir restorandır. Her gün 10:00 – 22:00 saatleri arasında hizmet verir.</p>
+        <p>TAAM Club (by Güzide Mertcan), ${escapeHtml(brand.addressFull)} (TEM Cadde AVM) adresinde gurme smash burgerler, 24 saat marine çıtır tavuk çeşitleri, pizza, panuozzo ve kahvaltı sunan modern bir restorandır. Her gün 08:00 – 23:00 saatleri arasında hizmet verir.</p>
         <section>
           <h2>Öne Çıkan Sayfalar</h2>
           <ul>
@@ -291,7 +291,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'Taam by Güzide Mertcan (TAAM Club) güncel menü ve fiyat listesi: Smash Burger, Tavuk Burger, Çıtır & Çevirme Tavuk, Pizza, Panuozzo, Kahvaltı ve Salata Bar.',
       h1: 'TAAM Club (Taam by Güzide Mertcan) Güncel Menü ve Fiyat Listesi',
       bodyHtml: `
-        <p>TAAM Club (Taam by Güzide Mertcan) Gaziosmanpaşa TEM Cadde AVM güncel menü ve fiyatları aşağıda düz metin olarak yer almaktadır. Her gün 10:00 – 22:00 saatleri arasında hizmet veriyoruz. Telefon: <a href="tel:+905393891537">0539 389 15 37</a> · <a href="/iletisim-ulasim">Adres ve Yol Tarifi</a>.</p>
+        <p>TAAM Club (Taam by Güzide Mertcan) Gaziosmanpaşa TEM Cadde AVM güncel menü ve fiyatları aşağıda düz metin olarak yer almaktadır. Her gün 08:00 – 23:00 saatleri arasında hizmet veriyoruz. Telefon: <a href="tel:+905393891537">0539 389 15 37</a> · <a href="/iletisim-ulasim">Adres ve Yol Tarifi</a>.</p>
         <nav aria-label="Menü Kategorileri">
           <ul>
             ${MENU_CATEGORY_SEO_PAGES.map((c) => `<li><a href="/menu/${escapeHtml(c.slug)}">${escapeHtml(c.shortLabel)} Fiyatları</a></li>`).join('\n')}
@@ -421,7 +421,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'TAAM Club (Taam by Güzide Mertcan) online sipariş verin: Yemeksepeti ve Trendyol Yemek resmî mağaza linkleri, paket servis saatleri ve güncel menü.',
       h1: 'TAAM Club Online Sipariş — Yemeksepeti & Trendyol Yemek',
       bodyHtml: `
-        <p><strong>TAAM Club (Taam by Güzide Mertcan)</strong> ürünlerini online paket servis olarak <strong>Yemeksepeti</strong> ve <strong>Trendyol Yemek</strong> üzerinden her gün 10:00 – 22:00 saatleri arasında sipariş verebilirsiniz.</p>
+        <p><strong>TAAM Club (Taam by Güzide Mertcan)</strong> ürünlerini online paket servis olarak <strong>Yemeksepeti</strong> ve <strong>Trendyol Yemek</strong> üzerinden her gün 08:00 – 23:00 saatleri arasında sipariş verebilirsiniz.</p>
         <h2>Resmî Online Sipariş Bağlantıları</h2>
         <ul>
           <li><a href="https://yemek.go.link/gM56E" rel="noopener noreferrer">Yemeksepeti — TAAM Club Sipariş Ver</a></li>
@@ -460,10 +460,10 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
       changefreq: 'monthly',
       title: 'TAAM Club Nerede? Adres, Yol Tarifi ve Çalışma Saatleri',
       description:
-        'TAAM Club İstanbul Gaziosmanpaşa\'dadır. Her gün 10:00–22:00 açık. Google Haritalar konumu, toplu taşıma ulaşımı ve iletişim bilgileri.',
+        'TAAM Club İstanbul Gaziosmanpaşa\'dadır. Her gün 08:00 – 23:00 açık. Google Haritalar konumu, toplu taşıma ulaşımı ve iletişim bilgileri.',
       h1: 'TAAM Club Nerede? Adres, Harita ve Ulaşım Rehberi',
       bodyHtml: `
-        <p><strong>Kısa yanıt:</strong> TAAM Club, İstanbul Gaziosmanpaşa'da yer alan gurme burger ve çıtır tavuk restoranıdır. Her gün 10:00 – 22:00 saatleri arasında açıktır.</p>
+        <p><strong>Kısa yanıt:</strong> TAAM Club, İstanbul Gaziosmanpaşa'da yer alan gurme burger ve çıtır tavuk restoranıdır. Her gün 08:00 – 23:00 saatleri arasında açıktır.</p>
         <h2>Konum ve Çalışma Saatleri</h2>
         <ul>
           <li>Bölge: ${escapeHtml(brand.addressShort)}</li>
@@ -489,7 +489,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
               name: 'TAAM Club saat kaçta açılıp kapanıyor?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'TAAM Club haftanın 7 günü 10:00 – 22:00 saatleri arasında hizmet verir.',
+                text: 'TAAM Club haftanın 7 günü 08:00 – 23:00 saatleri arasında hizmet verir.',
               },
             },
           ],
@@ -504,7 +504,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
       lastmod: TODAY,
       title: 'TAAM Club Nerede? Adres, Yol Tarifi ve Çalışma Saatleri',
       description:
-        'TAAM Club İstanbul Gaziosmanpaşa\'dadır. Her gün 10:00–22:00 açık. Google Haritalar konumu ve ulaşım rehberi.',
+        'TAAM Club İstanbul Gaziosmanpaşa\'dadır. Her gün 08:00 – 23:00 açık. Google Haritalar konumu ve ulaşım rehberi.',
       h1: 'TAAM Club Nerede?',
       bodyHtml: '<p>TAAM Club, İstanbul Gaziosmanpaşa\'dadır. Detaylı ulaşım bilgileri için <a href="/iletisim-ulasim">İletişim ve Ulaşım</a> sayfasına bakınız.</p>',
       extraSchema: [],
@@ -519,10 +519,10 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
       changefreq: 'monthly',
       title: 'Gaziosmanpaşa Gurme Burger ve Çıtır Tavuk | TAAM Club',
       description:
-        'İstanbul Gaziosmanpaşa\'da gurme smash burger, çıtır tavuk ve el yapımı soslar arayanlar için TAAM Club rehberi. Her gün 10:00–22:00.',
+        'İstanbul Gaziosmanpaşa\'da gurme smash burger, çıtır tavuk ve el yapımı soslar arayanlar için TAAM Club rehberi. Her gün 08:00 – 23:00.',
       h1: 'Gaziosmanpaşa Gurme Burger ve Çıtır Tavuk Restoranı — TAAM Club',
       bodyHtml: `
-        <p>Gaziosmanpaşa'da taze çekilmiş etle hazırlanan smash burger, özel marinasyonlu çıtır tavuk ve el yapımı soslar arayanlar için TAAM Club, her gün 10:00 – 22:00 saatleri arasında hizmet verir.</p>
+        <p>Gaziosmanpaşa'da taze çekilmiş etle hazırlanan smash burger, özel marinasyonlu çıtır tavuk ve el yapımı soslar arayanlar için TAAM Club, her gün 08:00 – 23:00 saatleri arasında hizmet verir.</p>
         <p>Menümüzü <a href="/menu">buradan</a> inceleyebilir, yol tarifi için <a href="/iletisim-ulasim">Ulaşım Rehberi</a> sayfamızı ziyaret edebilirsiniz.</p>
       `,
       extraSchema: [],
@@ -540,7 +540,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'MasterChef 2019 yarışmacısı Güzide Mertcan\'a ait TAAM Club restoranı İstanbul Gaziosmanpaşa Mevlana Mahallesi\'ndedir. Adres, yol tarifi, telefon ve saatler.',
       h1: "MasterChef Güzide Mertcan'ın Restoranı Nerede? — TAAM Club",
       bodyHtml: `
-        <p><strong>Kısa yanıt:</strong> MasterChef Türkiye 2019 sezonunu 3. olarak tamamlayan Güzide Mertcan'a ait restoran <strong>TAAM Club</strong>'dır. İstanbul Gaziosmanpaşa'da, <strong>Mevlana Mahallesi, 881. Sokak, No: 13</strong> adresinde her gün 10:00 – 22:00 saatleri arasında hizmet verir.</p>
+        <p><strong>Kısa yanıt:</strong> MasterChef Türkiye 2019 sezonunu 3. olarak tamamlayan Güzide Mertcan'a ait restoran <strong>TAAM Club</strong>'dır. İstanbul Gaziosmanpaşa'da, <strong>Mevlana Mahallesi, 881. Sokak, No: 13</strong> adresinde her gün 08:00 – 23:00 saatleri arasında hizmet verir.</p>
         <h2>Hızlı Bilgiler</h2>
         <ul>
           <li>Restoran Adı: TAAM Club (by Güzide Mertcan)</li>
@@ -561,7 +561,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
               name: "MasterChef Güzide'nin restoranı nerede?",
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: `MasterChef Türkiye 2019 yarışmacısı Güzide Mertcan'ın restoranı TAAM Club, İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 adresindedir ve her gün 10:00 – 22:00 saatleri arasında açıktır.`,
+                text: `MasterChef Türkiye 2019 yarışmacısı Güzide Mertcan'ın restoranı TAAM Club, İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 adresindedir ve her gün 08:00 – 23:00 saatleri arasında açıktır.`,
               },
             },
             {
@@ -743,7 +743,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
           <li><strong>Kahvaltı, Salata Bar, Çocuk Menüsü ve Tatlılar:</strong> Ekşi Mayalı, Kruvasanlı ve Simitli kahvaltılar, Kendi Kaseni Yap Salata Bar, Çocuk Menüsü (490 TL), Cookie Dondurma ve Amerikan Pancake.</li>
         </ul>
         <h2>Konum, Çalışma Saatleri ve İletişim</h2>
-        <p>TAAM Club, <strong>${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</strong> adresinde haftanın 7 günü <strong>10:00 – 22:00</strong> saatleri arasında hizmet verir. Bilgi için <a href="tel:+905393891537">0539 389 15 37</a> numarasından ulaşabilir veya <a href="/online-siparis">Online Sipariş</a> sayfamızdan Yemeksepeti ve Trendyol Yemek üzerinden sipariş verebilirsiniz.</p>
+        <p>TAAM Club, <strong>${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</strong> adresinde haftanın 7 günü <strong>08:00 – 23:00</strong> saatleri arasında hizmet verir. Bilgi için <a href="tel:+905393891537">0539 389 15 37</a> numarasından ulaşabilir veya <a href="/online-siparis">Online Sipariş</a> sayfamızdan Yemeksepeti ve Trendyol Yemek üzerinden sipariş verebilirsiniz.</p>
         <h2>Sık Sorulan Sorular</h2>
         <h3>TAAM Club kimin restoranı?</h3>
         <p>TAAM Club, MasterChef Türkiye 2019 3.'sü Güzide Mertcan tarafından kurulan restorandır (<a href="/guzide-mertcan-kimdir">Güzide Mertcan Kimdir?</a>).</p>
@@ -769,7 +769,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         <p><strong>MasterChef Güzide Mertcan'ın restoranı TAAM Club (Taam by Güzide Mertcan)</strong>, İstanbul Gaziosmanpaşa'da Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer almaktadır.</p>
         <ul>
           <li>Adres: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa / İstanbul (TEM Cadde AVM)</li>
-          <li>Çalışma Saatleri: Her gün 10:00 – 22:00</li>
+          <li>Çalışma Saatleri: Her gün 08:00 – 23:00</li>
           <li>Telefon: <a href="tel:+905393891537">0539 389 15 37</a></li>
           <li>Menü &amp; Fiyatlar: <a href="/menu">TAAM Club Güncel Menü ve Fiyatları</a></li>
           <li>Ulaşım &amp; Harita: <a href="/iletisim-ulasim">Adres, Otopark ve Yol Tarifi</a></li>
@@ -790,7 +790,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'TAAM Club at TEM Cadde Mall, Gaziosmanpasa: handcrafted smash burgers, pizza, crispy chicken and breakfast. Explore menu and directions.',
       h1: 'About TAAM Club by Güzide Mertcan',
       bodyHtml:
-        '<p>TAAM Club (Taam by Güzide Mertcan) is located at Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Open daily 10:00–22:00. We serve handcrafted smash burgers, 24-hour marinated crispy chicken, rotisserie chicken, pizza, panuozzo, breakfast plates, kids menus, and a build-your-own salad bar.</p><p><a href="/menu/en">View Full Menu</a> · <a href="/online-siparis/en">Online Order</a> · <a href="/contact/en">Directions &amp; Contact</a> · <a href="/franchise/en">Franchise</a> · <a href="/careers/en">Careers</a></p>',
+        '<p>TAAM Club (Taam by Güzide Mertcan) is located at Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Open daily 08:00 – 23:00. We serve handcrafted smash burgers, 24-hour marinated crispy chicken, rotisserie chicken, pizza, panuozzo, breakfast plates, kids menus, and a build-your-own salad bar.</p><p><a href="/menu/en">View Full Menu</a> · <a href="/online-siparis/en">Online Order</a> · <a href="/contact/en">Directions &amp; Contact</a> · <a href="/franchise/en">Franchise</a> · <a href="/careers/en">Careers</a></p>',
       extraSchema: [],
     },
     {
@@ -822,7 +822,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'Reach TAAM Club at TEM Cadde Mall in Gaziosmanpasa, Istanbul. Find map directions, contact channels, and full menu.',
       h1: 'Contact TAAM Club Istanbul',
       bodyHtml:
-        '<p>Address: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Hours: Daily 10:00–22:00. Phone: <a href="tel:+905393891537">+90 539 389 15 37</a>. Email: info@taamclub.com.</p><p><a href="/en">English Home</a> · <a href="/menu/en">Menu</a> · <a href="/about/en">About TAAM Club</a></p>',
+        '<p>Address: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM). Hours: Daily 08:00 – 23:00. Phone: <a href="tel:+905393891537">+90 539 389 15 37</a>. Email: info@taamclub.com.</p><p><a href="/en">English Home</a> · <a href="/menu/en">Menu</a> · <a href="/about/en">About TAAM Club</a></p>',
       extraSchema: [],
     },
     {
@@ -855,7 +855,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'Order TAAM Club (by Güzide Mertcan) online via Yemeksepeti and Trendyol Yemek. Daily delivery & takeaway in Istanbul.',
       h1: 'TAAM Club Online Order',
       bodyHtml:
-        '<p>Order TAAM Club online via <a href="https://yemek.go.link/gM56E">Yemeksepeti</a> or <a href="https://tgoyemek.com/restoranlar/495028#smash-burger">Trendyol Yemek</a>. Open daily 10:00–22:00.</p><p><a href="/menu/en">Explore Menu</a> · <a href="/contact/en">Location &amp; Contact</a></p>',
+        '<p>Order TAAM Club online via <a href="https://yemek.go.link/gM56E">Yemeksepeti</a> or <a href="https://tgoyemek.com/restoranlar/495028#smash-burger">Trendyol Yemek</a>. Open daily 08:00 – 23:00.</p><p><a href="/menu/en">Explore Menu</a> · <a href="/contact/en">Location &amp; Contact</a></p>',
       extraSchema: [],
     },
     {
@@ -887,10 +887,10 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'TAAM Club (by Güzide Mertcan) is a gourmet burger and crispy chicken restaurant in Gaziosmanpaşa, Istanbul. Explore menu and directions.',
       h1: 'TAAM Club Istanbul — Gourmet Burgers & Crispy Chicken',
       bodyHtml: `
-        <p><strong>Quick Answer:</strong> TAAM Club (by Güzide Mertcan) is a modern restaurant located at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM), offering handcrafted smash burgers, 24-hour marinated crispy chicken, pizza, panuozzo, and breakfast. Open daily from 10:00 to 22:00.</p>
+        <p><strong>Quick Answer:</strong> TAAM Club (by Güzide Mertcan) is a modern restaurant located at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM), offering handcrafted smash burgers, 24-hour marinated crispy chicken, pizza, panuozzo, and breakfast. Open daily from 08:00 to 23:00.</p>
         <ul>
           <li>Location: ${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</li>
-          <li>Hours: Every day, 10:00 – 22:00</li>
+          <li>Hours: Every day, 08:00 – 23:00</li>
           <li>Specialties: Smash burgers, 24-hour marinated crispy chicken, pizza, panuozzo, breakfast, kids menu</li>
         </ul>
         <section>
@@ -952,15 +952,15 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
       changefreq: 'monthly',
       title: 'TAAM Club Nerede? Adres, Yol Tarifi, Saatler & Telefon',
       description:
-        'TAAM Club (Taam by Güzide Mertcan) Gaziosmanpaşa TEM Cadde AVM adres, harita, otopark, 10:00–22:00 çalışma saatleri ve 0539 389 15 37 telefon bilgileri.',
+        'TAAM Club (Taam by Güzide Mertcan) Gaziosmanpaşa TEM Cadde AVM adres, harita, otopark, 08:00 – 23:00 çalışma saatleri ve 0539 389 15 37 telefon bilgileri.',
       h1: 'TAAM Club İletişim — Adres, Yol Tarifi, Saatler ve Telefon',
       bodyHtml: `
-        <p><strong>TAAM Club (Taam by Güzide Mertcan)</strong>, İstanbul Gaziosmanpaşa'da Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde her gün 10:00 – 22:00 saatleri arasında hizmet verir.</p>
+        <p><strong>TAAM Club (Taam by Güzide Mertcan)</strong>, İstanbul Gaziosmanpaşa'da Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde her gün 08:00 – 23:00 saatleri arasında hizmet verir.</p>
         <ul>
           <li>Açık Adres: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa / İstanbul (TEM Cadde AVM)</li>
           <li>Telefon: <a href="tel:+905393891537">0539 389 15 37</a></li>
           <li>E-posta: info@taamclub.com</li>
-          <li>Çalışma Saatleri: Pazartesi – Pazar 10:00 – 22:00</li>
+          <li>Çalışma Saatleri: Pazartesi – Pazar 08:00 – 23:00</li>
           <li>Otopark: TEM Cadde AVM otopark imkânı mevcuttur.</li>
           <li>Yol Tarifi: <a href="${escapeHtml(brand.googleMapsUrl)}">Google Haritalar Yol Tarifi</a> · <a href="/iletisim-ulasim">Detaylı Ulaşım Rehberi</a></li>
         </ul>
@@ -1074,11 +1074,11 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         'How to get to TAAM Club in TEM Cadde AVM, Gaziosmanpasa, Istanbul. Address, opening hours, Google Maps directions, and contact details.',
       h1: 'TAAM Club Location, Address & Directions',
       bodyHtml: `
-        <p><strong>TAAM Club (TAAM by Güzide Mertcan)</strong> is located inside TEM Cadde AVM in Gaziosmanpaşa on the European side of Istanbul. Open every day from 10:00 to 22:00, our restaurant welcomes families, friend groups, and local visitors for breakfast, lunch, dinner, and coffee breaks.</p>
+        <p><strong>TAAM Club (TAAM by Güzide Mertcan)</strong> is located inside TEM Cadde AVM in Gaziosmanpaşa on the European side of Istanbul. Open every day from 08:00 to 23:00, our restaurant welcomes families, friend groups, and local visitors for breakfast, lunch, dinner, and coffee breaks.</p>
         <h2>Address &amp; Official Contact Information</h2>
         <ul>
           <li><strong>Full Address:</strong> ${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</li>
-          <li><strong>Opening Hours:</strong> Monday – Sunday, 10:00 – 22:00</li>
+          <li><strong>Opening Hours:</strong> Monday – Sunday, 08:00 – 23:00</li>
           <li><strong>Phone &amp; WhatsApp:</strong> <a href="tel:+905393891537">+90 539 389 15 37</a></li>
           <li><strong>Email:</strong> ${escapeHtml(brand.email)}</li>
           <li><strong>Google Maps:</strong> <a href="${escapeHtml(brand.googleMapsUrl)}">Open Directions in Google Maps</a></li>
@@ -1108,7 +1108,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         <h2>24-Hour Marinated Crispy Chicken &amp; More</h2>
         <p>Alongside smash burgers, our kitchen serves 24-hour marinated Crispy Chicken Burgers, 6/10/14-piece Crispy Wings and Tenders, slow-roasted Rotisserie Chicken, 180 g dough pizzas, Panuozzo sandwiches, breakfast plates, Kids Menus (490 TL), and a Build-Your-Own Salad Bar.</p>
         <h2>Visit or Order Online</h2>
-        <p>Open daily 10:00 – 22:00 at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM). Phone: <a href="tel:+905393891537">+90 539 389 15 37</a>.</p>
+        <p>Open daily 08:00 – 23:00 at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM). Phone: <a href="tel:+905393891537">+90 539 389 15 37</a>.</p>
         <p><a href="/menu/smash-burger/en">Smash Burgers</a> · <a href="/menu/citir-tavuk/en">Crispy Chicken</a> · <a href="/menu/en">Full Menu</a> · <a href="/iletisim-ulasim/en">Directions</a> · <a href="/online-siparis/en">Online Order</a></p>
       `,
       extraSchema: [],
@@ -1131,7 +1131,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         <ul>
           <li><strong>Restaurant Name:</strong> TAAM Club (TAAM by Güzide Mertcan)</li>
           <li><strong>Address:</strong> ${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</li>
-          <li><strong>Opening Hours:</strong> Open every day 10:00 – 22:00</li>
+          <li><strong>Opening Hours:</strong> Open every day 08:00 – 23:00</li>
           <li><strong>Phone:</strong> <a href="tel:+905393891537">+90 539 389 15 37</a></li>
         </ul>
         <h2>Signature Dishes on the Menu</h2>
@@ -1157,7 +1157,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         <h2>Kitchen Philosophy &amp; Craftsmanship</h2>
         <p>From 100% domestic beef smash burgers seared to order and 24-hour house-marinated crispy chicken to 180 g long-fermented pizza dough and house-made sauces (truffle aioli, honey mustard mayo, ranch), every recipe is standardized for consistent daily quality.</p>
         <h2>A Modern Gathering Place at TEM Cadde AVM</h2>
-        <p>Rather than focusing on a single dish, TAAM Club welcomes mixed tables—kids, families, and friend groups—with smash burgers, crispy and rotisserie chicken, pizza, panuozzo, breakfast plates, salad bowls, and desserts daily from 10:00 to 22:00 at ${escapeHtml(brand.addressFull)}.</p>
+        <p>Rather than focusing on a single dish, TAAM Club welcomes mixed tables—kids, families, and friend groups—with smash burgers, crispy and rotisserie chicken, pizza, panuozzo, breakfast plates, salad bowls, and desserts daily from 08:00 to 23:00 at ${escapeHtml(brand.addressFull)}.</p>
         <p><a href="/guzide-mertcan-kimdir/en">Who Is Güzide Mertcan?</a> · <a href="/about/en">About TAAM Club</a> · <a href="/menu/en">Menu</a> · <a href="/iletisim-ulasim/en">Directions</a></p>
       `,
       extraSchema: [],
@@ -1179,7 +1179,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         <h2>MasterChef Journey &amp; Culinary Focus</h2>
         <p>Known for disciplined kitchen work, balanced plating, and attention to ingredient quality throughout MasterChef Turkey 2019 and All Star 2023, Güzide Mertcan translated her culinary approach into a permanent restaurant concept in Istanbul.</p>
         <h2>Founder of TAAM Club (TEM Cadde AVM)</h2>
-        <p>At TAAM Club (${escapeHtml(brand.addressFull)}, open daily 10:00 – 22:00), the menu brings together S/M/L smash burgers, 24-hour marinated crispy chicken, rotisserie chicken, 180 g dough pizzas, Panuozzo, breakfast plates, a Build-Your-Own Salad Bar, Kids Menus, and warm desserts.</p>
+        <p>At TAAM Club (${escapeHtml(brand.addressFull)}, open daily 08:00 – 23:00), the menu brings together S/M/L smash burgers, 24-hour marinated crispy chicken, rotisserie chicken, 180 g dough pizzas, Panuozzo, breakfast plates, a Build-Your-Own Salad Bar, Kids Menus, and warm desserts.</p>
         <h2>Frequently Asked Questions</h2>
         <h3>Which season of MasterChef did Güzide Mertcan compete in?</h3>
         <p>She placed 3rd in MasterChef Turkey 2019 and also competed in MasterChef All Star 2023.</p>
@@ -1211,7 +1211,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
           <li><strong>Breakfast, Salad Bar, Kids Menu &amp; Desserts:</strong> Sourdough, Croissant, and Simit breakfast plates, Build-Your-Own Salad Bar, Kids Menu (490 TL), warm Cookie Ice Cream, and American Pancakes.</li>
         </ul>
         <h2>Location &amp; Hours</h2>
-        <p>Open daily 10:00 – 22:00 at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM). Phone: <a href="tel:+905393891537">+90 539 389 15 37</a>.</p>
+        <p>Open daily 08:00 – 23:00 at ${escapeHtml(brand.addressFull)} (TEM Cadde AVM). Phone: <a href="tel:+905393891537">+90 539 389 15 37</a>.</p>
         <p><a href="/about/en">About Us</a> · <a href="/menu/en">Full Menu</a> · <a href="/iletisim-ulasim/en">Location &amp; Directions</a> · <a href="/blog/en">Blog</a></p>
       `,
       extraSchema: [],
@@ -1546,7 +1546,7 @@ ${urlsXml}
 function generateLlmsFiles(brand, publishedPosts) {
   const llmsTxt = `# TAAM Club
 
-> TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa'da gurme smash burgerler, çıtır tavuk, pizza, panuozzo ve el yapımı soslar sunan modern bir restorandır. Her gün 10:00 – 22:00 saatleri arasında hizmet verir.
+> TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa'da gurme smash burgerler, çıtır tavuk, pizza, panuozzo ve el yapımı soslar sunan modern bir restorandır. Her gün 08:00 – 23:00 saatleri arasında hizmet verir.
 
 ## Temel Bilgiler
 - Marka: ${brand.name} (${brand.tagline})
@@ -1585,7 +1585,7 @@ ${publishedPosts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.met
 TAAM Club, İstanbul'un Gaziosmanpaşa ilçesinde yer alır. Güncel konum ve yol tarifi için Google Haritalar bağlantısı: ${brand.googleMapsUrl}
 
 ### TAAM Club saat kaçta açık?
-Haftanın 7 günü 10:00 – 22:00 saatleri arasında hizmet verir.
+Haftanın 7 günü 08:00 – 23:00 saatleri arasında hizmet verir.
 
 ### TAAM Club'da ne yenir?
 Menüde gurme smash burgerler, özel marinasyonlu çıtır tavuk ve kanatlar, pizza, panuozzo çeşitleri, el yapımı soslar, salatalar, tatlılar ve içecekler yer alır.

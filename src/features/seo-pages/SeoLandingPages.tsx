@@ -106,7 +106,7 @@ export function LocationGuidePage() {
     },
     {
       q: 'TAAM Club çalışma saatleri nedir?',
-      a: 'TAAM Club haftanın her günü (Pazartesi–Pazar) 10:00 ile 22:00 saatleri arasında açıktır.',
+      a: 'TAAM Club haftanın her günü (Pazartesi–Pazar) 08:00 ile 23:00 saatleri arasında açıktır.',
     },
     {
       q: 'Otopark ve toplu taşıma imkânı var mı?',
@@ -118,7 +118,7 @@ export function LocationGuidePage() {
     <>
       <SEOHead
         title="TAAM Club Nerede? Adres, Harita ve Ulaşım | TAAM Club"
-        description="TAAM Club nerede? İstanbul Gaziosmanpaşa adres, Google Haritalar yol tarifi, çalışma saatleri (10:00–22:00) ve ulaşım bilgileri."
+        description="TAAM Club nerede? İstanbul Gaziosmanpaşa adres, Google Haritalar yol tarifi, çalışma saatleri (08:00 – 23:00) ve ulaşım bilgileri."
         canonicalPath="/iletisim-ulasim"
         breadcrumbs={[
           { name: 'Ana Sayfa', item: '/' },
@@ -136,7 +136,7 @@ export function LocationGuidePage() {
             TAAM Club Nerede? İletişim ve Ulaşım
           </h1>
           <p className="font-accent text-white/85 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
-            TAAM Club, İstanbul’un Gaziosmanpaşa ilçesinde yer alan gurme smash burger, çıtır tavuk, taş fırın pizza ve kahvaltı restoranıdır. Haftanın her günü 10:00 – 22:00 saatleri arasında hizmet vermektedir.
+            TAAM Club, İstanbul’un Gaziosmanpaşa ilçesinde yer alan gurme smash burger, çıtır tavuk, taş fırın pizza ve kahvaltı restoranıdır. Haftanın her günü 08:00 – 23:00 saatleri arasında hizmet vermektedir.
           </p>
         </div>
       </div>
@@ -328,7 +328,7 @@ export function MasterchefGuzideWherePage() {
     },
     {
       q: 'TAAM Club saat kaçta açılıyor, kaçta kapanıyor?',
-      a: `TAAM Club haftanın her günü 10:00 – 22:00 saatleri arasında hizmet verir. Güncel çalışma saatleri ve anlık yol tarifi Google Haritalar profilinden de görüntülenebilir.`,
+      a: `TAAM Club haftanın her günü 08:00 – 23:00 saatleri arasında hizmet verir. Güncel çalışma saatleri ve anlık yol tarifi Google Haritalar profilinden de görüntülenebilir.`,
     },
     {
       q: "Güzide Mertcan'ın restoranında ne yenir, menüde neler var?",
@@ -344,7 +344,7 @@ export function MasterchefGuzideWherePage() {
     <>
       <SEOHead
         title="MasterChef Güzide'nin Restoranı Nerede? TAAM Club Adres"
-        description="TAAM Club by Güzide Mertcan nerede? İstanbul Gaziosmanpaşa konum, Google Haritalar yol tarifi, çalışma saatleri (10:00–22:00) ve menü."
+        description="TAAM Club by Güzide Mertcan nerede? İstanbul Gaziosmanpaşa konum, Google Haritalar yol tarifi, çalışma saatleri (08:00 – 23:00) ve menü."
         canonicalPath="/masterchef-guzide-restorani-nerede"
         breadcrumbs={[
           { name: 'Ana Sayfa', item: '/' },
@@ -362,7 +362,7 @@ export function MasterchefGuzideWherePage() {
             TAAM Club by Güzide Mertcan Nerede?
           </h1>
           <p className="font-accent text-white/85 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
-            TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa’da hizmet vermektedir. Haftanın her günü 10:00 – 22:00 saatleri arasında gurme burger, çıtır tavuk, taş fırın pizza, panuozzo ve kahvaltı menüsüyle misafirlerini ağırlar.
+            TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa’da hizmet vermektedir. Haftanın her günü 08:00 – 23:00 saatleri arasında gurme burger, çıtır tavuk, taş fırın pizza, panuozzo ve kahvaltı menüsüyle misafirlerini ağırlar.
           </p>
         </div>
       </div>
@@ -454,7 +454,7 @@ export function GuzideMertcanPage() {
     },
     {
       q: "Güzide Mertcan'ın burgercisi nerede?",
-      a: `TAAM Club, Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa / İstanbul adresinde hizmet vermektedir. Her gün 10:00 – 22:00 açıktır.`,
+      a: `TAAM Club, Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa / İstanbul adresinde hizmet vermektedir. Her gün 08:00 – 23:00 açıktır.`,
     },
   ];
 
@@ -665,7 +665,7 @@ export function EnglishRestaurantPage() {
     <>
       <SEOHead
         title="TAAM Restaurant Istanbul | Gourmet Smash Burgers & Crispy Chicken"
-        description="TAAM Club (TAAM Restaurant) in Gaziosmanpaşa, Istanbul: gourmet smash burgers, 24-hour marinated crispy chicken, stone-oven pizza, panuozzo, and breakfast. Open daily 10:00–22:00."
+        description="TAAM Club (TAAM Restaurant) in Gaziosmanpaşa, Istanbul: gourmet smash burgers, 24-hour marinated crispy chicken, stone-oven pizza, panuozzo, and breakfast. Open daily 08:00 – 23:00."
         canonicalPath="/en"
         breadcrumbs={[
           { name: 'Home', item: '/' },
@@ -676,7 +676,7 @@ export function EnglishRestaurantPage() {
       <div className="bg-taam-blue pt-24 pb-14 md:pt-32 md:pb-16 text-white">
         <div className="container-taam max-w-4xl">
           <span className="font-accent text-white/60 text-xs uppercase tracking-widest block mb-2">
-            — Istanbul, Turkey • Open Daily 10:00 – 22:00
+            — Istanbul, Turkey • Open Daily 08:00 – 23:00
           </span>
           <h1 className="text-display-md text-white leading-none">
             TAAM Restaurant — Gourmet Burgers &amp; Crispy Chicken in Istanbul

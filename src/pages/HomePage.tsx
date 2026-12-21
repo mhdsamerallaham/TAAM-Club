@@ -247,8 +247,8 @@ export default function HomePage() {
     {
       q: lang === 'tr' ? 'Çalışma saatleri ve paket servis hizmeti nedir?' : 'What are the operating hours and takeaway options?',
       a: lang === 'tr'
-        ? 'Haftanın her günü 10:00–22:00 saatleri arasında açığız. Restoran içi deneyimin yanı sıra hızlı gel-al (takeaway) servisimiz mevcuttur.'
-        : 'We are open every day of the week from 10:00 to 22:00, offering both dine-in experience and fast takeaway service.',
+        ? 'Haftanın her günü 08:00 – 23:00 saatleri arasında açığız. Restoran içi deneyimin yanı sıra hızlı gel-al (takeaway) servisimiz mevcuttur.'
+        : 'We are open every day of the week from 08:00 to 23:00, offering both dine-in experience and fast takeaway service.',
     },
   ];
 
@@ -823,7 +823,7 @@ export default function HomePage() {
                         {lang === 'tr' ? 'Çalışma Saatleri' : 'Operating Hours'}
                       </th>
                       <td className="py-3 text-taam-gray">
-                        {lang === 'tr' ? 'Her Gün (Pazartesi–Pazar) 10:00–22:00' : 'Every Day (Mon–Sun) 10:00–22:00'}
+                        {lang === 'tr' ? 'Her Gün (Pazartesi–Pazar) 08:00 – 23:00' : 'Every Day (Mon–Sun) 08:00 – 23:00'}
                       </td>
                     </tr>
                   </tbody>

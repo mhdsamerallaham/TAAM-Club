@@ -210,7 +210,7 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     faqs: [
       {
         q: 'TAAM Club kahvaltı saat kaçta başlıyor?',
-        a: 'Restoranımız her gün 10:00’da açılır ve kahvaltı tabaklarımız gün içinde taze olarak hazırlanır.',
+        a: 'Restoranımız her gün 08:00’de açılır ve kahvaltı tabaklarımız gün içinde taze olarak hazırlanır.',
       },
       {
         q: 'TAAM Club kahvaltı fiyatları ne kadar?',

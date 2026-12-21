@@ -18,7 +18,7 @@ export default function ReservationLandingPage() {
         <title>Masa Rezervasyonu | TAAM Club</title>
         <meta
           name="description"
-          content="TAAM Club İstanbul için online masa rezervasyonu yapın. Her gün 10:00 – 22:00 arası açığız."
+          content="TAAM Club İstanbul için online masa rezervasyonu yapın. Her gün 08:00 – 23:00 arası açığız."
         />
         <link rel="canonical" href="https://www.taamclub.com/rezervasyon" />
         <meta property="og:title" content="Masa Rezervasyonu | TAAM Club" />
@@ -64,7 +64,7 @@ export default function ReservationLandingPage() {
               <Clock size={18} className="text-taam-red flex-shrink-0 mt-0.5" />
               <div className="font-accent text-xs">
                 <div className="text-white/60 uppercase tracking-wider mb-0.5">Çalışma Saatleri</div>
-                <div className="text-white font-semibold">Her Gün: 10:00 – 22:00</div>
+                <div className="text-white font-semibold">Her Gün: 08:00 – 23:00</div>
               </div>
             </div>
             <a
