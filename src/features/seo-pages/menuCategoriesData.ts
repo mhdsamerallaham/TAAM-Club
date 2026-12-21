@@ -23,21 +23,21 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     categoryId: 'cat-signature-burgers',
     shortLabel: 'Smash Burger',
     shortLabelEn: 'Smash Burgers',
-    title: 'TAAM Club Smash Burger Menü ve Fiyatları | İstanbul',
-    titleEn: 'TAAM Club Smash Burger Menu & Prices | Istanbul',
+    title: 'Gaziosmanpaşa Smash Burger Menü ve Fiyatları | TAAM Club',
+    titleEn: 'Smash Burger in Gaziosmanpasa | TAAM Club Menu & Prices',
     description:
-      'TAAM Club smash burger çeşitleri ve fiyatları: Kastamonu Ateşi, Trüflü Mantarlı, Füme Kaburgalı ve Taam İmza Burger. Menü ve yol tarifi.',
+      'Gaziosmanpaşa smash burger çeşitleri ve fiyatları: Kastamonu Ateşi, Trüflü Mantarlı, Füme Kaburgalı ve Taam İmza Burger. Menü ve rezervasyon.',
     descriptionEn:
-      'Explore TAAM Club smash burgers in Gaziosmanpasa, Istanbul: S (80g), M (160g), and L (240g) prime beef patties with fries. View menu.',
-    h1: 'TAAM Club Smash Burger Çeşitleri ve Fiyatları',
-    h1En: 'TAAM Club Smash Burgers & Prices',
+      'Explore TAAM Club smash burgers in Gaziosmanpasa, Istanbul: S (80g), M (160g), and L (240g) prime beef patties with fries. View menu & reserve.',
+    h1: 'Gaziosmanpaşa Smash Burger Menü ve Fiyatları | TAAM Club',
+    h1En: 'Smash Burgers in Gaziosmanpasa — TAAM Club Menu & Prices',
     subtitle: 'S (80 g), M (160 g) ve L (240 g) seçenekleriyle yüksek ısıda mühürlenmiş %100 yerli dana smash burgerler.',
     subtitleEn: '100% domestic beef smash burgers seared at high heat in S (80g), M (160g), and L (240g) portions.',
     intro:
       'TAAM Club (Taam by Güzide Mertcan) mutfağında her smash burger, sipariş anında yüksek ısıdaki ızgarada mühürlenerek dışı karamelize, içi sulu kalacak şekilde hazırlanır. Tek köfte (S - 80 g), çift köfte (M - 160 g) veya üçlü köfte (L - 240 g) porsiyon seçenekleri sayesinde ister hafif bir öğle yemeği ister arkadaş grubu ya da aile sofrasında doyurucu bir akşam yemeği tercih edebilirsiniz. Tüm smash burger çeşitlerimiz patates kızartması ile birlikte servis edilir. Kastamonu çemensiz pastırmalı Kastamonu Ateşi, Kars kaşarlı ve trüf aiolili Trüflü Mantarlı, kuru etli Füme Kaburgalı, karamelize soğanlı Taam İmza Burger ve jalapenolu Meksika Acılı gibi farklı damak zevklerine hitap eden reçetelerle menümüz her yaş grubundan misafir için zengin seçenekler sunar.',
     introEn:
       'Every smash burger at TAAM Club is seared to order on a high-heat griddle for caramelized edges and a juicy center. Available in S (80g), M (160g), and L (240g) portions and served with crispy fries, our smash burger lineup suits solo lunches, friend gatherings, and family dinners alike—from truffle mushroom and smoked rib to spicy Mexican and classic signatures.',
-    relatedBlogSlugs: ['gaziosmanpasada-gurme-burger-nerede-yenir', 'gurme-burger-nedir-siradan-burgerden-farki'],
+    relatedBlogSlugs: ['smash-burger-nedir-taam-signature-smash', 'gaziosmanpasada-gurme-burger-nerede-yenir', 'gurme-burger-nedir-siradan-burgerden-farki'],
     faqs: [
       {
         q: 'TAAM Club smash burger fiyatları ne kadar?',
@@ -192,21 +192,21 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     categoryId: 'cat-breakfast',
     shortLabel: 'Kahvaltı',
     shortLabelEn: 'Breakfast',
-    title: 'TAAM Club Kahvaltı Tabakları ve Fiyatları',
-    titleEn: 'TAAM Club Breakfast Plates & Prices | Istanbul',
+    title: 'Gaziosmanpaşa Kahvaltı Mekanları & Menü | TAAM Club (08:00)',
+    titleEn: 'Breakfast in Gaziosmanpasa | TAAM Club Plates & Prices',
     description:
-      'Ekşi Mayalı, Kruvasanlı, Simitli Kahvaltı, French Toast, Yumurtalı Ekmek, Pişi ve Pancake çeşitleri. Güncel menü ve yol tarifi.',
+      'Gaziosmanpaşa kahvaltı mekanları: her gün 08:00’den itibaren Ekşi Mayalı, Kruvasanlı, Simitli Kahvaltı, Pişi, French Toast ve Pancake.',
     descriptionEn:
-      'Start your day at TAAM Club with Sourdough, Croissant, and Simit Breakfast plates, French Toast, Pisi, and Pancakes. View menu.',
-    h1: 'TAAM Club Kahvaltı Tabakları ve Fiyatları',
-    h1En: 'TAAM Club Breakfast Plates & Prices',
+      'Start your day from 08:00 at TAAM Club in Gaziosmanpasa with Sourdough, Croissant, and Simit Breakfast plates, French Toast, Pisi, and Pancakes.',
+    h1: 'Gaziosmanpaşa Kahvaltı Menüsü ve Fiyatları | TAAM Club',
+    h1En: 'Breakfast in Gaziosmanpasa — TAAM Club Menu & Prices',
     subtitle: 'Sıcak kruvasanlar, ekşi mayalı tabaklar, pişi, pancake ve taze çay eşliğinde güne başlangıç.',
     subtitleEn: 'Warm croissants, sourdough plates, pisi, pancakes, and fresh tea.',
     intro:
       'TAAM Club (Taam by Güzide Mertcan) kahvaltı menüsü; hafta içi sakin bir sabah kahvaltısından hafta sonu aile ve arkadaş buluşmalarına kadar farklı tercihlere göre düzenlenmiştir. Ekşi Mayalı Kahvaltı, Kruvasanlı ve Sosisli Kruvasanlı Kahvaltı, Simitli Kahvaltı ve Yumurtalı Ekmek gibi tuzlu tabakların yanı sıra; Tarçınlı French Toast, sıcak Pişi ve meyveli Pancake gibi tatlı kahvaltı alternatifleri de tek masada buluşur. Seçili kahvaltı tabaklarına 2 adet taze demlenmiş çay dahildir.',
     introEn:
       'TAAM Club’s breakfast menu brings both savory and sweet morning favorites to one table—from Sourdough, Croissant, and Simit plates to Cinnamon French Toast, warm Pisi, and fruit Pancakes, with tea included on select plates.',
-    relatedBlogSlugs: ['taam-club-menu-fiyatlari-2026', 'taam-club-menusu-ilk-kez-gelenler-rehberi'],
+    relatedBlogSlugs: ['gaziosmanpasa-kahvalti-taam-club-kahvalti-menusu', 'taam-club-menu-fiyatlari-2026', 'taam-club-menusu-ilk-kez-gelenler-rehberi'],
     faqs: [
       {
         q: 'TAAM Club kahvaltı saat kaçta başlıyor?',

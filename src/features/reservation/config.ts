@@ -9,7 +9,7 @@ import type { ReservationSettings } from './types';
  * Müşteri arayüzünde rezervasyon butonlarını tek yerden açıp kapatmak için bayrak.
  * Restoranda kurulum tamamlandığında `true` yapmanız yeterlidir.
  */
-export const RESERVATIONS_PUBLIC_ENABLED = false;
+export const RESERVATIONS_PUBLIC_ENABLED = true;
 
 export const RESERVATION_CONFIG = {
   restaurantName: 'TAAM Club',
@@ -20,9 +20,9 @@ export const RESERVATION_CONFIG = {
    */
   whatsappNumber:
     (import.meta.env.VITE_RESTAURANT_WHATSAPP as string | undefined)?.replace(/\D/g, '') ||
-    '90XXXXXXXXXX',
-  mapsUrl: 'https://maps.app.goo.gl/Dwh1QSCFFZ69qjvt6',
-  address: 'TAAM Club, İstanbul, Türkiye',
+    '905393891537',
+  mapsUrl: 'https://maps.app.goo.gl/8Gx14NSJN14ifuhcA',
+  address: 'Mevlana Mah. 881. Sk. No:13 (TEM Cadde AVM), Gaziosmanpaşa / İstanbul',
 };
 
 export const DEFAULT_RESERVATION_SETTINGS: ReservationSettings = {

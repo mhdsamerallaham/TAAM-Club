@@ -260,51 +260,68 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
     ],
   },
   'panuozzo-nedir-italyan-ekmegi-taam-yorumu': {
-    title: 'What Is Panuozzo & How to Eat It? | TAAM Club',
-    metaTitle: 'What Is Panuozzo & How to Eat It? | TAAM Club',
+    title: 'What Is Panuozzo? Origin, Pronunciation, vs. Pizza & How to Eat It',
+    metaTitle: 'What Is Panuozzo? Origin, vs. Pizza & How to Eat | TAAM',
     metaDescription:
-      "What is Italian pizza-dough sandwich panuozzo and how do you eat it? Discover TAAM Club's fresh panuozzo menu in Istanbul.",
+      'What is panuozzo (pah-nwoht-soh)? Learn the Neapolitan pizza-dough sandwich origin, how it differs from pizza and panini, and how to eat it.',
     category: 'Flavor Guide',
     author: 'TAAM Club Editorial Team',
     directAnswer:
-      'Panuozzo is a warm Italian sandwich originating in the Naples region—traditionally baked in wood-fired ovens—made from slow-fermented pizza dough filled with fresh ingredients. At TAAM Club (by Güzide Mertcan), four panuozzo varieties are prepared with 180 g house dough.',
+      'Panuozzo (pronounced pah-nwoht-soh) is a hot Italian sandwich from Gragnano near Naples made from fresh pizza dough baked into an elongated loaf, sliced open, filled with savory ingredients, and returned to the oven until crisp outside and melted inside.',
     sections: [
       {
-        heading: 'What Does Panuozzo Mean & How Does It Differ from Pizza?',
+        heading: 'What Does Panuozzo Mean & Where Does It Come From?',
         paragraphs: [
-          'Derived from the Italian word "pane" (bread), panuozzo began in Gragnano near Naples by baking slow-fermented pizza dough into an elongated roll—traditionally in a wood-fired oven—then slicing it open, filling it with savory ingredients, and briefly heating it again.',
-          'Unlike open-faced pizza, panuozzo encloses the filling inside a crisp, warm crust. Pizza lovers can also explore our Pizza Menu (/menu/pizza/en).',
+          'The word "panuozzo" comes from the Neapolitan dialect for "pane" (bread). Created in 1983 in Gragnano—a town south of Naples famous for pasta and pizza dough—it combines the airy chew of slow-fermented pizza dough with the portability of a warm sandwich.',
+          'Traditionally baked in wood-fired ovens, the dough is baked twice: first as a plain loaf to build structure and crispness, then a second time after being stuffed with cured meats, cheeses, roasted vegetables, and house sauces.',
+        ],
+      },
+      {
+        heading: 'Panuozzo vs. Pizza vs. Panini: Key Differences',
+        paragraphs: [
+          'Although all three belong to Italian culinary tradition, panuozzo has a distinct texture and structure:',
+        ],
+        bullets: [
+          'Panuozzo vs. Pizza: Pizza is open-faced and flat; panuozzo uses the same slow-fermented pizza dough folded and baked as a closed sandwich loaf so sauces and melted cheese stay inside.',
+          'Panuozzo vs. Panini: Panini uses pre-baked ciabatta or regular bread pressed on a flat grill; panuozzo is baked fresh from raw pizza dough, giving it a blistered, crisp exterior and light, airy crumb.',
+          'Best of Both Worlds: You get the crust aroma of Neapolitan pizza with the convenience of a handheld sandwich. Pizza fans can also explore our Pizza Menu (/menu/pizza/en).',
         ],
       },
       {
         heading: 'How to Eat Panuozzo',
         paragraphs: [
-          'Panuozzo is served warm and eaten by hand like a sandwich—no fork or knife required. It can also be split in half to share at the table.',
+          'Panuozzo is served piping hot and eaten by hand like a crisp artisan sandwich—no fork or knife needed. Because the double-baked crust holds fillings securely without turning soggy, it is also easy to cut in half and share across the table.',
         ],
       },
       {
-        heading: '4 Panuozzo Varieties & Prices at TAAM Club',
-        paragraphs: ['Prepared fresh with 180 g slow-fermented dough:'],
+        heading: 'Visiting Istanbul? Try 4 Fresh Panuozzo Varieties at TAAM Club',
+        paragraphs: [
+          'At TAAM Club (TAAM by Güzide Mertcan) in TEM Cadde AVM, Gaziosmanpaşa, Istanbul, we prepare four panuozzo varieties daily (08:00–23:00) using 180 g slow-fermented dough (/menu/panuozzo/en):',
+        ],
         bullets: [
-          'Meat Panuozzo (940 TL): Kastamonu pastrami, Kars gruyere, red onion, harissa sauce, and arugula.',
+          'Meat Panuozzo (940 TL): Kastamonu pastrami, aged Kars gruyere, red onion, house harissa sauce, and arugula.',
           'Sausage Panuozzo (670 TL): Cheddar sauce, gherkin pickles, halal beef sausage, and parmesan.',
-          'Spicy Chicken Panuozzo (640 TL): Breaded crispy chicken, sriracha sauce, red onion, and arugula.',
-          'Caprese Classic Panuozzo (640 TL): Pink tomato, fresh mozzarella, pesto, basil, and tomato sauce.',
+          'Spicy Chicken Panuozzo (640 TL): Crispy breaded chicken, sriracha sauce, red onion, and arugula.',
+          'Caprese Classic Panuozzo (640 TL): Pink tomato, fresh mozzarella, pesto, basil, and tomato sauce (vegetarian).',
         ],
       },
     ],
     faq: [
       {
-        q: 'What is panuozzo and what does the name mean?',
-        a: 'Panuozzo is a warm Neapolitan sandwich made from pizza dough; the name comes from the Italian word "pane" (bread).',
+        q: 'What is panuozzo and how do you pronounce it?',
+        a: 'Panuozzo (pronounced pah-nwoht-soh) is a hot Neapolitan sandwich made from freshly baked pizza dough, originating in Gragnano near Naples, Italy.',
       },
       {
-        q: 'How do you eat a Panuozzo?',
-        a: 'Panuozzo is served hot and eaten by hand like a crisp Italian sandwich without falling apart.',
+        q: 'What is the difference between panuozzo and panini?',
+        a: 'Panini is made with pre-baked bread pressed on a grill, whereas panuozzo is baked fresh from raw slow-fermented pizza dough and baked a second time after filling.',
       },
       {
-        q: 'Where can I eat Panuozzo in Gaziosmanpaşa, Istanbul?',
-        a: 'TAAM Club at TEM Cadde AVM (Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa) prepares fresh Panuozzo daily from 08:00 to 23:00.',
+        q: 'How do you eat a panuozzo?',
+        a: 'Panuozzo is served hot and eaten by hand like a sandwich, or split in half for sharing.',
+      },
+      {
+        q: 'Where can I try panuozzo in Istanbul?',
+        a: 'TAAM Club at TEM Cadde AVM (Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa, Istanbul) serves four fresh panuozzo varieties daily from 08:00 to 23:00.',
       },
     ],
   },
@@ -771,6 +788,52 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         q: 'What are TAAM Club opening hours?',
         a: 'Open daily from 08:00 to 23:00.',
+      },
+    ],
+  },
+  'taam-club-yorumlari-misafir-deneyimleri': {
+    title: 'TAAM Club Reviews & Guest Experience | Gaziosmanpasa, Istanbul',
+    metaTitle: 'TAAM Club Reviews & Guest Experience | Istanbul',
+    metaDescription:
+      'Read verified TAAM Club (by Güzide Mertcan) guest reviews on Google Maps, discover top-ordered dishes, and plan your visit in Istanbul.',
+    category: 'Reservation & Experience',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'Verified guest reviews and photos for TAAM Club (TAAM by Güzide Mertcan) in Gaziosmanpaşa, Istanbul are available directly on our official Google Business Profile (Google Maps), where our team actively reads and responds to feedback.',
+    sections: [
+      {
+        heading: 'Where to Read Verified TAAM Club Reviews',
+        paragraphs: [
+          'Checking genuine guest feedback before choosing a restaurant is always the best approach. You can browse live ratings, photos, and visitor experiences directly on our official Google Maps listing via our Location & Directions (/iletisim-ulasim/en) page.',
+        ],
+      },
+      {
+        heading: 'Most Ordered Dishes for First-Time Visitors',
+        paragraphs: [
+          'Guests visiting TAAM Club at TEM Cadde AVM most frequently explore these four menu highlights:',
+        ],
+        bullets: [
+          'Smash Burgers (/menu/smash-burger/en): S (80 g), M (160 g), and L (240 g) domestic beef patties served with fries.',
+          '24-Hour Marinated Crispy Chicken & Family Box (/menu/citir-tavuk/en): Crispy chicken burgers, wings, tenders, and the 4-person Whole Rotisserie Chicken Family Box.',
+          'Pizza & Panuozzo (/menu/pizza/en, /menu/panuozzo/en): 180 g slow-fermented dough pizzas and hot Italian panuozzo sandwiches.',
+          'Breakfast & Desserts (/menu/kahvalti/en): Served daily from 08:00 alongside warm Cookie Ice Cream and American Pancakes.',
+        ],
+      },
+      {
+        heading: 'Plan Your Visit or Share Feedback',
+        paragraphs: [
+          'We are open every day from 08:00 to 23:00 at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul. Book a table online on our Reservation (/rezervasyon/en) page or reach us via WhatsApp at +90 539 389 15 37.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Where can I read verified TAAM Club reviews?',
+        a: 'All verified guest reviews and photos are published on the official TAAM Club Google Maps profile.',
+      },
+      {
+        q: 'Can I book a table at TAAM Club online?',
+        a: 'Yes, you can book for 1–10 guests online via our Reservation (/rezervasyon/en) page.',
       },
     ],
   },

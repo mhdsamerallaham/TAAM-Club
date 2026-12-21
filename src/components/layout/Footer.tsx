@@ -32,14 +32,14 @@ export default function Footer() {
   ];
 
   const guideLinks = [
+    { label: lang === 'en' ? 'Table Reservation (Online)' : 'Yemek Rezervasyonu (Masa Ayırt)', href: toLocalizedPath('/rezervasyon', lang) },
     { label: lang === 'en' ? 'Online Order (Yemeksepeti / Trendyol)' : 'Online Sipariş (Yemeksepeti / Trendyol)', href: toLocalizedPath('/online-siparis', lang) },
-    { label: lang === 'en' ? 'About the Founder (Güzide Mertcan)' : 'Kurucu Hakkında (Güzide Mertcan)', href: toLocalizedPath('/kurucu-hakkinda', lang) },
+    { label: lang === 'en' ? 'Gaziosmanpasa Dining Guide' : 'Gaziosmanpaşa Yemek Yerleri Rehberi', href: toLocalizedPath('/blog/gaziosmanpasada-yeme-icme-rehberi', lang) },
+    { label: lang === 'en' ? 'TAAM Club Guest Reviews' : 'TAAM Club Yorumları', href: toLocalizedPath('/blog/taam-club-yorumlari-misafir-deneyimleri', lang) },
     { label: lang === 'en' ? 'Location & Directions (TEM Cadde AVM)' : 'TAAM Club Nerede? (TEM Cadde AVM)', href: toLocalizedPath('/iletisim-ulasim', lang) },
-    { label: lang === 'en' ? 'MasterChef Güzide Restaurant' : 'MasterChef Güzide Restoranı', href: toLocalizedPath('/masterchef-guzide-restorani-nerede', lang) },
-    { label: lang === 'en' ? 'Smash Burgers Menu' : 'Smash Burger Menüsü', href: toLocalizedPath('/menu/smash-burger', lang) },
+    { label: lang === 'en' ? 'Smash Burgers in Gaziosmanpasa' : 'Gaziosmanpaşa Smash Burger', href: toLocalizedPath('/menu/smash-burger', lang) },
     { label: lang === 'en' ? 'Panuozzo Selection' : 'Panuozzo Çeşitleri', href: toLocalizedPath('/menu/panuozzo', lang) },
-    { label: lang === 'en' ? 'Breakfast Plates' : 'Kahvaltı Tabakları', href: toLocalizedPath('/menu/kahvalti', lang) },
-    { label: lang === 'en' ? 'Turkish Homepage' : 'English Guide', href: lang === 'en' ? '/' : '/en' },
+    { label: lang === 'en' ? 'Breakfast Plates (08:00)' : 'Gaziosmanpaşa Kahvaltı (08:00)', href: toLocalizedPath('/menu/kahvalti', lang) },
   ];
 
   return (

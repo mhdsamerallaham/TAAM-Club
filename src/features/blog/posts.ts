@@ -385,38 +385,60 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'gaziosmanpasada-yeme-icme-rehberi',
-    title: "Gaziosmanpaşa'da Yeme-İçme Rehberi: Kahvaltıdan Akşam Yemeğine",
-    metaTitle: "Gaziosmanpaşa'da Yeme-İçme Rehberi | TAAM Club",
+    title: "Gaziosmanpaşa Yemek Yerleri: 2026 Yeme-İçme Rehberi (08:00–23:00)",
+    metaTitle: "Gaziosmanpaşa Yemek Yerleri | 2026 Rehber — TAAM Club",
     metaDescription:
-      "İstanbul Gaziosmanpaşa'da kahvaltı, öğle molası, aile yemeği ve kahve-tatlı için gün boyu planlama rehberi.",
-    targetKeyword: "gaziosmanpaşa yeme içme rehberi",
-    searchIntent: 'Yerel bilgilendirici',
+      "Gaziosmanpaşa yemek yerleri ve restoran önerisi: 08:00 kahvaltı, öğle salata bar, aile akşam yemeği, smash burger, pizza ve online rezervasyon.",
+    targetKeyword: "gaziosmanpaşa yemek yerleri",
+    searchIntent: 'Yerel bilgilendirici / ticari',
     category: 'Gaziosmanpaşa',
-    tags: ['Gaziosmanpaşa', 'İstanbul', 'Kahvaltı', 'Aile Restoranı'],
+    tags: ['Gaziosmanpaşa Yemek Yerleri', 'Gaziosmanpaşa Yemek', 'Kahvaltı', 'Aile Restoranı', 'TEM Cadde AVM'],
     author: 'TAAM Club Editör Ekibi',
     publishedAt: '2026-11-26',
-    updatedAt: '2026-12-01',
+    updatedAt: '2026-12-21',
     status: 'published',
-    image: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'TAAM Club kahvaltı ve gün boyu yeme-içme sofrası',
-    readTimeMinutes: 4,
+    image: '/images/blog/tem-cadde-avm-gaziosmanpasa.webp',
+    imageAlt: 'Gaziosmanpaşa TEM Cadde AVM yemek yerleri ve TAAM Club restoranı',
+    readTimeMinutes: 6,
     directAnswer:
-      "Gaziosmanpaşa'da günün her saatine uygun tek bir adres arıyorsanız, TAAM Club sabah 08:00'de kahvaltı tabaklarıyla başlar; öğlen salata bar, rotisserie tavuk ve panuozzo, akşam ise smash burger, pizza ve tatlı-kahve seçenekleriyle 23:00'e kadar hizmet verir.",
+      "Gaziosmanpaşa'da günün her saatine uygun tek bir adres arıyorsanız, TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) sabah 08:00'de kahvaltı tabaklarıyla başlar; öğlen salata bar, rotisserie tavuk ve panuozzo, akşam ise smash burger, pizza ve tatlı-kahve seçenekleriyle 23:00'e kadar hizmet verir.",
     sections: [
+      {
+        heading: 'Gaziosmanpaşa Yemek Yerleri Arasında Neden Tek Masa Çeşitliliği Önemli?',
+        paragraphs: [
+          'Gaziosmanpaşa yemek seçenekleri arasında ailece veya arkadaş grubuyla çıkıldığında en büyük beklenti herkesin aynı masada sevdiği yemeği bulabilmesidir. Kimi misafir yüksek ısıda mühürlenmiş gurme smash burger ararken kimi hafif bir salata kasesi, sıcak pizza ya da çocukları için sade bir çocuk menüsü tercih eder.',
+          'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde her gün 08:00 – 23:00 arasında açık olan TAAM Club, sabah kahvaltısından geç akşam yemeğine kadar tüm öğünleri tek mutfakta taze olarak sunar.',
+        ],
+      },
       {
         heading: 'Sabah Kahvaltısı ve Kahve (08:00 – 12:30)',
         paragraphs: [
-          'Ekşi Mayalı Kahvaltı, Kruvasanlı Kahvaltı ve geleneksel Simitli Kahvaltı tabakları yanında taze çekilmiş Türk kahvesi, filtre kahve veya nitelikli espresso bazlı içeceklerle güne başlanabilir.',
+          'Gaziosmanpaşa kahvaltı mekanları arayanlar için Ekşi Mayalı Kahvaltı (860 TL), Kruvasanlı Kahvaltı, Simitli Kahvaltı, Yumurtalı Ekmek, Pişi, Tarçınlı French Toast ve Amerikan Pancake tabakları (/menu/kahvalti) yanında taze demlenmiş çay ve espresso bazlı kahvelerle güne başlanabilir.',
         ],
       },
       {
-        heading: 'Öğle Molası ve Aile Sofraları',
+        heading: 'Öğle Molası, Smash Burger ve Aile Sofraları',
         paragraphs: [
-          'Hafif ve dengeli bir öğle öğünü için Kendi Salatanı Kendin Yap barı, Siyez Bulgur Pilavı ve Rotisserie Yarım Tavuk Tabağı öne çıkar. Aile ve kalabalık arkadaş buluşmaları için 4 kişilik Bütün Tavuk / Aile Kutusu ve Çocuk Menüsü (Tavuk veya Et Burger) seçenekleri bulunur.',
+          'Hafif ve dengeli bir öğle öğünü için Kendi Kaseni Yap Salata Bar (/menu/salata-bar), Siyez Bulgur Pilavı ve Rotisserie Yarım Tavuk Tabağı öne çıkar. Burger severler için S (80 g), M (160 g) ve L (240 g) porsiyonlarda Gaziosmanpaşa smash burger menüsü (/menu/smash-burger) ile 24 saat marine çıtır tavuk çeşitleri (/menu/citir-tavuk) sipariş anında hazırlanır.',
+          'Akşam aile buluşmaları için 4 kişilik Bütün Tavuk Aile Kutusu (980 TL), 180 g uzun fermentasyonlu hamurla hazırlanan pizzalar (/menu/pizza), Panuozzo sandviçleri (/menu/panuozzo) ve patates kızartması + ayran dahil Çocuk Menüsü (490 TL) sunulur. Masa ayırtmak için Online Rezervasyon (/rezervasyon) sayfamızı kullanabilirsiniz.',
         ],
       },
     ],
-    relatedSlugs: ['gaziosmanpasada-gurme-burger-nerede-yenir', 'taam-club-rezervasyon-rehberi'],
+    faq: [
+      {
+        q: 'Gaziosmanpaşa TAAM Club saat kaçta açılıyor ve kapanıyor?',
+        a: 'TAAM Club haftanın her günü 08:00 – 23:00 saatleri arasında hizmet verir.',
+      },
+      {
+        q: 'Gaziosmanpaşa’da aile yemeği için önceden rezervasyon yapılabilir mi?',
+        a: 'Evet, web sitemizdeki Online Rezervasyon (/rezervasyon) sayfasından 1–10 kişi arası anlık masa ayırtabilir veya 0539 389 15 37 üzerinden ulaşabilirsiniz.',
+      },
+      {
+        q: 'TAAM Club TEM Cadde AVM nerede?',
+        a: 'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa / İstanbul adresinde yer alır.',
+      },
+    ],
+    relatedSlugs: ['gaziosmanpasa-kahvalti-taam-club-kahvalti-menusu', 'gaziosmanpasada-gurme-burger-nerede-yenir', 'taam-club-yorumlari-misafir-deneyimleri'],
   },
   {
     slug: 'taam-club-rezervasyon-rehberi',
@@ -1043,17 +1065,17 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'gaziosmanpasa-kahvalti-taam-club-kahvalti-menusu',
-    title: 'Gaziosmanpaşa Kahvaltı Rehberi: TAAM Club Kahvaltı Menüsü',
-    metaTitle: 'Gaziosmanpaşa Kahvaltı | TAAM Club Kahvaltı Menüsü',
+    title: "Gaziosmanpaşa Kahvaltı Mekanları: 08:00'den İtibaren TAAM Club Kahvaltı Menüsü",
+    metaTitle: "Gaziosmanpaşa Kahvaltı Mekanları (08:00) | TAAM Club",
     metaDescription:
-      'Gaziosmanpaşa TEM Cadde AVM’de kahvaltı: Ekşi Mayalı, Kruvasanlı, Simitli Kahvaltı, Pişi, French Toast ve Pancake seçenekleri.',
-    targetKeyword: 'gaziosmanpaşa kahvaltı',
+      "Gaziosmanpaşa kahvaltı mekanları arasında her gün 08:00'de açılan TAAM Club: Ekşi Mayalı, Kruvasanlı, Simitli Kahvaltı, Pişi ve Pancake.",
+    targetKeyword: 'gaziosmanpaşa kahvaltı mekanları',
     searchIntent: 'Yerel ticari / kahvaltı keşfi',
     category: 'Gaziosmanpaşa',
-    tags: ['Gaziosmanpaşa', 'Kahvaltı', 'Kruvasan', 'Ekşi Mayalı', 'TEM Cadde AVM'],
+    tags: ['Gaziosmanpaşa Kahvaltı Mekanları', 'Gaziosmanpaşa Kahvaltı', 'Kruvasan', 'Ekşi Mayalı', 'TEM Cadde AVM'],
     author: 'TAAM Club Editör Ekibi',
     publishedAt: '2026-12-19',
-    updatedAt: '2026-12-19',
+    updatedAt: '2026-12-21',
     status: 'published',
     image: '/images/blog/taam-kahvalti-menusu.webp',
     imageAlt: 'TAAM Club Gaziosmanpaşa kahvaltı menüsü: Pişi, Simitli, Kruvasanlı, Sosisli Kruvasanlı, French Toast, Pancake ve Yumurtalı Ekmek tabakları',
@@ -1224,6 +1246,69 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     relatedSlugs: ['gaziosmanpasada-aile-yemegi-nerede-yenir', 'cookie-dondurma-amerikan-pancake-taam-tatli', 'gaziosmanpasada-yeme-icme-rehberi'],
+  },
+  {
+    slug: 'taam-club-yorumlari-misafir-deneyimleri',
+    title: 'TAAM Club Yorumları ve Misafir Deneyimleri | Gaziosmanpaşa',
+    metaTitle: 'TAAM Club Yorumları & Misafir Deneyimleri | Google Yorumlar',
+    metaDescription:
+      "TAAM Club (Taam by Güzide Mertcan) misafir deneyimleri, en çok tercih edilen lezzetler ve resmi Google Haritalar yorumları bağlantısı.",
+    targetKeyword: 'taam yorumlar',
+    searchIntent: 'Marka araştırma / yorumlar',
+    category: 'Rezervasyon & Deneyim',
+    tags: ['TAAM Yorumlar', 'TAAM Club Yorumları', 'Gaziosmanpaşa', 'Güzide Mertcan', 'Google Yorumlar'],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-21',
+    updatedAt: '2026-12-21',
+    status: 'published',
+    image: '/images/blog/taam-club-tem-cadde-giris.webp',
+    imageAlt: 'TAAM Club TEM Cadde AVM Gaziosmanpaşa dış cephe ve misafir girişi',
+    readTimeMinutes: 5,
+    directAnswer:
+      "TAAM Club (Taam by Güzide Mertcan) hakkındaki doğrulanmış misafir değerlendirmelerini doğrudan resmi Google İşletme Profili (Google Haritalar) sayfamız üzerinden okuyabilir ve ziyaretiniz sonrasında kendi deneyiminizi paylaşabilirsiniz.",
+    sections: [
+      {
+        heading: 'TAAM Club Google Yorumlarına Nereden Ulaşılır?',
+        paragraphs: [
+          'Bir restoranı ziyaret etmeden önce gerçek misafirlerin güncel yorumlarını ve fotoğraflarını incelemek en doğal adımdır. TAAM Club olarak tüm şeffaflığımızla misafir geri bildirimlerini doğrudan resmi Google Haritalar işletme profilimiz üzerinden takip ediyor ve her yoruma özenle dönüş yapıyoruz.',
+          'Güncel değerlendirmeleri okumak veya TAAM Club ziyaretinizin ardından deneyiminizi paylaşmak için İletişim & Ulaşım (/iletisim-ulasim) sayfamızdaki Google Haritalar bağlantısını kullanabilir ya da doğrudan haritada "TAAM Club" araması yapabilirsiniz.',
+        ],
+      },
+      {
+        heading: 'İlk Kez Ziyaret Edecekler İçin En Çok Tercih Edilen Lezzetler',
+        paragraphs: [
+          'TAAM Club menüsünde misafirlerimizin masalarında en sık yer verdiği kategoriler ve porsiyon rehberi:',
+        ],
+        bullets: [
+          'Smash Burgerler (/menu/smash-burger): S (80 g), M (160 g) ve L (240 g) seçenekleriyle Kastamonu Ateşi, Trüflü Mantarlı, Füme Kaburgalı ve Taam İmza Burger — tamamı patates kızartması ile servis edilir.',
+          '24 Saat Marine Çıtır Tavuk & Aile Kutusu (/menu/citir-tavuk): Çıtır Tavuk Burgerler, 6/10/14 adetlik çıtır kanat/parça kutuları ve 4 kişilik Bütün Tavuk Aile Kutusu (980 TL).',
+          'Pizza & Panuozzo (/menu/pizza, /menu/panuozzo): 180 g uzun fermentasyonlu hamurla hazırlanan pizzalar ve sıcak İtalyan sandviçi Panuozzo çeşitleri.',
+          'Kahvaltı & Tatlı Molası (/menu/kahvalti): Her gün 08:00 itibarıyla Ekşi Mayalı, Kruvasanlı ve Simitli kahvaltılar ile Cookie Dondurma ve Amerikan Pancake.',
+        ],
+      },
+      {
+        heading: 'Geri Bildirimleriniz ve İletişim Hattımız',
+        paragraphs: [
+          'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa adresinde her gün 08:00 – 23:00 saatleri arasında hizmet veriyoruz. Deneyiminizle ilgili öneri, teşekkür veya iyileştirme taleplerinizi doğrudan WhatsApp hattımız (0539 389 15 37) veya info@taamclub.com üzerinden bize iletebilirsiniz.',
+          'Ziyaretinizi planlamak için Online Rezervasyon (/rezervasyon) ve Güncel Menü (/menu) sayfalarımıza göz atabilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'TAAM Club gerçek misafir yorumlarını nereden okuyabilirim?',
+        a: 'Tüm güncel ve doğrulanmış misafir değerlendirmelerine resmi Google Haritalar TAAM Club işletme profilinden ulaşabilirsiniz.',
+      },
+      {
+        q: 'TAAM Club’a gitmeden önce masa rezervasyonu yapabilir miyim?',
+        a: 'Evet, web sitemizdeki Online Rezervasyon (/rezervasyon) sayfasından 1–10 kişi arası hızlıca masa ayırtabilirsiniz.',
+      },
+      {
+        q: 'Öneri veya şikayet için doğrudan kime ulaşabilirim?',
+        a: '0539 389 15 37 WhatsApp hattımızdan veya info@taamclub.com e-posta adresimizden doğrudan ekibimize ulaşabilirsiniz.',
+      },
+    ],
+    relatedSlugs: ['gaziosmanpasada-yeme-icme-rehberi', 'gaziosmanpasada-aile-yemegi-nerede-yenir', 'taam-club-menusu-ailenin-her-ferdi-icin'],
   },
 ];
 
