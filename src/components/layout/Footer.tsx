@@ -32,7 +32,6 @@ export default function Footer() {
   ];
 
   const guideLinks = [
-    { label: lang === 'en' ? 'Table Reservation (Online)' : 'Yemek Rezervasyonu (Masa Ayırt)', href: toLocalizedPath('/rezervasyon', lang) },
     { label: lang === 'en' ? 'Accepted Meal Cards' : 'Geçerli Yemek Kartları (Setcard, Multinet...)', href: toLocalizedPath('/yemek-kartlari', lang) },
     { label: lang === 'en' ? 'Online Order (Yemeksepeti / Trendyol)' : 'Online Sipariş (Yemeksepeti / Trendyol)', href: toLocalizedPath('/online-siparis', lang) },
     { label: lang === 'en' ? 'Gaziosmanpasa Dining Guide' : 'Gaziosmanpaşa Yemek Yerleri Rehberi', href: toLocalizedPath('/blog/gaziosmanpasada-yeme-icme-rehberi', lang) },

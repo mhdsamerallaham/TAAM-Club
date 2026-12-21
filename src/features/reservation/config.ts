@@ -9,7 +9,7 @@ import type { ReservationSettings } from './types';
  * Müşteri arayüzünde rezervasyon butonlarını tek yerden açıp kapatmak için bayrak.
  * Restoranda kurulum tamamlandığında `true` yapmanız yeterlidir.
  */
-export const RESERVATIONS_PUBLIC_ENABLED = true;
+export const RESERVATIONS_PUBLIC_ENABLED = false;
 
 export const RESERVATION_CONFIG = {
   restaurantName: 'TAAM Club',

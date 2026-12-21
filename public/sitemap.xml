@@ -182,24 +182,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.taamclub.com/rezervasyon</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://www.taamclub.com/rezervasyon" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.taamclub.com/rezervasyon/en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.taamclub.com/rezervasyon" />
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.taamclub.com/rezervasyon/en</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://www.taamclub.com/rezervasyon" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.taamclub.com/rezervasyon/en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.taamclub.com/rezervasyon" />
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.taamclub.com/yemek-kartlari</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.taamclub.com/yemek-kartlari" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.taamclub.com/yemek-kartlari/en" />

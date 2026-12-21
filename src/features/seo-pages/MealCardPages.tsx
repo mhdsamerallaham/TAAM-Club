@@ -16,6 +16,7 @@ import NotFoundPage from '@/pages/NotFoundPage';
 import { useLangStore } from '@/hooks/useLang';
 import { toLocalizedPath } from '@/lib/langRoutes';
 import { BRAND_ENTITY } from '@/features/blog/posts';
+import { RESERVATIONS_PUBLIC_ENABLED } from '@/features/reservation/config';
 import {
   MEAL_CARDS_IMAGE,
   MEAL_CARD_BY_SLUG,
@@ -103,17 +104,25 @@ export function MealCardsHubPage() {
               : 'Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex yemek kartlarınızı TEM Cadde AVM’deki TAAM Club’ta her gün 08:00 – 23:00 arasında kullanabilirsiniz.'}
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
-            <Link
-              to={toLocalizedPath('/rezervasyon', lang)}
-              className="btn-taam btn-taam-red text-xs px-5 py-2.5 inline-flex items-center gap-2"
-            >
-              <CalendarCheck size={14} /> {isEn ? 'Book a Table' : 'Online Rezervasyon'}
-            </Link>
+            {RESERVATIONS_PUBLIC_ENABLED && (
+              <Link
+                to={toLocalizedPath('/rezervasyon', lang)}
+                className="btn-taam btn-taam-red text-xs px-5 py-2.5 inline-flex items-center gap-2"
+              >
+                <CalendarCheck size={14} /> {isEn ? 'Book a Table' : 'Online Rezervasyon'}
+              </Link>
+            )}
             <Link
               to={toLocalizedPath('/menu', lang)}
-              className="btn-taam btn-taam-outline-white text-xs px-5 py-2.5 inline-flex items-center gap-2"
+              className="btn-taam btn-taam-red text-xs px-5 py-2.5 inline-flex items-center gap-2"
             >
               <UtensilsCrossed size={14} /> {isEn ? 'Explore Menu' : 'Menüyü İncele'}
+            </Link>
+            <Link
+              to={toLocalizedPath('/iletisim-ulasim', lang)}
+              className="btn-taam btn-taam-outline-white text-xs px-5 py-2.5 inline-flex items-center gap-2"
+            >
+              <MapPin size={14} /> {isEn ? 'Location & Directions' : 'Adres & Yol Tarifi'}
             </Link>
           </div>
         </div>
@@ -297,11 +306,19 @@ export function MealCardDetailPage() {
             {directAnswer}
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
+            {RESERVATIONS_PUBLIC_ENABLED && (
+              <Link
+                to={toLocalizedPath('/rezervasyon', lang)}
+                className="btn-taam btn-taam-red text-xs px-5 py-2.5 inline-flex items-center gap-2"
+              >
+                <CalendarCheck size={14} /> {isEn ? 'Reserve a Table' : 'Masa Rezervasyonu Yap'}
+              </Link>
+            )}
             <Link
-              to={toLocalizedPath('/rezervasyon', lang)}
+              to={toLocalizedPath('/menu', lang)}
               className="btn-taam btn-taam-red text-xs px-5 py-2.5 inline-flex items-center gap-2"
             >
-              <CalendarCheck size={14} /> {isEn ? 'Reserve a Table' : 'Masa Rezervasyonu Yap'}
+              <UtensilsCrossed size={14} /> {isEn ? 'Explore Menu' : 'Menüyü İncele'}
             </Link>
             <a
               href={BRAND_ENTITY.googleMapsUrl}
@@ -402,12 +419,21 @@ export function MealCardDetailPage() {
                   >
                     {isEn ? 'View Full Menu & Prices' : 'Güncel Menü ve Fiyatlar'}
                   </Link>
-                  <Link
-                    to={toLocalizedPath('/rezervasyon', lang)}
-                    className="btn-taam btn-taam-red text-xs py-2.5 text-center"
-                  >
-                    {isEn ? 'Book a Table Online' : 'Online Masa Ayırt'}
-                  </Link>
+                  {RESERVATIONS_PUBLIC_ENABLED ? (
+                    <Link
+                      to={toLocalizedPath('/rezervasyon', lang)}
+                      className="btn-taam btn-taam-red text-xs py-2.5 text-center"
+                    >
+                      {isEn ? 'Book a Table Online' : 'Online Masa Ayırt'}
+                    </Link>
+                  ) : (
+                    <Link
+                      to={toLocalizedPath('/iletisim-ulasim', lang)}
+                      className="btn-taam btn-taam-red text-xs py-2.5 text-center"
+                    >
+                      {isEn ? 'Location & Directions' : 'Adres & Yol Tarifi'}
+                    </Link>
+                  )}
                 </div>
               </div>
 

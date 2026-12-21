@@ -114,7 +114,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         '@type': 'ReserveAction',
         'target': {
           '@type': 'EntryPoint',
-          'urlTemplate': `${SITE_URL}/rezervasyon`,
+          'urlTemplate': `${SITE_URL}/iletisim-ulasim`,
           'actionPlatform': [
             'http://schema.org/DesktopWebPlatform',
             'http://schema.org/MobileWebPlatform',
