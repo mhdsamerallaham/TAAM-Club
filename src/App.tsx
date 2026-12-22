@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Layout from '@/components/layout/Layout';
@@ -83,9 +83,10 @@ function ScrollToTop() {
 }
 
 function RouteLangSync() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const lang = useLangStore((s) => s.lang);
   const setLang = useLangStore((s) => s.setLang);
+  const didMount = useRef(false);
 
   useEffect(() => {
     const targetLang = isEnglishPath(pathname) ? 'en' : 'tr';
@@ -93,6 +94,21 @@ function RouteLangSync() {
       setLang(targetLang);
     }
   }, [pathname, lang, setLang]);
+
+  useEffect(() => {
+    if (!didMount.current) {
+      didMount.current = true;
+      return;
+    }
+    const w = window as Window & { gtag?: (...args: unknown[]) => void };
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', 'page_view', {
+        page_path: `${pathname}${search}`,
+        page_location: window.location.href,
+        page_title: document.title,
+      });
+    }
+  }, [pathname, search]);
 
   return null;
 }
