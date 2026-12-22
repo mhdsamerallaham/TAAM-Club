@@ -199,7 +199,10 @@ export function FounderAboutPage() {
       url: pageUrl,
       name: isEn ? 'About the Founder: Güzide Mertcan | TAAM Club' : 'Kurucu Hakkında: Güzide Mertcan | TAAM Club',
       mainEntity: { '@id': `${SITE_CANONICAL_ORIGIN}/kurucu-hakkinda#person` },
-      dateModified: BRAND_ENTITY.lastUpdated,
+      dateCreated: '2026-11-01T09:00:00+03:00',
+      dateModified: BRAND_ENTITY.lastUpdated.includes('T')
+        ? BRAND_ENTITY.lastUpdated
+        : `${BRAND_ENTITY.lastUpdated}T12:00:00+03:00`,
       inLanguage: isEn ? 'en-US' : 'tr-TR',
     },
     FounderPersonJsonLd(pageUrl),

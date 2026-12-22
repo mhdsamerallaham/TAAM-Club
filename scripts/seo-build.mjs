@@ -1415,8 +1415,8 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         headline: post.title,
         description: post.metaDescription,
         image: post.image,
-        datePublished: post.publishedAt,
-        dateModified: post.updatedAt,
+        datePublished: post.publishedAt.includes('T') ? post.publishedAt : `${post.publishedAt}T09:00:00+03:00`,
+        dateModified: post.updatedAt.includes('T') ? post.updatedAt : `${post.updatedAt}T12:00:00+03:00`,
         author: { '@type': 'Organization', name: post.author },
         publisher: {
           '@type': 'Organization',
@@ -1491,8 +1491,8 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         headline: postEn.title,
         description: postEn.metaDescription,
         image: postEn.image,
-        datePublished: postEn.publishedAt,
-        dateModified: postEn.updatedAt,
+        datePublished: postEn.publishedAt.includes('T') ? postEn.publishedAt : `${postEn.publishedAt}T09:00:00+03:00`,
+        dateModified: postEn.updatedAt.includes('T') ? postEn.updatedAt : `${postEn.updatedAt}T12:00:00+03:00`,
         author: { '@type': 'Organization', name: postEn.author },
         publisher: {
           '@type': 'Organization',

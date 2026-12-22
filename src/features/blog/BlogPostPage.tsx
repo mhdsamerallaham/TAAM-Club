@@ -28,8 +28,8 @@ export default function BlogPostPage() {
       headline: post.title,
       description: post.metaDescription,
       image: post.image.startsWith('http') ? post.image : `${SITE_CANONICAL_ORIGIN}${post.image}`,
-      datePublished: post.publishedAt,
-      dateModified: post.updatedAt,
+      datePublished: post.publishedAt.includes('T') ? post.publishedAt : `${post.publishedAt}T09:00:00+03:00`,
+      dateModified: post.updatedAt.includes('T') ? post.updatedAt : `${post.updatedAt}T12:00:00+03:00`,
       inLanguage: isEn ? 'en-US' : 'tr-TR',
       author: {
         '@type': 'Organization',
