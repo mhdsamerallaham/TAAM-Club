@@ -322,15 +322,15 @@ export function buildCustomerWhatsAppUrl(
   const fullNote = noteParts.length > 0 ? noteParts.join(' • ') : 'Belirtilmedi';
 
   const message = [
-    'Merhaba TAAM Club 👋',
+    'Merhaba TAAM Club,',
     'Rezervasyon talebim:',
-    `📌 Kod: ${reservation.reservation_code}`,
-    `👤 Ad Soyad: ${reservation.full_name}`,
-    `👥 Kişi: ${reservation.guest_count}`,
-    `📅 Tarih: ${formattedDate}`,
-    `🕗 Saat: ${reservation.reservation_time}`,
-    `📝 Not: ${fullNote}`,
-    'Onaylar mısınız? Teşekkürler 🙏',
+    `- Kod: *${reservation.reservation_code}*`,
+    `- Ad Soyad: ${reservation.full_name}`,
+    `- Kişi: ${reservation.guest_count}`,
+    `- Tarih: ${formattedDate}`,
+    `- Saat: ${reservation.reservation_time}`,
+    `- Not: ${fullNote}`,
+    'Onaylar mısınız? Teşekkürler.',
   ].join('\n');
 
   return `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
@@ -339,7 +339,7 @@ export function buildCustomerWhatsAppUrl(
 export function buildLargeGroupWhatsAppUrl(restaurantWhatsapp?: string): string {
   const targetPhone = resolveRestaurantWhatsAppNumber(restaurantWhatsapp);
   const message =
-    'Merhaba TAAM Club 👋\n10 kişi üzeri grup rezervasyonu hakkında bilgi ve müsaitlik almak istiyorum. Yardımcı olabilir misiniz? 🙏';
+    'Merhaba TAAM Club,\n10 kişi üzeri grup rezervasyonu hakkında bilgi ve müsaitlik almak istiyorum. Yardımcı olabilir misiniz?';
   return `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
 }
 
@@ -353,33 +353,33 @@ export function buildAdminToCustomerWhatsAppUrl(
   let message = '';
   if (template === 'confirm') {
     message = [
-      `Merhaba ${reservation.full_name} 👋`,
-      `TAAM Club rezervasyonunuz ONAYLANDI ✅`,
-      `📌 Kod: ${reservation.reservation_code}`,
-      `👥 Kişi: ${reservation.guest_count}`,
-      `📅 Tarih: ${formattedDate}`,
-      `🕗 Saat: ${reservation.reservation_time}`,
-      `📍 Adres: ${RESERVATION_CONFIG.mapsUrl}`,
-      'Sizi ağırlamaktan mutluluk duyacağız! 🍔✨',
+      `Merhaba ${reservation.full_name},`,
+      '*TAAM Club rezervasyonunuz ONAYLANDI.*',
+      `- Kod: *${reservation.reservation_code}*`,
+      `- Kişi: ${reservation.guest_count}`,
+      `- Tarih: ${formattedDate}`,
+      `- Saat: ${reservation.reservation_time}`,
+      `- Adres: ${RESERVATION_CONFIG.mapsUrl}`,
+      'Sizi ağırlamaktan mutluluk duyacağız!',
     ].join('\n');
   } else if (template === 'cancel') {
     message = [
       `Merhaba ${reservation.full_name},`,
-      `📌 ${reservation.reservation_code} kodlu (${formattedDate}, ${reservation.reservation_time}) TAAM Club rezervasyonunuz iptal edilmiştir.`,
-      reservation.admin_note ? `📝 Not: ${reservation.admin_note}` : '',
+      `*${reservation.reservation_code}* kodlu (${formattedDate}, ${reservation.reservation_time}) TAAM Club rezervasyonunuz iptal edilmiştir.`,
+      reservation.admin_note ? `- Not: ${reservation.admin_note}` : '',
       'Farklı bir gün ve saatte sizi ağırlamaktan mutluluk duyarız.',
     ]
       .filter(Boolean)
       .join('\n');
   } else {
     message = [
-      `Merhaba ${reservation.full_name} 👋`,
-      `TAAM Club rezervasyonunuzu hatırlatmak isteriz:`,
-      `📌 Kod: ${reservation.reservation_code}`,
-      `📅 Tarih: ${formattedDate}`,
-      `🕗 Saat: ${reservation.reservation_time} (${reservation.guest_count} kişi)`,
-      `📍 Konum: ${RESERVATION_CONFIG.mapsUrl}`,
-      'Görüşmek üzere! ✨',
+      `Merhaba ${reservation.full_name},`,
+      'TAAM Club rezervasyonunuzu hatırlatmak isteriz:',
+      `- Kod: *${reservation.reservation_code}*`,
+      `- Tarih: ${formattedDate}`,
+      `- Saat: ${reservation.reservation_time} (${reservation.guest_count} kişi)`,
+      `- Konum: ${RESERVATION_CONFIG.mapsUrl}`,
+      'Görüşmek üzere!',
     ].join('\n');
   }
 
@@ -395,10 +395,10 @@ export function buildWaitlistNotifyWhatsAppUrl(
   const customerPhone = normalizeTurkishPhone(phone);
   const formattedDate = formatTurkishDate(dateStr);
   const message = [
-    `Merhaba ${fullName} 👋`,
-    `TAAM Club bekleme listenizde yer açıldı! 🎉`,
-    `📅 Tarih: ${formattedDate}${timeStr ? ` • 🕗 ${timeStr}` : ''}`,
-    'Rezervasyonunuzu kesinleştirmek isterseniz bu mesaja yanıt verebilirsiniz. 🙏',
+    `Merhaba ${fullName},`,
+    '*TAAM Club bekleme listenizde yer açıldı!*',
+    `- Tarih: ${formattedDate}${timeStr ? ` • Saat: ${timeStr}` : ''}`,
+    'Rezervasyonunuzu kesinleştirmek isterseniz bu mesaja yanıt verebilirsiniz.',
   ].join('\n');
   return `https://wa.me/${customerPhone}?text=${encodeURIComponent(message)}`;
 }

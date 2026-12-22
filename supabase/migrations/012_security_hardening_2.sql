@@ -311,7 +311,25 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- ─── 4. REZERVASYON SORGULAMA DENEME TABLOSU TEMİZLİK RPC'Sİ ─────────────────
+-- ─── 4. REZERVASYON KODU ÜRETİCİ (extensions.gen_random_bytes) & TEMİZLİK ────
+CREATE OR REPLACE FUNCTION public.generate_random_reservation_code(p_year TEXT)
+RETURNS TEXT
+LANGUAGE plpgsql
+SET search_path = public, extensions
+AS $$
+DECLARE
+  v_alphabet CONSTANT TEXT := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  v_bytes BYTEA := extensions.gen_random_bytes(6);
+  v_token TEXT := '';
+  v_i INT;
+BEGIN
+  FOR v_i IN 0..5 LOOP
+    v_token := v_token || substr(v_alphabet, (get_byte(v_bytes, v_i) % length(v_alphabet)) + 1, 1);
+  END LOOP;
+  RETURN 'TAAM-' || p_year || '-' || v_token;
+END;
+$$;
+
 CREATE OR REPLACE FUNCTION public.reservation_cleanup_lookup_attempts(p_hours INT DEFAULT 24)
 RETURNS INTEGER
 LANGUAGE plpgsql
@@ -322,7 +340,7 @@ DECLARE
   v_deleted INTEGER := 0;
 BEGIN
   DELETE FROM public.reservation_lookup_attempts
-  WHERE created_at < now() - make_interval(hours => GREATEST(1, p_hours));
+  WHERE attempted_at < now() - make_interval(hours => GREATEST(1, p_hours));
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   RETURN v_deleted;
 END;
