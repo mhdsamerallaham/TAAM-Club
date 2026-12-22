@@ -258,13 +258,11 @@ export async function createReservation(
       if (!error && data) {
         return data as CreateReservationResult;
       }
-      if (error && !isMissingRelationOrRpcError(error)) {
-        return {
-          ok: false,
-          code: 'SERVER_ERROR',
-          message: 'Sunucu hatası oluştu. Lütfen birkaç saniye sonra tekrar deneyin.',
-        };
-      }
+      return {
+        ok: false,
+        code: 'SERVER_ERROR',
+        message: error?.message || 'Rezervasyon veritabanına kaydedilemedi. Lütfen tekrar deneyin.',
+      };
     } catch {
       return {
         ok: false,
@@ -274,7 +272,7 @@ export async function createReservation(
     }
   }
 
-  // Yerel fallback (003_reservations.sql henüz Supabase'de çalıştırılmadıysa)
+  // Yalnızca Supabase hiç yapılandırılmamışsa (Demo Modu) yerel yedek kullanılır
   return createReservationLocalFallback(input);
 }
 
@@ -517,20 +515,15 @@ export async function joinWaitlist(payload: {
 
 export async function getAdminReservations(): Promise<Reservation[]> {
   if (isSupabaseConfigured) {
-    try {
-      const { data, error } = await supabase
-        .from('reservations')
-        .select('*')
-        .order('created_at', { ascending: false });
-      if (!error && Array.isArray(data)) {
-        return data as Reservation[];
-      }
-      if (error && !isMissingRelationOrRpcError(error)) {
-        console.warn('Admin reservations fetch warning:', error.message);
-      }
-    } catch {
-      // Fallback below
+    const { data, error } = await supabase
+      .from('reservations')
+      .select('*')
+      .order('created_at', { ascending: false });
+    if (error) {
+      console.warn('Admin reservations fetch error:', error.message);
+      return [];
     }
+    return (data ?? []) as Reservation[];
   }
   return readLocal<Reservation[]>(LOCAL_KEYS.reservations, []);
 }
@@ -604,9 +597,12 @@ export async function updateReservationStatus(
           message?: string;
         };
       }
-      if (error && !isMissingRelationOrRpcError(error)) {
-        return { ok: false, message: error.message };
-      }
+      return {
+        ok: false,
+        message:
+          error?.message ||
+          'Yönetici oturumu doğrulanamadı. Lütfen Çıkış Yap deyip info@taamclub.com Supabase hesabıyla giriş yapın.',
+      };
     } catch {
       return { ok: false, message: 'Sunucuya ulaşılamıyor.' };
     }

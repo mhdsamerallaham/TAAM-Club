@@ -294,6 +294,15 @@ export function findAlternativeSlots(
 
 // ─── WhatsApp Mesaj Şablonları ──────────────────────────────────────────────
 
+function resolveRestaurantWhatsAppNumber(raw?: string): string {
+  const cleaned = (raw || '').replace(/\D/g, '');
+  if (cleaned.length >= 10) {
+    return normalizeTurkishPhone(cleaned);
+  }
+  const fallback = RESERVATION_CONFIG.whatsappNumber.replace(/\D/g, '');
+  return fallback.length >= 10 ? normalizeTurkishPhone(fallback) : '905393891537';
+}
+
 export function buildCustomerWhatsAppUrl(
   reservation: Pick<
     Reservation,
@@ -301,7 +310,7 @@ export function buildCustomerWhatsAppUrl(
   >,
   restaurantWhatsapp?: string
 ): string {
-  const targetPhone = (restaurantWhatsapp || RESERVATION_CONFIG.whatsappNumber).replace(/\D/g, '');
+  const targetPhone = resolveRestaurantWhatsAppNumber(restaurantWhatsapp);
   const formattedDate = formatTurkishDate(reservation.reservation_date);
   const noteParts: string[] = [];
   if (reservation.tags && reservation.tags.length > 0) {
@@ -328,7 +337,7 @@ export function buildCustomerWhatsAppUrl(
 }
 
 export function buildLargeGroupWhatsAppUrl(restaurantWhatsapp?: string): string {
-  const targetPhone = (restaurantWhatsapp || RESERVATION_CONFIG.whatsappNumber).replace(/\D/g, '');
+  const targetPhone = resolveRestaurantWhatsAppNumber(restaurantWhatsapp);
   const message =
     'Merhaba TAAM Club 👋\n10 kişi üzeri grup rezervasyonu hakkında bilgi ve müsaitlik almak istiyorum. Yardımcı olabilir misiniz? 🙏';
   return `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
