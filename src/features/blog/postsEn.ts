@@ -837,6 +837,67 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       },
     ],
   },
+  'istanbulda-pizza-72-saat-soguk-fermantasyon-hamur-taam-club': {
+    title: 'Best Pizza in Istanbul: 72-Hour Cold-Fermented Dough at TAAM Club',
+    metaTitle: 'Pizza in Istanbul | 72-Hour Cold-Fermented Dough — TAAM Club',
+    metaDescription:
+      'Discover 72-hour cold-fermented pizza in Istanbul at TAAM Club: crisp crust, airy crumb, easier digestion & 9 handcrafted savory and sweet pizzas.',
+    category: 'Flavor Guide',
+    author: 'TAAM Club Kitchen & Editorial Team',
+    directAnswer:
+      'For crisp, airy, and light-to-digest artisan pizza in Istanbul, TAAM Club (TAAM by Güzide Mertcan) at TEM Cadde AVM in Gaziosmanpaşa cold-ferments every 180 g dough ball for 72 hours across 9 signature savory and sweet pizzas daily from 08:00 to 23:00.',
+    sections: [
+      {
+        heading: 'Why 72-Hour Cold-Fermented Pizza Dough Makes All the Difference',
+        paragraphs: [
+          'What separates an unforgettable artisan pizza from a heavy, rubbery slice is time. Fast-risen commercial dough relies on excess yeast and short proofing, which often leaves a dense crumb and a heavy feeling after eating.',
+          'At TAAM Club, every 180 g dough ball rests in controlled cold fermentation for a full 72 hours. During those three days, natural enzymes slowly break down complex starches and develop the gluten network:',
+        ],
+        bullets: [
+          'Deeper Aroma & Flavor: Slow cold fermentation builds subtle natural complexity so even the crust tastes rich on its own.',
+          'Crisp Exterior, Airy Crumb: High heat turns the matured dough into a blistered, crisp edge with a light, honeycomb interior.',
+          'Easier to Digest: Pre-broken complex carbohydrates make 72-hour cold-fermented pizza noticeably lighter on the stomach.',
+        ],
+      },
+      {
+        heading: 'All 9 Handcrafted TAAM Club Pizzas & Prices',
+        paragraphs: [
+          'Our pizza menu (/menu/pizza/en) pairs 72-hour Italian-style dough with standout Turkish regional cheeses, cured meats, and house sauces:',
+        ],
+        bullets: [
+          'Margherita (530 TL): Tomato sauce, mozzarella, fresh basil, arugula, and parmesan.',
+          'Kastamonu Sucuk Pizza (750 TL): Tomato sauce, mozzarella, red chili pepper, and traditional Kastamonu sucuk.',
+          'Kastamonu Pastrami Pizza (950 TL): House harissa sauce, mozzarella, Kastamonu pastrami, shoestring potatoes, and fresh arugula.',
+          'Truffle Fungi Pizza (810 TL): Truffle nutmeg cream, fresh rosemary, mushrooms, caramelized onions, and arugula.',
+          'Quattro Formaggi Pizza (760 TL): Blue cheese, Izmir tulum, aged Kars gruyere, nutmeg cream, fresh thyme, parmesan, crushed pistachios, and arugula.',
+          'BBQ Chicken Pizza (740 TL): Tomato sauce, mozzarella, crispy breaded BBQ chicken, red onion, and fresh parsley.',
+          'Vegetarian Pizza (680 TL): Tomato sauce, mozzarella, roasted eggplant, zucchini, fresh basil, thyme, shoestring potatoes, and pesto sauce.',
+          'Dubai Pistachio & Kunafa Pizza (940 TL): Pistachio cream, crispy kunafa threads, crushed pistachios, chocolate hazelnut spread, and powdered sugar.',
+          'Chocolate Fruit Pizza (740 TL): Chocolate base topped with banana, strawberries, sliced almonds, crispy crepe flakes, and powdered sugar.',
+        ],
+      },
+      {
+        heading: 'Visit TAAM Club in Gaziosmanpasa, Istanbul',
+        paragraphs: [
+          'Enjoy our 72-hour cold-fermented pizzas every day from 08:00 to 23:00 at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul (/iletisim-ulasim/en). All major meal cards (Setcard, Multinet, Ticket Restaurant, MetropolCard, Pluxee/Sodexo) are accepted (/yemek-kartlari/en), and delivery is available via Yemeksepeti and Trendyol Yemek (/online-siparis/en).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Why is 72-hour cold-fermented pizza dough easier to digest?',
+        a: 'During 72 hours of cold fermentation, natural enzymes slowly break down complex starches and proteins, creating a crisp, airy, flavorful crust that feels noticeably lighter.',
+      },
+      {
+        q: 'Where can I eat 72-hour fermented pizza in Istanbul?',
+        a: 'TAAM Club at TEM Cadde AVM in Gaziosmanpaşa, Istanbul serves 9 freshly baked 72-hour cold-fermented pizzas daily from 08:00 to 23:00.',
+      },
+      {
+        q: 'Are vegetarian pizzas available at TAAM Club?',
+        a: 'Yes—Margherita, Quattro Formaggi, Truffle Fungi, and Vegetarian Pizza are all meatless options.',
+      },
+    ],
+  },
 };
 
 function applyTranslation(post: BlogPost, lang: 'tr' | 'en'): BlogPost {

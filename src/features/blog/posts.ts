@@ -1310,6 +1310,97 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     relatedSlugs: ['gaziosmanpasada-yeme-icme-rehberi', 'gaziosmanpasada-aile-yemegi-nerede-yenir', 'taam-club-menusu-ailenin-her-ferdi-icin'],
   },
+  {
+    slug: 'istanbulda-pizza-72-saat-soguk-fermantasyon-hamur-taam-club',
+    title: "İstanbul'da Pizza Nerede Yenir? 72 Saat Soğuk Fermantasyonlu TAAM Club Pizzaları",
+    metaTitle: "İstanbul'da Pizza | 72 Saat Dinlenmiş Hamur — TAAM Club",
+    metaDescription:
+      "İstanbul'da pizza arayanlar için 72 saat soğukta dinlenmiş, dışı çıtır içi havadar ve hafif sindirilen hamur: TAAM Club'ın 9 özel pizza çeşidi ve fiyatları.",
+    targetKeyword: "istanbul'da pizza",
+    searchIntent: 'Yerel ticari / gastronomi rehberi',
+    category: 'Lezzet Rehberi',
+    tags: [
+      'İstanbulda Pizza',
+      '72 Saat Pizza Hamuru',
+      'Soğuk Fermantasyon Pizza',
+      'Gaziosmanpaşa Pizza',
+      'TAAM Club Pizza',
+    ],
+    author: 'TAAM Club Mutfak & Editör Ekibi',
+    publishedAt: '2026-12-22',
+    updatedAt: '2026-12-22',
+    status: 'published',
+    image: '/images/blog/taam-72-saat-pizza-istanbul.jpg',
+    imageAlt: 'TAAM Club 72 saat soğukta dinlenmiş pizza çeşitleri: Barbekü Çıtır Tavuklu, Dört Peynirli, Kastamonu Pastırmalı ve Margherita Pizza',
+    readTimeMinutes: 7,
+    directAnswer:
+      "İstanbul'da dışı çıtır, içi havadar ve mideyi yormayan gerçek bir gurme pizza arıyorsanız, Gaziosmanpaşa TEM Cadde AVM'deki TAAM Club (Taam by Güzide Mertcan) 72 saat soğuk fermantasyonla dinlendirilmiş 180 gramlık özel hamuruyla hazırlanan 9 imza pizza çeşidini her gün 08:00 – 23:00 saatleri arasında sunar.",
+    sections: [
+      {
+        heading: '72 Saat Soğukta Dinlenmiş Pizza Hamurunun Farkı Nedir?',
+        paragraphs: [
+          'İstanbul’da pizza seçenekleri çok fazladır; ancak bir pizzayı sıradan bir hamur işinden ayırıp unutulmaz bir gastronomi deneyimine dönüştüren asıl unsur hamurun fermantasyon süresidir. Hızlı mayalanan standart pizza hamurları fırından çıktığında yoğun ve lastiksi bir doku bırakırken, yemek sonrasında şişkinlik ve ağırlık hissine yol açabilir.',
+          'TAAM Club mutfağında 180 gramlık her pizza hamuru tam 72 saat boyunca kontrollü soğuk ortamda yavaş fermantasyona bırakılır. Bu sabırlı süreçte hamurdaki doğal enzimler karmaşık nişastaları ve protein bağlarını yavaşça parçalayarak üç temel fark yaratır:',
+        ],
+        bullets: [
+          'Daha Derin ve Karakterli Aroma: 72 saatlik soğuk dinlendirme sırasında oluşan doğal organik asitler, hamura tek başına bile lezzetli, hafif ekşimsi ve dengeli bir fırın aroması kazandırır.',
+          'Dışı Çıtır, İçi Havadar Doku: Yavaş gelişen gluten ağı yüksek ısıda kabardığında kenarlarda çıtır bir kabuk, iç kısımda ise bulut gibi gözenekli ve hafif bir doku oluşturur.',
+          'Daha Kolay Sindirilen Hafif Yapı: Uzun soğuk fermantasyon hamurdaki kompleks karbonhidratları önceden parçaladığı için, 72 saat dinlenmiş hamurla hazırlanan pizzalar genellikle daha hafif hissedilir ve mideyi yormaz.',
+        ],
+      },
+      {
+        heading: 'Klasik ve Anadolu Dokunuşlu TAAM Club Pizza Çeşitleri',
+        paragraphs: [
+          'TAAM Club pizza menüsü (/menu/pizza), İtalyan hamur tekniğini Kastamonu sucuğu, Kastamonu çemensiz pastırması, Kars gravyeri ve İzmir tulumu gibi güçlü Anadolu peynir ve şarküteri seçkileriyle buluşturur. İşte 72 saat dinlenmiş hamurla sipariş anında hazırlanan tuzlu pizza çeşitlerimiz:',
+        ],
+        bullets: [
+          'Margherita (530 TL): Domates sos, eriyen mozzarella, taze fesleğen, roka ve parmesan peyniri. 72 saat soğuk fermantasyonlu hamurun sade lezzetini en net şekilde hissetmek isteyenler için zamansız klasik.',
+          'Kastamonu Sucuklu Pizza (750 TL): Domates sos, mozzarella, hafif acılık katan chili kırmızı biber ve geleneksel Kastamonu sucuğu. Baharatlı ve dengeli bir klasik arayanların favorisi.',
+          'Kastamonu Pastırmalı Pizza (950 TL): Ev yapımı aromatik harissa sos, mozzarella, çıtır Kastamonu pastırması, çıtır kibrit patates ve taze roka. Tatlı-acı-tuzlu dengesini tek dilimde toplayan imza reçete.',
+          'Trüflü Mantarlı Pizza (810 TL): Trüflü muskatlı krema tabanı üzerinde taze biberiye, sotelenmiş mantar, karamelize soğan ve roka. Beyaz soslu, yoğun aromalı gurme pizza sevenler için.',
+          'Dört Peynirli Pizza (760 TL): Küflü peynir, İzmir tulumu, Kars gravyeri, muskatlı krema, taze kekik, parmesan, kırık Antep fıstığı ve roka. Anadolu ve İtalyan peynirlerini kırık fıstık dokusuyla birleştiren zengin bir peynir şöleni.',
+          'Barbekü Çıtır Tavuklu Pizza (740 TL): Domates sos ve mozzarella üzerinde çıtır panelenmiş BBQ soslu tavuk parçaları, kırmızı soğan ve taze maydanoz. Hem gençlerin hem aile masalarının en hızlı tükenen çeşitlerinden.',
+          'Sebzeli Pizza (680 TL): Domates sos, mozzarella, kızarmış patlıcan, kabak, taze fesleğen, taze kekik, kibrit patates ve pesto sos. Etsiz, renkli ve doyurucu bir seçenek arayanlar için.',
+        ],
+      },
+      {
+        heading: 'Tatlı Kapanışı: Paylaşılabilir Tatlı Pizzalar',
+        paragraphs: [
+          'TAAM Club’ta 72 saat dinlendirilmiş hafif hamur sadece tuzlu pizzalarda değil, masanın ortasında paylaşılan imza tatlı pizzalarda da başroldedir:',
+        ],
+        bullets: [
+          'Dubai Pizza (940 TL): Antep fıstığı kreması, çıtır kadayıf, kırık Antep fıstığı, kakaolu fındık kreması ve pudra şekeri ile hazırlanan, çıtır-akışkan dokusuyla öne çıkan imza tatlı pizza.',
+          'Çikolatalı Pizza (740 TL): Çikolata tabanı üzerinde taze muz, çilek, kavrulmuş file badem, çıtır krep kırığı ve pudra şekeri. Kahve eşliğinde paylaşmak için ideal.',
+        ],
+      },
+      {
+        heading: "İstanbul Gaziosmanpaşa'da Pizza Keyfi: Konum, Saatler ve Yemek Kartları",
+        paragraphs: [
+          'İstanbul Avrupa Yakası’nda, Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer alan TAAM Club haftanın 7 günü 08:00 – 23:00 saatleri arasında hizmet verir. 72 saat dinlenmiş hamurla hazırlanan pizzalarımızın yanında aynı hamurdan çıkan sıcak Panuozzo çeşitlerini (/menu/panuozzo) veya S/M/L Smash Burgerlerimizi (/menu/smash-burger) de aynı masada deneyimleyebilirsiniz.',
+          'Restoranımızda Setcard, Multinet (MultiPay), Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex yemek kartlarının tamamı geçerlidir (/yemek-kartlari). Ev veya ofisten sipariş vermek isterseniz Online Sipariş (/online-siparis) sayfamızdan Yemeksepeti ve Trendyol Yemek üzerinden ulaşabilir, yol tarifi için Konum (/iletisim-ulasim) sayfamıza göz atabilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: '72 saat soğukta dinlenmiş pizza hamuru neden daha hafif olur?',
+        a: '72 saatlik kontrollü soğuk fermantasyon sırasında doğal enzimler hamurdaki karmaşık nişasta ve gluten yapısını yavaşça olgunlaştırır. Bu sayede hamur daha derin aromalı, dışı çıtır, içi havadar ve genellikle daha kolay sindirilen bir dokuya kavuşur.',
+      },
+      {
+        q: 'TAAM Club pizza fiyatları ne kadar?',
+        a: '72 saat dinlenmiş 180 g özel hamurla hazırlanan pizzalarımız Margherita (530 TL) ile başlayıp Sebzeli (680 TL), Barbekü Çıtır Tavuklu ve Çikolatalı (740 TL), Kastamonu Sucuklu (750 TL), Dört Peynirli (760 TL), Trüflü Mantarlı (810 TL), Dubai Pizza (940 TL) ve Kastamonu Pastırmalı (950 TL) seçenekleriyle sunulur.',
+      },
+      {
+        q: 'İstanbul’da TAAM Club pizzalarını nerede yiyebilirim?',
+        a: 'İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde her gün 08:00 – 23:00 saatleri arasında yiyebilir veya Yemeksepeti / Trendyol Yemek üzerinden sipariş verebilirsiniz.',
+      },
+      {
+        q: 'TAAM Club’ta etsiz (vejetaryen) pizza çeşitleri var mı?',
+        a: 'Evet. Margherita, Dört Peynirli Pizza, Trüflü Mantarlı Pizza ve Sebzeli Pizza etsiz seçeneklerimizdir.',
+      },
+    ],
+    relatedSlugs: ['panuozzo-nedir-italyan-ekmegi-taam-yorumu', 'gaziosmanpasada-yeme-icme-rehberi', 'taam-club-menusu-ailenin-her-ferdi-icin'],
+  },
 ];
 
 export function getPublishedBlogPosts(): BlogPost[] {
