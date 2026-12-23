@@ -134,7 +134,7 @@ function buildRestaurantEntity(brand) {
       '@type': 'ReserveAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: `${SITE_URL}/iletisim-ulasim`,
+        urlTemplate: `${SITE_URL}/rezervasyon`,
         actionPlatform: ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform'],
       },
       result: {
@@ -232,6 +232,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
           <h2>Öne Çıkan Sayfalar</h2>
           <ul>
             <li><a href="/menu">TAAM Club Menü ve Fiyatları</a></li>
+            <li><a href="/rezervasyon">Yemek Rezervasyonu &amp; Online Masa Ayırtma</a></li>
             <li><a href="/yemek-kartlari">Geçerli Yemek Kartları (Setcard, Multinet, Ticket, Metropol, Pluxee)</a></li>
             <li><a href="/online-siparis">Online Sipariş (Yemeksepeti &amp; Trendyol Yemek)</a></li>
             <li><a href="/about">TAAM Club Hakkında</a></li>
@@ -416,6 +417,82 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
 
       return [trRoute, enRoute];
     }),
+    {
+      path: '/rezervasyon',
+      canonical: '/rezervasyon',
+      lang: 'tr',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.9',
+      changefreq: 'weekly',
+      title: 'Gaziosmanpaşa Yemek Rezervasyonu & Online Masa Ayırtma | TAAM Club',
+      description:
+        'TAAM Club (TEM Cadde AVM, Gaziosmanpaşa) online yemek rezervasyonu: her gün 08:00–23:00 kahvaltı, aile yemeği ve grup masası ayırtın.',
+      h1: 'TAAM Club Yemek Rezervasyonu & Online Masa Ayırtma',
+      bodyHtml: `
+        <p><strong>TAAM Club (Taam by Güzide Mertcan)</strong> online yemek rezervasyon sistemiyle İstanbul Gaziosmanpaşa TEM Cadde AVM restoranımızda 1–10 kişi arası masanızı saniyeler içinde ayırtabilirsiniz. Restoranımız haftanın her günü <strong>08:00 – 23:00</strong> saatleri arasında hizmet verir.</p>
+        <h2>Online Masa Rezervasyonu Nasıl Yapılır?</h2>
+        <ul>
+          <li>Kişi sayısını (1–10 kişi), ziyaret tarihini ve müsait saat dilimini seçin.</li>
+          <li>Ad soyad ve iletişim bilgilerinizi girerek rezervasyon talebinizi anında oluşturun.</li>
+          <li>10 kişi üzeri kalabalık aile yemekleri, doğum günü kutlamaları veya özel grup davetleri için doğrudan <a href="tel:+905393891537">0539 389 15 37</a> WhatsApp hattımızdan masa düzeni planlayabilirsiniz.</li>
+        </ul>
+        <h2>Hangi Öğünler İçin Rezervasyon Yapılabilir?</h2>
+        <p>Sabah <strong>08:00</strong> itibarıyla Ekşi Mayalı, Kruvasanlı ve Simitli kahvaltı tabakları (<a href="/menu/kahvalti">Kahvaltı Menüsü</a>); öğle ve akşam saatlerinde S/M/L <a href="/menu/smash-burger">Gaziosmanpaşa Smash Burger</a>, 24 saat marine <a href="/menu/citir-tavuk">Çıtır Tavuk</a>, 4 kişilik Bütün Tavuk Aile Kutusu, 72 saat dinlenmiş <a href="/menu/pizza">Pizzalar</a>, <a href="/menu/panuozzo">Panuozzo</a> ve Çocuk Menüsü için masa ayırtabilirsiniz.</p>
+        <h2>Adres ve İletişim</h2>
+        <p>${escapeHtml(brand.addressFull)} (TEM Cadde AVM) · Telefon: <a href="tel:+905393891537">0539 389 15 37</a> · <a href="${escapeHtml(brand.googleMapsUrl)}">Google Haritalar Yol Tarifi</a></p>
+        <p><a href="/menu">Güncel Menü ve Fiyatlar</a> · <a href="/yemek-kartlari">Geçerli Yemek Kartları</a> · <a href="/blog/taam-club-yorumlari-misafir-deneyimleri">TAAM Club Yorumları</a></p>
+      `,
+      extraSchema: [
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'TAAM Club yemek rezervasyonu nasıl yapılır?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Web sitemizdeki /rezervasyon sayfasından 1–10 kişi arası anlık müsaitlik seçerek online masa ayırtabilir, 10+ kişilik gruplar için 0539 389 15 37 üzerinden ulaşabilirsiniz.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'TAAM Club hangi saatlerde rezervasyon kabul ediyor?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Restoranımız her gün 08:00 – 23:00 saatleri arasında hizmet vermektedir.',
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      path: '/rezervasyon/en',
+      canonical: '/rezervasyon/en',
+      lang: 'en',
+      inSitemap: true,
+      lastmod: TODAY,
+      priority: '0.8',
+      changefreq: 'weekly',
+      title: 'Table Reservation in Gaziosmanpasa | TAAM Club Istanbul',
+      description:
+        'Book your table online at TAAM Club (TEM Cadde AVM, Gaziosmanpasa, Istanbul). Open daily 08:00–23:00 for breakfast, family dinners & groups.',
+      h1: 'TAAM Club Online Table Reservation',
+      bodyHtml: `
+        <p>Reserve a table online for 1–10 guests at <strong>TAAM Club (TAAM by Güzide Mertcan)</strong> inside TEM Cadde AVM, Gaziosmanpaşa, Istanbul. We are open every day from <strong>08:00 to 23:00</strong> for breakfast, lunch, family dinners, and coffee breaks.</p>
+        <h2>How to Book Your Table</h2>
+        <ul>
+          <li>Choose your party size (1–10 guests), preferred date, and available time slot.</li>
+          <li>Confirm your reservation details in seconds and receive your booking code.</li>
+          <li>For groups larger than 10 guests or birthday gatherings, contact us directly on WhatsApp at <a href="tel:+905393891537">+90 539 389 15 37</a>.</li>
+        </ul>
+        <h2>Location &amp; Menu Highlights</h2>
+        <p>${escapeHtml(brand.addressFull)} (TEM Cadde AVM). Enjoy S/M/L <a href="/menu/smash-burger/en">Smash Burgers</a>, 24-hour marinated <a href="/menu/citir-tavuk/en">Crispy Chicken</a>, 72-hour fermented <a href="/menu/pizza/en">Pizza</a>, <a href="/menu/panuozzo/en">Panuozzo</a>, and <a href="/menu/kahvalti/en">Breakfast Plates</a> from 08:00.</p>
+        <p><a href="/menu/en">Full Menu</a> · <a href="/yemek-kartlari/en">Accepted Meal Cards</a> · <a href="/iletisim-ulasim/en">Directions</a></p>
+      `,
+      extraSchema: [],
+    },
     {
       path: '/yemek-kartlari',
       canonical: '/yemek-kartlari',
