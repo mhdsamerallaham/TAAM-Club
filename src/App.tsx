@@ -52,6 +52,22 @@ const MealCardsHubPage = lazy(() =>
 const MealCardDetailPage = lazy(() =>
   import('@/features/seo-pages/MealCardPages').then((m) => ({ default: m.MealCardDetailPage })),
 );
+const StorePage = lazy(() => import('@/features/store/StorePage'));
+const StoreProductDetailPage = lazy(() => import('@/features/store/StoreProductDetailPage'));
+const CheckoutPage = lazy(() => import('@/features/store/CheckoutPage'));
+const OrderTrackingPage = lazy(() => import('@/features/store/OrderTrackingPage'));
+const DistanceSalesPage = lazy(() =>
+  import('@/features/store/StoreLegalPages').then((m) => ({ default: m.DistanceSalesPage })),
+);
+const PreInfoFormPage = lazy(() =>
+  import('@/features/store/StoreLegalPages').then((m) => ({ default: m.PreInfoFormPage })),
+);
+const ReturnDeliveryPolicyPage = lazy(() =>
+  import('@/features/store/StoreLegalPages').then((m) => ({ default: m.ReturnDeliveryPolicyPage })),
+);
+const PrivacyKvkkPage = lazy(() =>
+  import('@/features/store/StoreLegalPages').then((m) => ({ default: m.PrivacyKvkkPage })),
+);
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 // Initialize i18n
@@ -197,6 +213,26 @@ export default function App() {
               <Route path="/reservation/en" element={<ReservationLandingPage />} />
               <Route path="/rezervasyon-sorgula" element={<ReservationStatusPage />} />
               <Route path="/rezervasyon-sorgula/en" element={<ReservationStatusPage />} />
+
+              {/* Gastro-Market E-Ticaret & Yasal Sözleşmeler (STORE_PUBLIC_ENABLED=false iken unlisted / noindex) */}
+              <Route path="/magaza" element={<StorePage />} />
+              <Route path="/magaza/en" element={<StorePage />} />
+              <Route path="/magaza/kategori/:categorySlug" element={<StorePage />} />
+              <Route path="/magaza/kategori/:categorySlug/en" element={<StorePage />} />
+              <Route path="/magaza/:slug" element={<StoreProductDetailPage />} />
+              <Route path="/magaza/:slug/en" element={<StoreProductDetailPage />} />
+              <Route path="/sepet" element={<CheckoutPage />} />
+              <Route path="/sepet/en" element={<CheckoutPage />} />
+              <Route path="/siparis-takip" element={<OrderTrackingPage />} />
+              <Route path="/siparis-takip/en" element={<OrderTrackingPage />} />
+              <Route path="/mesafeli-satis-sozlesmesi" element={<DistanceSalesPage />} />
+              <Route path="/mesafeli-satis-sozlesmesi/en" element={<DistanceSalesPage />} />
+              <Route path="/on-bilgilendirme-formu" element={<PreInfoFormPage />} />
+              <Route path="/on-bilgilendirme-formu/en" element={<PreInfoFormPage />} />
+              <Route path="/iptal-ve-iade-kosullari" element={<ReturnDeliveryPolicyPage />} />
+              <Route path="/iptal-ve-iade-kosullari/en" element={<ReturnDeliveryPolicyPage />} />
+              <Route path="/gizlilik-ve-kvkk" element={<PrivacyKvkkPage />} />
+              <Route path="/gizlilik-ve-kvkk/en" element={<PrivacyKvkkPage />} />
 
               <Route path="*" element={<NotFoundPage />} />
             </Route>

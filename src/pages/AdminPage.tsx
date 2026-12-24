@@ -12,24 +12,30 @@ import { InstagramIcon } from '@/components/ui/Icons';
 import type { Category, Product, InstagramPost } from '@/types';
 import {
   LayoutDashboard, UtensilsCrossed, Tag, Settings, LogOut,
-  Plus, Pencil, Trash2, Save, X, Check, AlertTriangle, Upload, ImagePlus, CalendarCheck, Users, MessageSquareText, Building2
+  Plus, Pencil, Trash2, Save, X, Check, AlertTriangle, Upload, ImagePlus, CalendarCheck, Users, MessageSquareText, Building2, ShoppingBag, Plug
 } from 'lucide-react';
 
 const loadReservationsTab = () => import('@/features/reservation/AdminReservationsTab');
 const loadStaffTab = () => import('@/features/staff/AdminStaffTab');
 const loadGoogleReviewsTab = () => import('@/features/gbp/AdminGoogleReviewsTab');
 const loadFranchiseTab = () => import('@/features/franchise/AdminFranchiseTab');
+const loadStoreTab = () => import('@/features/store/AdminStoreTab');
+const loadIntegrationsTab = () => import('@/features/store/AdminIntegrationsTab');
 
 const AdminReservationsTab = lazy(loadReservationsTab);
 const AdminStaffTab = lazy(loadStaffTab);
 const AdminGoogleReviewsTab = lazy(loadGoogleReviewsTab);
 const AdminFranchiseTab = lazy(loadFranchiseTab);
+const AdminStoreTab = lazy(loadStoreTab);
+const AdminIntegrationsTab = lazy(loadIntegrationsTab);
 
 function prefetchAdminTab(tabId: AdminTab) {
   if (tabId === 'reservations') void loadReservationsTab();
   else if (tabId === 'staff') void loadStaffTab();
   else if (tabId === 'google-reviews') void loadGoogleReviewsTab();
   else if (tabId === 'franchise') void loadFranchiseTab();
+  else if (tabId === 'store') void loadStoreTab();
+  else if (tabId === 'integrations') void loadIntegrationsTab();
   else if (tabId === 'products') {
     void getAllProducts();
     void getAllCategories();
@@ -61,7 +67,7 @@ function AdminTabSkeleton() {
 }
 
 // ─── Types & Auth Constants ────────────────────────────────────
-type AdminTab = 'reservations' | 'staff' | 'franchise' | 'google-reviews' | 'products' | 'categories' | 'instagram' | 'settings';
+type AdminTab = 'reservations' | 'store' | 'integrations' | 'staff' | 'franchise' | 'google-reviews' | 'products' | 'categories' | 'instagram' | 'settings';
 
 const ALLOWED_ADMIN_HASHES = [
   'ead41fd9c34b76a66339e908e8331b459188e2afde918851bea1b291471222c0',
@@ -981,6 +987,8 @@ export default function AdminPage() {
 
   const tabs: { id: AdminTab; label: string; icon: React.ReactNode; badge?: number }[] = [
     { id: 'reservations', label: 'Rezervasyonlar', icon: <CalendarCheck size={16} />, badge: unreadReservations },
+    { id: 'store', label: 'Mağaza & Siparişler', icon: <ShoppingBag size={16} /> },
+    { id: 'integrations', label: 'Entegrasyonlar', icon: <Plug size={16} /> },
     { id: 'staff', label: 'Personel İşlemleri', icon: <Users size={16} /> },
     { id: 'franchise', label: 'Franchise', icon: <Building2 size={16} /> },
     { id: 'google-reviews', label: 'Google Yorumlar', icon: <MessageSquareText size={16} /> },
@@ -1125,6 +1133,8 @@ export default function AdminPage() {
             {activeTab === 'reservations' && (
               <AdminReservationsTab onUnreadCountChange={setUnreadReservations} />
             )}
+            {activeTab === 'store' && <AdminStoreTab />}
+            {activeTab === 'integrations' && <AdminIntegrationsTab />}
             {activeTab === 'staff' && <AdminStaffTab />}
             {activeTab === 'franchise' && <AdminFranchiseTab />}
             {activeTab === 'google-reviews' && <AdminGoogleReviewsTab />}

@@ -1,23 +1,30 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ShoppingBag } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLangStore } from '@/hooks/useLang';
 import { TaamLogo } from '@/components/ui/Logo';
 import { RESERVATIONS_PUBLIC_ENABLED } from '@/features/reservation/config';
 import { useReservationModalStore } from '@/features/reservation/store';
+import { STORE_PUBLIC_ENABLED, isStoreRoute } from '@/features/store/config';
+import { useCartStore } from '@/features/store/useCartStore';
 import { stripEnPath, toLocalizedPath } from '@/lib/langRoutes';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const openReservationModal = useReservationModalStore((s) => s.openModal);
+  const cartItems = useCartStore((s) => s.items);
+  const openCart = useCartStore((s) => s.openDrawer);
+  const cartCount = cartItems.reduce((sum, i) => sum + i.quantity, 0);
   const { t } = useTranslation();
   const { lang, setLang } = useLangStore();
   const location = useLocation();
   const navigate = useNavigate();
   const basePath = stripEnPath(location.pathname);
   const isHome = basePath === '/';
+  const showStoreCart = STORE_PUBLIC_ENABLED || isStoreRoute(location.pathname);
 
   const switchLanguage = (nextLang: 'tr' | 'en') => {
     setLang(nextLang);
@@ -41,6 +48,9 @@ export default function Navbar() {
   const navLinks = [
     { label: t('nav.home'), href: toLocalizedPath('/', lang) },
     { label: t('nav.menu'), href: toLocalizedPath('/menu', lang) },
+    ...(STORE_PUBLIC_ENABLED
+      ? [{ label: lang === 'en' ? 'Store' : 'Mağaza', href: toLocalizedPath('/magaza', lang) }]
+      : []),
     { label: t('nav.about'), href: toLocalizedPath('/about', lang) },
     { label: t('nav.founder', lang === 'en' ? 'Founder' : 'Kurucu'), href: toLocalizedPath('/kurucu-hakkinda', lang) },
     { label: t('nav.franchise', 'Franchise'), href: toLocalizedPath('/franchise', lang) },
@@ -98,6 +108,22 @@ export default function Navbar() {
                 <span className={lang === 'en' ? 'text-white' : 'text-white/50'}>EN</span>
               </button>
 
+              {showStoreCart && (
+                <button
+                  type="button"
+                  onClick={openCart}
+                  className="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+                  aria-label={lang === 'en' ? 'Open cart' : 'Sepeti aç'}
+                >
+                  <ShoppingBag size={18} />
+                  {cartCount > 0 && (
+                    <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-taam-red text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm">
+                      {cartCount}
+                    </span>
+                  )}
+                </button>
+              )}
+
               {RESERVATIONS_PUBLIC_ENABLED && (
                 <button
                   type="button"
@@ -116,8 +142,23 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Mobile: Lang + Hamburger */}
-            <div className="flex md:hidden items-center gap-4">
+            {/* Mobile: Cart (store only) + Lang + Hamburger */}
+            <div className="flex md:hidden items-center gap-3">
+              {showStoreCart && (
+                <button
+                  type="button"
+                  onClick={openCart}
+                  className="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 text-white"
+                  aria-label={lang === 'en' ? 'Open cart' : 'Sepeti aç'}
+                >
+                  <ShoppingBag size={17} />
+                  {cartCount > 0 && (
+                    <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-taam-red text-white text-[10px] font-extrabold flex items-center justify-center">
+                      {cartCount}
+                    </span>
+                  )}
+                </button>
+              )}
               <button
                 onClick={() => switchLanguage(lang === 'tr' ? 'en' : 'tr')}
                 className="font-accent font-700 text-xs tracking-widest uppercase text-white/70"
@@ -204,6 +245,22 @@ export default function Navbar() {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="mt-auto pt-12"
             >
+              {showStoreCart && (
+                <button
+                  type="button"
+                  onClick={openCart}
+                  className="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+                  aria-label={lang === 'en' ? 'Open cart' : 'Sepeti aç'}
+                >
+                  <ShoppingBag size={18} />
+                  {cartCount > 0 && (
+                    <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-taam-red text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm">
+                      {cartCount}
+                    </span>
+                  )}
+                </button>
+              )}
+
               {RESERVATIONS_PUBLIC_ENABLED && (
                 <button
                   type="button"

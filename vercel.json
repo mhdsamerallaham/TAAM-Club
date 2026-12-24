@@ -98,6 +98,32 @@
           "value": "noindex, nofollow, noarchive"
         }
       ]
+    },
+    {
+      "source": "/api/store(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, private"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/(magaza|sepet|siparis-takip|mesafeli-satis-sozlesmesi|on-bilgilendirme-formu|iptal-ve-iade-kosullari|gizlilik-ve-kvkk)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
     }
   ],
   "regions": ["dub1"],
@@ -226,6 +252,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/api/store",
+      "destination": "/api/franchise?__route=store"
+    },
     {
       "source": "/((?!api/).*)",
       "destination": "/index.html"

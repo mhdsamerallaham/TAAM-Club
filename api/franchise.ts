@@ -4,6 +4,7 @@ import { verifyAdminRequest } from './staff/_lib/adminAuth.js';
 import { getStaffSupabase } from './staff/_lib/supabase.js';
 import { readSmtpConfigFromEnv } from './staff/_lib/mailer.js';
 import { checkRateLimit } from './staff/_lib/rateLimit.js';
+import { handleStoreRequest } from './store/_lib/handler.js';
 import {
   applySecurityHeaders,
   getClientIp,
@@ -368,6 +369,10 @@ async function handlePublicApply(req: ApiReq, res: ApiRes) {
 
 export default async function handler(req: ApiReq, res: ApiRes) {
   applySecurityHeaders(res);
+
+  if (getQueryParam(req, '__route') === 'store' || (req.url || '').startsWith('/api/store')) {
+    return handleStoreRequest(req, res);
+  }
 
   if (req.method === 'POST') {
     const action = getQueryParam(req, 'action');
