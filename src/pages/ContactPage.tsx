@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useLangStore } from '@/hooks/useLang';
 import { MapPin, Clock, Mail, Phone, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { InstagramIcon } from '@/components/ui/Icons';
+import { COMPANY_LEGAL_INFO } from '@/features/store/config';
 
 export default function ContactPage() {
   const { t } = useTranslation();
@@ -219,10 +220,32 @@ export default function ContactPage() {
                 <tbody className="divide-y divide-taam-tile">
                   <tr>
                     <th scope="row" className="py-3 font-semibold text-taam-charcoal w-1/3">
+                      {lang === 'tr' ? 'Ticaret Unvanı' : 'Company Legal Name'}
+                    </th>
+                    <td className="py-3 text-taam-gray font-medium">{COMPANY_LEGAL_INFO.tradeName}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-3 font-semibold text-taam-charcoal">
+                      {lang === 'tr' ? 'Vergi Dairesi / VKN' : 'Tax Office / Tax ID'}
+                    </th>
+                    <td className="py-3 text-taam-gray">
+                      {COMPANY_LEGAL_INFO.taxOffice} / {COMPANY_LEGAL_INFO.taxNumber}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-3 font-semibold text-taam-charcoal">
+                      {lang === 'tr' ? 'MERSİS / Ticaret Sicil No' : 'MERSIS / Trade Registry No'}
+                    </th>
+                    <td className="py-3 text-taam-gray">
+                      {COMPANY_LEGAL_INFO.mersis} • {COMPANY_LEGAL_INFO.tradeRegistryNo} ({COMPANY_LEGAL_INFO.chamber})
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-3 font-semibold text-taam-charcoal w-1/3">
                       {lang === 'tr' ? 'Tam Adres' : 'Full Address'}
                     </th>
                     <td className="py-3 text-taam-gray">
-                      Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa / İstanbul — TEM Cadde AVM (<a href="https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7" target="_blank" rel="noopener noreferrer" className="text-taam-blue underline">Google Maps Yol Tarifi</a>)
+                      Mevlana Mahallesi, 881. Sokak, No: 13, İç Kapı No: 21, Gaziosmanpaşa / İstanbul — TEM Cadde AVM (<a href="https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7" target="_blank" rel="noopener noreferrer" className="text-taam-blue underline">Google Maps Yol Tarifi</a>)
                     </td>
                   </tr>
                   <tr>

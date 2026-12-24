@@ -736,7 +736,12 @@ export default function CheckoutPage() {
                   </span>
                 </div>
                 <div className="flex justify-between pt-3 border-t border-taam-blue/10 text-lg font-extrabold text-taam-blue">
-                  <span>{isEn ? 'Total' : 'Genel Toplam'}</span>
+                  <span>
+                    {isEn ? 'Total' : 'Genel Toplam'}{' '}
+                    <span className="text-xs font-medium text-taam-blue/60">
+                      ({isEn ? 'VAT Included' : 'KDV Dahil'})
+                    </span>
+                  </span>
                   <span className="text-taam-red">{formatTL(totals.total)}</span>
                 </div>
               </div>

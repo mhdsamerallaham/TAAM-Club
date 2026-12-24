@@ -173,6 +173,13 @@ export default function Footer() {
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-white/40 text-xs font-accent">
             <span>© {currentYear} TAAM Club. {t('footer.rights')}</span>
             <span className="text-white/20">•</span>
+            <Link
+              to={toLocalizedPath('/gizlilik-ve-kvkk', lang)}
+              className="text-white/55 hover:text-white transition-colors underline underline-offset-4"
+            >
+              {lang === 'en' ? 'Privacy, KVKK & Cookie Policy' : 'Gizlilik, KVKK & Çerez Politikası'}
+            </Link>
+            <span className="text-white/20">•</span>
             <a
               href="https://samer.life"
               target="_blank"

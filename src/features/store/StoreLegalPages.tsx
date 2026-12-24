@@ -287,10 +287,10 @@ export function ReturnDeliveryPolicyPage() {
 export function PrivacyKvkkPage() {
   return (
     <LegalPageShell
-      title="Gizlilik Politikası ve KVKK Aydınlatma Metni"
-      description="TAAM Market ve Turizm İşletmeleri A.Ş. 6698 sayılı KVKK aydınlatma metni ve ödeme güvenliği politikası."
+      title="Gizlilik, KVKK ve Çerez Politikası"
+      description="TAAM Market ve Turizm İşletmeleri A.Ş. 6698 sayılı KVKK aydınlatma metni, çerez politikası ve ödeme güvenliği."
       canonicalPath="/gizlilik-ve-kvkk"
-      badge="6698 Sayılı KVKK"
+      badge="6698 Sayılı KVKK & Çerez Politikası"
     >
       <section className="space-y-2">
         <h2 className="font-display font-700 text-lg text-taam-blue">1. Veri Sorumlusu</h2>
@@ -322,7 +322,21 @@ export function PrivacyKvkkPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display font-700 text-lg text-taam-blue">4. Veri Aktarımı ve KVKK Haklarınız</h2>
+        <h2 className="font-display font-700 text-lg text-taam-blue">4. Çerez Politikası (Cookie Policy)</h2>
+        <p>
+          Web sitemizde kullanıcı deneyimini iyileştirmek, dil tercihinizi ve alışveriş sepetinizi korumak amacıyla
+          zorunlu teknik çerezler (<code>taam_cart_v1</code> gibi) ile anonim ziyaretçi istatistikleri için analiz
+          çerezleri kullanılmaktadır.
+        </p>
+        <p>
+          Çerezlerde hiçbir şekilde kredi kartı numarası, şifre veya hassas finansal bilgi saklanmaz. Tarayıcınızın
+          ayarlarından çerezleri dilediğiniz zaman silebilir veya engelleyebilirsiniz; ancak zorunlu çerezlerin
+          kapatılması sepet ve oturum özelliklerinin çalışmasını etkileyebilir.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="font-display font-700 text-lg text-taam-blue">5. Veri Aktarımı ve KVKK Haklarınız</h2>
         <p>
           Kişisel verileriniz yalnızca yasal yükümlülüklerin yerine getirilmesi, kargo teslimatı ({COMPANY_LEGAL_INFO.cargoCarrier})
           ve ödeme işlemlerinin tamamlanması amacıyla yetkili iş ortaklarıyla paylaşılır. KVKK&apos;nın 11. maddesi

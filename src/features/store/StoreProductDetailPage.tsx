@@ -170,8 +170,11 @@ export default function StoreProductDetailPage() {
                 {isEn ? product.name_en : product.name_tr}
               </h1>
 
-              <div className="mt-4 flex items-baseline gap-3">
+              <div className="mt-4 flex flex-wrap items-baseline gap-3">
                 <span className="font-display font-800 text-3xl text-taam-red">{formatTL(product.price)}</span>
+                <span className="text-xs font-semibold text-taam-blue/60">
+                  ({isEn ? 'VAT Included' : 'KDV Dahil'})
+                </span>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
                   <CheckCircle2 className="w-4 h-4" />
                   {product.stock_qty > 0
