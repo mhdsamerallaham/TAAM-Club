@@ -72,17 +72,29 @@ export default function Footer() {
             <p className="text-white/50 font-accent text-xs mt-1">
               {t('footer.tagline')}
             </p>
-            <a
-              href="https://www.instagram.com/taamclub/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-5 text-white/70 hover:text-white transition-colors text-sm font-accent group"
-              aria-label="TAAM Club Instagram sayfasını ziyaret et"
-            >
-              <InstagramIcon size={16} />
-              @taamclub
-              <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a
+                href="https://www.instagram.com/taamclub/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm font-accent group"
+                aria-label="TAAM Club Instagram sayfasını ziyaret et"
+              >
+                <InstagramIcon size={16} />
+                @taamclub
+                <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+              <a
+                href="https://restoranim.net/istanbul/gaziosmanpasa/restoran/taam"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-white/60 hover:text-white transition-colors text-sm font-accent group"
+                aria-label="TAAM Club Restoranım.net profili"
+              >
+                Restoranım.net
+                <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+            </div>
           </div>
 
           {/* Navigation */}

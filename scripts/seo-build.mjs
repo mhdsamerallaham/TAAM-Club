@@ -142,7 +142,11 @@ function buildRestaurantEntity(brand) {
         name: 'TAAM Club Masa Rezervasyonu',
       },
     },
-    sameAs: [brand.instagramUrl, brand.googleMapsUrl],
+    sameAs: [
+      brand.instagramUrl,
+      brand.googleMapsUrl,
+      'https://restoranim.net/istanbul/gaziosmanpasa/restoran/taam',
+    ],
     paymentAccepted:
       'Cash, Credit Card, Setcard, Multinet, Ticket Restaurant, Edenred, MetropolCard, Pluxee, Sodexo, TokenFlex',
   };

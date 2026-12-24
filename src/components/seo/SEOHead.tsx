@@ -128,6 +128,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       'sameAs': [
         'https://www.instagram.com/taamclub/',
         'https://maps.app.goo.gl/NT6mi5H2JUG4ynMF8',
+        'https://restoranim.net/istanbul/gaziosmanpasa/restoran/taam',
       ],
       'paymentAccepted': 'Cash, Credit Card, Setcard, Multinet, Ticket Restaurant, Edenred, MetropolCard, Pluxee, Sodexo, TokenFlex',
     },
