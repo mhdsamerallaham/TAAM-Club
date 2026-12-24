@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -20,6 +20,31 @@ import { calculateCartTotals, useCartStore } from './useCartStore';
 import StoreLegalFooter, { PaymentCardBadges } from './StoreLegalFooter';
 
 type CheckoutStep = 'delivery' | 'payment';
+
+const CHECKOUT_DRAFT_KEY = 'taam-checkout-draft-v1';
+
+interface CheckoutDraft {
+  step: CheckoutStep;
+  customerName: string;
+  customerPhone: string;
+  customerEmail: string;
+  city: string;
+  district: string;
+  addressLine: string;
+  orderNote: string;
+  acceptedPreInfo: boolean;
+  acceptedDistanceSales: boolean;
+}
+
+function loadCheckoutDraft(): Partial<CheckoutDraft> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.sessionStorage.getItem(CHECKOUT_DRAFT_KEY);
+    return raw ? (JSON.parse(raw) as Partial<CheckoutDraft>) : {};
+  } catch {
+    return {};
+  }
+}
 
 function detectCardBrand(digits: string): 'VISA' | 'Mastercard' | 'TROY' | null {
   if (!digits) return null;
@@ -46,18 +71,51 @@ export default function CheckoutPage() {
   const isEn = lang === 'en';
   const totals = calculateCartTotals(items, shippingConfig);
 
-  const [step, setStep] = useState<CheckoutStep>('delivery');
+  const initialDraft = loadCheckoutDraft();
+  const [step, setStep] = useState<CheckoutStep>(initialDraft.step === 'payment' ? 'payment' : 'delivery');
 
-  // Step 1: Delivery Info
-  const [customerName, setCustomerName] = useState('');
-  const [customerPhone, setCustomerPhone] = useState('');
-  const [customerEmail, setCustomerEmail] = useState('');
-  const [city, setCity] = useState('');
-  const [district, setDistrict] = useState('');
-  const [addressLine, setAddressLine] = useState('');
-  const [orderNote, setOrderNote] = useState('');
-  const [acceptedPreInfo, setAcceptedPreInfo] = useState(false);
-  const [acceptedDistanceSales, setAcceptedDistanceSales] = useState(false);
+  // Step 1: Delivery Info (non-sensitive draft persisted in sessionStorage across refresh)
+  const [customerName, setCustomerName] = useState(initialDraft.customerName ?? '');
+  const [customerPhone, setCustomerPhone] = useState(initialDraft.customerPhone ?? '');
+  const [customerEmail, setCustomerEmail] = useState(initialDraft.customerEmail ?? '');
+  const [city, setCity] = useState(initialDraft.city ?? '');
+  const [district, setDistrict] = useState(initialDraft.district ?? '');
+  const [addressLine, setAddressLine] = useState(initialDraft.addressLine ?? '');
+  const [orderNote, setOrderNote] = useState(initialDraft.orderNote ?? '');
+  const [acceptedPreInfo, setAcceptedPreInfo] = useState(Boolean(initialDraft.acceptedPreInfo));
+  const [acceptedDistanceSales, setAcceptedDistanceSales] = useState(Boolean(initialDraft.acceptedDistanceSales));
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const draft: CheckoutDraft = {
+        step,
+        customerName,
+        customerPhone,
+        customerEmail,
+        city,
+        district,
+        addressLine,
+        orderNote,
+        acceptedPreInfo,
+        acceptedDistanceSales,
+      };
+      window.sessionStorage.setItem(CHECKOUT_DRAFT_KEY, JSON.stringify(draft));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [
+    step,
+    customerName,
+    customerPhone,
+    customerEmail,
+    city,
+    district,
+    addressLine,
+    orderNote,
+    acceptedPreInfo,
+    acceptedDistanceSales,
+  ]);
 
   // Step 2: Card Payment UI (strictly client-side state; never stored or sent to backend)
   const [cardHolder, setCardHolder] = useState('');
