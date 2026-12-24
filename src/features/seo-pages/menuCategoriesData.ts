@@ -57,7 +57,7 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     title: 'TAAM Club Tavuk Burger Menü ve Fiyatları',
     titleEn: 'TAAM Club Crispy Chicken Burgers | Menu & Prices',
     description:
-      '24 saat marine edilmiş çıtır tavuk burgerler: Ranch Soslu, Acı Reçelli, Classic, Coleslaw ve Şavarma Burger. Güncel menü ve yol tarifi.',
+      '24 saat marine edilmiş çıtır tavuk burgerler: Acı Reçelli, Classic Tavuk Burger, Coleslaw Tavuk Burger, Shaurma Burger ve Ranch Soslu. Güncel menü ve yol tarifi.',
     descriptionEn:
       '24-hour marinated crispy chicken burgers at TAAM Club: Ranch, Spicy Jam, Classic, Coleslaw, and Shawarma Chicken Burgers. View menu.',
     h1: 'TAAM Club Tavuk Burger Çeşitleri ve Fiyatları',
@@ -65,7 +65,7 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     subtitle: '24 saat özel marinasyonlu çıtır tavuk but fileto ve ev yapımı imza soslarla hazırlanan gurme tavuk burgerler.',
     subtitleEn: '24-hour marinated crispy chicken thigh fillets paired with house-made signature sauces.',
     intro:
-      'TAAM Club tavuk burgerleri 24 saat boyunca özel baharat ve marinasyon karışımında dinlendirilen tavuk but filetosundan hazırlanır; dışı çıtır, içi sulu dokusunu her ısırıkta korur. Klasik tatları sevenler için Classic ve Ranch Soslu Tavuk Burger, ferah denge arayanlar için taze Coleslaw Tavuk Burger, acı-tatlı kontrastı sevenler için ev yapımı acı reçelli Spicy Jam ve baharatlı aroma arayanlar için Şavarma Tavuk Burger seçeneklerimiz mevcuttur. Kırmızı et tercih etmeyen misafirler, arkadaş grupları ve aile sofraları için burger menüsünün en çok tercih edilen alternatiflerindendir.',
+      'TAAM Club tavuk burgerleri 24 saat boyunca özel baharat ve marinasyon karışımında dinlendirilen tavuk but filetosundan hazırlanır; dışı çıtır, içi sulu dokusunu her ısırıkta korur. Klasik tatları sevenler için Classic Tavuk Burger ve Ranch Soslu, ferah denge arayanlar için Coleslaw Tavuk Burger, acı-tatlı kontrastı sevenler için ev yapımı acı reçelli Acı Reçelli ve Orta Doğu baharatlı lezzet arayanlar için Shaurma Burger seçeneklerimiz mevcuttur. Kırmızı et tercih etmeyen misafirler, arkadaş grupları ve aile sofraları için burger menüsünün en çok tercih edilen alternatiflerindendir.',
     introEn:
       'Our chicken burgers start with chicken thigh fillets marinated for 24 hours in our house spice blend for a crisp exterior and tender interior. Whether you prefer classic ranch, tangy coleslaw, sweet-heat spicy jam, or shawarma-spiced notes, there is a balanced option for every guest at the table.',
     relatedBlogSlugs: ['taam-club-citir-tavuk-yaklasimi', 'el-yapimi-soslarimiz-ve-hikayeleri'],
@@ -76,7 +76,7 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
       },
       {
         q: 'Acılı tavuk burger seçeneğiniz var mı?',
-        a: 'Evet, harissa sos ve ev yapımı acı reçel ile hazırlanan Acı Reçelli (Spicy Jam) Tavuk Burger acı severlerin favorisidir.',
+        a: 'Evet, harissa sos ve ev yapımı acı reçel ile hazırlanan Acı Reçelli tavuk burgerimiz acı severlerin favorisidir.',
       },
     ],
   },

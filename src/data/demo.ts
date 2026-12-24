@@ -421,7 +421,7 @@ export const demoProducts: Product[] = [
   {
     "id": "prod-cburger-1",
     "category_id": "cat-chicken-burgers",
-    "name_tr": "Ranch Sauce Tavuk Burger",
+    "name_tr": "Ranch Soslu",
     "name_en": "Ranch Sauce Chicken Burger",
     "description_tr": "24 saat marine edilmiş çıtır tavuk but fileto, ranch sos, mor soğan, cheddar peyniri ve kornişon turşusu. • ~690 kcal",
     "description_en": "24-hour marinated crispy chicken thigh fillet with ranch sauce, red onion, cheddar cheese, and gherkin pickles. • ~690 kcal",
@@ -450,7 +450,7 @@ export const demoProducts: Product[] = [
   {
     "id": "prod-cburger-2",
     "category_id": "cat-chicken-burgers",
-    "name_tr": "Spicy Jam Tavuk Burger",
+    "name_tr": "Acı Reçelli",
     "name_en": "Spicy Jam Chicken Burger",
     "description_tr": "24 saat marine edilmiş çıtır tavuk but fileto, harissa sos, ev yapımı acı reçel, marul, kornişon turşusu ve cheddar peyniri. • ~680 kcal",
     "description_en": "24-hour marinated crispy chicken thigh fillet with harissa sauce, homemade spicy jam, lettuce, gherkin pickles, and cheddar cheese. • ~680 kcal",
@@ -479,7 +479,7 @@ export const demoProducts: Product[] = [
   {
     "id": "prod-cburger-3",
     "category_id": "cat-chicken-burgers",
-    "name_tr": "Classic Chicken Burger",
+    "name_tr": "Classic Tavuk Burger",
     "name_en": "Classic Chicken Burger",
     "description_tr": "24 saat marine edilmiş çıtır tavuk but fileto, Taam sos, marul, domates ve kornişon turşusu. • ~660 kcal",
     "description_en": "24-hour marinated crispy chicken thigh fillet with signature TAAM sauce, lettuce, tomato, and gherkin pickles. • ~660 kcal",
@@ -508,7 +508,7 @@ export const demoProducts: Product[] = [
   {
     "id": "prod-cburger-4",
     "category_id": "cat-chicken-burgers",
-    "name_tr": "Coleslaw Chicken Burger",
+    "name_tr": "Coleslaw Tavuk Burger",
     "name_en": "Coleslaw Chicken Burger",
     "description_tr": "24 saat marine edilmiş çıtır tavuk but fileto, ranch sos, cheddar peyniri, kornişon turşusu ve coleslaw. • ~700 kcal",
     "description_en": "24-hour marinated crispy chicken thigh fillet with ranch sauce, cheddar cheese, gherkin pickles, and creamy coleslaw. • ~700 kcal",
@@ -545,8 +545,8 @@ export const demoProducts: Product[] = [
     "updated_at": "",
     "id": "prod-cburger-5",
     "category_id": "cat-chicken-burgers",
-    "name_tr": "Şavarma Burger",
-    "name_en": "Shawarma Burger",
+    "name_tr": "Shaurma Burger",
+    "name_en": "Shaurma Burger",
     "description_tr": "Orta Doğu mutfağındaki şavarma lezzetlerinin hamburger formuna uyarlanmış halidir. Patates ile servis edilir. • ~690 kcal",
     "description_en": "Middle Eastern shawarma flavors reimagined in gourmet burger form. Served with french fries. • ~690 kcal",
     "price": 620,
