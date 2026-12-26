@@ -111,7 +111,7 @@ function FounderBookJsonLd() {
   return {
     '@type': 'Book',
     name: 'Bal Kabaklı Cheesecake',
-    author: { '@id': `${SITE_CANONICAL_ORIGIN}/kurucu-hakkinda#person` },
+    author: { '@id': `${SITE_CANONICAL_ORIGIN}/guzide-mertcan-kimdir#person` },
     publisher: {
       '@type': 'Organization',
       name: 'Ephesus Yayınları',
@@ -198,14 +198,13 @@ export function FounderAboutPage() {
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
       name: isEn ? 'About the Founder: Güzide Mertcan | TAAM Club' : 'Kurucu Hakkında: Güzide Mertcan | TAAM Club',
-      mainEntity: { '@id': `${SITE_CANONICAL_ORIGIN}/kurucu-hakkinda#person` },
+      mainEntity: FounderPersonJsonLd(pageUrl),
       dateCreated: '2026-11-01T09:00:00+03:00',
       dateModified: BRAND_ENTITY.lastUpdated.includes('T')
         ? BRAND_ENTITY.lastUpdated
         : `${BRAND_ENTITY.lastUpdated}T12:00:00+03:00`,
       inLanguage: isEn ? 'en-US' : 'tr-TR',
     },
-    FounderPersonJsonLd(pageUrl),
     FounderBookJsonLd(),
     {
       '@type': 'FAQPage',
@@ -591,10 +590,13 @@ export function FounderBiographyPage() {
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
       name: isEn ? 'Who Is Güzide Mertcan? | TAAM Club' : 'Güzide Mertcan Kimdir? | TAAM Club',
-      mainEntity: { '@id': `${SITE_CANONICAL_ORIGIN}/guzide-mertcan-kimdir#person` },
+      mainEntity: FounderPersonJsonLd(`${SITE_CANONICAL_ORIGIN}/guzide-mertcan-kimdir`),
+      dateCreated: '2026-11-01T09:00:00+03:00',
+      dateModified: BRAND_ENTITY.lastUpdated.includes('T')
+        ? BRAND_ENTITY.lastUpdated
+        : `${BRAND_ENTITY.lastUpdated}T12:00:00+03:00`,
       inLanguage: isEn ? 'en-US' : 'tr-TR',
     },
-    FounderPersonJsonLd(`${SITE_CANONICAL_ORIGIN}/guzide-mertcan-kimdir`),
     {
       '@type': 'FAQPage',
       '@id': `${pageUrl}#faq`,
