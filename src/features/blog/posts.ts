@@ -1186,29 +1186,36 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm',
-    title: "TEM Cadde AVM'de Yemek ve Dinlenme Molası: TAAM Club Rehberi",
-    metaTitle: "TEM Cadde AVM'de Yemek ve Dinlenme Molası | TAAM Club",
+    title: "TEM Cadde AVM Nerede? Yemek, Ulaşım ve Dinlenme Rehberi (TAAM Club)",
+    metaTitle: "TEM Cadde AVM Nerede? Ulaşım, Yemek ve TAAM Club Rehberi",
     metaDescription:
-      "Gaziosmanpaşa TEM Cadde AVM'de alışveriş sonrası yemek ve dinlenme molası: TAAM Club menüsü, kahve, tatlı ve ulaşım rehberi.",
-    targetKeyword: 'tem cadde avm yemek',
-    searchIntent: 'Yerel AVM / dinlenme alanı keşfi',
+      "TEM Cadde AVM nerede ve nasıl gidilir? Gaziosmanpaşa Mevlana Mahallesi TEM Cadde AVM adresi, çalışma saatleri ve TAAM Club yemek & dinlenme rehberi.",
+    targetKeyword: 'tem cadde avm nerede',
+    searchIntent: 'TEM Cadde AVM konum, ulaşım ve yemek keşfi',
     category: 'Gaziosmanpaşa',
-    tags: ['TEM Cadde AVM', 'Gaziosmanpaşa', 'Dinlenme Alanı', 'Yemek Molası'],
+    tags: ['TEM Cadde AVM', 'TEM Cadde AVM Nerede', 'TEM AVM', 'Gaziosmanpaşa', 'Dinlenme Alanı', 'Yemek Molası'],
     author: 'TAAM Club Editör Ekibi',
     publishedAt: '2026-12-19',
-    updatedAt: '2026-12-19',
+    updatedAt: '2026-12-26',
     status: 'published',
     image: '/images/blog/taam-club-tem-cadde-giris.webp',
-    imageAlt: 'TEM Cadde AVM TAAM Club dış cephe ve restoran girişi',
+    imageAlt: 'TEM Cadde AVM Gaziosmanpaşa TAAM Club dış cephe ve restoran girişi',
     readTimeMinutes: 5,
     directAnswer:
-      "Gaziosmanpaşa Mevlana Mahallesi'ndeki TEM Cadde AVM içinde yer alan TAAM Club; alışveriş sırasında hızlı bir öğle yemeği, ailece akşam yemeği veya kahve-tatlı eşliğinde dinlenme molası vermek isteyenler için her gün 08:00 – 23:00 arasında hizmet verir.",
+      "TEM Cadde AVM, İstanbul Avrupa Yakası Gaziosmanpaşa ilçesi Mevlana Mahallesi, 881. Sokak, No: 13 adresinde, TEM Otoyolu (O-2) bağlantısına komşu konumda yer alır. TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) haftanın her günü 08:00 – 23:00 saatleri arasında kahvaltı, öğle-akşam yemeği ve kahve molası için hizmet verir.",
     sections: [
+      {
+        heading: 'TEM Cadde AVM Nerede ve Nasıl Gidilir?',
+        paragraphs: [
+          'İstanbul Avrupa Yakası’nda TEM Otoyolu üzerinde kolay ulaşılabilir bir konumda bulunan TEM Cadde AVM (halk arasında TEM AVM veya TEM Cadde olarak da anılır), Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 adresindedir.',
+          'Özel araçla TEM Otoyolu Gaziosmanpaşa / Küçükköy bağlantısından dakikalar içinde ulaşabilir; toplu taşımayla Mevlana Mahallesi güzergâhındaki İETT hatlarını kullanabilirsiniz. Konuma doğrudan navigasyon açmak için İletişim & Ulaşım (/iletisim-ulasim) sayfamızdaki Google Haritalar yol tarifini kullanabilirsiniz.',
+        ],
+      },
       {
         heading: "TEM Cadde AVM'de Tek Çatı Altında Yemek ve Kafe Molası",
         paragraphs: [
           'AVM ziyaretlerinde bir kişi doyurucu bir smash burger veya pizza isterken başka biri hafif bir salata kasesi ya da sadece kahve ve tatlı tercih edebilir. TAAM Club’ın geniş menüsü (/menu), yemek ve dinlenme molasını aynı masada birleştirir.',
-          'Sıradan food-court telaşı yerine şef reçeteleriyle sipariş anında hazırlanan yemekler, çocuklu aileler, arkadaş grupları ve bölgede çalışanlar için daha sakin ve keyifli bir mola alanı sunar.',
+          'Sıradan food-court telaşı yerine şef reçeteleriyle sipariş anında hazırlanan yemekler, çocuklu aileler, arkadaş grupları ve bölgede çalışanlar için daha sakin ve keyifli bir mola alanı sunar. Tüm yaygın yemek kartları (/yemek-kartlari) da geçerlidir.',
         ],
       },
       {
@@ -1220,29 +1227,33 @@ export const BLOG_POSTS: BlogPost[] = [
           'Sabah (08:00 – 12:30): Ekşi Mayalı, Kruvasanlı veya Simitli Kahvaltı tabakları ve taze demlenmiş çay (/menu/kahvalti).',
           'Öğle Yemeği: S/M/L Smash Burgerler (/menu/smash-burger), 24 saat marine Çıtır Tavuk Burgerler (/menu/tavuk-burger) veya hafif Kendi Kaseni Yap Salata Bar (/menu/salata-bar).',
           'Öğleden Sonra Dinlenme Molası: Sıcak/soğuk kahveler, Cookie Dondurma, Amerikan Pancake veya paylaşımlık tatlı pizzalar.',
-          'Akşam Aile Sofrası: 4 kişilik Bütün Tavuk Aile Kutusu, 180 g hamurlu pizzalar, Panuozzo çeşitleri ve Çocuk Menüsü.',
+          'Akşam Aile Sofrası: 4 kişilik Bütün Tavuk Aile Kutusu, 72 saat soğuk fermantasyon pizzalar (/menu/pizza), Panuozzo çeşitleri ve Çocuk Menüsü.',
         ],
       },
       {
-        heading: 'Adres, Çalışma Saatleri ve Ulaşım',
+        heading: 'Adres, Çalışma Saatleri ve Online Rezervasyon',
         paragraphs: [
-          'TAAM Club, İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde haftanın yedi günü 08:00 – 23:00 saatleri arasında hizmet verir. Sıcak yemek, tatlı veya kahve molası için doğrudan ziyaret edebilirsiniz.',
+          'TAAM Club, İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde haftanın yedi günü 08:00 – 23:00 saatleri arasında hizmet verir. Masa ayırtmak için Online Rezervasyon (/rezervasyon) sayfamızı kullanabilir veya 0539 389 15 37 üzerinden ulaşabilirsiniz.',
           'Harita üzerinden yol tarifi için Konum (/iletisim-ulasim) ve MasterChef Güzide Restoranı Nerede (/masterchef-guzide-restorani-nerede) sayfalarımızı kullanabilir, paket servis için Online Sipariş (/online-siparis) bağlantısına geçebilirsiniz.',
         ],
       },
     ],
     faq: [
       {
-        q: 'TAAM Club TEM Cadde AVM’nin neresinde?',
-        a: 'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa / İstanbul adresinde yer alır. Bilgi ve yol tarifi için 0539 389 15 37 numarasından ulaşabilirsiniz.',
+        q: 'TEM Cadde AVM nerede?',
+        a: 'TEM Cadde AVM, İstanbul Gaziosmanpaşa ilçesi Mevlana Mahallesi, 881. Sokak, No: 13 adresinde, TEM Otoyolu (O-2) bağlantısı üzerinde yer alır.',
+      },
+      {
+        q: 'TEM Cadde AVM’de ne yenir?',
+        a: 'TEM Cadde AVM içindeki TAAM Club’ta her gün 08:00–23:00 arasında kahvaltı tabakları, smash burger, 24 saat marine çıtır tavuk, 72 saat soğuk fermantasyon pizza, panuozzo, salata bar ve tatlı-kahve seçenekleri bulunur.',
+      },
+      {
+        q: 'TAAM Club TEM Cadde AVM çalışma saatleri nedir?',
+        a: 'Haftanın her günü 08:00 – 23:00 saatleri arasında hizmet verir. Bilgi için 0539 389 15 37 numarasından ulaşabilirsiniz.',
       },
       {
         q: 'Sadece kahve ve tatlı molası için uygun mu?',
         a: 'Evet, sıcak/soğuk kahve çeşitleri, Cookie Dondurma ve Amerikan Pancake ile kısa bir dinlenme molası verebilirsiniz.',
-      },
-      {
-        q: 'Çalışma saatleri nedir?',
-        a: 'Haftanın her günü 08:00 – 23:00 saatleri arasında hizmet verir.',
       },
     ],
     relatedSlugs: ['gaziosmanpasada-aile-yemegi-nerede-yenir', 'cookie-dondurma-amerikan-pancake-taam-tatli', 'gaziosmanpasada-yeme-icme-rehberi'],

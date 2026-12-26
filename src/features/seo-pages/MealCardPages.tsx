@@ -131,6 +131,46 @@ export function MealCardsHubPage() {
       {/* Main Content */}
       <div className="bg-taam-off-white py-12 md:py-16">
         <div className="container-taam space-y-12">
+          {/* AEO Quick Comparison Table */}
+          <div className="bg-white rounded-3xl p-6 md:p-8 border border-taam-charcoal/10 shadow-sm">
+            <h2 className="font-display text-xl md:text-2xl text-taam-charcoal mb-4">
+              {isEn
+                ? 'Quick Guide: Accepted Meal Cards at TAAM Club (Gaziosmanpasa)'
+                : 'Hızlı Özet: Gaziosmanpaşa TAAM Club’ta Geçerli Yemek Kartları'}
+            </h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left font-accent text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-taam-charcoal/10 text-taam-charcoal/60 uppercase text-[11px] tracking-wider">
+                    <th className="py-2.5 pr-4">{isEn ? 'Meal Card' : 'Yemek Kartı'}</th>
+                    <th className="py-2.5 pr-4">{isEn ? 'Physical & Mobile QR' : 'Fiziksel Kart & Mobil QR'}</th>
+                    <th className="py-2.5 pr-4">{isEn ? 'Hours' : 'Geçerli Saatler'}</th>
+                    <th className="py-2.5">{isEn ? 'Details' : 'Detay'}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-taam-charcoal/10">
+                  {MEAL_CARD_PAGES.map((card) => (
+                    <tr key={card.slug}>
+                      <td className="py-3 pr-4 font-bold text-taam-charcoal">{card.brandName}</td>
+                      <td className="py-3 pr-4 text-taam-charcoal/80">{card.appName}</td>
+                      <td className="py-3 pr-4 text-emerald-700 font-semibold">
+                        {isEn ? 'Daily 08:00 – 23:00' : 'Her Gün 08:00 – 23:00'}
+                      </td>
+                      <td className="py-3">
+                        <Link
+                          to={toLocalizedPath(`/yemek-kartlari/${card.slug}`, lang)}
+                          className="text-taam-blue font-semibold hover:text-taam-red underline"
+                        >
+                          {isEn ? 'View Guide' : 'Rehber →'}
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           {/* Visual + Quick Info */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-3xl p-6 md:p-8 border border-taam-charcoal/10 shadow-sm">
             <div className="lg:col-span-5">

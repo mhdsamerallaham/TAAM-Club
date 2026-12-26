@@ -34,11 +34,15 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     subtitle: 'S (80 g), M (160 g) ve L (240 g) seçenekleriyle yüksek ısıda mühürlenmiş %100 yerli dana smash burgerler.',
     subtitleEn: '100% domestic beef smash burgers seared at high heat in S (80g), M (160g), and L (240g) portions.',
     intro:
-      'TAAM Club (Taam by Güzide Mertcan) mutfağında her smash burger, sipariş anında yüksek ısıdaki ızgarada mühürlenerek dışı karamelize, içi sulu kalacak şekilde hazırlanır. Tek köfte (S - 80 g), çift köfte (M - 160 g) veya üçlü köfte (L - 240 g) porsiyon seçenekleri sayesinde ister hafif bir öğle yemeği ister arkadaş grubu ya da aile sofrasında doyurucu bir akşam yemeği tercih edebilirsiniz. Tüm smash burger çeşitlerimiz patates kızartması ile birlikte servis edilir. Kastamonu çemensiz pastırmalı Kastamonu Ateşi, Kars kaşarlı ve trüf aiolili Trüflü Mantarlı, kuru etli Füme Kaburgalı, karamelize soğanlı Taam İmza Burger ve jalapenolu Meksika Acılı gibi farklı damak zevklerine hitap eden reçetelerle menümüz her yaş grubundan misafir için zengin seçenekler sunar.',
+      'Gaziosmanpaşa (GOP) burger tutkunlarının buluşma noktası TAAM Club (Taam by Güzide Mertcan) mutfağında her smash burger, sipariş anında yüksek ısıdaki ızgarada mühürlenerek dışı karamelize, içi sulu kalacak şekilde hazırlanır. Tek köfte (S - 80 g), çift köfte (M - 160 g) veya üçlü köfte (L - 240 g) porsiyon seçenekleri sayesinde ister hafif bir öğle yemeği ister arkadaş grubu ya da aile sofrasında doyurucu bir akşam yemeği tercih edebilirsiniz. Tüm smash burger çeşitlerimiz patates kızartması ile birlikte servis edilir. Kastamonu çemensiz pastırmalı Kastamonu Ateşi, Kars kaşarlı ve trüf aiolili Trüflü Mantarlı, kuru etli Füme Kaburgalı, karamelize soğanlı Taam İmza Burger ve jalapenolu Meksika Acılı gibi farklı damak zevklerine hitap eden reçetelerle TEM Cadde AVM’de her yaş grubundan misafir için zengin seçenekler sunar.',
     introEn:
       'Every smash burger at TAAM Club is seared to order on a high-heat griddle for caramelized edges and a juicy center. Available in S (80g), M (160g), and L (240g) portions and served with crispy fries, our smash burger lineup suits solo lunches, friend gatherings, and family dinners alike—from truffle mushroom and smoked rib to spicy Mexican and classic signatures.',
     relatedBlogSlugs: ['smash-burger-nedir-taam-signature-smash', 'gaziosmanpasada-gurme-burger-nerede-yenir', 'gurme-burger-nedir-siradan-burgerden-farki'],
     faqs: [
+      {
+        q: 'Gaziosmanpaşa’da (GOP) smash burger nerede yenir?',
+        a: 'Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club’ta her gün 08:00–23:00 arası S, M ve L gramaj seçenekleriyle %100 dana smash burger yiyebilirsiniz.',
+      },
       {
         q: 'TAAM Club smash burger fiyatları ne kadar?',
         a: 'Smash burger fiyatlarımız S (80 g) porsiyon için 530 TL ile 620 TL arasında başlar; M (160 g) ve L (240 g) seçenekleriyle gramaj tercihinize göre sunulur.',
@@ -208,6 +212,10 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
       'TAAM Club’s breakfast menu brings both savory and sweet morning favorites to one table—from Sourdough, Croissant, and Simit plates to Cinnamon French Toast, warm Pisi, and fruit Pancakes, with tea included on select plates.',
     relatedBlogSlugs: ['gaziosmanpasa-kahvalti-taam-club-kahvalti-menusu', 'taam-club-menu-fiyatlari-2026', 'taam-club-menusu-ilk-kez-gelenler-rehberi'],
     faqs: [
+      {
+        q: 'Gaziosmanpaşa kahvaltı mekanları arasında TAAM Club’ta neler var?',
+        a: 'Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club’ta her gün 08:00’den itibaren Ekşi Mayalı Kahvaltı, Kruvasanlı & Sosisli Kruvasanlı Kahvaltı, Simitli Kahvaltı, Pişi, Yumurtalı Ekmek, Tarçınlı French Toast ve Amerikan Pancake servis edilir.',
+      },
       {
         q: 'TAAM Club kahvaltı saat kaçta başlıyor?',
         a: 'Restoranımız her gün 08:00’de açılır ve kahvaltı tabaklarımız gün içinde taze olarak hazırlanır.',

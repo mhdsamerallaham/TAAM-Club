@@ -944,33 +944,74 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
       lang: 'tr',
       inSitemap: true,
       lastmod: TODAY,
-      priority: '0.8',
+      priority: '0.85',
       changefreq: 'monthly',
-      title: 'TAAM Nedir? TAAM Club Konsepti ve Hikâyesi',
+      title: 'TAAM Ne Demek? TAAM Nedir, Anlamı ve TAAM Club Hikâyesi',
       description:
-        'TAAM Club nedir, mutfak konsepti neleri kapsar? Smash burger, çıtır tavuk, pizza, panuozzo ve kahvaltı menüsüyle TAAM deneyimi.',
-      h1: 'TAAM Nedir? TAAM Club Konsepti',
+        'TAAM ne demek? Arapça kökenli "ta’âm" (yemek, lezzet, sofra nimeti) anlamı, nasıl okunur ve Güzide Mertcan’ın TAAM Club konsepti hakkında her şey.',
+      h1: 'TAAM Ne Demek? TAAM Nedir ve TAAM Club Konsepti',
       bodyHtml: `
-        <p><strong>TAAM Club (TAAM by Güzide Mertcan)</strong>, İstanbul Gaziosmanpaşa'da modern fast-casual restoran ve gastro-market deneyimini bir araya getiren, MasterChef Türkiye 2019 3.'sü ve MasterChef All Star 2023 yarışmacısı Güzide Mertcan tarafından kurulan yemek kulübüdür.</p>
-        <h2>Konsept ve Mutfak Yaklaşımı</h2>
-        <p>TAAM Club, tek bir ürün grubuna sıkışmadan ailelerin, arkadaş gruplarının ve bölge sakinlerinin farklı damak zevklerine aynı masada yanıt vermek üzere kurgulanmıştır. Açık mutfak disipliniyle çalışan mutfakta her smash burger sipariş anında yüksek ısıda mühürlenir, çıtır tavuklar 24 saat özel marinasyonda dinlendirilir ve pizzalar 180 gram uzun fermentasyonlu hamurla hazırlanır.</p>
+        <p><strong>TAAM</strong>, Arapça kökenli <strong>"ta’âm" (طعام)</strong> kelimesinden gelir ve Türkçede de <strong>"yemek, aş, lezzet, sofra nimeti"</strong> anlamını taşır. Bu köklü anlamdan ilham alan <strong>TAAM Club (Taam by Güzide Mertcan)</strong>, İstanbul Gaziosmanpaşa TEM Cadde AVM'de modern fast-casual restoran ve gastro-market deneyimini bir araya getiren, MasterChef Türkiye 2019 3.'sü Güzide Mertcan tarafından kurulan yemek kulübüdür.</p>
+        <h2>TAAM Kelimesinin Kökeni ve Nasıl Okunur?</h2>
+        <p>Arapça "ta’âm" (طعام) kökünden Türkçeye geçen "taam" kelimesi, TDK sözlüklerinde de "yemek, aş ve sofra nimeti" olarak tanımlanır. Kökenindeki uzun "a" sesini yansıtmak için çift "A" harfiyle <strong>TAAM (Ta-am)</strong> şeklinde yazılır ve okunur. İnternet aramalarında zaman zaman "Tamm", "Tamm Restaurant", "Tam Club" veya "Taam Restaurant" şeklinde yazılsa da işletmenin resmî adı <strong>TAAM Club</strong>'tır.</p>
         <h2>TAAM Club Menüsünde Neler Var?</h2>
         <ul>
           <li><strong>Smash Burgerler:</strong> S (80 g), M (160 g) ve L (240 g) %100 yerli dana köfte seçenekleriyle Kastamonu Ateşi, Trüflü Mantarlı, Füme Kaburgalı ve Taam İmza Burger (<a href="/menu/smash-burger">Smash Burger Menüsü</a>).</li>
           <li><strong>Çıtır &amp; Çevirme Tavuk:</strong> 24 saat marine çıtır tavuk burgerler, 6/10/14 adetlik çıtır kanat ve parçalar ile 4 kişilik Bütün Tavuk Aile Kutusu (<a href="/menu/citir-tavuk">Çıtır Tavuk</a>).</li>
-          <li><strong>Pizza &amp; Panuozzo:</strong> Margherita, Dört Peynirli, Sebzeli ve imza pizzalar ile İtalyan ekmeği yorumu Panuozzo çeşitleri (<a href="/menu/pizza">Pizza Menüsü</a>).</li>
-          <li><strong>Kahvaltı, Salata Bar, Çocuk Menüsü ve Tatlılar:</strong> Ekşi Mayalı, Kruvasanlı ve Simitli kahvaltılar, Kendi Kaseni Yap Salata Bar, Çocuk Menüsü (490 TL), Cookie Dondurma ve Amerikan Pancake.</li>
+          <li><strong>Pizza &amp; Panuozzo:</strong> 72 saat soğuk fermantasyon hamurlu artizan pizzalar ve İtalyan ekmeği yorumu Panuozzo çeşitleri (<a href="/menu/pizza">Pizza Menüsü</a>).</li>
+          <li><strong>Kahvaltı, Salata Bar, Çocuk Menüsü ve Tatlılar:</strong> Her gün 08:00'de başlayan kahvaltı tabakları, Kendi Kaseni Yap Salata Bar, Çocuk Menüsü (490 TL), Cookie Dondurma ve Amerikan Pancake.</li>
         </ul>
         <h2>Konum, Çalışma Saatleri ve İletişim</h2>
-        <p>TAAM Club, <strong>${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</strong> adresinde haftanın 7 günü <strong>08:00 – 23:00</strong> saatleri arasında hizmet verir. Bilgi için <a href="tel:+905393891537">0539 389 15 37</a> numarasından ulaşabilir veya <a href="/online-siparis">Online Sipariş</a> sayfamızdan Yemeksepeti ve Trendyol Yemek üzerinden sipariş verebilirsiniz.</p>
+        <p>TAAM Club, <strong>${escapeHtml(brand.addressFull)} (TEM Cadde AVM)</strong> adresinde haftanın 7 günü <strong>08:00 – 23:00</strong> saatleri arasında hizmet verir. Bilgi için <a href="tel:+905393891537">0539 389 15 37</a> numarasından ulaşabilir veya <a href="/online-siparis">Online Sipariş</a> sayfamızdan sipariş verebilirsiniz.</p>
         <h2>Sık Sorulan Sorular</h2>
+        <h3>TAAM ne demek?</h3>
+        <p>TAAM, Arapça kökenli "ta’âm" (طعام) kelimesinden gelir ve "yemek, aş, lezzet, sofra nimeti" anlamını taşır.</p>
         <h3>TAAM Club kimin restoranı?</h3>
         <p>TAAM Club, MasterChef Türkiye 2019 3.'sü Güzide Mertcan tarafından kurulan restorandır (<a href="/guzide-mertcan-kimdir">Güzide Mertcan Kimdir?</a>).</p>
-        <h3>TAAM Club sadece burgerci mi?</h3>
-        <p>Hayır. Smash burgerlerin yanında çıtır tavuk, çevirme tavuk, pizza, panuozzo, kahvaltı, salata bar, çocuk menüsü, tatlılar ve kahve çeşitleri de sunulur.</p>
+        <h3>TAAM nasıl okunur ve yazılır?</h3>
+        <p>Çift "A" harfiyle "TAAM" (Ta-am) olarak yazılır ve okunur; resmî marka adı TAAM Club'tır.</p>
         <p><a href="/about">Hakkımızda</a> · <a href="/menu">Tüm Menü ve Fiyatlar</a> · <a href="/iletisim-ulasim">Yol Tarifi</a> · <a href="/blog">Blog Rehberleri</a></p>
       `,
-      extraSchema: [],
+      extraSchema: [
+        {
+          '@type': 'DefinedTerm',
+          '@id': `${SITE_URL}/taam-club-nedir#term`,
+          name: 'TAAM (Ta’âm)',
+          alternateName: ['Taam', 'Ta’âm', 'TAAM Club', 'Taam Restaurant'],
+          description:
+            'Arapça kökenli "ta’âm" (طعام) kelimesinden gelen, Türkçede "yemek, lezzet, sofra nimeti" anlamına sahip sözcük ve TAAM Club restoranının adı.',
+          inDefinedTermSet: `${SITE_URL}/taam-club-nedir`,
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'TAAM ne demek?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'TAAM, Arapça kökenli "ta’âm" (طعام) kelimesinden gelir ve Türkçede de "yemek, aş, lezzet, sofra nimeti" anlamını taşır.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'TAAM nasıl okunur ve yazılır?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Kökenindeki uzun "a" sesini yansıtacak şekilde çift "A" harfiyle "TAAM" (Ta-am) olarak yazılır ve okunur. Resmî marka adı TAAM Club’tır.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'TAAM Club nedir ve nerededir?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `TAAM Club (Taam by Güzide Mertcan), İstanbul Gaziosmanpaşa TEM Cadde AVM (${brand.addressFull}) adresinde her gün 08:00–23:00 arası hizmet veren modern yemek kulübüdür.`,
+              },
+            },
+          ],
+        },
+      ],
     },
     {
       path: '/about',

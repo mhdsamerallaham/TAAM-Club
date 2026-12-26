@@ -360,13 +360,13 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     altBrandNames: ['Pluxee', 'Sodexo', 'Sodexo Plus', 'Pluxee Mobil'],
     appName: 'Pluxee Mobil (QR / Mobil Ödeme)',
     badgeColor: '#002664',
-    titleTr: 'Pluxee (Sodexo) Gaziosmanpaşa Nerede Geçiyor? | TAAM Club',
+    titleTr: 'Sodexo (Pluxee) Kart Nerelerde Geçerli? Gaziosmanpaşa | TAAM Club',
     titleEn: 'Where to Use Pluxee (Sodexo) in Gaziosmanpasa? | TAAM Club',
     descriptionTr:
-      'Pluxee (eski adıyla Sodexo) Gaziosmanpaşa’da nerede geçiyor ve nerede kullanabilirim? TEM Cadde AVM TAAM Club’ta Pluxee & Sodexo ile 08:00–23:00 yemek.',
+      'Sodexo (Pluxee) kart nerelerde geçerli? İstanbul Gaziosmanpaşa TEM Cadde AVM TAAM Club’ta Sodexo & Pluxee fiziksel kart ve mobil QR her gün 08:00–23:00 geçerlidir.',
     descriptionEn:
       'Use your Pluxee (formerly Sodexo) meal card or Pluxee Mobile QR at TAAM Club in TEM Cadde AVM, Gaziosmanpasa, Istanbul daily 08:00–23:00.',
-    h1Tr: 'Pluxee (Sodexo) Gaziosmanpaşa’da Nerede Geçiyor? TAAM Club Rehberi',
+    h1Tr: 'Sodexo (Pluxee) Kart Nerelerde Geçerli? Gaziosmanpaşa TAAM Club',
     h1En: 'Where Can I Use Pluxee (Sodexo) in Gaziosmanpasa? TAAM Club Guide',
     directAnswerTr:
       'Pluxee (eski adıyla Sodexo) yemek kartınızı ve Pluxee Mobil QR ödemenizi İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) restoranında her gün 08:00 – 23:00 saatleri arasında kullanabilirsiniz.',
@@ -408,8 +408,8 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     ],
     faqsTr: [
       {
-        q: 'Pluxee (Sodexo) Gaziosmanpaşa’da nerede geçiyor?',
-        a: 'Pluxee ve Sodexo yemek kartları, Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club’ta her gün 08:00 – 23:00 saatleri arasında geçerlidir.',
+        q: 'Sodexo (Pluxee) kart nerelerde geçerli? Gaziosmanpaşa’da nerede kullanabilirim?',
+        a: 'Sodexo (yeni adıyla Pluxee) yemek kartları ve Pluxee Mobil QR ödemeleri, İstanbul Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club’ta her gün 08:00 – 23:00 saatleri arasında geçerlidir.',
       },
       {
         q: 'Eski Sodexo kartım TAAM Club’ta hâlâ geçerli mi?',

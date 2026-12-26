@@ -543,60 +543,122 @@ export function GuzideMertcanPage() {
   );
 }
 
-// ─── 5. /hakkimizda (GEO Entity / Marka Gerçekleri Sayfası) ─────────────────
+// ─── 5. /taam-club-nedir (AEO / GEO Entity & Kelime Anlamı Sayfası) ─────────
 export function BrandFactsPage() {
   const { lang } = useLangStore();
   const isEn = lang === 'en';
-  const faq = [
+  const faq = isEn
+    ? [
+        {
+          q: 'What does TAAM mean?',
+          a: 'TAAM comes from the Arabic-origin word "ta’âm" (طعام), also used in classic Turkish, meaning food, nourishment, flavor, and the blessing of a shared table.',
+        },
+        {
+          q: 'What is TAAM Club?',
+          a: 'TAAM Club (Taam by Güzide Mertcan) is a modern fast-casual restaurant and gastro-market in Gaziosmanpaşa, Istanbul (TEM Cadde AVM), serving smash burgers, 24-hour marinated crispy chicken, rotisserie chicken, 72-hour cold-fermented pizza, panuozzo, breakfast, and desserts.',
+        },
+        {
+          q: 'How is TAAM spelled and pronounced?',
+          a: 'TAAM is spelled with a double "A" (reflecting the long vowel in "ta’âm") and pronounced with a long "a". Even when searched as "Tamm" or "Taam Restaurant", the official brand name is TAAM Club.',
+        },
+        {
+          q: 'Where is TAAM Club located?',
+          a: `TAAM Club is located in Gaziosmanpaşa, Istanbul at ${BRAND_ENTITY.addressFull} (TEM Cadde AVM), open daily 08:00 – 23:00.`,
+        },
+      ]
+    : [
+        {
+          q: 'TAAM ne demek?',
+          a: 'TAAM, Arapça kökenli "ta’âm" (طعام) kelimesinden gelir ve Türkçede de "yemek, aş, lezzet, sofra nimeti" anlamını taşır. TAAM Club markası, herkesin aynı sofrada keyifle buluştuğu özenli yemek kültürü fikriyle bu köklü kelimeden adını almıştır.',
+        },
+        {
+          q: 'TAAM Club nedir?',
+          a: 'TAAM Club (Taam by Güzide Mertcan), İstanbul Gaziosmanpaşa TEM Cadde AVM’de hizmet veren; gurme smash burger, 24 saat marine çıtır tavuk, rotisserie çevirme tavuk, 72 saat soğuk fermantasyon pizza, panuozzo, kahvaltı ve tatlı sunan modern yemek kulübü ve gastro-markettir.',
+        },
+        {
+          q: 'TAAM nasıl okunur ve yazılır?',
+          a: 'Kelime, kökenindeki uzun "a" sesini yansıtacak şekilde çift "A" ile "TAAM" (Ta-am) olarak yazılır ve okunur. Aramalarda zaman zaman "Tamm", "Tam Club" veya "Taam Restaurant" şeklinde yazılsa da işletmenin resmî adı TAAM Club’tır.',
+        },
+        {
+          q: 'TAAM Club nerede bulunur?',
+          a: `İstanbul Gaziosmanpaşa’da TEM Cadde AVM içinde yer alır. Açık adres: ${BRAND_ENTITY.addressFull}`,
+        },
+        {
+          q: 'TAAM Club menüsünde neler var?',
+          a: 'Signature & Classic Smash Burgerler (S/M/L), Tavuk Burgerler, Çıtır Kanat & Parçalar, Rotisserie Tavuk, 72 saat dinlendirilmiş hamurlu Pizzalar, Panuozzo, Çocuk Menüsü, Salata Bar & Garnitürler, 08:00 Kahvaltı Tabakları ve Tatlılar yer alır.',
+        },
+      ];
+
+  const pageSchemas = [
     {
-      q: 'TAAM Club nedir?',
-      a: 'TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa’da hizmet veren; gurme smash burger, 24 saat marine çıtır tavuk, rotisserie tavuk, 180 g hamurlu pizza, panuozzo, kahvaltı ve tatlı sunan modern bir fast-casual restorandır.',
+      '@type': 'DefinedTerm',
+      '@id': `${SITE_CANONICAL_ORIGIN}/taam-club-nedir#term`,
+      name: 'TAAM (Ta’âm)',
+      alternateName: ['Taam', 'Ta’âm', 'TAAM Club', 'Taam Restaurant'],
+      description:
+        'Arapça kökenli "ta’âm" (طعام) kelimesinden gelen, Türkçede "yemek, lezzet, sofra nimeti" anlamına sahip köklü sözcük ve Güzide Mertcan’ın İstanbul Gaziosmanpaşa’da kurduğu TAAM Club restoranının adı.',
+      inDefinedTermSet: `${SITE_CANONICAL_ORIGIN}/taam-club-nedir`,
     },
-    {
-      q: 'TAAM Club nerede bulunur?',
-      a: `İstanbul, Gaziosmanpaşa'da yer alır. Açık adres: ${BRAND_ENTITY.addressFull}`,
-    },
-    {
-      q: 'TAAM Club menüsünde neler var?',
-      a: 'Signature & Classic Smash Burgerler (S/M/L), Tavuk Burgerler, Çıtır Kanat & Parçalar, Rotisserie Tavuk, Pizzalar (Dubai Pizza dahil), Panuozzo, Çocuk Menüsü, Salata Bar & Garnitürler, Kahvaltı Tabakları, Tatlı & Pancake ve içecekler yer alır.',
-    },
+    buildFaqSchema('/taam-club-nedir', faq),
   ];
 
   return (
     <>
       <SEOHead
-        title={isEn ? 'What Is TAAM Club? Concept & Menu Overview' : 'TAAM Nedir? TAAM Club Konsepti ve Hikâyesi'}
+        title={isEn ? 'What Does TAAM Mean? TAAM Club Concept & Story' : 'TAAM Ne Demek? TAAM Nedir, Anlamı ve TAAM Club Hikâyesi'}
         description={
           isEn
-            ? 'What is TAAM Club? Discover the dining concept by Güzide Mertcan in Gaziosmanpasa, Istanbul — smash burgers, chicken, pizza, panuozzo & breakfast.'
-            : 'TAAM Club nedir, mutfak konsepti neleri kapsar? Smash burger, çıtır tavuk, pizza, panuozzo ve kahvaltı çeşitleriyle TAAM deneyimi.'
+            ? 'What does TAAM mean? Rooted in the Arabic-origin word "ta’âm" (food & flavor), discover TAAM Club by Güzide Mertcan in Gaziosmanpasa, Istanbul.'
+            : 'TAAM ne demek? Arapça kökenli "ta’âm" (yemek, lezzet, sofra nimeti) anlamı, nasıl okunur ve Güzide Mertcan’ın TAAM Club konsepti hakkında her şey.'
         }
         canonicalPath="/taam-club-nedir"
         breadcrumbs={[
           { name: isEn ? 'Home' : 'Ana Sayfa', item: isEn ? '/en' : '/' },
-          { name: isEn ? 'What Is TAAM?' : 'TAAM Nedir?', item: toLocalizedPath('/taam-club-nedir', lang) },
+          { name: isEn ? 'What Does TAAM Mean?' : 'TAAM Ne Demek? TAAM Nedir?', item: toLocalizedPath('/taam-club-nedir', lang) },
         ]}
-        schema={buildFaqSchema('/taam-club-nedir', faq)}
+        schema={pageSchemas}
       />
 
       <div className="bg-taam-blue pt-24 pb-14 md:pt-32 md:pb-16 text-white">
         <div className="container-taam max-w-4xl">
           <span className="font-accent text-white/60 text-xs uppercase tracking-widest block mb-2">
-            {isEn ? '— Concept & Story' : '— Konsept & Marka Hikâyesi'}
+            {isEn ? '— Meaning, Origin & Brand Concept' : '— Kelime Anlamı, Köken & Marka Konsepti'}
           </span>
           <h1 className="text-display-md text-white leading-none">
-            {isEn ? 'What Is TAAM Club?' : 'TAAM Nedir? TAAM Club Konsepti'}
+            {isEn ? 'What Does TAAM Mean? TAAM Club Concept' : 'TAAM Ne Demek? TAAM Nedir ve TAAM Club Konsepti'}
           </h1>
           <p className="font-accent text-white/85 text-sm sm:text-base mt-4 leading-relaxed max-w-2xl">
             {isEn
-              ? 'TAAM Club is a modern fast-casual restaurant founded by Güzide Mertcan in Gaziosmanpaşa, Istanbul, bringing smash burgers, crispy chicken, pizza, panuozzo, and breakfast together under one roof.'
-              : 'TAAM Club (by Güzide Mertcan), İstanbul Gaziosmanpaşa’da farklı damak zevklerini tek sofrada buluşturan; smash burger, 24 saat marine çıtır tavuk, rotisserie piliç, pizza, panuozzo ve kahvaltı sunan yemek kulübüdür.'}
+              ? 'TAAM comes from the Arabic-origin word "ta’âm" (طعام), meaning food, nourishment, and shared flavor. Inspired by this heritage, TAAM Club (by Güzide Mertcan) in Gaziosmanpaşa, Istanbul unites smash burgers, crispy chicken, pizza, panuozzo, and breakfast at one table.'
+              : 'TAAM, Arapça kökenli "ta’âm" (طعام) kelimesinden gelir ve Türkçede de "yemek, aş, lezzet, sofra nimeti" anlamını taşır. Bu köklü anlamdan ilham alan TAAM Club (Taam by Güzide Mertcan), İstanbul Gaziosmanpaşa TEM Cadde AVM’de farklı damak zevklerini tek sofrada buluşturan modern yemek kulübüdür.'}
           </p>
         </div>
       </div>
 
       <article className="bg-taam-off-white section-padding">
         <div className="container-taam max-w-4xl space-y-6">
+          {/* AEO Direct Meaning & Pronunciation Card */}
+          <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-4">
+            <h2 className="font-display text-2xl sm:text-3xl text-taam-charcoal">
+              {isEn ? 'Origin of the Word "TAAM" & How It Is Spelled' : 'TAAM Kelimesinin Kökeni, Anlamı ve Okunuşu'}
+            </h2>
+            <p className="font-accent text-sm text-taam-gray leading-relaxed">
+              {isEn
+                ? 'Derived from the Arabic word "ta’âm" (طعام) and preserved in classic Turkish literature, "taam" means meal, wholesome food, and the joy of sharing a table. Choosing TAAM as the restaurant’s name reflects our core philosophy: honest ingredients, unhurried hospitality, and a menu where every guest at the table finds a dish they genuinely love.'
+                : 'Arapça "ta’âm" (طعام) kökünden dilimize geçen "taam" kelimesi; Türk Dil Kurumu sözlüklerinde de yer aldığı üzere "yemek, aş, yenilen nimet ve lezzet" anlamına gelir. Markamıza TAAM adını verirken yalnızca hızlı bir öğün değil; özenli malzeme, açık mutfak disiplini ve herkesin aynı masada mutlu olabileceği bereketli bir sofra kültürünü yansıtmayı amaçladık.'}
+            </p>
+            <div className="rounded-xl bg-taam-off-white border border-taam-tile p-4 sm:p-5 space-y-1.5">
+              <h3 className="font-accent font-bold text-sm text-taam-charcoal">
+                {isEn ? 'How Is TAAM Spelled and Pronounced?' : 'TAAM Nasıl Okunur ve Yazılır?'}
+              </h3>
+              <p className="font-accent text-xs sm:text-sm text-taam-gray leading-relaxed">
+                {isEn
+                  ? 'TAAM is written with a double "A" to preserve the long vowel in "ta’âm" (pronounced "Ta-am"). While guests occasionally search for "Tamm", "Tamm Restaurant", or "Taam Restaurant", the official brand name is TAAM Club (Taam by Güzide Mertcan).'
+                  : 'Kökenindeki uzun "a" sesini korumak için çift "A" harfiyle TAAM (Ta-am) şeklinde yazılır ve okunur. İnternet aramalarında zaman zaman "Tamm", "Tamm Restaurant", "Tam Club" veya "Taam Restaurant" biçiminde aransa da markamızın resmî adı TAAM Club (Taam by Güzide Mertcan)’dır.'}
+              </p>
+            </div>
+          </section>
+
           <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8">
             <h2 className="font-display text-2xl sm:text-3xl text-taam-charcoal mb-4">
               Temel Marka Bilgileri
