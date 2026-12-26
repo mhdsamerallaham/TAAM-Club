@@ -148,7 +148,7 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
       '72 saat soğukta dinlendirilmiş 180 g özel hamurumuzla hazırlanan TAAM Club pizzaları; daha derin aromalı, dışı çıtır içi havadar ve genellikle daha kolay sindirilen hafif bir yapı sunar. Klasik Margherita ve Dört Peynirli seçeneklerden Kastamonu Pastırmalı, Sucuklu, Barbekü Çıtır Tavuklu, Sebzeli ve Trüflü Mantarlı gurme tariflere; yemek sonrası tatlı paylaşımı içinse Antep fıstığı kremalı Dubai Pizza ve meyveli Çikolatalı Pizza çeşitlerine kadar her zevke uygun bir dilim bulabilirsiniz.',
     introEn:
       'Prepared with 180g dough cold-fermented for 72 hours, TAAM Club pizzas offer deeper aroma, a crisp exterior, an airy crumb, and lighter digestion—from classic Margherita and Quattro Formaggi to Truffle Fungi, Kastamonu Pastrami, BBQ Chicken, and shareable Dubai and Chocolate Pizzas.',
-    relatedBlogSlugs: ['istanbulda-pizza-72-saat-soguk-fermantasyon-hamur-taam-club', 'panuozzo-nedir-italyan-ekmegi-taam-yorumu', 'taam-club-menu-fiyatlari-2026'],
+    relatedBlogSlugs: ['dubai-cikolatasi-pizzasi-istanbul-taam-club', 'istanbulda-pizza-72-saat-soguk-fermantasyon-hamur-taam-club', 'panuozzo-nedir-italyan-ekmegi-taam-yorumu'],
     faqs: [
       {
         q: 'TAAM Club pizza fiyatları ne kadar?',

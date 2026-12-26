@@ -47,6 +47,7 @@
 - [TEM Cadde AVM Nerede? Yemek, Ulaşım ve Dinlenme Rehberi (TAAM Club)](https://www.taamclub.com/blog/avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm): TEM Cadde AVM nerede ve nasıl gidilir? Gaziosmanpaşa Mevlana Mahallesi TEM Cadde AVM adresi, çalışma saatleri ve TAAM Club yemek & dinlenme rehberi.
 - [TAAM Club Yorumları ve Misafir Deneyimleri | Gaziosmanpaşa](https://www.taamclub.com/blog/taam-club-yorumlari-misafir-deneyimleri): TAAM Club (Taam by Güzide Mertcan) misafir deneyimleri, en çok tercih edilen lezzetler ve resmi Google Haritalar yorumları bağlantısı.
 - [İstanbul'da Pizza Nerede Yenir? 72 Saat Soğuk Fermantasyonlu TAAM Club Pizzaları](https://www.taamclub.com/blog/istanbulda-pizza-72-saat-soguk-fermantasyon-hamur-taam-club): İstanbul'da pizza arayanlar için 72 saat soğukta dinlenmiş, dışı çıtır içi havadar ve hafif sindirilen hamur: TAAM Club'ın 9 özel pizza çeşidi ve fiyatları.
+- [Dubai Çikolatası Pizzası: İstanbul’da Dubai Pizza Nerede Yenir? (TAAM Club)](https://www.taamclub.com/blog/dubai-cikolatasi-pizzasi-istanbul-taam-club): Herkes Dubai çikolatasını denemiş olabilir — peki pizzasını denedin mi? 72 saat dinlenmiş hamur, Antep fıstığı kreması ve çıtır kadayıflı TAAM Club Dubai Pizza rehberi.
 
 
 ---
@@ -175,4 +176,9 @@ Yayın Tarihi: 2026-12-21
 URL: https://www.taamclub.com/blog/istanbulda-pizza-72-saat-soguk-fermantasyon-hamur-taam-club
 Yayın Tarihi: 2026-12-22
 Özet: İstanbul'da dışı çıtır, içi havadar ve mideyi yormayan gerçek bir gurme pizza arıyorsanız, Gaziosmanpaşa TEM Cadde AVM'deki TAAM Club (Taam by Güzide Mertcan) 72 saat soğuk fermantasyonla dinlendirilmiş 180 gramlık özel hamuruyla hazırlanan 9 imza pizza çeşidini her gün 08:00 – 23:00 saatleri arasında sunar.
+
+### Dubai Çikolatası Pizzası: İstanbul’da Dubai Pizza Nerede Yenir? (TAAM Club)
+URL: https://www.taamclub.com/blog/dubai-cikolatasi-pizzasi-istanbul-taam-club
+Yayın Tarihi: 2026-12-26
+Özet: Dubai çikolatası pizzası (Dubai Pizza); 72 saat soğuk fermantasyonla dinlendirilmiş hafif pizza hamuru üzerinde yoğun Antep fıstığı kreması, çıtır kadayıf, kırık Antep fıstığı, kakaolu fındık kreması ve pudra şekerinin buluştuğu sıcak-çıtır tatlı pizzadır. İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) mutfağında 940 TL fiyatla her gün 08:00 – 23:00 saatleri arasında taze olarak hazırlanır.
 

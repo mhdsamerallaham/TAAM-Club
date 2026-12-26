@@ -1412,6 +1412,105 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     relatedSlugs: ['panuozzo-nedir-italyan-ekmegi-taam-yorumu', 'gaziosmanpasada-yeme-icme-rehberi', 'taam-club-menusu-ailenin-her-ferdi-icin'],
   },
+  {
+    slug: 'dubai-cikolatasi-pizzasi-istanbul-taam-club',
+    title: 'Dubai Çikolatası Pizzası: İstanbul’da Dubai Pizza Nerede Yenir? (TAAM Club)',
+    metaTitle: 'Dubai Çikolatası Pizzası (Dubai Pizza) | İstanbul TAAM Club',
+    metaDescription:
+      'Herkes Dubai çikolatasını denemiş olabilir — peki pizzasını denedin mi? 72 saat dinlenmiş hamur, Antep fıstığı kreması ve çıtır kadayıflı TAAM Club Dubai Pizza rehberi.',
+    targetKeyword: 'dubai çikolatası pizzası',
+    searchIntent: 'Ürün keşfi / tatlı pizza & yerel restoran araması',
+    category: 'Lezzet Rehberi',
+    tags: [
+      'Dubai Çikolatası Pizzası',
+      'Dubai Pizza',
+      'İstanbul Dubai Pizza',
+      'Tatlı Pizza',
+      'Antep Fıstıklı Kadayıflı Pizza',
+      'TAAM Club',
+      'Gaziosmanpaşa',
+      'TEM Cadde AVM',
+    ],
+    author: 'TAAM Club Mutfak & Editör Ekibi',
+    publishedAt: '2026-12-26',
+    updatedAt: '2026-12-26',
+    status: 'published',
+    image: '/images/blog/dubai-cikolatasi-pizzasi-taam-club.jpg',
+    imageAlt: 'TAAM Club Dubai Çikolatası Pizzası — Antep fıstığı kremalı, çıtır kadayıflı ve çikolatalı Dubai Pizza',
+    readTimeMinutes: 5,
+    directAnswer:
+      'Dubai çikolatası pizzası (Dubai Pizza); 72 saat soğuk fermantasyonla dinlendirilmiş hafif pizza hamuru üzerinde yoğun Antep fıstığı kreması, çıtır kadayıf, kırık Antep fıstığı, kakaolu fındık kreması ve pudra şekerinin buluştuğu sıcak-çıtır tatlı pizzadır. İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) mutfağında 940 TL fiyatla her gün 08:00 – 23:00 saatleri arasında taze olarak hazırlanır.',
+    sections: [
+      {
+        heading: 'Herkes Dubai Çikolatasını Denemiş Olabilir… Peki, Pizzasını Denedin mi?',
+        paragraphs: [
+          'Son dönemin en çok konuşulan tatlı akımı Dubai çikolatası, çıtır kadayıf ile yoğun Antep fıstığı kremasının yarattığı doku kontrastıyla tatlı tutkunlarının favorisi haline geldi. TAAM Club (Taam by Güzide Mertcan) mutfağında bu ikonik lezzet kombinasyonunu klasik bir tablet çikolatanın ötesine taşıyarak, fırından taze çıkan 72 saat dinlenmiş artizan pizza hamuruyla buluşturduk.',
+          'Sıcak ve dışı hafif çıtır pizza kenarlarının üzerinde eriyen kakaolu fındık kreması, yoğun Antep fıstığı kreması ve kavrulmuş çıtır kadayıf birleştiğinde; hem tek başına paylaşılabilir bir tatlı molası hem de ana yemek sonrası masanın ortasında herkesin uzanacağı benzersiz bir kapanış ortaya çıkıyor.',
+        ],
+      },
+      {
+        heading: 'TAAM Club Dubai Pizza İçinde Neler Var?',
+        paragraphs: [
+          'Dubai Pizza tarifimizde lezzet dengesini sağlayan her katman sipariş anında taze olarak bir araya getirilir. Ağır ve bayıcı bir tatlı yerine, fermente hamurun hafifliğiyle dengelenmiş çıtır-akışkan bir doku hedeflenir:',
+        ],
+        bullets: [
+          '72 Saat Soğuk Fermantasyon Hamur (180 g): Dışı çıtır, içi havadar ve daha kolay sindirilen özel TAAM pizza hamuru (/blog/istanbulda-pizza-72-saat-soguk-fermantasyon-hamur-taam-club).',
+          'Yoğun Antep Fıstığı Kreması & Kırık Antep Fıstığı: Dubai çikolatasının karakteristik yeşil fıstık aromasını her dilimde hissettirir.',
+          'Çıtır Kadayıf: Akışkan çikolata ve fıstık kremasıyla birleştiğinde her ısırıkta belirgin bir çıtırlık verir.',
+          'Kakaolu Fındık Kreması & Pudra Şekeri: Fırından çıkan sıcak taban üzerinde dengeli bir çikolata lezzeti sunar.',
+          'Güncel Menü Bilgisi: Dubai Pizza — 940 TL (~1100 kcal, paylaşım için ideal porsiyon).',
+        ],
+      },
+      {
+        heading: 'Neden 72 Saat Dinlenmiş Hamur Tatlı Pizzada Fark Yaratır?',
+        paragraphs: [
+          'Tatlı pizzalarda en sık karşılaşılan sorun, hamurun ağır ve kalın kalmasıdır. TAAM Club mutfağında tüm tuzlu ve tatlı pizzalarımızda kullandığımız 72 saat soğukta dinlenmiş hamur, yavaş fermantasyon sayesinde içi gözenekli, dışı gevrek ve hafif bir taban oluşturur.',
+          'Bu sayede Dubai Pizza’yı ana yemeğin — örneğin S/M/L Smash Burger (/menu/smash-burger) veya 24 saat marine Çıtır Tavuk (/menu/citir-tavuk) — ardından arkadaş grubunuzla ya da ailenizle paylaştığınızda hafif ve keyifli bir tatlı deneyimi yaşarsınız.',
+        ],
+      },
+      {
+        heading: 'Dubai Pizza ile Birlikte Deneyebileceğiniz Diğer TAAM Tatlıları',
+        paragraphs: [
+          'Masada farklı tatlı seçenekleri paylaşmak isteyen misafirlerimiz için Pizza (/menu/pizza) ve Tatlı menümüzdeki diğer öne çıkan seçenekler:',
+        ],
+        bullets: [
+          'Çikolatalı Pizza (740 TL): Çikolata tabanı üzerinde taze muz, çilek, kavrulmuş file badem, çıtır krep kırığı ve pudra şekeri.',
+          'Cookie Dondurma & Amerikan Pancake: Sıcak-soğuk tatlı molası arayanlar için kahve eşliğinde ideal alternatifler (/blog/cookie-dondurma-amerikan-pancake-taam-tatli).',
+          'Sıcak ve Soğuk Kahve Eşleşmesi: Espresso bazlı kahveler veya taze demlenmiş çay, Antep fıstığı ve çikolata notasını mükemmel dengeler.',
+        ],
+      },
+      {
+        heading: 'İstanbul’da Dubai Çikolatası Pizzası Nerede Yenir? Konum ve Rezervasyon',
+        paragraphs: [
+          'TAAM Club, İstanbul Avrupa Yakası Gaziosmanpaşa ilçesi Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde haftanın 7 günü 08:00 – 23:00 saatleri arasında hizmet verir. Masanızı önceden ayırtmak için Online Rezervasyon (/rezervasyon) sayfamızı kullanabilir, yol tarifi için İletişim & Ulaşım (/iletisim-ulasim) rehberimize göz atabilirsiniz.',
+          'Restoranımızda Setcard, Multinet (MultiPay), Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex yemek kartlarının tamamı geçerlidir (/yemek-kartlari). Evden veya ofisten sipariş vermek isterseniz Online Sipariş (/online-siparis) sayfamız üzerinden Yemeksepeti ve Trendyol Yemek ile ulaşabilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Dubai çikolatası pizzası (Dubai Pizza) nedir?',
+        a: '72 saat soğukta dinlenmiş hafif pizza hamuru üzerine yoğun Antep fıstığı kreması, çıtır kadayıf, kırık Antep fıstığı, kakaolu fındık kreması ve pudra şekeri ile hazırlanan paylaşılabilir sıcak tatlı pizzadır.',
+      },
+      {
+        q: 'TAAM Club Dubai Pizza fiyatı ne kadar?',
+        a: 'TAAM Club menüsünde Dubai Pizza’nın güncel fiyatı 940 TL’dir (~1100 kcal). Ayrıca meyveli ve bademli Çikolatalı Pizza 740 TL olarak sunulmaktadır.',
+      },
+      {
+        q: 'İstanbul’da Dubai Pizza nerede yenir?',
+        a: 'İstanbul Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club (Taam by Güzide Mertcan) restoranında her gün 08:00 – 23:00 saatleri arasında yiyebilirsiniz.',
+      },
+      {
+        q: 'Dubai Pizza kaç kişilik ve yemek kartları geçiyor mu?',
+        a: 'Paylaşım için ideal porsiyonda olup genellikle 2–4 kişi arasında ana yemek sonrası tatlı veya kahve molası olarak tercih edilir. Setcard, Multinet, Ticket, MetropolCard, Pluxee (Sodexo) ve TokenFlex kartlarının tamamı geçerlidir.',
+      },
+    ],
+    relatedSlugs: [
+      'istanbulda-pizza-72-saat-soguk-fermantasyon-hamur-taam-club',
+      'cookie-dondurma-amerikan-pancake-taam-tatli',
+      'avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm',
+    ],
+  },
 ];
 
 export function getPublishedBlogPosts(): BlogPost[] {

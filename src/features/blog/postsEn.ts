@@ -898,6 +898,57 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       },
     ],
   },
+  'dubai-cikolatasi-pizzasi-istanbul-taam-club': {
+    title: 'Dubai Chocolate Pizza in Istanbul: Try Dubai Pistachio & Kunafa Pizza at TAAM Club',
+    metaTitle: 'Dubai Chocolate Pizza (Dubai Pizza) in Istanbul | TAAM Club',
+    metaDescription:
+      'Everyone has tried Dubai chocolate—have you tried Dubai Pizza? Discover 72-hour cold-fermented crust with pistachio cream, crispy kunafa & chocolate at TAAM Club Istanbul.',
+    category: 'Pizza & Dessert',
+    author: 'TAAM Club Kitchen & Editorial Team',
+    directAnswer:
+      'Dubai Chocolate Pizza (Dubai Pistachio & Kunafa Pizza) at TAAM Club pairs our 72-hour cold-fermented 180g pizza dough with rich pistachio cream, crispy kunafa threads, crushed Antep pistachios, chocolate hazelnut spread, and powdered sugar. Served fresh daily from 08:00 to 23:00 at TAAM Club in TEM Cadde AVM, Gaziosmanpaşa, Istanbul (940 TL).',
+    sections: [
+      {
+        heading: 'Everyone Has Tried Dubai Chocolate — Have You Tried the Pizza?',
+        paragraphs: [
+          'The viral Dubai chocolate phenomenon captured dessert lovers worldwide with its irresistible contrast of roasted crispy kunafa and velvety pistachio cream. At TAAM Club (Taam by Güzide Mertcan) in Istanbul, we reimagined this signature flavor combination on top of our freshly baked, 72-hour cold-fermented artisan pizza crust.',
+          'Warm, airy, and crisp around the edges, the crust balances rich chocolate hazelnut spread, Antep pistachio cream, and crunchy kunafa—creating a shareable dessert centerpiece perfect after dinner or alongside coffee.',
+        ],
+      },
+      {
+        heading: 'What Is Inside TAAM Club’s Dubai Pizza?',
+        paragraphs: [
+          'Each Dubai Pizza is assembled fresh to order so the kunafa stays crisp and the chocolate stays glossy:',
+        ],
+        bullets: [
+          '72-Hour Cold-Fermented Dough (180g): Crisp outside, airy inside, and noticeably lighter to digest (/blog/istanbulda-pizza-72-saat-soguk-fermantasyon-hamur-taam-club/en).',
+          'Antep Pistachio Cream & Crushed Pistachios: Deep, aromatic roasted pistachio flavor in every slice.',
+          'Crispy Kunafa Threads: Adds signature crunch against the warm chocolate-hazelnut base.',
+          'Menu Price & Portion: 940 TL (~1100 kcal — ideal for sharing among 2–4 guests).',
+        ],
+      },
+      {
+        heading: 'Where to Eat Dubai Pizza in Istanbul',
+        paragraphs: [
+          'Visit TAAM Club at TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13, Gaziosmanpaşa, Istanbul) daily between 08:00 and 23:00. Explore all 9 artisan pizzas on our Pizza Menu (/menu/pizza/en), book your table via Online Reservation (/rezervasyon/en), or get directions on our Location Guide (/iletisim-ulasim/en).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'What is Dubai Chocolate Pizza at TAAM Club?',
+        a: 'It is a shareable sweet pizza made on 72-hour cold-fermented dough topped with pistachio cream, crispy kunafa threads, crushed pistachios, chocolate hazelnut spread, and powdered sugar.',
+      },
+      {
+        q: 'How much is Dubai Pizza at TAAM Club Istanbul?',
+        a: 'Dubai Pistachio & Kunafa Pizza is 940 TL (~1100 kcal), and Chocolate Pizza with fresh banana, strawberry, and roasted almonds is 740 TL.',
+      },
+      {
+        q: 'Where can I eat Dubai Pizza in Istanbul?',
+        a: 'At TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa, Istanbul, open daily from 08:00 to 23:00.',
+      },
+    ],
+  },
 };
 
 function applyTranslation(post: BlogPost, lang: 'tr' | 'en'): BlogPost {
