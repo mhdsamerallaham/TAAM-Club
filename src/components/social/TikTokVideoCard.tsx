@@ -51,6 +51,7 @@ export default function TikTokVideoCard({
       <video
         ref={videoRef}
         src={`${video.src}#t=0.3`}
+        poster={video.thumbnailUrl}
         muted={muted}
         loop
         playsInline

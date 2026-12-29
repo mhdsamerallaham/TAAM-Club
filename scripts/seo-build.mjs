@@ -290,6 +290,51 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
             },
           ],
         },
+        ...[
+          {
+            id: 'tt-smash',
+            name: 'TAAM Smash Burger — Yüksek Isıda Mühürlenen Lezzet',
+            description:
+              'İstanbul Gaziosmanpaşa TEM Cadde AVM TAAM Club mutfağında %100 yerli dana etiyle yüksek ısıda mühürlenen smash burger hazırlığı.',
+            thumbnailUrl: `${SITE_URL}/images/menu/taam-imza-burger.webp`,
+            contentUrl: `${SITE_URL}/videos/tiktok/taam-smash-burger.mp4`,
+          },
+          {
+            id: 'tt-breakfast',
+            name: 'TAAM’da Sabahlar: Amerikan Pancake & French Toast',
+            description:
+              'Her gün 08:00’den itibaren TAAM Club Gaziosmanpaşa’da servis edilen Amerikan Pancake, Tarçınlı French Toast ve kahvaltı tabakları.',
+            thumbnailUrl: `${SITE_URL}/images/blog/taam-kahvalti-menusu.webp`,
+            contentUrl: `${SITE_URL}/videos/tiktok/taam-kahvalti-pancake.mp4`,
+          },
+          {
+            id: 'tt-pizza',
+            name: 'Fırından Taptaze Çıkan 72 Saatlik Artizan Pizzalar',
+            description:
+              '72 saat soğuk fermantasyonlu 180 g özel hamurla hazırlanan, dışı çıtır içi havadar TAAM Club artizan pizzaları.',
+            thumbnailUrl: `${SITE_URL}/images/blog/taam-72-saat-pizza-istanbul.jpg`,
+            contentUrl: `${SITE_URL}/videos/tiktok/taam-pizza-firin.mp4`,
+          },
+          {
+            id: 'tt-tour',
+            name: 'Güzide Mertcan’ın Mekânı TAAM Club’ı Keşfet',
+            description:
+              'MasterChef Türkiye 2019 3.’sü Güzide Mertcan’ın Gaziosmanpaşa TEM Cadde AVM’deki modern restoranı ve gastro-marketi TAAM Club’tan görüntüler.',
+            thumbnailUrl: `${SITE_URL}/images/blog/taam-club-tem-cadde-giris.webp`,
+            contentUrl: `${SITE_URL}/videos/tiktok/taam-club-mekan-tur.mp4`,
+          },
+        ].map((v) => ({
+          '@type': 'VideoObject',
+          '@id': `${SITE_URL}/#video-${v.id}`,
+          name: v.name,
+          description: v.description,
+          thumbnailUrl: [v.thumbnailUrl],
+          uploadDate: '2026-12-29T12:00:00+03:00',
+          contentUrl: v.contentUrl,
+          embedUrl: 'https://www.tiktok.com/@taamclub',
+          inLanguage: 'tr-TR',
+          publisher: { '@id': `${SITE_URL}/#organization` },
+        })),
       ],
     },
     {

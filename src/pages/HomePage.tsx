@@ -7,7 +7,7 @@ import SEOHead from '@/components/seo/SEOHead';
 import { ArrowRight, MapPin, Clock, Mail, Phone, HelpCircle } from 'lucide-react';
 import { InstagramIcon, TikTokIcon } from '@/components/ui/Icons';
 import TikTokVideoCard from '@/components/social/TikTokVideoCard';
-import { TAAM_TIKTOK_VIDEOS, TIKTOK_PROFILE_URL } from '@/components/social/tiktokVideos';
+import { TAAM_TIKTOK_VIDEOS, TIKTOK_PROFILE_URL, buildTikTokVideoSchemas } from '@/components/social/tiktokVideos';
 import { TaamLogo, TaamMotifs } from '@/components/ui/Logo';
 import GoogleReviewsSection from '@/components/reviews/GoogleReviewsSection';
 import FounderHomeSection from '@/components/founder/FounderHomeSection';
@@ -273,7 +273,7 @@ export default function HomePage() {
         title={lang === 'tr' ? 'TAAM Club | Gurme Burger & Çıtır Tavuk İstanbul' : 'TAAM Club | Gourmet Burgers & Crispy Chicken Istanbul'}
         description={lang === 'tr' ? "TAAM Club – İstanbul'un en özel gurme burgerleri, çıtır tavuk ve tatlı deneyimi. Taze malzemeler, lezzetin yeni kuralları." : "TAAM Club – Istanbul's premier gourmet burgers, crispy chicken, and artisanal desserts. Fresh ingredients and bold flavors."}
         canonicalPath="/"
-        schema={homePageFaqSchema}
+        schema={[homePageFaqSchema, ...buildTikTokVideoSchemas(lang)]}
       />
 
       {/* ═══ SECTION 1: HERO ═══════════════════════════════════════ */}
