@@ -949,6 +949,64 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       },
     ],
   },
+  'istanbul-masterchef-restoranlari-2026-rehberi-taam-club': {
+    title: 'MasterChef Turkey Restaurants in Istanbul (2026 Guide): Judges, Contestants & TAAM Club',
+    metaTitle: 'MasterChef Turkey Restaurants in Istanbul (2026 Guide) | TAAM Club',
+    metaDescription:
+      'Complete 2026 guide to MasterChef Turkey judges and contestants’ restaurants in Istanbul—including MYK, Filo D’olio, Efendy, and Güzide Mertcan’s new TAAM Club.',
+    category: 'Dining Guide',
+    author: 'TAAM Club Editorial Team',
+    directAnswer:
+      'Most MasterChef Turkey judge and contestant restaurants are located in Istanbul across Sarıyer/Maslak, Beşiktaş, Kadıköy, Beyoğlu, Bakırköy, Şişli, and Arnavutköy. Alongside judges’ venues (MYK Restoran, Filo D’olio, Efendy) and popular alumni eateries, 2026 welcomed TAAM Club by MasterChef Turkey 2019 3rd-place winner Güzide Mertcan in TEM Cadde AVM, Gaziosmanpaşa.',
+    sections: [
+      {
+        heading: 'MasterChef Turkey Judges’ Restaurants in Istanbul',
+        paragraphs: [
+          'Fans of MasterChef Turkey visiting Istanbul often start their culinary route with the three judges’ signature restaurants:',
+        ],
+        bullets: [
+          'MYK Restoran (Mehmet Yalçınkaya) — Yeşilköy / Bakırköy, Istanbul.',
+          'Filo D’olio (Danilo Zanna) — Vadistanbul / Sarıyer, Istanbul.',
+          'Efendy (Somer Sivrioğlu) — Levent / Beşiktaş, Istanbul.',
+        ],
+      },
+      {
+        heading: 'Notable Former Contestants’ Restaurants (Istanbul & Beyond)',
+        paragraphs: [
+          'Several former MasterChef Turkey contestants also run popular restaurants across Istanbul, with branches or seasonal projects in Bodrum, Ankara, Tekirdağ, and Sakarya:',
+        ],
+        bullets: [
+          'White Burger (Serhat Doğramacı) — Kadıköy, Istanbul (plus Mezra Yalıkavak in Bodrum).',
+          'Kanatçı Ayaz (Ayaz Geçer) — Maslak / Sarıyer, Istanbul (and Ankara).',
+          'Kavurmacı Efe Kemal (Metin Yavuz) — Maslak / Sarıyer, Istanbul.',
+          'Asırda Döner (Alican Sabunsoy) — Beyoğlu / Maslak, Istanbul.',
+          'Really Fried Chicken (Yağız Özçelik) — Beşiktaş, Istanbul.',
+          'Sini Ethnic Asian Kaiseki (Burcu Önal) — Beyoğlu, Istanbul.',
+          'Broger Street Food (Batuhan Bayır) — Beşiktaş, Istanbul.',
+          'Büfe de Büfe (Uğur Kardaş) — Şişli, Istanbul.',
+          'Ahval Restoran (Gamze Tosun) — Arnavutköy, Istanbul.',
+          'Köfteci Sergen (Sergen Özen) — Kadıköy / Tekirdağ.',
+        ],
+      },
+      {
+        heading: 'Joined the 2026 List: TAAM Club by Güzide Mertcan (Gaziosmanpaşa)',
+        paragraphs: [
+          'Joining Istanbul’s MasterChef dining map in 2026, MasterChef Turkey 2019 3rd-place winner Güzide Mertcan (/guzide-mertcan-kimdir/en) opened TAAM Club at TEM Cadde AVM in Gaziosmanpaşa—supported at its grand opening by Mehmet Yalçınkaya.',
+          'Combining a modern restaurant and gastro-market open daily from 08:00 to 23:00, TAAM Club serves S/M/L Smash Burgers (/menu/smash-burger/en), 24-hour marinated Crispy & Rotisserie Chicken (/menu/citir-tavuk/en), 72-hour cold-fermented pizzas & Dubai Pizza (/menu/pizza/en), Italian Panuozzo, and breakfast plates. Book a table online (/rezervasyon/en) or view directions (/iletisim-ulasim/en).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Which MasterChef Turkey restaurants can I visit in Istanbul in 2026?',
+        a: 'Highlights include MYK Restoran, Filo D’olio, Efendy, White Burger, Kanatçı Ayaz, Kavurmacı Efe Kemal, Asırda Döner, Really Fried Chicken, Sini, Broger, Büfe de Büfe, Ahval, Köfteci Sergen, and Güzide Mertcan’s new TAAM Club in Gaziosmanpaşa.',
+      },
+      {
+        q: 'Where is MasterChef Güzide Mertcan’s restaurant TAAM Club located?',
+        a: 'TAAM Club is inside TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13, Gaziosmanpaşa, Istanbul), open daily from 08:00 to 23:00.',
+      },
+    ],
+  },
 };
 
 function applyTranslation(post: BlogPost, lang: 'tr' | 'en'): BlogPost {

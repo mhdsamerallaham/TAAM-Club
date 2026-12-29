@@ -1511,6 +1511,109 @@ export const BLOG_POSTS: BlogPost[] = [
       'avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm',
     ],
   },
+  {
+    slug: 'istanbul-masterchef-restoranlari-2026-rehberi-taam-club',
+    title: 'İstanbul MasterChef Restoranları (2026 Rehberi): Jüri, Yarışmacılar ve TAAM Club',
+    metaTitle: 'İstanbul MasterChef Restoranları (2026) | Şef & Yarışmacı Mekanları',
+    metaDescription:
+      'İstanbul MasterChef restoranları 2026 güncel listesi: Mehmet Yalçınkaya, Danilo Zanna, Somer Sivrioğlu, eski yarışmacı mekanları ve 2026’da açılan Güzide Mertcan’ın TAAM Club restoranı.',
+    targetKeyword: 'istanbul masterchef restoranları',
+    searchIntent: 'MasterChef şef ve yarışmacı restoranları listesi / 2026 rehberi',
+    category: 'Lezzet Rehberi',
+    tags: [
+      'MasterChef Restoranları',
+      'İstanbul MasterChef Restoranları',
+      'MasterChef Yarışmacılarının Restoranları',
+      'MasterChef Şeflerinin Restoranları',
+      'MasterChef Güzide Restoranı',
+      'TAAM Club',
+      'Güzide Mertcan',
+      'Gaziosmanpaşa',
+    ],
+    author: 'TAAM Club Editör Ekibi',
+    publishedAt: '2026-12-29',
+    updatedAt: '2026-12-29',
+    status: 'published',
+    image: '/images/blog/istanbul-masterchef-restoranlari-2026-taam-club.jpg',
+    imageAlt: 'MasterChef Türkiye 2026 kupası — İstanbul MasterChef restoranları ve TAAM Club rehberi',
+    readTimeMinutes: 7,
+    directAnswer:
+      'İstanbul’daki MasterChef Türkiye restoranları ağırlıklı olarak Sarıyer/Maslak, Beşiktaş, Kadıköy, Beyoğlu, Bakırköy, Şişli ve Arnavutköy çevresinde toplanmıştır. Jüri üyelerinin MYK Restoran, Filo D’olio ve Efendy gibi mekanlarının yanı sıra 2026 yılında listeye MasterChef Türkiye 2019 3.’sü Güzide Mertcan tarafından Gaziosmanpaşa TEM Cadde AVM’de açılan TAAM Club (Taam by Güzide Mertcan) eklenmiştir.',
+    sections: [
+      {
+        heading: 'MasterChef Türkiye Jüri Üyelerinin İstanbul’daki Restoranları',
+        paragraphs: [
+          'MasterChef Türkiye’yi ekrandan takip eden gastronomi meraklılarının en sık arattığı konuların başında jüri şeflerinin ve eski yarışmacıların mekanları geliyor. Jüri üyelerinin İstanbul’da öne çıkan restoranları farklı semtlere ve mutfak disiplinlerine yayılıyor:',
+        ],
+        bullets: [
+          'MYK Restoran (Mehmet Yalçınkaya) — Bakırköy / Yeşilköy, İstanbul: Şef Mehmet Yalçınkaya’nın modern Türk ve dünya mutfağı dokunuşlarını sunduğu imza adresi.',
+          'Filo D’olio (Danilo Zanna) — Sarıyer / Vadistanbul, İstanbul: İtalyan mutfağı, taze makarna ve pizza odaklı konseptiyle biliniyor.',
+          'Efendy (Somer Sivrioğlu) — Levent / Beşiktaş, İstanbul: Anadolu mutfağını çağdaş tekniklerle yorumlayan şef restoranı.',
+        ],
+      },
+      {
+        heading: 'Öne Çıkan MasterChef Yarışmacı Mekanları (İstanbul ve Dışı)',
+        paragraphs: [
+          'Yarışmadan sonra kendi markasını kuran eski MasterChef yarışmacılarının restoranları ağırlıklı olarak İstanbul’un popüler yeme-içme akslarında yer alırken, bazı şeflerin Bodrum, Ankara, Tekirdağ ve Sakarya gibi şehirlerde de şube veya projeleri bulunuyor. *(Not: Şeflerin restoran, şube ve ortaklık yapıları zaman içinde güncellenebildiği için ziyaret öncesi çalışma saatlerini kontrol etmenizde fayda var.)*',
+        ],
+        bullets: [
+          'White Burger (Serhat Doğramacı) — Kadıköy, İstanbul (ayrıca Bodrum Yalıkavak’ta Mezra Yalıkavak projesiyle de anılıyor).',
+          'Kanatçı Ayaz (Ayaz Geçer) — Maslak / Sarıyer, İstanbul (Ankara şube bilgisi de geçiyor).',
+          'Kavurmacı Efe Kemal (Metin Yavuz) — Maslak / Sarıyer, İstanbul (Ataşehir ve Sakarya hattında da adı geçiyor).',
+          'Asırda Döner (Alican Sabunsoy) — Beyoğlu / Maslak hattı, İstanbul.',
+          'Really Fried Chicken (Yağız Özçelik) — Beşiktaş, İstanbul.',
+          'Sini Ethnic Asian Kaiseki (Burcu Önal) — Beyoğlu, İstanbul.',
+          'Broger Street Food (Batuhan Bayır) — Beşiktaş, İstanbul.',
+          'Büfe de Büfe (Uğur Kardaş) — Şişli, İstanbul.',
+          'Ahval Restoran (Gamze Tosun) — Arnavutköy, İstanbul.',
+          'Köfteci Sergen (Sergen Özen) — Kadıköy / Tekirdağ hattı.',
+        ],
+      },
+      {
+        heading: '2026’da Listeye Eklenen Yeni Adres: TAAM Club (Güzide Mertcan — Gaziosmanpaşa)',
+        paragraphs: [
+          'İstanbul’daki MasterChef restoranları haritasına 2026 yılında güçlü bir yeni durak eklendi: MasterChef Türkiye 2019 sezonunu 3. sırada tamamlayan ve All Star kadrosunda yer alan Güzide Mertcan (/guzide-mertcan-kimdir), modern restoran ve gastro-market konseptini bir araya getiren TAAM Club’ı (Taam by Güzide Mertcan) İstanbul Gaziosmanpaşa’da açtı.',
+          'Açılış töreninde Şef Mehmet Yalçınkaya’nın da katılarak mutfak disiplinini inceleyip destek verdiği (/blog/sef-mehmet-yalcinkaya-taam-club-acilis-ziyareti) TAAM Club, tek bir yemek türüne sıkışmadan ailelerin ve arkadaş gruplarının her ferdine aynı masada hitap eden geniş menüsüyle öne çıkıyor:',
+        ],
+        bullets: [
+          'Smash Burgerler (/menu/smash-burger): S (80 g), M (160 g) ve L (240 g) %100 dana smash burgerler — tamamı patates kızartmasıyla servis edilir.',
+          '24 Saat Marine Çıtır & Çevirme Tavuk (/menu/citir-tavuk): Acı Reçelli, Classic Tavuk Burger, Coleslaw Tavuk Burger, Shaurma Burger, Ranch Soslu, 6/10/14’lü çıtır kanat ve 4 kişilik Bütün Tavuk Aile Kutusu.',
+          '72 Saat Soğuk Fermantasyon Pizza & Dubai Pizza (/menu/pizza): Dışı çıtır içi havadar 180 g hamurlu tuzlu pizzalar ve Antep fıstığı kremalı, çıtır kadayıflı imza Dubai Pizza (/blog/dubai-cikolatasi-pizzasi-istanbul-taam-club).',
+          'Panuozzo & 08:00 Kahvaltı (/menu/panuozzo, /menu/kahvalti): İtalyan usulü sıcak Panuozzo sandviçleri, sabah 08:00’den itibaren Ekşi Mayalı ve Kruvasanlı kahvaltı tabakları, Salata Bar ve Çocuk Menüsü.',
+        ],
+      },
+      {
+        heading: 'TAAM Club’a Nasıl Gidilir? Adres, Saatler ve Rezervasyon',
+        paragraphs: [
+          'MasterChef Güzide Mertcan’ın restoranı TAAM Club (/masterchef-guzide-restorani-nerede), İstanbul Avrupa Yakası Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde haftanın her günü 08:00 – 23:00 saatleri arasında hizmet verir.',
+          'Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex yemek kartlarının tamamı geçerlidir (/yemek-kartlari). Ziyaretinizden önce Online Rezervasyon (/rezervasyon) sayfasından saniyeler içinde masa ayırtabilir, harita yol tarifi için Konum (/iletisim-ulasim) sayfamıza göz atabilir veya Yemeksepeti / Trendyol Yemek üzerinden sipariş (/online-siparis) verebilirsiniz.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'İstanbul’daki en bilinen MasterChef restoranları hangileri?',
+        a: 'Jüri üyelerinin MYK Restoran (Mehmet Yalçınkaya), Filo D’olio (Danilo Zanna) ve Efendy (Somer Sivrioğlu) mekanlarının yanı sıra eski yarışmacıların White Burger, Kanatçı Ayaz, Kavurmacı Efe Kemal, Asırda Döner, Really Fried Chicken, Sini, Broger, Büfe de Büfe, Ahval, Köfteci Sergen ve 2026’da açılan Güzide Mertcan’ın TAAM Club restoranı öne çıkmaktadır.',
+      },
+      {
+        q: '2026 yılında açılan yeni MasterChef restoranı hangisidir?',
+        a: 'MasterChef Türkiye 2019 3.’sü Güzide Mertcan tarafından İstanbul Gaziosmanpaşa TEM Cadde AVM’de açılan TAAM Club (Taam by Güzide Mertcan), 2026’da İstanbul MasterChef restoranları listesine eklenen en yeni gastro-market ve modern restoran adresidir.',
+      },
+      {
+        q: 'MasterChef Güzide Mertcan’ın restoranı TAAM Club nerede?',
+        a: 'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa / İstanbul adresinde, her gün 08:00 – 23:00 saatleri arasında hizmet vermektedir.',
+      },
+      {
+        q: 'TAAM Club’ta online rezervasyon ve yemek kartı geçerli mi?',
+        a: 'Evet. Web sitemizdeki /rezervasyon sayfasından online masa ayırtabilir; Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex yemek kartlarını kullanabilirsiniz.',
+      },
+    ],
+    relatedSlugs: [
+      'sef-mehmet-yalcinkaya-taam-club-acilis-ziyareti',
+      'dubai-cikolatasi-pizzasi-istanbul-taam-club',
+      'avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm',
+    ],
+  },
 ];
 
 export function getPublishedBlogPosts(): BlogPost[] {

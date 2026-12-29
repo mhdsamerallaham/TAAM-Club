@@ -48,6 +48,7 @@
 - [TAAM Club Yorumları ve Misafir Deneyimleri | Gaziosmanpaşa](https://www.taamclub.com/blog/taam-club-yorumlari-misafir-deneyimleri): TAAM Club (Taam by Güzide Mertcan) misafir deneyimleri, en çok tercih edilen lezzetler ve resmi Google Haritalar yorumları bağlantısı.
 - [İstanbul'da Pizza Nerede Yenir? 72 Saat Soğuk Fermantasyonlu TAAM Club Pizzaları](https://www.taamclub.com/blog/istanbulda-pizza-72-saat-soguk-fermantasyon-hamur-taam-club): İstanbul'da pizza arayanlar için 72 saat soğukta dinlenmiş, dışı çıtır içi havadar ve hafif sindirilen hamur: TAAM Club'ın 9 özel pizza çeşidi ve fiyatları.
 - [Dubai Çikolatası Pizzası: İstanbul’da Dubai Pizza Nerede Yenir? (TAAM Club)](https://www.taamclub.com/blog/dubai-cikolatasi-pizzasi-istanbul-taam-club): Herkes Dubai çikolatasını denemiş olabilir — peki pizzasını denedin mi? 72 saat dinlenmiş hamur, Antep fıstığı kreması ve çıtır kadayıflı TAAM Club Dubai Pizza rehberi.
+- [İstanbul MasterChef Restoranları (2026 Rehberi): Jüri, Yarışmacılar ve TAAM Club](https://www.taamclub.com/blog/istanbul-masterchef-restoranlari-2026-rehberi-taam-club): İstanbul MasterChef restoranları 2026 güncel listesi: Mehmet Yalçınkaya, Danilo Zanna, Somer Sivrioğlu, eski yarışmacı mekanları ve 2026’da açılan Güzide Mertcan’ın TAAM Club restoranı.
 
 
 ---
@@ -181,4 +182,9 @@ Yayın Tarihi: 2026-12-22
 URL: https://www.taamclub.com/blog/dubai-cikolatasi-pizzasi-istanbul-taam-club
 Yayın Tarihi: 2026-12-26
 Özet: Dubai çikolatası pizzası (Dubai Pizza); 72 saat soğuk fermantasyonla dinlendirilmiş hafif pizza hamuru üzerinde yoğun Antep fıstığı kreması, çıtır kadayıf, kırık Antep fıstığı, kakaolu fındık kreması ve pudra şekerinin buluştuğu sıcak-çıtır tatlı pizzadır. İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) mutfağında 940 TL fiyatla her gün 08:00 – 23:00 saatleri arasında taze olarak hazırlanır.
+
+### İstanbul MasterChef Restoranları (2026 Rehberi): Jüri, Yarışmacılar ve TAAM Club
+URL: https://www.taamclub.com/blog/istanbul-masterchef-restoranlari-2026-rehberi-taam-club
+Yayın Tarihi: 2026-12-29
+Özet: İstanbul’daki MasterChef Türkiye restoranları ağırlıklı olarak Sarıyer/Maslak, Beşiktaş, Kadıköy, Beyoğlu, Bakırköy, Şişli ve Arnavutköy çevresinde toplanmıştır. Jüri üyelerinin MYK Restoran, Filo D’olio ve Efendy gibi mekanlarının yanı sıra 2026 yılında listeye MasterChef Türkiye 2019 3.’sü Güzide Mertcan tarafından Gaziosmanpaşa TEM Cadde AVM’de açılan TAAM Club (Taam by Güzide Mertcan) eklenmiştir.
 
