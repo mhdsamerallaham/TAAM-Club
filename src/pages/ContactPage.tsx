@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useLangStore } from '@/hooks/useLang';
 import { MapPin, Clock, Mail, Phone, ArrowUpRight, ExternalLink } from 'lucide-react';
-import { InstagramIcon } from '@/components/ui/Icons';
+import { InstagramIcon, TikTokIcon } from '@/components/ui/Icons';
 import { COMPANY_LEGAL_INFO } from '@/features/store/config';
 
 export default function ContactPage() {
@@ -44,6 +44,13 @@ export default function ContactPage() {
       label: 'Instagram',
       value: '@taamclub',
       href: 'https://www.instagram.com/taamclub/',
+      external: true,
+    },
+    {
+      icon: <TikTokIcon size={20} className="text-taam-red" />,
+      label: 'TikTok',
+      value: '@taamclub',
+      href: 'https://www.tiktok.com/@taamclub',
       external: true,
     },
   ];

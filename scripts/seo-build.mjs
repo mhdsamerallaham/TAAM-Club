@@ -144,6 +144,7 @@ function buildRestaurantEntity(brand) {
     },
     sameAs: [
       brand.instagramUrl,
+      'https://www.tiktok.com/@taamclub',
       brand.googleMapsUrl,
       'https://restoranim.net/istanbul/gaziosmanpasa/restoran/taam',
     ],

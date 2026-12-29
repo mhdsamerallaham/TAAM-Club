@@ -2,7 +2,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useLangStore } from '@/hooks/useLang';
 import { MapPin, Mail, Phone, Clock, ArrowUpRight } from 'lucide-react';
-import { InstagramIcon } from '@/components/ui/Icons';
+import { InstagramIcon, TikTokIcon } from '@/components/ui/Icons';
 import { TaamLogo, TaamMotifs } from '@/components/ui/Logo';
 import { toLocalizedPath } from '@/lib/langRoutes';
 
@@ -82,6 +82,17 @@ export default function Footer() {
               >
                 <InstagramIcon size={16} />
                 @taamclub
+                <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+              <a
+                href="https://www.tiktok.com/@taamclub"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm font-accent group"
+                aria-label="TAAM Club TikTok sayfasını ziyaret et"
+              >
+                <TikTokIcon size={15} />
+                TikTok
                 <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
               <a
