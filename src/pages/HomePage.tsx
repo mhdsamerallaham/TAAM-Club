@@ -186,7 +186,6 @@ export default function HomePage() {
   const { lang } = useLangStore();
   const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
   const [igPosts, setIgPosts] = useState<InstagramPost[]>([]);
-  const [socialTab, setSocialTab] = useState<'tiktok' | 'instagram'>('tiktok');
   const [siteAddress, setSiteAddress] = useState<string>(BRAND_ENTITY.addressFull);
   const [loading, setLoading] = useState(true);
   const heroRef = useRef(null);
@@ -637,110 +636,73 @@ export default function HomePage() {
       {/* ═══ SECTION 6.5: FOUNDER (KURUCU HAKKINDA) ═══════════════════════════════════════ */}
       <FounderHomeSection />
 
-      {/* ═══ SECTION 7: SOCIAL SHOWCASE (TIKTOK & INSTAGRAM TABS) ═════════════════ */}
-      <section className="bg-white section-padding" aria-label="Sosyal medya galerimiz">
+      {/* ═══ SECTION 7: INSTAGRAM ═══════════════════════════════════════ */}
+      <section className="bg-white section-padding" aria-label="Instagram galerimiz">
         <div className="container-taam">
-          {/* Header + Platform Tabs */}
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8">
+          {/* Header */}
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
             <RevealSection>
               <h2 className="text-display-sm text-taam-charcoal leading-none">
-                {socialTab === 'tiktok'
-                  ? (lang === 'en' ? 'TAAM on TikTok' : 'TikTok’ta TAAM')
-                  : t('sections.instagram')}
+                {t('sections.instagram')}
               </h2>
-              <p className="font-accent text-taam-red text-sm mt-1 font-600">
-                {socialTab === 'tiktok'
-                  ? (lang === 'en' ? '@taamclub — Kitchen Moments & Flavors' : '@taamclub — Mutfaktan Canlı Lezzetler')
-                  : t('sections.instagramSub')}
-              </p>
-
-              {/* Segmented Tab Switcher */}
-              <div
-                className="inline-flex items-center p-1 rounded-full bg-taam-off-white border border-taam-tile mt-5"
-                role="tablist"
-                aria-label={lang === 'en' ? 'Social media platform' : 'Sosyal medya sekmesi'}
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={socialTab === 'tiktok'}
-                  onClick={() => setSocialTab('tiktok')}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-accent font-semibold transition-all ${
-                    socialTab === 'tiktok'
-                      ? 'bg-taam-blue text-white shadow-xs'
-                      : 'text-taam-charcoal/70 hover:text-taam-charcoal'
-                  }`}
-                >
-                  <TikTokIcon size={14} />
-                  <span>TikTok</span>
-                  <span
-                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
-                      socialTab === 'tiktok' ? 'bg-taam-red text-white' : 'bg-taam-tile text-taam-charcoal/70'
-                    }`}
-                  >
-                    {TAAM_TIKTOK_VIDEOS.length}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={socialTab === 'instagram'}
-                  onClick={() => setSocialTab('instagram')}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-accent font-semibold transition-all ${
-                    socialTab === 'instagram'
-                      ? 'bg-taam-blue text-white shadow-xs'
-                      : 'text-taam-charcoal/70 hover:text-taam-charcoal'
-                  }`}
-                >
-                  <InstagramIcon size={14} />
-                  <span>Instagram</span>
-                </button>
-              </div>
+              <p className="font-accent text-taam-red text-sm mt-1 font-600">{t('sections.instagramSub')}</p>
             </RevealSection>
-
             <RevealSection>
-              {socialTab === 'tiktok' ? (
-                <a
-                  href={TIKTOK_PROFILE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-taam btn-taam-outline text-sm px-5 py-3 self-start group inline-flex"
-                  aria-label="TAAM Club TikTok sayfasını ziyaret et"
-                >
-                  <TikTokIcon size={14} />
-                  {lang === 'en' ? 'Follow on TikTok' : "TikTok'ta Takip Et"}
-                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                </a>
-              ) : (
-                <a
-                  href="https://www.instagram.com/taamclub/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-taam btn-taam-outline text-sm px-5 py-3 self-start group inline-flex"
-                  aria-label="TAAM Club Instagram sayfasını ziyaret et"
-                >
-                  <InstagramIcon size={14} />
-                  {lang === 'en' ? 'Follow on Instagram' : "Instagram'da Takip Et"}
-                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                </a>
-              )}
+              <a
+                href="https://www.instagram.com/taamclub/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-taam btn-taam-outline text-sm px-5 py-3 self-start group inline-flex"
+                aria-label="TAAM Club Instagram sayfasını ziyaret et"
+              >
+                <InstagramIcon size={14} />
+                {lang === 'en' ? 'Follow on Instagram' : "Instagram'da Takip Et"}
+                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              </a>
             </RevealSection>
           </div>
 
-          {/* Tab Panel Content */}
-          {socialTab === 'tiktok' ? (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" role="tabpanel" aria-label="TikTok videoları">
-              {TAAM_TIKTOK_VIDEOS.map((video) => (
-                <TikTokVideoCard key={video.id} video={video} lang={lang} />
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2" role="tabpanel" aria-label="Instagram gönderileri">
-              {igPosts.slice(0, 6).map((post, i) => (
-                <InstagramItem key={post.id} post={post} index={i} />
-              ))}
-            </div>
-          )}
+          {/* Instagram grid */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+            {igPosts.slice(0, 6).map((post, i) => (
+              <InstagramItem key={post.id} post={post} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ SECTION 7.2: TIKTOK ═══════════════════════════════════════ */}
+      <section className="bg-taam-off-white section-padding" aria-label="TikTok videolarımız">
+        <div className="container-taam">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+            <RevealSection>
+              <h2 className="text-display-sm text-taam-charcoal leading-none">
+                {lang === 'en' ? 'TAAM on TikTok' : 'TikTok’ta TAAM'}
+              </h2>
+              <p className="font-accent text-taam-red text-sm mt-1 font-600">
+                {lang === 'en' ? '@taamclub — Kitchen Moments & Flavors' : '@taamclub — Mutfaktan Canlı Lezzetler'}
+              </p>
+            </RevealSection>
+            <RevealSection>
+              <a
+                href={TIKTOK_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-taam btn-taam-outline text-sm px-5 py-3 self-start group inline-flex"
+                aria-label="TAAM Club TikTok sayfasını ziyaret et"
+              >
+                <TikTokIcon size={14} />
+                {lang === 'en' ? 'Follow on TikTok' : "TikTok'ta Takip Et"}
+                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              </a>
+            </RevealSection>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {TAAM_TIKTOK_VIDEOS.map((video) => (
+              <TikTokVideoCard key={video.id} video={video} lang={lang} />
+            ))}
+          </div>
         </div>
       </section>
 
