@@ -20,7 +20,7 @@ export const DEFAULT_SLOT_CONFIG: StaffSlotConfig = {
   late_tolerance_minutes: 0,
   late_start_mode: 'actual',
   early_before_first_slot_to_first: true,
-  leave_cutoff_time: '23:00',
+  leave_cutoff_time: '22:00',
   after_cutoff_checkin_mode: 'accept_flagged',
   closed_weekdays: [],
   weekly_target_hours: 45,

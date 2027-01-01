@@ -41,7 +41,7 @@ export const MENU_CATEGORY_SEO_PAGES: MenuCategorySeoConfig[] = [
     faqs: [
       {
         q: 'Gaziosmanpaşa’da (GOP) smash burger nerede yenir?',
-        a: 'Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club’ta her gün 08:00–23:00 arası S, M ve L gramaj seçenekleriyle %100 dana smash burger yiyebilirsiniz.',
+        a: 'Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club’ta her gün 08:00–22:00 arası S, M ve L gramaj seçenekleriyle %100 dana smash burger yiyebilirsiniz.',
       },
       {
         q: 'TAAM Club smash burger fiyatları ne kadar?',

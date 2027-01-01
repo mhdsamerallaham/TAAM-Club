@@ -45,7 +45,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'Upcoming Workshops & Visiting TAAM Club',
         paragraphs: [
-          'Following the wonderful feedback from this workshop, TAAM Club looks forward to hosting future gastronomy events in Gaziosmanpaşa. Follow @taamclub on Instagram for upcoming workshop dates or visit us daily from 08:00 to 23:00 at TEM Cadde AVM.',
+          'Following the wonderful feedback from this workshop, TAAM Club looks forward to hosting future gastronomy events in Gaziosmanpaşa. Follow @taamclub on Instagram for upcoming workshop dates or visit us daily from 08:00 to 22:00 at TEM Cadde AVM.',
         ],
       },
     ],
@@ -68,7 +68,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
     category: 'Gaziosmanpaşa',
     author: 'TAAM Club Editorial Team',
     directAnswer:
-      'For freshly seared smash burgers and house-made sauces in Gaziosmanpaşa, MasterChef Güzide Mertcan’s restaurant TAAM Club (TEM Cadde AVM) is open daily from 08:00 to 23:00. Available in S (80 g), M (160 g), and L (240 g) starting from 530 TL with fries included.',
+      'For freshly seared smash burgers and house-made sauces in Gaziosmanpaşa, MasterChef Güzide Mertcan’s restaurant TAAM Club (TEM Cadde AVM) is open daily from 08:00 to 22:00. Available in S (80 g), M (160 g), and L (240 g) starting from 530 TL with fries included.',
     sections: [
       {
         heading: 'What Sets a Great Gourmet Smash Burger Apart?',
@@ -92,14 +92,14 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
         heading: 'Address, Parking & Directions',
         paragraphs: [
           'TAAM Club is located at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul. Positioned right along the TEM highway corridor, it is easily accessible from Gaziosmanpaşa, Sultangazi, Eyüpsultan, Bayrampaşa, and Esenler, with TEM Cadde AVM parking available.',
-          'Open 7 days a week from 08:00 to 23:00 for dine-in and express takeaway. Call 0539 389 15 37 for inquiries.',
+          'Open 7 days a week from 08:00 to 22:00 for dine-in and express takeaway. Call 0539 389 15 37 for inquiries.',
         ],
       },
     ],
     faq: [
       {
         q: 'What are TAAM Club Gaziosmanpaşa’s opening hours?',
-        a: 'TAAM Club is open every day (Monday–Sunday) from 08:00 to 23:00.',
+        a: 'TAAM Club is open every day (Monday–Sunday) from 08:00 to 22:00.',
       },
       {
         q: 'Are patty weight options available and are fries included?',
@@ -197,7 +197,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
     category: 'Gaziosmanpaşa',
     author: 'TAAM Club Editorial Team',
     directAnswer:
-      'TAAM Club serves Gaziosmanpaşa all day long — starting at 08:00 with fresh breakfast plates, transitioning to salad bar, rotisserie chicken, and panuozzo for lunch, and smash burgers, pizza, and desserts until 23:00.',
+      'TAAM Club serves Gaziosmanpaşa all day long — starting at 08:00 with fresh breakfast plates, transitioning to salad bar, rotisserie chicken, and panuozzo for lunch, and smash burgers, pizza, and desserts until 22:00.',
     sections: [
       {
         heading: 'Morning Breakfast & Coffee (08:00 – 12:30)',
@@ -221,7 +221,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
     category: 'Experience & News',
     author: 'TAAM Club Editorial Team',
     directAnswer:
-      'TAAM Club is open every day from 08:00 to 23:00. For busy evenings and weekends, you can plan your visit or inquire about group seating via our Contact & Directions page.',
+      'TAAM Club is open every day from 08:00 to 22:00. For busy evenings and weekends, you can plan your visit or inquire about group seating via our Contact & Directions page.',
     sections: [
       {
         heading: 'Good to Know Before Visiting',
@@ -230,7 +230,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
         ],
         bullets: [
           'High chairs and family-friendly seating are available for guests with children.',
-          'Both dine-in and express takeaway service run daily from 08:00 to 23:00.',
+          'Both dine-in and express takeaway service run daily from 08:00 to 22:00.',
           'For large groups or special inquiries, reach us at 0539 389 15 37.',
         ],
       },
@@ -296,7 +296,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'Visiting Istanbul? Try 4 Fresh Panuozzo Varieties at TAAM Club',
         paragraphs: [
-          'At TAAM Club (TAAM by Güzide Mertcan) in TEM Cadde AVM, Gaziosmanpaşa, Istanbul, we prepare four panuozzo varieties daily (08:00–23:00) using 180 g slow-fermented dough (/menu/panuozzo/en):',
+          'At TAAM Club (TAAM by Güzide Mertcan) in TEM Cadde AVM, Gaziosmanpaşa, Istanbul, we prepare four panuozzo varieties daily (08:00–22:00) using 180 g slow-fermented dough (/menu/panuozzo/en):',
         ],
         bullets: [
           'Meat Panuozzo (940 TL): Kastamonu pastrami, aged Kars gruyere, red onion, house harissa sauce, and arugula.',
@@ -321,7 +321,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       },
       {
         q: 'Where can I try panuozzo in Istanbul?',
-        a: 'TAAM Club at TEM Cadde AVM (Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa, Istanbul) serves four fresh panuozzo varieties daily from 08:00 to 23:00.',
+        a: 'TAAM Club at TEM Cadde AVM (Mevlana Mah. 881. Sok. No: 13, Gaziosmanpaşa, Istanbul) serves four fresh panuozzo varieties daily from 08:00 to 22:00.',
       },
     ],
   },
@@ -387,7 +387,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
     category: 'Menu & Kitchen',
     author: 'TAAM Club Editorial Team',
     directAnswer:
-      'You can order TAAM Club (by Güzide Mertcan) online every day from 08:00 to 23:00 via Yemeksepeti and Trendyol Yemek, or pick up directly at TEM Cadde AVM in Gaziosmanpaşa.',
+      'You can order TAAM Club (by Güzide Mertcan) online every day from 08:00 to 22:00 via Yemeksepeti and Trendyol Yemek, or pick up directly at TEM Cadde AVM in Gaziosmanpaşa.',
     sections: [
       {
         heading: 'Official TAAM Club Delivery Channels',
@@ -412,7 +412,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
     faq: [
       {
         q: 'What hours is TAAM Club open on delivery apps?',
-        a: 'TAAM Club operates 7 days a week from 08:00 to 23:00.',
+        a: 'TAAM Club operates 7 days a week from 08:00 to 22:00.',
       },
       {
         q: 'Do smash burgers include fries on delivery orders?',
@@ -497,7 +497,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
         ],
         bullets: [
           'Address: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul (TEM Cadde AVM)',
-          'Hours: Every day, 08:00 – 23:00',
+          'Hours: Every day, 08:00 – 22:00',
           'Phone: 0539 389 15 37',
           'Online Delivery: Available via Yemeksepeti and Trendyol Yemek',
         ],
@@ -547,7 +547,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'TEM Cadde AVM Location & Opening Hours',
         paragraphs: [
-          'TAAM Club is located inside TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul) and is open every day from 08:00 to 23:00. Whether you are stopping by after shopping or planning a weekend family dinner, check our Contact & Directions (/iletisim-ulasim/en) page or call +90 539 389 15 37.',
+          'TAAM Club is located inside TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul) and is open every day from 08:00 to 22:00. Whether you are stopping by after shopping or planning a weekend family dinner, check our Contact & Directions (/iletisim-ulasim/en) page or call +90 539 389 15 37.',
         ],
       },
     ],
@@ -562,7 +562,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       },
       {
         q: 'What are TAAM Club opening hours?',
-        a: 'TAAM Club is open daily from 08:00 to 23:00 at TEM Cadde AVM in Gaziosmanpaşa, Istanbul.',
+        a: 'TAAM Club is open daily from 08:00 to 22:00 at TEM Cadde AVM in Gaziosmanpaşa, Istanbul.',
       },
     ],
   },
@@ -643,7 +643,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'Try Smash Burgers in Gaziosmanpasa, Istanbul',
         paragraphs: [
-          'Visit TAAM Club daily from 08:00 to 23:00 at TEM Cadde AVM in Gaziosmanpaşa (/iletisim-ulasim/en) or order delivery via Yemeksepeti and Trendyol Yemek (/online-siparis/en).',
+          'Visit TAAM Club daily from 08:00 to 22:00 at TEM Cadde AVM in Gaziosmanpaşa (/iletisim-ulasim/en) or order delivery via Yemeksepeti and Trendyol Yemek (/online-siparis/en).',
         ],
       },
     ],
@@ -687,7 +687,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'Opening Hours & Directions at TEM Cadde AVM',
         paragraphs: [
-          'TAAM Club opens every day at 08:00 inside TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul) and stays open until 23:00. Pair your plate with freshly brewed Turkish tea or espresso-based coffees, and view full directions on our Location (/iletisim-ulasim/en) page.',
+          'TAAM Club opens every day at 08:00 inside TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa, Istanbul) and stays open until 22:00. Pair your plate with freshly brewed Turkish tea or espresso-based coffees, and view full directions on our Location (/iletisim-ulasim/en) page.',
         ],
       },
     ],
@@ -726,7 +726,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
         heading: 'American Pancakes & Shareable Sweet Pizzas',
         paragraphs: [
           'For brunch or an afternoon treat, fluffy American Pancakes with fresh fruit and Cinnamon French Toast offer a comforting option for both kids and adults. Groups looking to share can order Dubai Pizza with pistachio cream and crispy kadayif, or Chocolate Pizza topped with banana and strawberries (/menu/pizza/en).',
-          'Stop by any day between 08:00 and 23:00 at TEM Cadde AVM in Gaziosmanpaşa for a coffee and dessert break, or browse the full Menu (/menu/en).',
+          'Stop by any day between 08:00 and 22:00 at TEM Cadde AVM in Gaziosmanpaşa for a coffee and dessert break, or browse the full Menu (/menu/en).',
         ],
       },
     ],
@@ -737,7 +737,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       },
       {
         q: 'Can we visit just for coffee and dessert?',
-        a: 'Yes, TAAM Club welcomes guests all day from 08:00 to 23:00 for hot/iced coffee and desserts.',
+        a: 'Yes, TAAM Club welcomes guests all day from 08:00 to 22:00 for hot/iced coffee and desserts.',
       },
     ],
   },
@@ -749,7 +749,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
     category: 'Gaziosmanpasa',
     author: 'TAAM Club Editorial Team',
     directAnswer:
-      'Located inside TEM Cadde AVM in Gaziosmanpasa, TAAM Club is open daily from 08:00 to 23:00 for a full meal, family dinner, or relaxed coffee and dessert break.',
+      'Located inside TEM Cadde AVM in Gaziosmanpasa, TAAM Club is open daily from 08:00 to 22:00 for a full meal, family dinner, or relaxed coffee and dessert break.',
     sections: [
       {
         heading: 'Full Dining & Cafe Break Under One Roof',
@@ -772,7 +772,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'Location, Hours & Directions',
         paragraphs: [
-          'Visit us at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul, open every day 08:00 – 23:00. Check Google Maps directions on our Location (/iletisim-ulasim/en) page or order delivery via Online Order (/online-siparis/en).',
+          'Visit us at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul, open every day 08:00 – 22:00. Check Google Maps directions on our Location (/iletisim-ulasim/en) page or order delivery via Online Order (/online-siparis/en).',
         ],
       },
     ],
@@ -787,7 +787,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       },
       {
         q: 'What are TAAM Club opening hours?',
-        a: 'Open daily from 08:00 to 23:00.',
+        a: 'Open daily from 08:00 to 22:00.',
       },
     ],
   },
@@ -822,7 +822,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'Plan Your Visit or Share Feedback',
         paragraphs: [
-          'We are open every day from 08:00 to 23:00 at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul. Book a table online on our Reservation (/rezervasyon/en) page or reach us via WhatsApp at +90 539 389 15 37.',
+          'We are open every day from 08:00 to 22:00 at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul. Book a table online on our Reservation (/rezervasyon/en) page or reach us via WhatsApp at +90 539 389 15 37.',
         ],
       },
     ],
@@ -845,7 +845,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
     category: 'Flavor Guide',
     author: 'TAAM Club Kitchen & Editorial Team',
     directAnswer:
-      'For crisp, airy, and light-to-digest artisan pizza in Istanbul, TAAM Club (TAAM by Güzide Mertcan) at TEM Cadde AVM in Gaziosmanpaşa cold-ferments every 180 g dough ball for 72 hours across 9 signature savory and sweet pizzas daily from 08:00 to 23:00.',
+      'For crisp, airy, and light-to-digest artisan pizza in Istanbul, TAAM Club (TAAM by Güzide Mertcan) at TEM Cadde AVM in Gaziosmanpaşa cold-ferments every 180 g dough ball for 72 hours across 9 signature savory and sweet pizzas daily from 08:00 to 22:00.',
     sections: [
       {
         heading: 'Why 72-Hour Cold-Fermented Pizza Dough Makes All the Difference',
@@ -879,7 +879,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'Visit TAAM Club in Gaziosmanpasa, Istanbul',
         paragraphs: [
-          'Enjoy our 72-hour cold-fermented pizzas every day from 08:00 to 23:00 at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul (/iletisim-ulasim/en). All major meal cards (Setcard, Multinet, Ticket Restaurant, MetropolCard, Pluxee/Sodexo) are accepted (/yemek-kartlari/en), and delivery is available via Yemeksepeti and Trendyol Yemek (/online-siparis/en).',
+          'Enjoy our 72-hour cold-fermented pizzas every day from 08:00 to 22:00 at Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa, Istanbul (/iletisim-ulasim/en). All major meal cards (Setcard, Multinet, Ticket Restaurant, MetropolCard, Pluxee/Sodexo) are accepted (/yemek-kartlari/en), and delivery is available via Yemeksepeti and Trendyol Yemek (/online-siparis/en).',
         ],
       },
     ],
@@ -890,7 +890,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       },
       {
         q: 'Where can I eat 72-hour fermented pizza in Istanbul?',
-        a: 'TAAM Club at TEM Cadde AVM in Gaziosmanpaşa, Istanbul serves 9 freshly baked 72-hour cold-fermented pizzas daily from 08:00 to 23:00.',
+        a: 'TAAM Club at TEM Cadde AVM in Gaziosmanpaşa, Istanbul serves 9 freshly baked 72-hour cold-fermented pizzas daily from 08:00 to 22:00.',
       },
       {
         q: 'Are vegetarian pizzas available at TAAM Club?',
@@ -906,7 +906,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
     category: 'Pizza & Dessert',
     author: 'TAAM Club Kitchen & Editorial Team',
     directAnswer:
-      'Dubai Chocolate Pizza (Dubai Pistachio & Kunafa Pizza) at TAAM Club pairs our 72-hour cold-fermented 180g pizza dough with rich pistachio cream, crispy kunafa threads, crushed Antep pistachios, chocolate hazelnut spread, and powdered sugar. Served fresh daily from 08:00 to 23:00 at TAAM Club in TEM Cadde AVM, Gaziosmanpaşa, Istanbul (940 TL).',
+      'Dubai Chocolate Pizza (Dubai Pistachio & Kunafa Pizza) at TAAM Club pairs our 72-hour cold-fermented 180g pizza dough with rich pistachio cream, crispy kunafa threads, crushed Antep pistachios, chocolate hazelnut spread, and powdered sugar. Served fresh daily from 08:00 to 22:00 at TAAM Club in TEM Cadde AVM, Gaziosmanpaşa, Istanbul (940 TL).',
     sections: [
       {
         heading: 'Everyone Has Tried Dubai Chocolate — Have You Tried the Pizza?',
@@ -930,7 +930,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       {
         heading: 'Where to Eat Dubai Pizza in Istanbul',
         paragraphs: [
-          'Visit TAAM Club at TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13, Gaziosmanpaşa, Istanbul) daily between 08:00 and 23:00. Explore all 9 artisan pizzas on our Pizza Menu (/menu/pizza/en), book your table via Online Reservation (/rezervasyon/en), or get directions on our Location Guide (/iletisim-ulasim/en).',
+          'Visit TAAM Club at TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13, Gaziosmanpaşa, Istanbul) daily between 08:00 and 22:00. Explore all 9 artisan pizzas on our Pizza Menu (/menu/pizza/en), book your table via Online Reservation (/rezervasyon/en), or get directions on our Location Guide (/iletisim-ulasim/en).',
         ],
       },
     ],
@@ -945,7 +945,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       },
       {
         q: 'Where can I eat Dubai Pizza in Istanbul?',
-        a: 'At TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa, Istanbul, open daily from 08:00 to 23:00.',
+        a: 'At TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa, Istanbul, open daily from 08:00 to 22:00.',
       },
     ],
   },
@@ -992,7 +992,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
         heading: 'Joined the 2026 List: TAAM Club by Güzide Mertcan (Gaziosmanpaşa)',
         paragraphs: [
           'Joining Istanbul’s MasterChef dining map in 2026, MasterChef Turkey 2019 3rd-place winner Güzide Mertcan (/guzide-mertcan-kimdir/en) opened TAAM Club at TEM Cadde AVM in Gaziosmanpaşa—supported at its grand opening by Mehmet Yalçınkaya.',
-          'Combining a modern restaurant and gastro-market open daily from 08:00 to 23:00, TAAM Club serves S/M/L Smash Burgers (/menu/smash-burger/en), 24-hour marinated Crispy & Rotisserie Chicken (/menu/citir-tavuk/en), 72-hour cold-fermented pizzas & Dubai Pizza (/menu/pizza/en), Italian Panuozzo, and breakfast plates. Book a table online (/rezervasyon/en) or view directions (/iletisim-ulasim/en).',
+          'Combining a modern restaurant and gastro-market open daily from 08:00 to 22:00, TAAM Club serves S/M/L Smash Burgers (/menu/smash-burger/en), 24-hour marinated Crispy & Rotisserie Chicken (/menu/citir-tavuk/en), 72-hour cold-fermented pizzas & Dubai Pizza (/menu/pizza/en), Italian Panuozzo, and breakfast plates. Book a table online (/rezervasyon/en) or view directions (/iletisim-ulasim/en).',
         ],
       },
     ],
@@ -1003,7 +1003,7 @@ const BLOG_POST_EN: Record<string, BlogPostTranslation> = {
       },
       {
         q: 'Where is MasterChef Güzide Mertcan’s restaurant TAAM Club located?',
-        a: 'TAAM Club is inside TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13, Gaziosmanpaşa, Istanbul), open daily from 08:00 to 23:00.',
+        a: 'TAAM Club is inside TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13, Gaziosmanpaşa, Istanbul), open daily from 08:00 to 22:00.',
       },
     ],
   },

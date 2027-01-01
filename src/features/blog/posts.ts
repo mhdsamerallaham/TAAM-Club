@@ -24,8 +24,8 @@ export const BRAND_ENTITY = {
   phone: '+90 539 389 15 37',
   phoneDisplay: '0 (539) 389 15 37',
   email: 'info@taamclub.com',
-  hoursDisplayTr: 'Her Gün (Pazartesi–Pazar): 08:00 – 23:00',
-  hoursDisplayEn: 'Every Day (Monday–Sunday): 08:00 – 23:00',
+  hoursDisplayTr: 'Her Gün (Pazartesi–Pazar): 08:00 – 22:00',
+  hoursDisplayEn: 'Every Day (Monday–Sunday): 08:00 – 22:00',
   priceRange: '₺₺',
   cuisine: ['Gurme Burger', 'Smash Burger', 'Çıtır Tavuk', 'Pizza', 'Panuozzo', 'Kahvaltı'],
   openingYear: '2024',
@@ -157,7 +157,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "TAAM Club'da Yeni Gastronomi Atölyeleri ve Etkinlikler",
         paragraphs: [
-          "Zeytinyağı Akademisi® ile gerçekleştirdiğimiz bu ilk tadım workshop'unun gördüğü yüksek ilgi ve çok olumlu geri bildirimler, TAAM Club'da gastronomi odaklı atölyelerin devamı için bize büyük motivasyon verdi. Yaklaşan yeni workshop ve tadım etkinliklerimizden haberdar olmak için @taamclub Instagram hesabımızı takip edebilir, restoranımızı İstanbul Gaziosmanpaşa TEM Cadde AVM'de (Mevlana Mah. 881. Sk. No: 13) her gün 08:00 – 23:00 saatleri arasında ziyaret edebilirsiniz.",
+          "Zeytinyağı Akademisi® ile gerçekleştirdiğimiz bu ilk tadım workshop'unun gördüğü yüksek ilgi ve çok olumlu geri bildirimler, TAAM Club'da gastronomi odaklı atölyelerin devamı için bize büyük motivasyon verdi. Yaklaşan yeni workshop ve tadım etkinliklerimizden haberdar olmak için @taamclub Instagram hesabımızı takip edebilir, restoranımızı İstanbul Gaziosmanpaşa TEM Cadde AVM'de (Mevlana Mah. 881. Sk. No: 13) her gün 08:00 – 22:00 saatleri arasında ziyaret edebilirsiniz.",
         ],
       },
     ],
@@ -203,7 +203,7 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'TAAM Club Gaziosmanpaşa Kastamonu Ateşi imza smash burger',
     readTimeMinutes: 5,
     directAnswer:
-      "Gaziosmanpaşa'da günlük taze hazırlanan smash burger ve el yapımı soslar arıyorsanız, MasterChef Güzide Mertcan'ın restoranı TAAM Club (Taam by Güzide Mertcan) TEM Cadde AVM'de her gün 08:00 – 23:00 saatleri arasında hizmet verir. S (80 g), M (160 g) ve L (240 g) seçenekleriyle 530 TL'den başlayan fiyatlarla patates kızartması dahil servis edilir.",
+      "Gaziosmanpaşa'da günlük taze hazırlanan smash burger ve el yapımı soslar arıyorsanız, MasterChef Güzide Mertcan'ın restoranı TAAM Club (Taam by Güzide Mertcan) TEM Cadde AVM'de her gün 08:00 – 22:00 saatleri arasında hizmet verir. S (80 g), M (160 g) ve L (240 g) seçenekleriyle 530 TL'den başlayan fiyatlarla patates kızartması dahil servis edilir.",
     sections: [
       {
         heading: "İyi Bir Gurme Smash Burgeri Ne Ayırır?",
@@ -229,14 +229,14 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Adres, Otopark ve Ulaşım Bilgileri',
         paragraphs: [
           "TAAM Club, İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer alır. TEM otoyolu bağlantısı üzerinde olması sayesinde Gaziosmanpaşa, Sultangazi, Eyüpsultan, Bayrampaşa ve Esenler'den araçla veya toplu taşımayla kolayca ulaşılabilir; TEM Cadde AVM otopark imkânı mevcuttur.",
-          "Haftanın yedi günü 08:00 – 23:00 saatleri arasında restoran içi oturum ve hızlı gel-al servisi sunulur. Bilgi için 0539 389 15 37 numarasından ulaşabilirsiniz.",
+          "Haftanın yedi günü 08:00 – 22:00 saatleri arasında restoran içi oturum ve hızlı gel-al servisi sunulur. Bilgi için 0539 389 15 37 numarasından ulaşabilirsiniz.",
         ],
       },
     ],
     faq: [
       {
         q: "TAAM Club Gaziosmanpaşa saat kaça kadar açık?",
-        a: 'TAAM Club haftanın her günü (Pazartesi–Pazar) 08:00 ile 23:00 saatleri arasında açıktır.',
+        a: 'TAAM Club haftanın her günü (Pazartesi–Pazar) 08:00 ile 22:00 saatleri arasında açıktır.',
       },
       {
         q: 'Burgerlerde gramaj seçeneği var mı ve patates dahil mi?',
@@ -387,7 +387,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'gaziosmanpasada-yeme-icme-rehberi',
-    title: "Gaziosmanpaşa Yemek Yerleri: 2026 Yeme-İçme Rehberi (08:00–23:00)",
+    title: "Gaziosmanpaşa Yemek Yerleri: 2026 Yeme-İçme Rehberi (08:00–22:00)",
     metaTitle: "Gaziosmanpaşa Yemek Yerleri | 2026 Rehber — TAAM Club",
     metaDescription:
       "Gaziosmanpaşa yemek yerleri ve restoran önerisi: 08:00 kahvaltı, öğle salata bar, aile akşam yemeği, smash burger, pizza ve online rezervasyon.",
@@ -403,13 +403,13 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Gaziosmanpaşa TEM Cadde AVM yemek yerleri ve TAAM Club restoranı',
     readTimeMinutes: 6,
     directAnswer:
-      "Gaziosmanpaşa'da günün her saatine uygun tek bir adres arıyorsanız, TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) sabah 08:00'de kahvaltı tabaklarıyla başlar; öğlen salata bar, rotisserie tavuk ve panuozzo, akşam ise smash burger, pizza ve tatlı-kahve seçenekleriyle 23:00'e kadar hizmet verir.",
+      "Gaziosmanpaşa'da günün her saatine uygun tek bir adres arıyorsanız, TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) sabah 08:00'de kahvaltı tabaklarıyla başlar; öğlen salata bar, rotisserie tavuk ve panuozzo, akşam ise smash burger, pizza ve tatlı-kahve seçenekleriyle 22:00'e kadar hizmet verir.",
     sections: [
       {
         heading: 'Gaziosmanpaşa Yemek Yerleri Arasında Neden Tek Masa Çeşitliliği Önemli?',
         paragraphs: [
           'Gaziosmanpaşa yemek seçenekleri arasında ailece veya arkadaş grubuyla çıkıldığında en büyük beklenti herkesin aynı masada sevdiği yemeği bulabilmesidir. Kimi misafir yüksek ısıda mühürlenmiş gurme smash burger ararken kimi hafif bir salata kasesi, sıcak pizza ya da çocukları için sade bir çocuk menüsü tercih eder.',
-          'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde her gün 08:00 – 23:00 arasında açık olan TAAM Club, sabah kahvaltısından geç akşam yemeğine kadar tüm öğünleri tek mutfakta taze olarak sunar.',
+          'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde her gün 08:00 – 22:00 arasında açık olan TAAM Club, sabah kahvaltısından geç akşam yemeğine kadar tüm öğünleri tek mutfakta taze olarak sunar.',
         ],
       },
       {
@@ -429,7 +429,7 @@ export const BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         q: 'Gaziosmanpaşa TAAM Club saat kaçta açılıyor ve kapanıyor?',
-        a: 'TAAM Club haftanın her günü 08:00 – 23:00 saatleri arasında hizmet verir.',
+        a: 'TAAM Club haftanın her günü 08:00 – 22:00 saatleri arasında hizmet verir.',
       },
       {
         q: 'Gaziosmanpaşa’da aile yemeği için önceden rezervasyon yapılabilir mi?',
@@ -460,7 +460,7 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'Restoran masa düzeni ve rezervasyon deneyimi',
     readTimeMinutes: 3,
     directAnswer:
-      "TAAM Club'ta haftanın her günü 08:00 – 23:00 saatleri arasında hizmet verilmektedir. Yoğun akşam saatleri ve hafta sonları için web sitemizdeki online rezervasyon sisteminden kişi sayısı, tarih ve saati seçerek saniyeler içinde masa ayırtabilirsiniz.",
+      "TAAM Club'ta haftanın her günü 08:00 – 22:00 saatleri arasında hizmet verilmektedir. Yoğun akşam saatleri ve hafta sonları için web sitemizdeki online rezervasyon sisteminden kişi sayısı, tarih ve saati seçerek saniyeler içinde masa ayırtabilirsiniz.",
     sections: [
       {
         heading: 'Rezervasyon Yaparken Bilmeniz Gerekenler',
@@ -563,7 +563,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "TAAM Club'ın Panuozzo Çeşitleri ve Güncel Fiyatları",
         paragraphs: [
-          'İstanbul Gaziosmanpaşa TEM Cadde AVM’deki TAAM Club mutfağında 180 g uzun fermentasyonlu özel hamurla hazırlanan dört farklı panuozzo seçeneği her gün 08:00 – 23:00 saatleri arasında sunulur (/menu/panuozzo):',
+          'İstanbul Gaziosmanpaşa TEM Cadde AVM’deki TAAM Club mutfağında 180 g uzun fermentasyonlu özel hamurla hazırlanan dört farklı panuozzo seçeneği her gün 08:00 – 22:00 saatleri arasında sunulur (/menu/panuozzo):',
         ],
         bullets: [
           'Etli Panuozzo (940 TL · ~870 kcal): Kastamonu pastırma, Kars gravyer, mor soğan, harissa sos ve roka.',
@@ -688,7 +688,7 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'TAAM Club Yemeksepeti ve Trendyol Yemek paket servis siparişi',
     readTimeMinutes: 3,
     directAnswer:
-      'TAAM Club (Taam by Güzide Mertcan) ürünlerini Yemeksepeti ve Trendyol Yemek üzerinden her gün 08:00 – 23:00 saatleri arasında online sipariş verebilir veya Gaziosmanpaşa TEM Cadde AVM şubemizden gel-al yapabilirsiniz.',
+      'TAAM Club (Taam by Güzide Mertcan) ürünlerini Yemeksepeti ve Trendyol Yemek üzerinden her gün 08:00 – 22:00 saatleri arasında online sipariş verebilir veya Gaziosmanpaşa TEM Cadde AVM şubemizden gel-al yapabilirsiniz.',
     sections: [
       {
         heading: 'TAAM Club Resmî Online Sipariş Kanalları',
@@ -717,7 +717,7 @@ export const BLOG_POSTS: BlogPost[] = [
     faq: [
       {
         q: 'TAAM Club Yemeksepeti ve Trendyol Yemek’te hangi saatlerde açık?',
-        a: 'TAAM Club haftanın 7 günü 08:00 – 23:00 saatleri arasında hizmet verir.',
+        a: 'TAAM Club haftanın 7 günü 08:00 – 22:00 saatleri arasında hizmet verir.',
       },
       {
         q: 'Paket serviste burgerlerin yanında patates geliyor mu?',
@@ -782,7 +782,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Ziyaret, Çalışma Saatleri ve Online Sipariş',
         paragraphs: [
-          "TAAM Club (Taam by Güzide Mertcan), haftanın 7 günü 08:00 – 23:00 saatleri arasında Gaziosmanpaşa TEM Cadde AVM'de hizmet vermektedir. Güncel menü fiyatlarını incelemek, yol tarifi almak veya Yemeksepeti & Trendyol Yemek üzerinden sipariş vermek için web sitemizdeki Menü ve Online Sipariş sayfalarını ziyaret edebilir, 0539 389 15 37 numarasından bize ulaşabilirsiniz.",
+          "TAAM Club (Taam by Güzide Mertcan), haftanın 7 günü 08:00 – 22:00 saatleri arasında Gaziosmanpaşa TEM Cadde AVM'de hizmet vermektedir. Güncel menü fiyatlarını incelemek, yol tarifi almak veya Yemeksepeti & Trendyol Yemek üzerinden sipariş vermek için web sitemizdeki Menü ve Online Sipariş sayfalarını ziyaret edebilir, 0539 389 15 37 numarasından bize ulaşabilirsiniz.",
         ],
       },
     ],
@@ -797,7 +797,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         q: 'Güzide Mertcan’ın restoranı TAAM Club nerede?',
-        a: 'İstanbul Gaziosmanpaşa, Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresindedir. Her gün 08:00 – 23:00 saatleri arasında açıktır.',
+        a: 'İstanbul Gaziosmanpaşa, Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresindedir. Her gün 08:00 – 22:00 saatleri arasında açıktır.',
       },
     ],
     relatedSlugs: [
@@ -855,7 +855,7 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         bullets: [
           'Açık Adres: Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa / İstanbul (TEM Cadde AVM)',
-          'Çalışma Saatleri: Haftanın her günü 08:00 – 23:00',
+          'Çalışma Saatleri: Haftanın her günü 08:00 – 22:00',
           'Telefon: 0539 389 15 37',
           'Online Sipariş: Yemeksepeti ve Trendyol Yemek üzerinden paket servis imkânı',
         ],
@@ -922,7 +922,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'TEM Cadde AVM Konumu ve Rahat Ziyaret',
         paragraphs: [
-          'İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer alan TAAM Club, haftanın her günü 08:00 – 23:00 saatleri arasında hizmet verir. Sabah kahvaltısından öğle yemeğine, akşam aile sofrasından yemek sonrası kahve ve tatlı molasına kadar günün her saatinde ziyaret edilebilir.',
+          'İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer alan TAAM Club, haftanın her günü 08:00 – 22:00 saatleri arasında hizmet verir. Sabah kahvaltısından öğle yemeğine, akşam aile sofrasından yemek sonrası kahve ve tatlı molasına kadar günün her saatinde ziyaret edilebilir.',
           'Güncel yol tarifi, Google Haritalar konumu ve iletişim bilgileri için İletişim & Ulaşım (/iletisim-ulasim) veya MasterChef Güzide Restoranı Nerede (/masterchef-guzide-restorani-nerede) sayfalarımızı inceleyebilir, doğrudan 0539 389 15 37 numarasından bilgi alabilirsiniz.',
         ],
       },
@@ -949,7 +949,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         q: 'TAAM Club nerede ve saat kaça kadar açık?',
-        a: 'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa adresindeyiz. Haftanın her günü 08:00 – 23:00 saatleri arasında açığız; bilgi için 0539 389 15 37 numarasından ulaşabilirsiniz.',
+        a: 'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa adresindeyiz. Haftanın her günü 08:00 – 22:00 saatleri arasında açığız; bilgi için 0539 389 15 37 numarasından ulaşabilirsiniz.',
       },
     ],
     relatedSlugs: ['taam-club-menusu-ailenin-her-ferdi-icin', 'gaziosmanpasada-gurme-burger-nerede-yenir', 'taam-club-menu-fiyatlari-2026'],
@@ -1132,7 +1132,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Çalışma Saatleri ve Ulaşım Bilgileri',
         paragraphs: [
-          'TAAM Club haftanın her günü 08:00 – 23:00 saatleri arasında hizmet verir; sabah 08:00 itibarıyla sıcak kahvaltı tabaklarımız ve taze demlenmiş çay eşliğinde güne başlayabilirsiniz.',
+          'TAAM Club haftanın her günü 08:00 – 22:00 saatleri arasında hizmet verir; sabah 08:00 itibarıyla sıcak kahvaltı tabaklarımız ve taze demlenmiş çay eşliğinde güne başlayabilirsiniz.',
           'TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13, Gaziosmanpaşa) konumu, yol tarifi ve telefon (0539 389 15 37) bilgileri için İletişim & Ulaşım (/iletisim-ulasim) sayfamızı inceleyebilir, tüm güncel fiyatlar için Menü (/menu) sayfasına geçebilirsiniz.',
         ],
       },
@@ -1148,7 +1148,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         q: 'Gaziosmanpaşa TAAM Club saat kaçta açılıyor?',
-        a: 'Restoranımız her gün 08:00 – 23:00 saatleri arasında hizmet verir.',
+        a: 'Restoranımız her gün 08:00 – 22:00 saatleri arasında hizmet verir.',
       },
     ],
     relatedSlugs: ['cookie-dondurma-amerikan-pancake-taam-tatli', 'gaziosmanpasada-aile-yemegi-nerede-yenir', 'taam-club-menu-fiyatlari-2026'],
@@ -1191,7 +1191,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Paylaşılabilir Tatlılar: Dubai Pizza ve Çikolatalı Pizza',
         paragraphs: [
           'Arkadaş grubu veya ailece tek bir tatlıyı ortaya paylaşmak isteyenler için TAAM Club tatlı pizzaları (/menu/pizza) dikkat çeker. Antep fıstığı kreması ve çıtır kadayıf dokusunu buluşturan Dubai Pizza ile muz ve çilekle hazırlanan Çikolatalı Pizza, yemek sonrası masanın en çok fotoğraflanan lezzetlerindendir.',
-          'Yemek sonrası tatlı keyfi veya gün içi kahve molası için her gün 08:00 – 23:00 arasında TEM Cadde AVM’deki TAAM Club’ı ziyaret edebilir, tüm içecek ve tatlı çeşitleri için Menü (/menu) ve Konum (/iletisim-ulasim) sayfalarımıza göz atabilirsiniz.',
+          'Yemek sonrası tatlı keyfi veya gün içi kahve molası için her gün 08:00 – 22:00 arasında TEM Cadde AVM’deki TAAM Club’ı ziyaret edebilir, tüm içecek ve tatlı çeşitleri için Menü (/menu) ve Konum (/iletisim-ulasim) sayfalarımıza göz atabilirsiniz.',
         ],
       },
     ],
@@ -1216,7 +1216,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'TEM Cadde AVM: Adres, Nerede, Saatler ve Yemek Rehberi | TAAM Club',
     metaTitle: 'TEM Cadde AVM: Adres, Saatler ve Yemek Rehberi | TAAM Club',
     metaDescription:
-      'TEM Cadde AVM nerede? Gaziosmanpaşa Mevlana Mah. 881. Sk. No:13 açık adresi, TEM O-2 ulaşımı, otopark, saatler (08:00–23:00) ve TAAM Club yemek rehberi.',
+      'TEM Cadde AVM nerede? Gaziosmanpaşa Mevlana Mah. 881. Sk. No:13 açık adresi, TEM O-2 ulaşımı, otopark, saatler (08:00–22:00) ve TAAM Club yemek rehberi.',
     targetKeyword: 'tem cadde avm',
     searchIntent: 'TEM Cadde AVM adres, ulaşım, saatler ve yemek keşfi',
     category: 'Gaziosmanpaşa',
@@ -1229,12 +1229,12 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'TEM Cadde AVM Gaziosmanpaşa TAAM Club dış cephe ve restoran girişi',
     readTimeMinutes: 5,
     directAnswer:
-      'TEM Cadde AVM, İstanbul Avrupa Yakası Gaziosmanpaşa ilçesi Mevlana Mahallesi, 881. Sokak, No: 13 adresinde, TEM Otoyolu (O-2) bağlantısı üzerinde yer alır. İçindeki TAAM Club (Taam by Güzide Mertcan) haftanın her günü 08:00 – 23:00 saatleri arasında kahvaltı, öğle-akşam yemeği ve kahve molası için açıktır.',
+      'TEM Cadde AVM, İstanbul Avrupa Yakası Gaziosmanpaşa ilçesi Mevlana Mahallesi, 881. Sokak, No: 13 adresinde, TEM Otoyolu (O-2) bağlantısı üzerinde yer alır. İçindeki TAAM Club (Taam by Güzide Mertcan) haftanın her günü 08:00 – 22:00 saatleri arasında kahvaltı, öğle-akşam yemeği ve kahve molası için açıktır.',
     quickFacts: [
       { label: 'İlçe / Mahalle', value: 'Gaziosmanpaşa / Mevlana Mah.' },
       { label: 'Açık Adres', value: '881. Sokak, No: 13 (TEM Cadde AVM)' },
       { label: 'Ulaşım Bağlantısı', value: 'TEM Otoyolu (O-2) · AVM otoparkı mevcut' },
-      { label: 'TAAM Saatleri', value: 'Her gün 08:00 – 23:00' },
+      { label: 'TAAM Saatleri', value: 'Her gün 08:00 – 22:00' },
     ],
     sections: [
       {
@@ -1266,7 +1266,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Adres, Çalışma Saatleri ve Online Rezervasyon',
         paragraphs: [
-          'TAAM Club, İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde haftanın yedi günü 08:00 – 23:00 saatleri arasında hizmet verir. Masa ayırtmak için Online Rezervasyon (/rezervasyon) sayfamızı kullanabilir veya 0539 389 15 37 üzerinden ulaşabilirsiniz.',
+          'TAAM Club, İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde haftanın yedi günü 08:00 – 22:00 saatleri arasında hizmet verir. Masa ayırtmak için Online Rezervasyon (/rezervasyon) sayfamızı kullanabilir veya 0539 389 15 37 üzerinden ulaşabilirsiniz.',
           'Harita üzerinden yol tarifi için Konum (/iletisim-ulasim) ve MasterChef Güzide Restoranı Nerede (/masterchef-guzide-restorani-nerede) sayfalarımızı kullanabilir, paket servis için Online Sipariş (/online-siparis) bağlantısına geçebilirsiniz.',
         ],
       },
@@ -1278,11 +1278,11 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         q: 'TEM Cadde AVM’de ne yenir?',
-        a: 'TEM Cadde AVM içindeki TAAM Club’ta her gün 08:00–23:00 arasında kahvaltı tabakları, smash burger, 24 saat marine çıtır tavuk, 72 saat soğuk fermantasyon pizza, panuozzo, salata bar ve tatlı-kahve seçenekleri bulunur.',
+        a: 'TEM Cadde AVM içindeki TAAM Club’ta her gün 08:00–22:00 arasında kahvaltı tabakları, smash burger, 24 saat marine çıtır tavuk, 72 saat soğuk fermantasyon pizza, panuozzo, salata bar ve tatlı-kahve seçenekleri bulunur.',
       },
       {
         q: 'TAAM Club TEM Cadde AVM çalışma saatleri nedir?',
-        a: 'Haftanın her günü 08:00 – 23:00 saatleri arasında hizmet verir. Bilgi için 0539 389 15 37 numarasından ulaşabilirsiniz.',
+        a: 'Haftanın her günü 08:00 – 22:00 saatleri arasında hizmet verir. Bilgi için 0539 389 15 37 numarasından ulaşabilirsiniz.',
       },
       {
         q: 'Sadece kahve ve tatlı molası için uygun mu?',
@@ -1333,7 +1333,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Geri Bildirimleriniz ve İletişim Hattımız',
         paragraphs: [
-          'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa adresinde her gün 08:00 – 23:00 saatleri arasında hizmet veriyoruz. Deneyiminizle ilgili öneri, teşekkür veya iyileştirme taleplerinizi doğrudan WhatsApp hattımız (0539 389 15 37) veya info@taamclub.com üzerinden bize iletebilirsiniz.',
+          'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa adresinde her gün 08:00 – 22:00 saatleri arasında hizmet veriyoruz. Deneyiminizle ilgili öneri, teşekkür veya iyileştirme taleplerinizi doğrudan WhatsApp hattımız (0539 389 15 37) veya info@taamclub.com üzerinden bize iletebilirsiniz.',
           'Ziyaretinizi planlamak için Online Rezervasyon (/rezervasyon) ve Güncel Menü (/menu) sayfalarımıza göz atabilirsiniz.',
         ],
       },
@@ -1378,7 +1378,7 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'TAAM Club 72 saat soğukta dinlenmiş pizza çeşitleri: Barbekü Çıtır Tavuklu, Dört Peynirli, Kastamonu Pastırmalı ve Margherita Pizza',
     readTimeMinutes: 7,
     directAnswer:
-      "İstanbul'da dışı çıtır, içi havadar ve mideyi yormayan gerçek bir gurme pizza arıyorsanız, Gaziosmanpaşa TEM Cadde AVM'deki TAAM Club (Taam by Güzide Mertcan) 72 saat soğuk fermantasyonla dinlendirilmiş 180 gramlık özel hamuruyla hazırlanan 9 imza pizza çeşidini her gün 08:00 – 23:00 saatleri arasında sunar.",
+      "İstanbul'da dışı çıtır, içi havadar ve mideyi yormayan gerçek bir gurme pizza arıyorsanız, Gaziosmanpaşa TEM Cadde AVM'deki TAAM Club (Taam by Güzide Mertcan) 72 saat soğuk fermantasyonla dinlendirilmiş 180 gramlık özel hamuruyla hazırlanan 9 imza pizza çeşidini her gün 08:00 – 22:00 saatleri arasında sunar.",
     sections: [
       {
         heading: '72 Saat Soğukta Dinlenmiş Pizza Hamurunun Farkı Nedir?',
@@ -1420,7 +1420,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "İstanbul Gaziosmanpaşa'da Pizza Keyfi: Konum, Saatler ve Yemek Kartları",
         paragraphs: [
-          'İstanbul Avrupa Yakası’nda, Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer alan TAAM Club haftanın 7 günü 08:00 – 23:00 saatleri arasında hizmet verir. 72 saat dinlenmiş hamurla hazırlanan pizzalarımızın yanında aynı hamurdan çıkan sıcak Panuozzo çeşitlerini (/menu/panuozzo) veya S/M/L Smash Burgerlerimizi (/menu/smash-burger) de aynı masada deneyimleyebilirsiniz.',
+          'İstanbul Avrupa Yakası’nda, Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer alan TAAM Club haftanın 7 günü 08:00 – 22:00 saatleri arasında hizmet verir. 72 saat dinlenmiş hamurla hazırlanan pizzalarımızın yanında aynı hamurdan çıkan sıcak Panuozzo çeşitlerini (/menu/panuozzo) veya S/M/L Smash Burgerlerimizi (/menu/smash-burger) de aynı masada deneyimleyebilirsiniz.',
           'Restoranımızda Setcard, Multinet (MultiPay), Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex yemek kartlarının tamamı geçerlidir (/yemek-kartlari). Ev veya ofisten sipariş vermek isterseniz Online Sipariş (/online-siparis) sayfamızdan Yemeksepeti ve Trendyol Yemek üzerinden ulaşabilir, yol tarifi için Konum (/iletisim-ulasim) sayfamıza göz atabilirsiniz.',
         ],
       },
@@ -1436,7 +1436,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         q: 'İstanbul’da TAAM Club pizzalarını nerede yiyebilirim?',
-        a: 'İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde her gün 08:00 – 23:00 saatleri arasında yiyebilir veya Yemeksepeti / Trendyol Yemek üzerinden sipariş verebilirsiniz.',
+        a: 'İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde her gün 08:00 – 22:00 saatleri arasında yiyebilir veya Yemeksepeti / Trendyol Yemek üzerinden sipariş verebilirsiniz.',
       },
       {
         q: 'TAAM Club’ta etsiz (vejetaryen) pizza çeşitleri var mı?',
@@ -1472,7 +1472,7 @@ export const BLOG_POSTS: BlogPost[] = [
     imageAlt: 'TAAM Club Dubai Çikolatası Pizzası — Antep fıstığı kremalı, çıtır kadayıflı ve çikolatalı Dubai Pizza',
     readTimeMinutes: 5,
     directAnswer:
-      'Dubai çikolatası pizzası (Dubai Pizza); 72 saat soğuk fermantasyonla dinlendirilmiş hafif pizza hamuru üzerinde yoğun Antep fıstığı kreması, çıtır kadayıf, kırık Antep fıstığı, kakaolu fındık kreması ve pudra şekerinin buluştuğu sıcak-çıtır tatlı pizzadır. İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) mutfağında 940 TL fiyatla her gün 08:00 – 23:00 saatleri arasında taze olarak hazırlanır.',
+      'Dubai çikolatası pizzası (Dubai Pizza); 72 saat soğuk fermantasyonla dinlendirilmiş hafif pizza hamuru üzerinde yoğun Antep fıstığı kreması, çıtır kadayıf, kırık Antep fıstığı, kakaolu fındık kreması ve pudra şekerinin buluştuğu sıcak-çıtır tatlı pizzadır. İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) mutfağında 940 TL fiyatla her gün 08:00 – 22:00 saatleri arasında taze olarak hazırlanır.',
     sections: [
       {
         heading: 'Herkes Dubai Çikolatasını Denemiş Olabilir… Peki, Pizzasını Denedin mi?',
@@ -1515,7 +1515,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'İstanbul’da Dubai Çikolatası Pizzası Nerede Yenir? Konum ve Rezervasyon',
         paragraphs: [
-          'TAAM Club, İstanbul Avrupa Yakası Gaziosmanpaşa ilçesi Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde haftanın 7 günü 08:00 – 23:00 saatleri arasında hizmet verir. Masanızı önceden ayırtmak için Online Rezervasyon (/rezervasyon) sayfamızı kullanabilir, yol tarifi için İletişim & Ulaşım (/iletisim-ulasim) rehberimize göz atabilirsiniz.',
+          'TAAM Club, İstanbul Avrupa Yakası Gaziosmanpaşa ilçesi Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde haftanın 7 günü 08:00 – 22:00 saatleri arasında hizmet verir. Masanızı önceden ayırtmak için Online Rezervasyon (/rezervasyon) sayfamızı kullanabilir, yol tarifi için İletişim & Ulaşım (/iletisim-ulasim) rehberimize göz atabilirsiniz.',
           'Restoranımızda Setcard, Multinet (MultiPay), Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex yemek kartlarının tamamı geçerlidir (/yemek-kartlari). Evden veya ofisten sipariş vermek isterseniz Online Sipariş (/online-siparis) sayfamız üzerinden Yemeksepeti ve Trendyol Yemek ile ulaşabilirsiniz.',
         ],
       },
@@ -1531,7 +1531,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         q: 'İstanbul’da Dubai Pizza nerede yenir?',
-        a: 'İstanbul Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club (Taam by Güzide Mertcan) restoranında her gün 08:00 – 23:00 saatleri arasında yiyebilirsiniz.',
+        a: 'İstanbul Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club (Taam by Güzide Mertcan) restoranında her gün 08:00 – 22:00 saatleri arasında yiyebilirsiniz.',
       },
       {
         q: 'Dubai Pizza kaç kişilik ve yemek kartları geçiyor mu?',
@@ -1618,7 +1618,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'TAAM Club’a Nasıl Gidilir? Adres, Saatler ve Rezervasyon',
         paragraphs: [
-          'MasterChef Güzide Mertcan’ın restoranı TAAM Club (/masterchef-guzide-restorani-nerede), İstanbul Avrupa Yakası Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde haftanın her günü 08:00 – 23:00 saatleri arasında hizmet verir.',
+          'MasterChef Güzide Mertcan’ın restoranı TAAM Club (/masterchef-guzide-restorani-nerede), İstanbul Avrupa Yakası Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde haftanın her günü 08:00 – 22:00 saatleri arasında hizmet verir.',
           'Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex yemek kartlarının tamamı geçerlidir (/yemek-kartlari). Ziyaretinizden önce Online Rezervasyon (/rezervasyon) sayfasından saniyeler içinde masa ayırtabilir, harita yol tarifi için Konum (/iletisim-ulasim) sayfamıza göz atabilir veya Yemeksepeti / Trendyol Yemek üzerinden sipariş (/online-siparis) verebilirsiniz.',
         ],
       },
@@ -1634,7 +1634,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         q: 'MasterChef Güzide Mertcan’ın restoranı TAAM Club nerede?',
-        a: 'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa / İstanbul adresinde, her gün 08:00 – 23:00 saatleri arasında hizmet vermektedir.',
+        a: 'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa / İstanbul adresinde, her gün 08:00 – 22:00 saatleri arasında hizmet vermektedir.',
       },
       {
         q: 'TAAM Club’ta online rezervasyon ve yemek kartı geçerli mi?',

@@ -31,8 +31,8 @@ export function MealCardsHubPage() {
     ? 'Accepted Meal Cards in Gaziosmanpasa | TAAM Club (Setcard, Multinet, Ticket, Metropol, Pluxee)'
     : 'Gaziosmanpaşa Yemek Kartı Geçen Restoran | Setcard, Multinet, Ticket, Metropol, Pluxee — TAAM Club';
   const description = isEn
-    ? 'TAAM Club at TEM Cadde AVM, Gaziosmanpasa accepts Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo), TokenFlex, Visa & Mastercard daily 08:00–23:00.'
-    : 'Gaziosmanpaşa TEM Cadde AVM TAAM Club’ta Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex her gün 08:00–23:00 geçerlidir.';
+    ? 'TAAM Club at TEM Cadde AVM, Gaziosmanpasa accepts Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo), TokenFlex, Visa & Mastercard daily 08:00–22:00.'
+    : 'Gaziosmanpaşa TEM Cadde AVM TAAM Club’ta Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex her gün 08:00–22:00 geçerlidir.';
 
   const faqs = isEn
     ? [
@@ -52,7 +52,7 @@ export function MealCardsHubPage() {
         },
         {
           q: 'Yemek kartları hafta sonu ve kahvaltıda da kullanılabiliyor mu?',
-          a: 'Evet, haftanın her günü 08:00 – 23:00 saatleri arasında kahvaltı, öğle yemeği, akşam yemeği ve tatlı menüsünde geçerlidir.',
+          a: 'Evet, haftanın her günü 08:00 – 22:00 saatleri arasında kahvaltı, öğle yemeği, akşam yemeği ve tatlı menüsünde geçerlidir.',
         },
         {
           q: 'Mobil QR kod ile yemek kartı ödemesi yapılabiliyor mu?',
@@ -100,8 +100,8 @@ export function MealCardsHubPage() {
           </h1>
           <p className="font-accent text-white/80 text-base md:text-lg mt-4 max-w-2xl leading-relaxed">
             {isEn
-              ? 'Use Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo), and TokenFlex daily from 08:00 to 23:00.'
-              : 'Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex yemek kartlarınızı TEM Cadde AVM’deki TAAM Club’ta her gün 08:00 – 23:00 arasında kullanabilirsiniz.'}
+              ? 'Use Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo), and TokenFlex daily from 08:00 to 22:00.'
+              : 'Setcard, Multinet, Ticket Restaurant (Edenred), MetropolCard, Pluxee (Sodexo) ve TokenFlex yemek kartlarınızı TEM Cadde AVM’deki TAAM Club’ta her gün 08:00 – 22:00 arasında kullanabilirsiniz.'}
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
             {RESERVATIONS_PUBLIC_ENABLED && (
@@ -154,7 +154,7 @@ export function MealCardsHubPage() {
                       <td className="py-3 pr-4 font-bold text-taam-charcoal">{card.brandName}</td>
                       <td className="py-3 pr-4 text-taam-charcoal/80">{card.appName}</td>
                       <td className="py-3 pr-4 text-emerald-700 font-semibold">
-                        {isEn ? 'Daily 08:00 – 23:00' : 'Her Gün 08:00 – 23:00'}
+                        {isEn ? 'Daily 08:00 – 22:00' : 'Her Gün 08:00 – 22:00'}
                       </td>
                       <td className="py-3">
                         <Link
@@ -201,7 +201,7 @@ export function MealCardsHubPage() {
                   <Clock size={18} className="text-taam-blue shrink-0 mt-0.5" />
                   <span>
                     <strong>{isEn ? 'Hours:' : 'Çalışma Saatleri:'}</strong>{' '}
-                    {isEn ? 'Daily 08:00 – 23:00' : 'Her gün 08:00 – 23:00'}
+                    {isEn ? 'Daily 08:00 – 22:00' : 'Her gün 08:00 – 22:00'}
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5 bg-taam-off-white p-3.5 rounded-xl">
@@ -338,7 +338,7 @@ export function MealCardDetailPage() {
               <CreditCard size={13} /> {card.brandName}
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-accent font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
-              <CheckCircle2 size={13} /> {isEn ? 'Accepted Daily 08:00–23:00' : 'Her Gün 08:00–23:00 Geçerli'}
+              <CheckCircle2 size={13} /> {isEn ? 'Accepted Daily 08:00–22:00' : 'Her Gün 08:00–22:00 Geçerli'}
             </span>
           </div>
           <h1 className="text-display-md text-white max-w-3xl leading-tight">{h1}</h1>
@@ -445,7 +445,7 @@ export function MealCardDetailPage() {
                   </p>
                   <p className="flex items-center gap-2">
                     <Clock size={15} className="text-taam-blue shrink-0" />
-                    <span>{isEn ? 'Open daily 08:00 – 23:00' : 'Her gün 08:00 – 23:00 açık'}</span>
+                    <span>{isEn ? 'Open daily 08:00 – 22:00' : 'Her gün 08:00 – 22:00 açık'}</span>
                   </p>
                   <p className="flex items-start gap-2">
                     <MapPin size={15} className="text-taam-red shrink-0 mt-1" />

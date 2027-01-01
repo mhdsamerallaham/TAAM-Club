@@ -135,15 +135,15 @@ test('Gece yarısı aşan oturum, çıkışsız EKSİK KAYIT, aynı gün ikinci 
   assert.equal(calc.formatIstanbulTime(officialEnd), '16:30');
 });
 
-test('İZİNLİ kuralları: 23:00 kapanış kesimi, aktif dönem, kapalı gün ve effective_from sürümü', () => {
+test('İZİNLİ kuralları: 22:00 kapanış kesimi, aktif dönem, kapalı gün ve effective_from sürümü', () => {
   const periods = [{ active_from: '2026-12-05', active_to: '2026-12-10' }];
 
-  // now = 22:55 (23:00 kapanıştan önce) -> bugün "pending", izinli DEĞİL
+  // now = 21:55 (22:00 kapanıştan önce) -> bugün "pending", izinli DEĞİL
   const beforeCutoff = calc.calculateMonthlyAttendance([], {
     month: '2026-12',
     employmentPeriods: periods,
     configs: [{ ...calc.DEFAULT_SLOT_CONFIG, closed_weekdays: [0] }], // Pazar (2026-12-06) kapalı
-    nowUtc: ist('2026-12-07', '22:55:00'),
+    nowUtc: ist('2026-12-07', '21:55:00'),
   });
   const bcMap = Object.fromEntries(beforeCutoff.dailyRows.map((r) => [r.dateIstanbul, r]));
   assert.equal(bcMap['2026-12-04'], undefined);
@@ -155,7 +155,7 @@ test('İZİNLİ kuralları: 23:00 kapanış kesimi, aktif dönem, kapalı gün v
   const eveningShift = calc.calculateMonthlyAttendance(
     [
       { id: 'x1', employee_id: 'e1', type: 'in', at_utc: ist('2026-12-08', '16:30:00'), source: 'qr' },
-      { id: 'x2', employee_id: 'e1', type: 'out', at_utc: ist('2026-12-08', '23:00:00'), source: 'qr' },
+      { id: 'x2', employee_id: 'e1', type: 'out', at_utc: ist('2026-12-08', '22:00:00'), source: 'qr' },
     ],
     {
       month: '2026-12',

@@ -35,7 +35,7 @@ export const DEFAULT_RESERVATION_SETTINGS: ReservationSettings = {
   max_advance_days: 30,
   pending_alert_minutes: 30,
   open_time: '08:00',
-  close_time: '23:00',
+  close_time: '22:00',
   closed_weekdays: [],
   closed_dates: [],
   blocked_slots: [],

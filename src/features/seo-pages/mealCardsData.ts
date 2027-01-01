@@ -41,15 +41,15 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     titleTr: 'Setcard Gaziosmanpaşa Nerede Geçiyor? | TAAM Club TEM Cadde AVM',
     titleEn: 'Where to Use Setcard in Gaziosmanpasa? | TAAM Club Istanbul',
     descriptionTr:
-      'Setcard Gaziosmanpaşa’da nerede geçiyor ve nerede kullanabilirim? TEM Cadde AVM içindeki TAAM Club’ta Setcard ile 08:00–23:00 burger, kahvaltı ve aile yemeği.',
+      'Setcard Gaziosmanpaşa’da nerede geçiyor ve nerede kullanabilirim? TEM Cadde AVM içindeki TAAM Club’ta Setcard ile 08:00–22:00 burger, kahvaltı ve aile yemeği.',
     descriptionEn:
-      'Use your Setcard meal card at TAAM Club in TEM Cadde AVM, Gaziosmanpasa, Istanbul. Open daily 08:00–23:00 for smash burgers, breakfast, and pizza.',
+      'Use your Setcard meal card at TAAM Club in TEM Cadde AVM, Gaziosmanpasa, Istanbul. Open daily 08:00–22:00 for smash burgers, breakfast, and pizza.',
     h1Tr: 'Setcard Gaziosmanpaşa’da Nerede Geçiyor? TAAM Club Rehberi',
     h1En: 'Where Can I Use Setcard in Gaziosmanpasa? TAAM Club Guide',
     directAnswerTr:
-      'Setcard (Setcart) yemek kartınızı İstanbul Gaziosmanpaşa’da Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer alan TAAM Club (Taam by Güzide Mertcan) restoranında her gün 08:00 – 23:00 saatleri arasında fiziksel kart veya Setcard Mobil QR ile kullanabilirsiniz.',
+      'Setcard (Setcart) yemek kartınızı İstanbul Gaziosmanpaşa’da Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM) adresinde yer alan TAAM Club (Taam by Güzide Mertcan) restoranında her gün 08:00 – 22:00 saatleri arasında fiziksel kart veya Setcard Mobil QR ile kullanabilirsiniz.',
     directAnswerEn:
-      'You can use your Setcard meal card every day from 08:00 to 23:00 at TAAM Club (TEM Cadde AVM, Gaziosmanpaşa, Istanbul) with either your physical card or Setcard Mobile QR payment.',
+      'You can use your Setcard meal card every day from 08:00 to 22:00 at TAAM Club (TEM Cadde AVM, Gaziosmanpaşa, Istanbul) with either your physical card or Setcard Mobile QR payment.',
     sectionsTr: [
       {
         heading: 'Setcard Gaziosmanpaşa’da Nerede Kullanabilirim?',
@@ -82,7 +82,7 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
       {
         heading: 'Using Setcard at TAAM Club in Gaziosmanpasa',
         paragraphs: [
-          'TAAM Club (TAAM by Güzide Mertcan) is an official Setcard partner located inside TEM Cadde AVM in Gaziosmanpaşa, Istanbul. Open daily from 08:00 to 23:00, our kitchen lets you spend your Setcard balance on chef-crafted meals rather than standard fast food.',
+          'TAAM Club (TAAM by Güzide Mertcan) is an official Setcard partner located inside TEM Cadde AVM in Gaziosmanpaşa, Istanbul. Open daily from 08:00 to 22:00, our kitchen lets you spend your Setcard balance on chef-crafted meals rather than standard fast food.',
           'Pay quickly at the counter with your physical Setcard or via Setcard Mobile QR payment. Split payments with credit/debit card or cash are also welcome.',
         ],
         bullets: [
@@ -95,7 +95,7 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     faqsTr: [
       {
         q: 'Setcard Gaziosmanpaşa’da nerede geçiyor?',
-        a: 'Setcard, Gaziosmanpaşa Mevlana Mahallesi 881. Sokak No: 13 (TEM Cadde AVM) adresindeki TAAM Club restoranında her gün 08:00 – 23:00 saatleri arasında geçerlidir.',
+        a: 'Setcard, Gaziosmanpaşa Mevlana Mahallesi 881. Sokak No: 13 (TEM Cadde AVM) adresindeki TAAM Club restoranında her gün 08:00 – 22:00 saatleri arasında geçerlidir.',
       },
       {
         q: 'TAAM Club’ta Setcard Mobil QR ile ödeme yapabilir miyim?',
@@ -113,7 +113,7 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     faqsEn: [
       {
         q: 'Where can I use Setcard in Gaziosmanpasa?',
-        a: 'TAAM Club at TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13, Gaziosmanpaşa) accepts Setcard daily from 08:00 to 23:00.',
+        a: 'TAAM Club at TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13, Gaziosmanpaşa) accepts Setcard daily from 08:00 to 22:00.',
       },
       {
         q: 'Is Setcard Mobile QR accepted at TAAM Club?',
@@ -130,15 +130,15 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     titleTr: 'Multinet Gaziosmanpaşa Nerede Geçiyor? | TAAM Club TEM Cadde AVM',
     titleEn: 'Where to Use Multinet in Gaziosmanpasa? | TAAM Club Istanbul',
     descriptionTr:
-      'Multinet Gaziosmanpaşa’da nerede geçiyor ve nerede kullanabilirim? TEM Cadde AVM TAAM Club’ta Multinet & MultiPay QR ile her gün 08:00–23:00 yemek keyfi.',
+      'Multinet Gaziosmanpaşa’da nerede geçiyor ve nerede kullanabilirim? TEM Cadde AVM TAAM Club’ta Multinet & MultiPay QR ile her gün 08:00–22:00 yemek keyfi.',
     descriptionEn:
-      'Use Multinet & MultiPay QR at TAAM Club in TEM Cadde AVM, Gaziosmanpasa, Istanbul. Open daily 08:00–23:00 for burgers, chicken, pizza, and breakfast.',
+      'Use Multinet & MultiPay QR at TAAM Club in TEM Cadde AVM, Gaziosmanpasa, Istanbul. Open daily 08:00–22:00 for burgers, chicken, pizza, and breakfast.',
     h1Tr: 'Multinet Gaziosmanpaşa’da Nerede Geçiyor? TAAM Club Rehberi',
     h1En: 'Where Can I Use Multinet in Gaziosmanpasa? TAAM Club Guide',
     directAnswerTr:
-      'Multinet yemek kartınız ve MultiPay mobil uygulamanız İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) restoranında haftanın her günü 08:00 – 23:00 saatleri arasında geçerlidir.',
+      'Multinet yemek kartınız ve MultiPay mobil uygulamanız İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) restoranında haftanın her günü 08:00 – 22:00 saatleri arasında geçerlidir.',
     directAnswerEn:
-      'Multinet cards and MultiPay mobile QR payments are accepted every day from 08:00 to 23:00 at TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa, Istanbul.',
+      'Multinet cards and MultiPay mobile QR payments are accepted every day from 08:00 to 22:00 at TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa, Istanbul.',
     sectionsTr: [
       {
         heading: 'Multinet Gaziosmanpaşa’da Nerede Kullanabilirim?',
@@ -169,7 +169,7 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
       {
         heading: 'Using Multinet & MultiPay at TAAM Club',
         paragraphs: [
-          'TAAM Club at TEM Cadde AVM in Gaziosmanpaşa accepts both physical Multinet cards and MultiPay mobile QR payments daily from 08:00 to 23:00.',
+          'TAAM Club at TEM Cadde AVM in Gaziosmanpaşa accepts both physical Multinet cards and MultiPay mobile QR payments daily from 08:00 to 22:00.',
           'Enjoy breakfast plates, S/M/L smash burgers, 24-hour marinated crispy chicken, 180 g dough pizzas, Panuozzo, and family platters with seamless checkout.',
         ],
       },
@@ -177,7 +177,7 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     faqsTr: [
       {
         q: 'Multinet Gaziosmanpaşa’da nerede geçiyor?',
-        a: 'Multinet ve MultiPay, Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club’ta her gün 08:00 – 23:00 arasında geçerlidir.',
+        a: 'Multinet ve MultiPay, Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club’ta her gün 08:00 – 22:00 arasında geçerlidir.',
       },
       {
         q: 'MultiPay QR kod ile ödeme yapabilir miyim?',
@@ -185,7 +185,7 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
       },
       {
         q: 'Multinet hafta sonu da geçiyor mu?',
-        a: 'Evet, TAAM Club’ta Multinet yemek kartı hafta içi ve hafta sonu her gün 08:00 – 23:00 saatleri arasında geçerlidir.',
+        a: 'Evet, TAAM Club’ta Multinet yemek kartı hafta içi ve hafta sonu her gün 08:00 – 22:00 saatleri arasında geçerlidir.',
       },
       {
         q: 'Multinet ile paket servis veya gel-al alabilir miyim?',
@@ -195,7 +195,7 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     faqsEn: [
       {
         q: 'Where can I use Multinet in Gaziosmanpasa?',
-        a: 'You can use Multinet and MultiPay at TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa daily from 08:00 to 23:00.',
+        a: 'You can use Multinet and MultiPay at TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa daily from 08:00 to 22:00.',
       },
       {
         q: 'Does TAAM Club accept MultiPay QR?',
@@ -212,20 +212,20 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     titleTr: 'Ticket Restaurant Gaziosmanpaşa Nerede Geçiyor? | TAAM Club',
     titleEn: 'Where to Use Ticket Restaurant (Edenred) in Gaziosmanpasa? | TAAM Club',
     descriptionTr:
-      'Ticket Restaurant (Edenred) Gaziosmanpaşa’da nerede geçiyor ve nerede kullanabilirim? TEM Cadde AVM TAAM Club’ta Ticket & MyEdenred ile 08:00–23:00 yemek.',
+      'Ticket Restaurant (Edenred) Gaziosmanpaşa’da nerede geçiyor ve nerede kullanabilirim? TEM Cadde AVM TAAM Club’ta Ticket & MyEdenred ile 08:00–22:00 yemek.',
     descriptionEn:
-      'Spend your Ticket Restaurant (Edenred) meal card or MyEdenred QR at TAAM Club in TEM Cadde AVM, Gaziosmanpasa, Istanbul daily 08:00–23:00.',
+      'Spend your Ticket Restaurant (Edenred) meal card or MyEdenred QR at TAAM Club in TEM Cadde AVM, Gaziosmanpasa, Istanbul daily 08:00–22:00.',
     h1Tr: 'Ticket Restaurant (Edenred) Gaziosmanpaşa’da Nerede Geçiyor?',
     h1En: 'Where Can I Use Ticket Restaurant (Edenred) in Gaziosmanpasa?',
     directAnswerTr:
-      'Ticket Restaurant (Edenred) yemek kartınızı ve MyEdenred mobil QR ödemenizi İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club restoranında her gün 08:00 – 23:00 saatleri arasında kullanabilirsiniz.',
+      'Ticket Restaurant (Edenred) yemek kartınızı ve MyEdenred mobil QR ödemenizi İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club restoranında her gün 08:00 – 22:00 saatleri arasında kullanabilirsiniz.',
     directAnswerEn:
-      'Ticket Restaurant (Edenred) physical cards and MyEdenred mobile QR payments are accepted every day from 08:00 to 23:00 at TAAM Club in TEM Cadde AVM, Gaziosmanpaşa, Istanbul.',
+      'Ticket Restaurant (Edenred) physical cards and MyEdenred mobile QR payments are accepted every day from 08:00 to 22:00 at TAAM Club in TEM Cadde AVM, Gaziosmanpaşa, Istanbul.',
     sectionsTr: [
       {
         heading: 'Ticket Restaurant (Edenred) Gaziosmanpaşa’da Nerede Kullanabilirim?',
         paragraphs: [
-          'Edenred Ticket Restaurant kart sahipleri için Gaziosmanpaşa’da kaliteli bir restoran bulmak artık çok kolay. TEM Cadde AVM’de (Mevlana Mahallesi, 881. Sokak, No: 13) bulunan TAAM Club, Ticket Restaurant üye işyeri olarak haftanın 7 günü 08:00 – 23:00 saatleri arasında hizmet veriyor.',
+          'Edenred Ticket Restaurant kart sahipleri için Gaziosmanpaşa’da kaliteli bir restoran bulmak artık çok kolay. TEM Cadde AVM’de (Mevlana Mahallesi, 881. Sokak, No: 13) bulunan TAAM Club, Ticket Restaurant üye işyeri olarak haftanın 7 günü 08:00 – 22:00 saatleri arasında hizmet veriyor.',
           'Öğle arasında çalışma arkadaşlarınızla gurme smash burger ya da salata bar keyfi yapabilir, akşam ailenizle 180 g hamurlu pizzalar, sıcak Panuozzo ve 24 saat marine çıtır tavuk çeşitlerini Ticket Restaurant bakiyenizle ödeyebilirsiniz.',
         ],
       },
@@ -252,14 +252,14 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
       {
         heading: 'Spend Your Edenred Ticket Restaurant Card at TAAM Club',
         paragraphs: [
-          'TAAM Club (TEM Cadde AVM, Gaziosmanpaşa) is an official Edenred Ticket Restaurant partner open daily from 08:00 to 23:00. Pay seamlessly with your physical Ticket Restaurant card or MyEdenred mobile QR.',
+          'TAAM Club (TEM Cadde AVM, Gaziosmanpaşa) is an official Edenred Ticket Restaurant partner open daily from 08:00 to 22:00. Pay seamlessly with your physical Ticket Restaurant card or MyEdenred mobile QR.',
         ],
       },
     ],
     faqsTr: [
       {
         q: 'Ticket Restaurant Gaziosmanpaşa’da nerede geçiyor?',
-        a: 'Ticket Restaurant (Edenred), Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Mevlana Mah. 881. Sk. No:13) restoranında her gün 08:00 – 23:00 arasında geçerlidir.',
+        a: 'Ticket Restaurant (Edenred), Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Mevlana Mah. 881. Sk. No:13) restoranında her gün 08:00 – 22:00 arasında geçerlidir.',
       },
       {
         q: 'MyEdenred mobil uygulaması ile QR ödeme geçiyor mu?',
@@ -267,7 +267,7 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
       },
       {
         q: 'Ticket Restaurant ile akşam yemeği veya kahvaltı ödeyebilir miyim?',
-        a: 'Evet, 08:00 kahvaltısından 23:00 kapanışına kadar tüm menü ürünlerimizde Ticket Restaurant geçerlidir.',
+        a: 'Evet, 08:00 kahvaltısından 22:00 kapanışına kadar tüm menü ürünlerimizde Ticket Restaurant geçerlidir.',
       },
       {
         q: 'Grup yemeği için önceden rezervasyon yapabilir miyim?',
@@ -277,7 +277,7 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     faqsEn: [
       {
         q: 'Where can I use Ticket Restaurant (Edenred) in Gaziosmanpasa?',
-        a: 'TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa accepts Ticket Restaurant and MyEdenred QR daily from 08:00 to 23:00.',
+        a: 'TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa accepts Ticket Restaurant and MyEdenred QR daily from 08:00 to 22:00.',
       },
     ],
   },
@@ -290,20 +290,20 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     titleTr: 'MetropolCard Gaziosmanpaşa Nerede Geçiyor? | TAAM Club TEM Cadde',
     titleEn: 'Where to Use MetropolCard in Gaziosmanpasa? | TAAM Club Istanbul',
     descriptionTr:
-      'MetropolCard (Metropol Kart) Gaziosmanpaşa’da nerede geçiyor ve nerede kullanabilirim? TEM Cadde AVM TAAM Club’ta Metropol & MetropolPay ile 08:00–23:00.',
+      'MetropolCard (Metropol Kart) Gaziosmanpaşa’da nerede geçiyor ve nerede kullanabilirim? TEM Cadde AVM TAAM Club’ta Metropol & MetropolPay ile 08:00–22:00.',
     descriptionEn:
-      'Use MetropolCard and MetropolPay QR at TAAM Club inside TEM Cadde AVM, Gaziosmanpasa, Istanbul. Open daily 08:00–23:00.',
+      'Use MetropolCard and MetropolPay QR at TAAM Club inside TEM Cadde AVM, Gaziosmanpasa, Istanbul. Open daily 08:00–22:00.',
     h1Tr: 'MetropolCard Gaziosmanpaşa’da Nerede Geçiyor? TAAM Club Rehberi',
     h1En: 'Where Can I Use MetropolCard in Gaziosmanpasa? TAAM Club Guide',
     directAnswerTr:
-      'MetropolCard (Metropol yemek kartı) ve MetropolPay QR ödemeleri İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) restoranında her gün 08:00 – 23:00 saatleri arasında geçerlidir.',
+      'MetropolCard (Metropol yemek kartı) ve MetropolPay QR ödemeleri İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) restoranında her gün 08:00 – 22:00 saatleri arasında geçerlidir.',
     directAnswerEn:
-      'MetropolCard and MetropolPay mobile QR payments are accepted every day from 08:00 to 23:00 at TAAM Club in TEM Cadde AVM, Gaziosmanpaşa, Istanbul.',
+      'MetropolCard and MetropolPay mobile QR payments are accepted every day from 08:00 to 22:00 at TAAM Club in TEM Cadde AVM, Gaziosmanpaşa, Istanbul.',
     sectionsTr: [
       {
         heading: 'Metropol Kart Gaziosmanpaşa’da Nerede Kullanabilirim?',
         paragraphs: [
-          'MetropolCard kullanıcıları "Metropol Gaziosmanpaşa’da nerede geçiyor?" diye aradığında hem ferah ortamı hem de zengin menüsüyle öne çıkan TEM Cadde AVM TAAM Club’ı tercih ediyor. Metropol yemek kartınızla sabah 08:00’den gece 23:00’e kadar tüm restoran lezzetlerimizin tadını çıkarabilirsiniz.',
+          'MetropolCard kullanıcıları "Metropol Gaziosmanpaşa’da nerede geçiyor?" diye aradığında hem ferah ortamı hem de zengin menüsüyle öne çıkan TEM Cadde AVM TAAM Club’ı tercih ediyor. Metropol yemek kartınızla sabah 08:00’den gece 22:00’e kadar tüm restoran lezzetlerimizin tadını çıkarabilirsiniz.',
           'İster iş yeri öğle molasında hafif bir Kendi Kaseni Yap Salata Bar, ister akşam ailenizle 4 kişilik Bütün Tavuk Aile Kutusu ve Çocuk Menüsü sipariş edin; MetropolCard ile kolayca ödeme yapabilirsiniz.',
         ],
       },
@@ -329,14 +329,14 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
       {
         heading: 'Using MetropolCard & MetropolPay at TAAM Club',
         paragraphs: [
-          'TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa accepts MetropolCard and MetropolPay QR daily from 08:00 to 23:00 across our entire menu—from breakfast and salad bowls to smash burgers, crispy chicken, pizza, and desserts.',
+          'TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa accepts MetropolCard and MetropolPay QR daily from 08:00 to 22:00 across our entire menu—from breakfast and salad bowls to smash burgers, crispy chicken, pizza, and desserts.',
         ],
       },
     ],
     faqsTr: [
       {
         q: 'MetropolCard Gaziosmanpaşa’da nerede geçiyor?',
-        a: 'MetropolCard ve MetropolPay, Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club’ta her gün 08:00 – 23:00 saatleri arasında geçerlidir.',
+        a: 'MetropolCard ve MetropolPay, Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club’ta her gün 08:00 – 22:00 saatleri arasında geçerlidir.',
       },
       {
         q: 'MetropolPay mobil uygulaması ile QR ödeme yapabilir miyim?',
@@ -350,7 +350,7 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     faqsEn: [
       {
         q: 'Where can I use MetropolCard in Gaziosmanpasa?',
-        a: 'TAAM Club at TEM Cadde AVM, Gaziosmanpaşa accepts MetropolCard and MetropolPay QR every day from 08:00 to 23:00.',
+        a: 'TAAM Club at TEM Cadde AVM, Gaziosmanpaşa accepts MetropolCard and MetropolPay QR every day from 08:00 to 22:00.',
       },
     ],
   },
@@ -363,15 +363,15 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     titleTr: 'Sodexo (Pluxee) Kart Nerelerde Geçerli? Gaziosmanpaşa | TAAM Club',
     titleEn: 'Where to Use Pluxee (Sodexo) in Gaziosmanpasa? | TAAM Club',
     descriptionTr:
-      'Sodexo (Pluxee) kart nerelerde geçerli? İstanbul Gaziosmanpaşa TEM Cadde AVM TAAM Club’ta Sodexo & Pluxee fiziksel kart ve mobil QR her gün 08:00–23:00 geçerlidir.',
+      'Sodexo (Pluxee) kart nerelerde geçerli? İstanbul Gaziosmanpaşa TEM Cadde AVM TAAM Club’ta Sodexo & Pluxee fiziksel kart ve mobil QR her gün 08:00–22:00 geçerlidir.',
     descriptionEn:
-      'Use your Pluxee (formerly Sodexo) meal card or Pluxee Mobile QR at TAAM Club in TEM Cadde AVM, Gaziosmanpasa, Istanbul daily 08:00–23:00.',
+      'Use your Pluxee (formerly Sodexo) meal card or Pluxee Mobile QR at TAAM Club in TEM Cadde AVM, Gaziosmanpasa, Istanbul daily 08:00–22:00.',
     h1Tr: 'Sodexo (Pluxee) Kart Nerelerde Geçerli? Gaziosmanpaşa TAAM Club',
     h1En: 'Where Can I Use Pluxee (Sodexo) in Gaziosmanpasa? TAAM Club Guide',
     directAnswerTr:
-      'Pluxee (eski adıyla Sodexo) yemek kartınızı ve Pluxee Mobil QR ödemenizi İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) restoranında her gün 08:00 – 23:00 saatleri arasında kullanabilirsiniz.',
+      'Pluxee (eski adıyla Sodexo) yemek kartınızı ve Pluxee Mobil QR ödemenizi İstanbul Gaziosmanpaşa TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) restoranında her gün 08:00 – 22:00 saatleri arasında kullanabilirsiniz.',
     directAnswerEn:
-      'Pluxee (formerly Sodexo) physical cards and Pluxee Mobile QR payments are accepted every day from 08:00 to 23:00 at TAAM Club in TEM Cadde AVM, Gaziosmanpaşa, Istanbul.',
+      'Pluxee (formerly Sodexo) physical cards and Pluxee Mobile QR payments are accepted every day from 08:00 to 22:00 at TAAM Club in TEM Cadde AVM, Gaziosmanpaşa, Istanbul.',
     sectionsTr: [
       {
         heading: 'Pluxee (Sodexo) Gaziosmanpaşa’da Nerede Kullanabilirim?',
@@ -394,7 +394,7 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
       {
         heading: 'TEM Cadde AVM Konumu ve Online Rezervasyon',
         paragraphs: [
-          'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa adresinde haftanın 7 günü 08:00 – 23:00 saatleri arasında açığız. Aileniz veya ekip arkadaşlarınızla yer ayırtmak için Online Rezervasyon (/rezervasyon) sayfamızı kullanabilir ya da 0539 389 15 37 üzerinden ulaşabilirsiniz.',
+          'Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa adresinde haftanın 7 günü 08:00 – 22:00 saatleri arasında açığız. Aileniz veya ekip arkadaşlarınızla yer ayırtmak için Online Rezervasyon (/rezervasyon) sayfamızı kullanabilir ya da 0539 389 15 37 üzerinden ulaşabilirsiniz.',
         ],
       },
     ],
@@ -402,14 +402,14 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
       {
         heading: 'Pluxee & Sodexo Accepted Daily at TAAM Club',
         paragraphs: [
-          'Both existing Sodexo cards and new Pluxee cards—as well as Pluxee Mobile QR payments—are accepted daily from 08:00 to 23:00 at TAAM Club in TEM Cadde AVM, Gaziosmanpaşa, Istanbul.',
+          'Both existing Sodexo cards and new Pluxee cards—as well as Pluxee Mobile QR payments—are accepted daily from 08:00 to 22:00 at TAAM Club in TEM Cadde AVM, Gaziosmanpaşa, Istanbul.',
         ],
       },
     ],
     faqsTr: [
       {
         q: 'Sodexo (Pluxee) kart nerelerde geçerli? Gaziosmanpaşa’da nerede kullanabilirim?',
-        a: 'Sodexo (yeni adıyla Pluxee) yemek kartları ve Pluxee Mobil QR ödemeleri, İstanbul Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club’ta her gün 08:00 – 23:00 saatleri arasında geçerlidir.',
+        a: 'Sodexo (yeni adıyla Pluxee) yemek kartları ve Pluxee Mobil QR ödemeleri, İstanbul Gaziosmanpaşa TEM Cadde AVM (Mevlana Mah. 881. Sk. No:13) içindeki TAAM Club’ta her gün 08:00 – 22:00 saatleri arasında geçerlidir.',
       },
       {
         q: 'Eski Sodexo kartım TAAM Club’ta hâlâ geçerli mi?',
@@ -423,7 +423,7 @@ export const MEAL_CARD_PAGES: MealCardSeoConfig[] = [
     faqsEn: [
       {
         q: 'Where can I use Pluxee or Sodexo in Gaziosmanpasa?',
-        a: 'TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa accepts both Pluxee and Sodexo cards plus Pluxee Mobile QR daily from 08:00 to 23:00.',
+        a: 'TAAM Club inside TEM Cadde AVM, Gaziosmanpaşa accepts both Pluxee and Sodexo cards plus Pluxee Mobile QR daily from 08:00 to 22:00.',
       },
     ],
   },
