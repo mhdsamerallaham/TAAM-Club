@@ -114,11 +114,17 @@ export default function FounderHomeSection() {
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
-                to={toLocalizedPath('/kurucu-hakkinda', lang)}
+                to={toLocalizedPath('/guzide-mertcan-kimdir', lang)}
                 className="btn-taam btn-taam-primary text-sm px-6 py-3.5 group inline-flex items-center gap-2"
               >
-                {lang === 'tr' ? 'Kurucu Hakkında' : 'Meet the Founder'}
+                {lang === 'tr' ? 'Güzide Mertcan Kimdir?' : 'Who Is Güzide Mertcan?'}
                 <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link
+                to={toLocalizedPath('/kurucu-hakkinda', lang)}
+                className="btn-taam btn-taam-outline text-sm px-5 py-3.5 inline-flex items-center gap-2"
+              >
+                {lang === 'tr' ? 'Kurucu Hikâyesi' : 'Founder Story'}
               </Link>
               <a
                 href="https://www.instagram.com/guzidemertcan/?hl=tr"

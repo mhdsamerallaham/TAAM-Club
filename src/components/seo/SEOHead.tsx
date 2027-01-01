@@ -97,6 +97,22 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         'addressRegion': 'İstanbul',
         'addressCountry': 'TR',
       },
+      'containedInPlace': {
+        '@type': 'ShoppingCenter',
+        'name': 'TEM Cadde AVM',
+        'address': {
+          '@type': 'PostalAddress',
+          'streetAddress': 'Mevlana Mahallesi, 881. Sokak, No: 13',
+          'addressLocality': 'Gaziosmanpaşa',
+          'addressRegion': 'İstanbul',
+          'addressCountry': 'TR',
+        },
+        'geo': {
+          '@type': 'GeoCoordinates',
+          'latitude': 41.0663,
+          'longitude': 28.9126,
+        },
+      },
       'geo': {
         '@type': 'GeoCoordinates',
         'latitude': 41.0663,

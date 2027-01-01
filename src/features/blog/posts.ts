@@ -56,10 +56,12 @@ export interface BlogPost {
   gallery?: { src: string; alt: string; caption?: string }[];
   readTimeMinutes: number;
   directAnswer: string;
+  quickFacts?: { label: string; value: string }[];
   sections: {
     heading: string;
     paragraphs: string[];
     bullets?: string[];
+    table?: { headers: string[]; rows: string[][] };
   }[];
   faq?: { q: string; a: string }[];
   relatedSlugs: string[];
@@ -512,65 +514,90 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'panuozzo-nedir-italyan-ekmegi-taam-yorumu',
-    title: 'Panuozzo Nedir, Nasıl Yenir? TAAM Club Panuozzo Çeşitleri',
-    metaTitle: 'Panuozzo Nedir, Nasıl Yenir? | TAAM Club',
+    title: 'Panuozzo Nedir? (Okunuşu, Pizza ile Farkı ve Çeşitleri) — TAAM Club',
+    metaTitle: 'Panuozzo Nedir? Okunuşu, Farkı ve Çeşitleri | TAAM Club',
     metaDescription:
-      "İtalyan pizza hamuru sandviçi panuozzo nedir, pizza ile farkı nedir ve nasıl yenir? TAAM Club'ın taze panuozzo çeşitleri, menü ve yol tarifi.",
-    targetKeyword: 'panuozzo nedir',
-    searchIntent: 'Bilgilendirici + menü keşfi',
+      'Panuozzo (pa-nu-oz-zo) nedir, pizza ve panini ile farkı nedir, nasıl yenir? 180 g hamurlu 4 taze Panuozzo çeşidi ve fiyatları (640–940 TL) — TAAM Club.',
+    targetKeyword: 'panuozzo',
+    searchIntent: 'Bilgilendirici (tanım/okunuş/fark) + menü keşfi',
     category: 'Lezzet Rehberi',
-    tags: ['Panuozzo', 'İtalyan Mutfağı', 'TAAM Club', 'Pizza Hamuru'],
+    tags: ['Panuozzo', 'Panuozzo Nedir', 'İtalyan Mutfağı', 'TAAM Club', 'Pizza Hamuru'],
     author: 'TAAM Club Editör Ekibi',
     publishedAt: '2026-11-30',
-    updatedAt: '2026-12-18',
+    updatedAt: '2027-01-01',
     status: 'published',
     image: '/images/menu/etli-panuozzo.webp',
     imageAlt: 'TAAM Club 180 gram uzun fermentasyonlu hamurla hazırlanan Etli Panuozzo',
-    readTimeMinutes: 4,
+    readTimeMinutes: 5,
     directAnswer:
-      'Panuozzo, İtalya’nın Napoli bölgesinden doğan ve geleneksel olarak odun fırınında pişirilen, uzun fermentasyonlu pizza hamurundan yapılan sıcak bir İtalyan sandviçidir. TAAM Club’ta (Taam by Güzide Mertcan) 180 g özel hamurla hazırlanan 4 farklı panuozzo çeşidi taze olarak sunulur.',
+      'Panuozzo (okunuşu: pa-nu-oz-zo), İtalya’nın Napoli yakınlarındaki Gragnano kasabasından doğan ve uzun fermentasyonlu pizza hamurundan yapılan sıcak İtalyan sandviçidir. Geleneksel olarak odun fırınında iki aşamada pişirilir; dışı çıtır, içi sıcak ve yumuşak olur. TAAM Club’ta (Taam by Güzide Mertcan) 180 g özel hamurla hazırlanan 4 panuozzo çeşidi 640 TL – 940 TL arasında servis edilir.',
+    quickFacts: [
+      { label: 'Okunuşu', value: 'Pa-nu-oz-zo (İtalyanca)' },
+      { label: 'Kökeni', value: 'Gragnano / Napoli, İtalya' },
+      { label: 'Temeli', value: '180 g uzun fermentasyonlu pizza hamuru' },
+      { label: 'TAAM Fiyat Aralığı', value: '640 TL – 940 TL (4 çeşit)' },
+    ],
     sections: [
       {
-        heading: 'Panuozzo Ne Demek? Pizza ile Farkı Nedir?',
+        heading: 'Panuozzo Ne Demek? Kökeni ve Pizza ile Farkı',
         paragraphs: [
-          'İtalyanca "pane" (ekmek) kökünden gelen panuozzo, Napoli yakınlarındaki Gragnano kasabasında pizza hamurunun uzun ekmek formunda pişirilmesiyle doğmuştur. Geleneksel olarak odun fırınında pişirilen bu hamur, ilk pişirme sonrası ortadan ikiye ayrılır, taze malzemelerle doldurulur ve kısa bir ikinci ısıtmayla dışı çıtır, içi sıcak ve yumuşak hale getirilir.',
-          'Pizzadan temel farkı, kapalı sıcak sandviç formunda olması ve elde pratik biçimde yenebilmesidir. Pizza sevenler TAAM Club Pizza Menüsü (/menu/pizza) sayfamızdaki çeşitleri de inceleyebilir.',
+          'İtalyanca "pane" (ekmek) kökünden gelen panuozzo, Napoli yakınlarındaki Gragnano kasabasında pizza hamurunun uzun ekmek formunda pişirilmesiyle ortaya çıkmıştır. Hamur ilk pişirmede ekmek olarak şekillenir, ardından ortadan ikiye ayrılıp peynir, et ve soslarla doldurularak kısa bir ikinci ısıtmayla servis edilir.',
+          'Pizza açık yuvarlak tabanda sunulurken; panuozzo kapalı sıcak sandviç formundadır ve elde pratik şekilde yenir. Aynı hamurun klasik pizza yorumunu incelemek isterseniz Pizza Menüsü (/menu/pizza) ve tüm seçenekler için Panuozzo Menüsü (/menu/panuozzo) sayfalarımıza göz atabilirsiniz.',
         ],
+        table: {
+          headers: ['Özellik', 'Panuozzo', 'Pizza', 'Panini'],
+          rows: [
+            ['Ekmek / Hamur', 'Taze pizza hamuru (iki kez pişer)', 'Taze pizza hamuru (açık)', 'Hazır ciabatta / sandviç ekmeği'],
+            ['Form & Servis', 'Kapalı, sıcak, çıtır sandviç', 'Açık yuvarlak dilim', 'Tost makinesinde preslenmiş'],
+            ['Yeme Şekli', 'Elde, dağılmadan pratik', 'Dilim halinde', 'Elde'],
+            ['TAAM Club’ta', '4 çeşit (640–940 TL)', '9 çeşit (530–950 TL)', '—'],
+          ],
+        },
       },
       {
         heading: 'Panuozzo Nasıl Yenir?',
         paragraphs: [
-          'Panuozzo sıcak servis edilir ve çıtır dış kabuğu iç malzemeleri bir arada tuttuğu için çatal-bıçak gerektirmeden iki elle sandviç gibi kolayca yenir. Paylaşmak isteyen misafirler için ortadan ikiye bölünerek masada paylaşılabilir.',
+          'Panuozzo sıcak servis edilir ve iki aşamalı pişirme sayesinde çıtır dış kabuğu sosları ile eriyen peynirleri bir arada tutar. Bu nedenle çatal-bıçak gerektirmeden iki elle sandviç gibi rahatça yenir; masada paylaşmak için ortadan ikiye kesilerek servis edilebilir.',
         ],
       },
       {
-        heading: "TAAM'ın Panuozzosu: 4 Çeşit ve Güncel Menü Bilgisi",
+        heading: "TAAM Club'ın Panuozzo Çeşitleri ve Güncel Fiyatları",
         paragraphs: [
-          'TAAM Club mutfağında 180 g uzun fermentasyonlu özel hamurla hazırlanan dört farklı panuozzo seçeneği bulunur:',
+          'İstanbul Gaziosmanpaşa TEM Cadde AVM’deki TAAM Club mutfağında 180 g uzun fermentasyonlu özel hamurla hazırlanan dört farklı panuozzo seçeneği her gün 08:00 – 23:00 saatleri arasında sunulur (/menu/panuozzo):',
         ],
         bullets: [
-          'Etli Panuozzo (940 TL): Kastamonu pastırma, Kars gravyer, mor soğan, harissa sos ve roka.',
-          'Sosisli Panuozzo (670 TL): Cheddar sos, kornişon turşusu, dana helal sosis ve parmesan peyniri.',
-          'Acılı Tavuklu Panuozzo (640 TL): Panelenmiş çıtır tavuk parçaları, sriracha sos, kırmızı soğan ve roka.',
-          'Caprese Classic Panuozzo (640 TL): Pembe domates, suda mozzarella, pesto sos, fesleğen ve domates sos.',
+          'Etli Panuozzo (940 TL · ~870 kcal): Kastamonu pastırma, Kars gravyer, mor soğan, harissa sos ve roka.',
+          'Sosisli Panuozzo (670 TL · ~870 kcal): Cheddar sos, kornişon turşusu, dana helal sosis ve parmesan peyniri.',
+          'Acılı Tavuklu Panuozzo (640 TL · ~870 kcal): Panelenmiş çıtır tavuk parçaları, sriracha sos, kırmızı soğan ve roka.',
+          'Caprese Classic Panuozzo (640 TL · ~870 kcal): Pembe domates, suda mozzarella, pesto sos, fesleğen ve domates sos.',
+        ],
+      },
+      {
+        heading: 'İstanbul’da Taze Panuozzo Nerede Yenir?',
+        paragraphs: [
+          'TAAM Club, Mevlana Mahallesi, 881. Sokak, No: 13 (TEM Cadde AVM), Gaziosmanpaşa / İstanbul adresinde hizmet verir. Masanızı Online Rezervasyon (/rezervasyon) sayfasından ayırtabilir, harita için İletişim & Ulaşım (/iletisim-ulasim) rehberimizi kullanabilir veya paket servis için Online Sipariş (/online-siparis) bağlantısına geçebilirsiniz.',
         ],
       },
     ],
     faq: [
       {
-        q: 'Panuozzo nedir ve anlamı nereden gelir?',
-        a: 'Panuozzo, İtalya’nın Napoli bölgesinden doğan, pizza hamurunun sandviç ekmeği formunda pişirilip sıcak malzemelerle doldurulmasıyla hazırlanan bir İtalyan sandviçidir; adı İtalyanca ekmek anlamına gelen "pane" kelimesinden türemiştir.',
+        q: 'Panuozzo nasıl okunur ve ne demek?',
+        a: 'Panuozzo "pa-nu-oz-zo" şeklinde okunur. İtalyanca ekmek anlamına gelen "pane" kelimesinden türemiştir ve Napoli bölgesine özgü sıcak pizza hamuru sandviçini ifade eder.',
+      },
+      {
+        q: 'Panuozzo ile panini ve pizza arasındaki fark nedir?',
+        a: 'Pizza açık hamur üzerine malzemeli yuvarlak lezzettir. Panini önceden pişmiş ekmeğin tost makinesinde bastırılmasıyla hazırlanır. Panuozzo ise çiğ pizza hamurunun iki kez fırınlanmasıyla yapılan, dışı çıtır içi havadar sıcak sandviçtir.',
       },
       {
         q: 'Panuozzo nasıl yenir?',
         a: 'Sıcak servis edilen panuozzo, çıtır kabuğu dağılmadan iki elle sandviç gibi yenir; dilenirse ortadan ikiye kesilerek paylaşılabilir.',
       },
       {
-        q: 'TAAM Club’ta hangi panuozzo çeşitleri var?',
-        a: 'Etli Panuozzo, Sosisli Panuozzo, Acılı Tavuklu Panuozzo ve Caprese Classic Panuozzo çeşitleri 180 g uzun fermentasyonlu hamurla hazırlanır.',
+        q: 'TAAM Club Panuozzo çeşitleri ve fiyatları nelerdir?',
+        a: 'Acılı Tavuklu Panuozzo (640 TL), Caprese Classic Panuozzo (640 TL), Sosisli Panuozzo (670 TL) ve Kastamonu pastırmalı Etli Panuozzo (940 TL) 180 g uzun fermentasyonlu hamurla hazırlanır.',
       },
     ],
-    relatedSlugs: ['taam-club-menu-fiyatlari-2026', 'taam-club-menusu-ilk-kez-gelenler-rehberi', 'el-yapimi-soslarimiz-ve-hikayeleri'],
+    relatedSlugs: ['istanbulda-pizza-72-saat-soguk-fermantasyon-hamur-taam-club', 'taam-club-menu-fiyatlari-2026', 'taam-club-menusu-ilk-kez-gelenler-rehberi'],
   },
   {
     slug: 'taam-club-menu-fiyatlari-2026',
@@ -1186,23 +1213,29 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm',
-    title: "TEM Cadde AVM Nerede? Yemek, Ulaşım ve Dinlenme Rehberi (TAAM Club)",
-    metaTitle: "TEM Cadde AVM Nerede? Ulaşım, Yemek ve TAAM Club Rehberi",
+    title: 'TEM Cadde AVM: Adres, Nerede, Saatler ve Yemek Rehberi | TAAM Club',
+    metaTitle: 'TEM Cadde AVM: Adres, Saatler ve Yemek Rehberi | TAAM Club',
     metaDescription:
-      "TEM Cadde AVM nerede ve nasıl gidilir? Gaziosmanpaşa Mevlana Mahallesi TEM Cadde AVM adresi, çalışma saatleri ve TAAM Club yemek & dinlenme rehberi.",
-    targetKeyword: 'tem cadde avm nerede',
-    searchIntent: 'TEM Cadde AVM konum, ulaşım ve yemek keşfi',
+      'TEM Cadde AVM nerede? Gaziosmanpaşa Mevlana Mah. 881. Sk. No:13 açık adresi, TEM O-2 ulaşımı, otopark, saatler (08:00–23:00) ve TAAM Club yemek rehberi.',
+    targetKeyword: 'tem cadde avm',
+    searchIntent: 'TEM Cadde AVM adres, ulaşım, saatler ve yemek keşfi',
     category: 'Gaziosmanpaşa',
     tags: ['TEM Cadde AVM', 'TEM Cadde AVM Nerede', 'TEM AVM', 'Gaziosmanpaşa', 'Dinlenme Alanı', 'Yemek Molası'],
     author: 'TAAM Club Editör Ekibi',
     publishedAt: '2026-12-19',
-    updatedAt: '2026-12-26',
+    updatedAt: '2027-01-01',
     status: 'published',
     image: '/images/blog/taam-club-tem-cadde-giris.webp',
     imageAlt: 'TEM Cadde AVM Gaziosmanpaşa TAAM Club dış cephe ve restoran girişi',
     readTimeMinutes: 5,
     directAnswer:
-      "TEM Cadde AVM, İstanbul Avrupa Yakası Gaziosmanpaşa ilçesi Mevlana Mahallesi, 881. Sokak, No: 13 adresinde, TEM Otoyolu (O-2) bağlantısına komşu konumda yer alır. TEM Cadde AVM içindeki TAAM Club (Taam by Güzide Mertcan) haftanın her günü 08:00 – 23:00 saatleri arasında kahvaltı, öğle-akşam yemeği ve kahve molası için hizmet verir.",
+      'TEM Cadde AVM, İstanbul Avrupa Yakası Gaziosmanpaşa ilçesi Mevlana Mahallesi, 881. Sokak, No: 13 adresinde, TEM Otoyolu (O-2) bağlantısı üzerinde yer alır. İçindeki TAAM Club (Taam by Güzide Mertcan) haftanın her günü 08:00 – 23:00 saatleri arasında kahvaltı, öğle-akşam yemeği ve kahve molası için açıktır.',
+    quickFacts: [
+      { label: 'İlçe / Mahalle', value: 'Gaziosmanpaşa / Mevlana Mah.' },
+      { label: 'Açık Adres', value: '881. Sokak, No: 13 (TEM Cadde AVM)' },
+      { label: 'Ulaşım Bağlantısı', value: 'TEM Otoyolu (O-2) · AVM otoparkı mevcut' },
+      { label: 'TAAM Saatleri', value: 'Her gün 08:00 – 23:00' },
+    ],
     sections: [
       {
         heading: 'TEM Cadde AVM Nerede ve Nasıl Gidilir?',

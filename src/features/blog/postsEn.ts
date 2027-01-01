@@ -1021,6 +1021,7 @@ function applyTranslation(post: BlogPost, lang: 'tr' | 'en'): BlogPost {
     category: tr.category as BlogPost['category'],
     author: tr.author,
     directAnswer: tr.directAnswer,
+    quickFacts: undefined,
     sections: tr.sections,
     faq: tr.faq ?? post.faq,
   };

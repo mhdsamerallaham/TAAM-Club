@@ -37,8 +37,10 @@ export default function Footer() {
     { label: lang === 'en' ? 'Online Order (Yemeksepeti / Trendyol)' : 'Online Sipariş (Yemeksepeti / Trendyol)', href: toLocalizedPath('/online-siparis', lang) },
     { label: lang === 'en' ? 'Gaziosmanpasa Dining Guide' : 'Gaziosmanpaşa Yemek Yerleri Rehberi', href: toLocalizedPath('/blog/gaziosmanpasada-yeme-icme-rehberi', lang) },
     { label: lang === 'en' ? 'TAAM Club Guest Reviews' : 'TAAM Club Yorumları', href: toLocalizedPath('/blog/taam-club-yorumlari-misafir-deneyimleri', lang) },
-    { label: lang === 'en' ? 'Location & Directions (TEM Cadde AVM)' : 'TAAM Club Nerede? (TEM Cadde AVM)', href: toLocalizedPath('/iletisim-ulasim', lang) },
+    { label: lang === 'en' ? 'Location & Directions (TEM Cadde AVM)' : 'TAAM Club Nerede? (Ulaşım)', href: toLocalizedPath('/iletisim-ulasim', lang) },
+    { label: lang === 'en' ? 'TEM Cadde AVM Guide' : 'TEM Cadde AVM Rehberi', href: toLocalizedPath('/blog/avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm', lang) },
     { label: lang === 'en' ? 'Smash Burgers in Gaziosmanpasa' : 'Gaziosmanpaşa Smash Burger', href: toLocalizedPath('/menu/smash-burger', lang) },
+    { label: lang === 'en' ? 'What Is Panuozzo? (Guide)' : 'Panuozzo Nedir? (Rehber)', href: toLocalizedPath('/blog/panuozzo-nedir-italyan-ekmegi-taam-yorumu', lang) },
     { label: lang === 'en' ? 'Panuozzo Selection' : 'Panuozzo Çeşitleri', href: toLocalizedPath('/menu/panuozzo', lang) },
     { label: lang === 'en' ? 'Breakfast Plates (08:00)' : 'Gaziosmanpaşa Kahvaltı (08:00)', href: toLocalizedPath('/menu/kahvalti', lang) },
   ];

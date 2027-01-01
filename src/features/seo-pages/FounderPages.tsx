@@ -127,12 +127,12 @@ function FounderInternalLinks() {
   const { lang } = useLangStore();
   const isEn = lang === 'en';
   const links = [
-    { to: '/kurucu-hakkinda', label: isEn ? 'About the Founder' : 'Kurucu Hakkında' },
+    { to: '/guzide-mertcan-kimdir', label: isEn ? 'Who Is Güzide Mertcan?' : 'Güzide Mertcan Kimdir?' },
+    { to: '/kurucu-hakkinda', label: isEn ? 'About the Founder' : 'Kurucu Hikâyesi' },
     { to: '/masterchef-guzide-restorani-nerede', label: isEn ? 'Where is the Restaurant?' : 'Restoran Nerede?' },
     { to: '/menu', label: isEn ? 'TAAM Club Menu' : 'TAAM Club Menü' },
-    { to: '/online-siparis', label: isEn ? 'Online Order' : 'Online Sipariş' },
+    { to: '/blog/avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm', label: isEn ? 'TEM Cadde AVM Guide' : 'TEM Cadde AVM Rehberi' },
     { to: '/iletisim-ulasim', label: isEn ? 'Address & Directions' : 'Adres & Yol Tarifi' },
-    { to: '/blog', label: 'TAAM Club Blog' },
   ];
   return (
     <div className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8">
@@ -245,7 +245,7 @@ export function FounderAboutPage() {
                 {isEn ? '— About the Founder · TAAM Club' : '— Kurucu Hakkında · TAAM Club'}
               </span>
               <h1 className="text-display-md text-white leading-none">
-                Güzide Mertcan
+                {isEn ? 'TAAM Club Founder Story — Güzide Mertcan' : 'TAAM Club Kurucu Hikâyesi — Güzide Mertcan'}
               </h1>
               <p className="font-accent text-white/85 text-sm sm:text-base mt-5 leading-relaxed">
                 {isEn ? (
@@ -614,8 +614,8 @@ export function FounderBiographyPage() {
         title={isEn ? 'Who Is Güzide Mertcan? MasterChef 2019 & TAAM Club' : 'Güzide Mertcan Kimdir? MasterChef 2019 & TAAM Club'}
         description={
           isEn
-            ? 'Who is Güzide Mertcan? MasterChef Türkiye 2019 3rd place, founder of TAAM Club in Istanbul, official social channels, and menu.'
-            : "Güzide Mertcan kimdir? MasterChef Türkiye 2019 3.'lüğü, TAAM Club kurucusu olarak restoran yolculuğu, resmi hesaplar ve yol tarifi."
+            ? 'Who is Güzide Mertcan? MasterChef Türkiye 2019 3rd place, All Star 2023, author of Bal Kabaklı Cheesecake, founder of TAAM Club, and official accounts.'
+            : "Güzide Mertcan kimdir? MasterChef Türkiye 2019 3.'lüğü, All Star 2023, Bal Kabaklı Cheesecake romanı, TAAM Club kurucusu ve resmi hesapları."
         }
         canonicalPath="/guzide-mertcan-kimdir"
         ogType="profile"

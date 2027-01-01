@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, Clock, User } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
@@ -6,6 +7,76 @@ import { SITE_CANONICAL_ORIGIN } from './posts';
 import { getLocalizedBlogPostBySlug, getLocalizedBlogPosts } from './postsEn';
 import { useLangStore } from '@/hooks/useLang';
 import { toLocalizedPath } from '@/lib/langRoutes';
+
+const INLINE_ROUTE_LABELS: Record<string, { tr: string; en: string }> = {
+  '/menu': { tr: 'Menü', en: 'Menu' },
+  '/menu/smash-burger': { tr: 'Smash Burger Menüsü', en: 'Smash Burger Menu' },
+  '/menu/tavuk-burger': { tr: 'Tavuk Burger Menüsü', en: 'Chicken Burger Menu' },
+  '/menu/citir-tavuk': { tr: 'Çıtır Tavuk Menüsü', en: 'Crispy Chicken Menu' },
+  '/menu/cevirme-tavuk': { tr: 'Çevirme Tavuk Menüsü', en: 'Rotisserie Chicken Menu' },
+  '/menu/pizza': { tr: 'Pizza Menüsü', en: 'Pizza Menu' },
+  '/menu/panuozzo': { tr: 'Panuozzo Menüsü', en: 'Panuozzo Menu' },
+  '/menu/kahvalti': { tr: 'Kahvaltı Menüsü', en: 'Breakfast Menu' },
+  '/menu/salata-bar': { tr: 'Salata Bar', en: 'Salad Bar' },
+  '/menu/cocuk-menusu': { tr: 'Çocuk Menüsü', en: 'Kids Menu' },
+  '/iletisim-ulasim': { tr: 'Adres & Yol Tarifi', en: 'Address & Directions' },
+  '/contact': { tr: 'İletişim', en: 'Contact' },
+  '/rezervasyon': { tr: 'Online Rezervasyon', en: 'Online Reservation' },
+  '/online-siparis': { tr: 'Online Sipariş', en: 'Online Order' },
+  '/yemek-kartlari': { tr: 'Geçerli Yemek Kartları', en: 'Accepted Meal Cards' },
+  '/guzide-mertcan-kimdir': { tr: 'Güzide Mertcan Kimdir?', en: 'Who Is Güzide Mertcan?' },
+  '/kurucu-hakkinda': { tr: 'Kurucu Hikâyesi', en: 'Founder Story' },
+  '/masterchef-guzide-restorani-nerede': { tr: 'Restoran Nerede?', en: 'Restaurant Location' },
+  '/taam-club-nedir': { tr: 'TAAM Ne Demek?', en: 'What Does TAAM Mean?' },
+  '/about': { tr: 'Hakkımızda', en: 'About' },
+  '/franchise': { tr: 'Franchise', en: 'Franchise' },
+  '/blog': { tr: 'Blog', en: 'Blog' },
+};
+
+function getInlineRouteLabel(rawPath: string, lang: 'tr' | 'en'): string {
+  const clean = rawPath.replace(/\/en$/, '') || '/';
+  const mapped = INLINE_ROUTE_LABELS[clean];
+  if (mapped) return mapped[lang];
+  if (clean.startsWith('/blog/')) {
+    return lang === 'en' ? 'Read Guide' : 'İlgili Yazı';
+  }
+  return clean.replace(/^\//, '').replace(/-/g, ' ');
+}
+
+function renderTextWithInternalLinks(text: string, lang: 'tr' | 'en'): ReactNode[] {
+  const groupRegex = /\((\/[a-z0-9-]+(?:\/[a-z0-9-]+)*(?:,\s*\/[a-z0-9-]+(?:\/[a-z0-9-]+)*)*)\)/g;
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = groupRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const routes = match[1].split(',').map((s) => s.trim());
+    parts.push('(');
+    routes.forEach((route, idx) => {
+      if (idx > 0) parts.push(', ');
+      const target = toLocalizedPath(route.replace(/\/en$/, '') || '/', lang);
+      parts.push(
+        <Link
+          key={`${match!.index}-${route}`}
+          to={target}
+          className="text-taam-blue font-semibold underline underline-offset-4 hover:text-taam-red transition-colors"
+        >
+          {getInlineRouteLabel(route, lang)}
+        </Link>,
+      );
+    });
+    parts.push(')');
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
 
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -112,13 +183,29 @@ export default function BlogPostPage() {
           </div>
 
           {/* Cevap-Önce (GEO / AI Snippet) Özeti */}
-          <div className="bg-white rounded-2xl border-l-4 border-taam-blue p-6 mb-8 shadow-xs">
-            <div className="font-accent text-xs font-bold uppercase tracking-widest text-taam-blue mb-1.5">
-              {isEn ? 'Quick Summary' : 'Kısa Özet'}
+          <div className="bg-white rounded-2xl border-l-4 border-taam-blue p-6 mb-8 shadow-xs space-y-4">
+            <div>
+              <div className="font-accent text-xs font-bold uppercase tracking-widest text-taam-blue mb-1.5">
+                {isEn ? 'Quick Summary' : 'Kısa Özet'}
+              </div>
+              <p className="font-accent text-sm sm:text-base text-taam-charcoal leading-relaxed">
+                {renderTextWithInternalLinks(post.directAnswer, lang)}
+              </p>
             </div>
-            <p className="font-accent text-sm sm:text-base text-taam-charcoal leading-relaxed">
-              {post.directAnswer}
-            </p>
+            {post.quickFacts && post.quickFacts.length > 0 && (
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-taam-tile">
+                {post.quickFacts.map((fact) => (
+                  <div key={fact.label} className="rounded-xl bg-taam-off-white px-4 py-3">
+                    <dt className="font-accent text-[11px] font-bold uppercase tracking-wider text-taam-blue/80">
+                      {fact.label}
+                    </dt>
+                    <dd className="font-accent text-sm font-semibold text-taam-charcoal mt-0.5">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
 
           {/* Makale Bölümleri */}
@@ -130,15 +217,44 @@ export default function BlogPostPage() {
                 </h2>
                 {sec.paragraphs.map((p, idx) => (
                   <p key={idx} className="font-accent text-sm sm:text-base text-taam-gray leading-relaxed">
-                    {p}
+                    {renderTextWithInternalLinks(p, lang)}
                   </p>
                 ))}
                 {sec.bullets && sec.bullets.length > 0 && (
                   <ul className="list-disc pl-5 space-y-2 font-accent text-sm text-taam-charcoal">
                     {sec.bullets.map((b) => (
-                      <li key={b}>{b}</li>
+                      <li key={b}>{renderTextWithInternalLinks(b, lang)}</li>
                     ))}
                   </ul>
+                )}
+                {sec.table && sec.table.headers.length > 0 && (
+                  <div className="overflow-x-auto pt-2">
+                    <table className="w-full text-left font-accent text-xs sm:text-sm border border-taam-tile rounded-xl overflow-hidden">
+                      <thead className="bg-taam-off-white text-taam-charcoal">
+                        <tr>
+                          {sec.table.headers.map((h) => (
+                            <th key={h} className="px-3.5 py-2.5 font-bold border-b border-taam-tile">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-taam-tile text-taam-gray">
+                        {sec.table.rows.map((row, rIdx) => (
+                          <tr key={rIdx} className="bg-white">
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={cIdx}
+                                className={`px-3.5 py-2.5 ${cIdx === 0 ? 'font-semibold text-taam-charcoal' : ''}`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
               </section>
             ))}
@@ -181,7 +297,7 @@ export default function BlogPostPage() {
                 {post.faq.map((f) => (
                   <div key={f.q}>
                     <h3 className="font-accent font-bold text-sm text-taam-blue mb-1">{f.q}</h3>
-                    <p className="font-accent text-sm text-taam-gray">{f.a}</p>
+                    <p className="font-accent text-sm text-taam-gray">{renderTextWithInternalLinks(f.a, lang)}</p>
                   </div>
                 ))}
               </section>
@@ -226,9 +342,14 @@ export default function BlogPostPage() {
                 {isEn ? 'View TAAM Club Menu' : 'TAAM Club Menüsünü Gör'}
               </Link>
               {post.slug === 'panuozzo-nedir-italyan-ekmegi-taam-yorumu' && (
-                <Link to={toLocalizedPath('/menu/pizza', lang)} className="btn-taam btn-taam-outline text-sm px-6 py-3">
-                  {isEn ? 'Pizza Menu' : 'Pizza Menüsü'}
-                </Link>
+                <>
+                  <Link to={toLocalizedPath('/menu/panuozzo', lang)} className="btn-taam btn-taam-outline text-sm px-6 py-3">
+                    {isEn ? 'Panuozzo Menu' : 'Panuozzo Menüsü'}
+                  </Link>
+                  <Link to={toLocalizedPath('/menu/pizza', lang)} className="btn-taam btn-taam-outline text-sm px-6 py-3">
+                    {isEn ? 'Pizza Menu' : 'Pizza Menüsü'}
+                  </Link>
+                </>
               )}
               <Link to={toLocalizedPath('/iletisim-ulasim', lang)} className="btn-taam btn-taam-outline text-sm px-6 py-3">
                 {isEn ? 'Address & Directions' : 'Adres & Yol Tarifi'}

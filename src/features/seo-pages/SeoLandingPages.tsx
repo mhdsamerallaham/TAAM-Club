@@ -68,11 +68,14 @@ function RelatedInternalLinks() {
         <Link to="/menu" className="px-3.5 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white transition-colors">
           TAAM Club Menü
         </Link>
-        <Link to="/hakkimizda" className="px-3.5 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white transition-colors">
+        <Link to="/about" className="px-3.5 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white transition-colors">
           TAAM Club Hakkında
         </Link>
         <Link to="/iletisim-ulasim" className="px-3.5 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white transition-colors">
           TAAM Club Nerede? (Ulaşım)
+        </Link>
+        <Link to="/blog/avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm" className="px-3.5 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white transition-colors">
+          TEM Cadde AVM Rehberi
         </Link>
         <Link to="/gaziosmanpasa-burger-restaurant" className="px-3.5 py-2 rounded-full bg-taam-off-white hover:bg-taam-blue hover:text-white transition-colors">
           Gaziosmanpaşa Burger Restoranı
@@ -109,8 +112,8 @@ export function LocationGuidePage() {
       a: 'TAAM Club haftanın her günü (Pazartesi–Pazar) 08:00 ile 23:00 saatleri arasında açıktır.',
     },
     {
-      q: 'Otopark ve toplu taşıma imkânı var mı?',
-      a: '[BURAYA_BİLGİ: En yakın metro/tramvay/otobüs durağı ve otopark/vale bilgisi eklenecek.]',
+      q: 'Otopark ve ulaşım imkânı var mı?',
+      a: 'TAAM Club, TEM Otoyolu (O-2) bağlantısı üzerindeki TEM Cadde AVM içinde yer alır; TEM Cadde AVM otopark imkânı ve toplu taşıma bağlantısıyla kolayca ulaşılabilir.',
     },
   ];
 
@@ -199,9 +202,16 @@ export function LocationGuidePage() {
           </div>
 
           <section className="bg-white rounded-2xl border border-taam-tile p-6 sm:p-8 space-y-3 font-accent text-sm text-taam-gray leading-relaxed">
-            <h2 className="font-display text-2xl text-taam-charcoal">Ulaşım ve Otopark Bilgisi</h2>
+            <h2 className="font-display text-2xl text-taam-charcoal">Ulaşım ve TEM Cadde AVM Bilgisi</h2>
             <p>
-              Toplu taşıma ve araçla ulaşım detayları: [BURAYA_BİLGİ: En yakın tramvay/metro durağı, otobüs hatları ve otopark durumu].
+              TAAM Club, İstanbul Gaziosmanpaşa Mevlana Mahallesi, 881. Sokak, No: 13 adresindeki <strong>TEM Cadde AVM</strong> içinde yer alır. TEM Otoyolu (O-2) bağlantısı üzerinden araçla kolayca ulaşılabilir ve TEM Cadde AVM otopark imkânından yararlanabilirsiniz.
+            </p>
+            <p>
+              Konum, çalışma saatleri ve içerideki yemek seçenekleri için{' '}
+              <Link to="/blog/avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm" className="text-taam-blue font-semibold underline underline-offset-4 hover:text-taam-red">
+                TEM Cadde AVM Rehberi
+              </Link>{' '}
+              sayfamızı inceleyebilirsiniz.
             </p>
             <p className="text-xs text-taam-light-gray pt-2">
               Son güncelleme: {BRAND_ENTITY.lastUpdated}
@@ -284,7 +294,11 @@ export function GaziosmanpasaPage() {
               Bölgeden Nasıl Gelinir?
             </h2>
             <p>
-              [BURAYA_BİLGİ: Gaziosmanpaşa Meydanı, Avrupa Konutları veya en yakın ana arter/referans noktasından yürüme ve araçla geliş tarifi.]
+              TEM Cadde AVM (Mevlana Mahallesi, 881. Sokak, No: 13) içinde bulunan TAAM Club’a TEM Otoyolu (O-2) bağlantısından araçla veya Mevlana Mahallesi güzergâhındaki toplu taşıma hatlarıyla kolayca ulaşabilirsiniz. Detaylı konum için{' '}
+              <Link to="/blog/avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm" className="text-taam-blue font-semibold underline underline-offset-4 hover:text-taam-red">
+                TEM Cadde AVM Rehberi
+              </Link>{' '}
+              sayfamızı inceleyebilirsiniz.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -412,8 +426,8 @@ export function MasterchefGuzideWherePage() {
                 Google Haritalar&apos;da Aç <ArrowUpRight size={15} />
               </a>
               <ReservationCtaButton />
-              <Link to="/guzide-mertcan" className="btn-taam btn-taam-outline text-sm px-6 py-3.5">
-                Güzide Mertcan &amp; TAAM
+              <Link to="/guzide-mertcan-kimdir" className="btn-taam btn-taam-outline text-sm px-6 py-3.5">
+                Güzide Mertcan Kimdir?
               </Link>
             </div>
             <p className="text-xs text-taam-light-gray">Son güncelleme: {BRAND_ENTITY.lastUpdated}</p>

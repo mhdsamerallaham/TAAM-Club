@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { useLangStore } from '@/hooks/useLang';
 import { MapPin, Clock, Mail, Phone, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { InstagramIcon, TikTokIcon } from '@/components/ui/Icons';
+import { Link } from 'react-router-dom';
+import { toLocalizedPath } from '@/lib/langRoutes';
 import { COMPANY_LEGAL_INFO } from '@/features/store/config';
 
 export default function ContactPage() {
@@ -252,7 +254,13 @@ export default function ContactPage() {
                       {lang === 'tr' ? 'Tam Adres' : 'Full Address'}
                     </th>
                     <td className="py-3 text-taam-gray">
-                      Mevlana Mahallesi, 881. Sokak, No: 13, İç Kapı No: 21, Gaziosmanpaşa / İstanbul — TEM Cadde AVM (<a href="https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7" target="_blank" rel="noopener noreferrer" className="text-taam-blue underline">Google Maps Yol Tarifi</a>)
+                      Mevlana Mahallesi, 881. Sokak, No: 13, İç Kapı No: 21, Gaziosmanpaşa / İstanbul — TEM Cadde AVM (
+                      <a href="https://maps.app.goo.gl/LjcB8p5Uq7dKkBBA7" target="_blank" rel="noopener noreferrer" className="text-taam-blue underline">Google Maps Yol Tarifi</a>
+                      {' · '}
+                      <Link to={toLocalizedPath('/blog/avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm', lang)} className="text-taam-blue underline">
+                        {lang === 'tr' ? 'TEM Cadde AVM Rehberi' : 'TEM Cadde AVM Guide'}
+                      </Link>
+                      )
                     </td>
                   </tr>
                   <tr>

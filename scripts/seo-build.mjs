@@ -117,6 +117,22 @@ function buildRestaurantEntity(brand) {
       addressRegion: 'İstanbul',
       addressCountry: 'TR',
     },
+    containedInPlace: {
+      '@type': 'ShoppingCenter',
+      name: 'TEM Cadde AVM',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Mevlana Mahallesi, 881. Sokak, No: 13',
+        addressLocality: 'Gaziosmanpaşa',
+        addressRegion: 'İstanbul',
+        addressCountry: 'TR',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 41.0663,
+        longitude: 28.9126,
+      },
+    },
     geo: {
       '@type': 'GeoCoordinates',
       latitude: 41.0663,
@@ -815,7 +831,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
           <li>Çalışma Saatleri: ${escapeHtml(brand.hoursDisplayTr)}</li>
           <li>Google Haritalar: <a href="${escapeHtml(brand.googleMapsUrl)}">Yol Tarifi Al</a></li>
         </ul>
-        <p>Doğrudan yol tarifi için <a href="/iletisim-ulasim">İletişim ve Ulaşım</a> sayfasını, Güzide Mertcan biyografisi için <a href="/guzide-mertcan">Güzide Mertcan &amp; TAAM Club</a> sayfasını, ürün çeşitleri için <a href="/menu">Menü</a> sayfasını inceleyebilirsiniz.</p>
+        <p>Doğrudan yol tarifi için <a href="/iletisim-ulasim">İletişim ve Ulaşım</a> sayfasını, TEM Cadde AVM detayları için <a href="/blog/avmde-yemek-ve-dinlenme-molasi-tem-cadde-avm">TEM Cadde AVM Rehberi</a> sayfasını, Güzide Mertcan biyografisi için <a href="/guzide-mertcan-kimdir">Güzide Mertcan Kimdir?</a> sayfasını, ürün çeşitleri için <a href="/menu">Menü</a> sayfasını inceleyebilirsiniz.</p>
       `,
       extraSchema: [
         {
@@ -906,32 +922,60 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
       ogImage: `${SITE_URL}/images/founder/guzide-mertcan-3.jpg`,
       title: 'Güzide Mertcan Kimdir? MasterChef 2019 & TAAM Club',
       description:
-        "Güzide Mertcan kimdir? MasterChef Türkiye 2019 3.'lüğü, TAAM Club kurucusu olarak restoran yolculuğu ve resmi hesapları.",
+        "Güzide Mertcan kimdir? MasterChef Türkiye 2019 3.'lüğü, All Star 2023, Bal Kabaklı Cheesecake romanı, TAAM Club kurucusu ve resmi hesapları.",
       h1: 'Güzide Mertcan Kimdir?',
       bodyHtml: `
-        <p><strong>Güzide Mertcan</strong>, TV8 MasterChef Türkiye 2019 sezonunu 3. olarak tamamlayan ve MasterChef All Star (2023) kadrosunda yer alan restoran işletmecisidir. İstanbul Gaziosmanpaşa'da faaliyet gösteren <strong>TAAM Club</strong> markasının kurucusudur.</p>
-        <h2>MasterChef Süreci ve TAAM Club</h2>
-        <p>MasterChef Türkiye 2019 sezonundaki üçüncülüğünün ardından gastronomi çalışmalarını profesyonel alana taşıyarak İstanbul Gaziosmanpaşa TEM Cadde AVM'de TAAM Club restoranını kurmuştur.</p>
-        <h2>Resmi Hesaplar</h2>
+        <p><strong>Güzide Mertcan</strong> (d. 2 Nisan 1988, İzmir), TV8 MasterChef Türkiye 2019 sezonunu 3. olarak tamamlayan, MasterChef All Star (2023) kadrosunda yer alan restoran işletmecisi, yazar ve içerik üreticisidir. İstanbul Gaziosmanpaşa'da faaliyet gösteren <strong>TAAM Club</strong> markasının kurucusudur.</p>
+        <h2>Kısa Bilgi Tablosu</h2>
+        <ul>
+          <li><strong>Doğum Tarihi ve Yeri:</strong> 2 Nisan 1988, İzmir</li>
+          <li><strong>Eğitim:</strong> Manisa Celal Bayar Üniversitesi — Peyzaj Bölümü</li>
+          <li><strong>MasterChef Derecesi:</strong> MasterChef Türkiye 2019 (3.'lük) &amp; MasterChef All Star (2023)</li>
+          <li><strong>Restoran:</strong> TAAM Club — TEM Cadde AVM, Mevlana Mah. 881. Sk. No: 13, Gaziosmanpaşa / İstanbul</li>
+          <li><strong>Romanı:</strong> Bal Kabaklı Cheesecake (Ephesus Yayınları)</li>
+        </ul>
+        <h2>Kariyer Yolculuğu ve TAAM Club</h2>
+        <p>MasterChef Türkiye 2019 sezonundaki üçüncülüğünün ardından gastronomi çalışmalarını profesyonel alana taşıyarak İstanbul Gaziosmanpaşa TEM Cadde AVM'de gastro-market, restoran ve cafe &amp; bakery konseptli <strong>TAAM Club</strong> restoranını kurmuştur. Ayrıca Ephesus Yayınları'ndan çıkan <em>Bal Kabaklı Cheesecake</em> adlı romanıyla yazarlık kariyerine adım atmıştır.</p>
+        <h2>Resmi Hesaplar ve Basın</h2>
         <ul>
           <li><a href="https://www.instagram.com/guzidemertcan/?hl=tr">Instagram (@guzidemertcan)</a></li>
           <li><a href="https://www.youtube.com/@Guzide_Mertcan">YouTube (@Guzide_Mertcan)</a></li>
+          <li><a href="https://www.milliyet.com.tr/galeri/guzide-mertcan-kimdir-masterchef-konugu-ve-eski-yarismacisi-guzide-mertcan-kac-yasinda-nereli-7494538">Milliyet — MasterChef Biyografi</a></li>
+          <li><a href="https://www.sozcu.com.tr/masterchef-guzide-mertcan-kimdir-esi-ne-is-yapiyor-wp5512141">Sözcü — Güzide Mertcan Kimdir?</a></li>
+          <li><a href="https://www.egetelgraf.com/masterchef-guzide-yazarliga-adim-atti">Ege Telgraf — Yazarlık Kariyeri</a></li>
         </ul>
-        <p><a href="/kurucu-hakkinda">TAAM Club Kurucu Hikâyesi</a> · <a href="/masterchef-guzide-restorani-nerede">MasterChef Güzide Restoranı Nerede?</a> · <a href="/menu">TAAM Club Menü</a></p>
+        <p><a href="/kurucu-hakkinda">TAAM Club Kurucu Hikâyesi</a> · <a href="/masterchef-guzide-restorani-nerede">MasterChef Güzide Restoranı Nerede?</a> · <a href="/menu">TAAM Club Menü</a> · <a href="/rezervasyon">Online Rezervasyon</a></p>
       `,
       extraSchema: [
         {
-          '@type': 'Person',
-          '@id': `${SITE_URL}/guzide-mertcan-kimdir#person`,
-          name: 'Güzide Mertcan',
-          jobTitle: 'TAAM Club Kurucusu ve Restoran İşletmecisi',
+          '@type': 'ProfilePage',
+          '@id': `${SITE_URL}/guzide-mertcan-kimdir#webpage`,
           url: `${SITE_URL}/guzide-mertcan-kimdir`,
-          image: `${SITE_URL}/images/founder/guzide-mertcan-3.jpg`,
-          worksFor: { '@id': `${SITE_URL}/#organization` },
-          sameAs: [
-            'https://www.instagram.com/guzidemertcan/?hl=tr',
-            'https://www.youtube.com/@Guzide_Mertcan',
-          ],
+          name: 'Güzide Mertcan Kimdir? | TAAM Club',
+          dateCreated: '2026-11-01T09:00:00+03:00',
+          dateModified: `${TODAY}T12:00:00+03:00`,
+          inLanguage: 'tr-TR',
+          mainEntity: {
+            '@type': 'Person',
+            '@id': `${SITE_URL}/guzide-mertcan-kimdir#person`,
+            name: 'Güzide Mertcan',
+            alternateName: ['MasterChef Güzide', 'Güzide Mertcan TAAM Club'],
+            jobTitle: 'TAAM Club Kurucusu ve Restoran İşletmecisi',
+            url: `${SITE_URL}/guzide-mertcan-kimdir`,
+            image: `${SITE_URL}/images/founder/guzide-mertcan-3.jpg`,
+            worksFor: { '@id': `${SITE_URL}/#organization` },
+            sameAs: [
+              'https://www.instagram.com/guzidemertcan/?hl=tr',
+              'https://www.youtube.com/@Guzide_Mertcan',
+            ],
+          },
+        },
+        {
+          '@type': 'Book',
+          name: 'Bal Kabaklı Cheesecake',
+          author: { '@id': `${SITE_URL}/guzide-mertcan-kimdir#person` },
+          publisher: { '@type': 'Organization', name: 'Ephesus Yayınları' },
+          inLanguage: 'tr-TR',
         },
         {
           '@type': 'FAQPage',
@@ -1556,15 +1600,80 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
     },
   ];
 
+  const inlineRouteLabels = {
+    '/menu': { tr: 'Menü', en: 'Menu' },
+    '/menu/smash-burger': { tr: 'Smash Burger Menüsü', en: 'Smash Burger Menu' },
+    '/menu/tavuk-burger': { tr: 'Tavuk Burger Menüsü', en: 'Chicken Burger Menu' },
+    '/menu/citir-tavuk': { tr: 'Çıtır Tavuk Menüsü', en: 'Crispy Chicken Menu' },
+    '/menu/cevirme-tavuk': { tr: 'Çevirme Tavuk Menüsü', en: 'Rotisserie Chicken Menu' },
+    '/menu/pizza': { tr: 'Pizza Menüsü', en: 'Pizza Menu' },
+    '/menu/panuozzo': { tr: 'Panuozzo Menüsü', en: 'Panuozzo Menu' },
+    '/menu/kahvalti': { tr: 'Kahvaltı Menüsü', en: 'Breakfast Menu' },
+    '/menu/salata-bar': { tr: 'Salata Bar', en: 'Salad Bar' },
+    '/menu/cocuk-menusu': { tr: 'Çocuk Menüsü', en: 'Kids Menu' },
+    '/iletisim-ulasim': { tr: 'Adres & Yol Tarifi', en: 'Address & Directions' },
+    '/contact': { tr: 'İletişim', en: 'Contact' },
+    '/rezervasyon': { tr: 'Online Rezervasyon', en: 'Online Reservation' },
+    '/online-siparis': { tr: 'Online Sipariş', en: 'Online Order' },
+    '/yemek-kartlari': { tr: 'Geçerli Yemek Kartları', en: 'Accepted Meal Cards' },
+    '/guzide-mertcan-kimdir': { tr: 'Güzide Mertcan Kimdir?', en: 'Who Is Güzide Mertcan?' },
+    '/kurucu-hakkinda': { tr: 'Kurucu Hikâyesi', en: 'Founder Story' },
+    '/masterchef-guzide-restorani-nerede': { tr: 'Restoran Nerede?', en: 'Restaurant Location' },
+    '/taam-club-nedir': { tr: 'TAAM Ne Demek?', en: 'What Does TAAM Mean?' },
+    '/about': { tr: 'Hakkımızda', en: 'About' },
+    '/franchise': { tr: 'Franchise', en: 'Franchise' },
+    '/blog': { tr: 'Blog', en: 'Blog' },
+  };
+  const linkifyInlinePaths = (text, lang) =>
+    escapeHtml(text).replace(
+      /\((\/[a-z0-9-]+(?:\/[a-z0-9-]+)*(?:,\s*\/[a-z0-9-]+(?:\/[a-z0-9-]+)*)*)\)/g,
+      (_m, group) => {
+        const linked = group
+          .split(',')
+          .map((s) => s.trim())
+          .map((raw) => {
+            const clean = raw.replace(/\/en$/, '') || '/';
+            const href = lang === 'en' ? (clean === '/' ? '/en' : `${clean}/en`) : clean;
+            const mapped = inlineRouteLabels[clean];
+            const label = mapped
+              ? mapped[lang]
+              : clean.startsWith('/blog/')
+                ? lang === 'en'
+                  ? 'Read Guide'
+                  : 'İlgili Yazı'
+                : clean.replace(/^\//, '').replace(/-/g, ' ');
+            return `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+          })
+          .join(', ');
+        return `(${linked})`;
+      },
+    );
+
   // Add every published blog post
   for (const post of publishedPosts) {
+    const quickFactsHtml =
+      post.quickFacts && post.quickFacts.length > 0
+        ? `<dl>${post.quickFacts
+            .map((f) => `<dt>${escapeHtml(f.label)}</dt><dd>${escapeHtml(f.value)}</dd>`)
+            .join('')}</dl>`
+        : '';
+
     const sectionsHtml = post.sections
       .map(
         (sec) => `
           <section>
             <h2>${escapeHtml(sec.heading)}</h2>
-            ${sec.paragraphs.map((para) => `<p>${escapeHtml(para)}</p>`).join('\n')}
-            ${sec.bullets ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+            ${sec.paragraphs.map((para) => `<p>${linkifyInlinePaths(para, 'tr')}</p>`).join('\n')}
+            ${sec.bullets ? `<ul>${sec.bullets.map((b) => `<li>${linkifyInlinePaths(b, 'tr')}</li>`).join('')}</ul>` : ''}
+            ${
+              sec.table
+                ? `<table><thead><tr>${sec.table.headers
+                    .map((h) => `<th>${escapeHtml(h)}</th>`)
+                    .join('')}</tr></thead><tbody>${sec.table.rows
+                    .map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`)
+                    .join('')}</tbody></table>`
+                : ''
+            }
           </section>
         `,
       )
@@ -1573,7 +1682,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
     const faqHtml =
       post.faq && post.faq.length > 0
         ? `<section><h2>Sık Sorulan Sorular</h2>${post.faq
-            .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`)
+            .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${linkifyInlinePaths(f.a, 'tr')}</p>`)
             .join('')}</section>`
         : '';
 
@@ -1622,7 +1731,8 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
       h1: post.title,
       bodyHtml: `
         <article>
-          <p><strong>Özet:</strong> ${escapeHtml(post.directAnswer)}</p>
+          <p><strong>Özet:</strong> ${linkifyInlinePaths(post.directAnswer, 'tr')}</p>
+          ${quickFactsHtml}
           ${sectionsHtml}
           ${faqHtml}
           <p><a href="/blog">Tüm Blog Yazıları</a> · <a href="/menu">TAAM Club Menü</a> · <a href="/iletisim-ulasim">Ulaşım ve Adres</a></p>
@@ -1639,8 +1749,8 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
         (sec) => `
           <section>
             <h2>${escapeHtml(sec.heading)}</h2>
-            ${sec.paragraphs.map((para) => `<p>${escapeHtml(para)}</p>`).join('\n')}
-            ${sec.bullets ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+            ${sec.paragraphs.map((para) => `<p>${linkifyInlinePaths(para, 'en')}</p>`).join('\n')}
+            ${sec.bullets ? `<ul>${sec.bullets.map((b) => `<li>${linkifyInlinePaths(b, 'en')}</li>`).join('')}</ul>` : ''}
           </section>
         `,
       )
@@ -1649,7 +1759,7 @@ function buildStaticRoutes(brand, publishedPosts, publishedPostsEn = []) {
     const faqHtmlEn =
       postEn.faq && postEn.faq.length > 0
         ? `<section><h2>Frequently Asked Questions</h2>${postEn.faq
-            .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`)
+            .map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${linkifyInlinePaths(f.a, 'en')}</p>`)
             .join('')}</section>`
         : '';
 
